@@ -124,7 +124,7 @@ body:after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opac
 <script>
 var lang='ar',Q=new URLSearchParams(location.search);
 function ap(){document.querySelectorAll('[data-ar]').forEach(function(e){e.innerHTML=e.dataset[lang]});document.documentElement.lang=lang;document.documentElement.dir=lang=='ar'?'rtl':'ltr';L.textContent=lang=='ar'?'EN':'عربي'}
-L.onclick=function(){lang=lang=='ar'?'en':'ar';ap()};if(Q.get('lang'))lang=Q.get('lang');ap();
+L.onclick=function(){lang=lang=='ar'?'en':'ar';ap()};var _lg=Q.get('lang');if(_lg==='en'||_lg==='ar')lang=_lg;ap();
 var io=new IntersectionObserver(function(x){x.forEach(function(e){if(e.isIntersecting)e.target.classList.add('on')})},{threshold:.08});document.querySelectorAll('.rv').forEach(function(e){Q.has('all')?e.classList.add('on'):io.observe(e)});
 
 addEventListener('pointermove',function(e){document.documentElement.style.setProperty('--mx',e.clientX+'px');document.documentElement.style.setProperty('--my',e.clientY+'px');var p=document.querySelector('.pt');if(p){var r=p.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/innerWidth,y=(e.clientY-r.top-r.height/2)/innerHeight;document.querySelectorAll('.fc').forEach(function(c,i){var k=(i+1)*28;c.style.transform='translate('+(x*k)+'px,'+(y*k)+'px)'})}},{passive:true});
