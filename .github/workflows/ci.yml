@@ -1,0 +1,23 @@
+name: ci
+on: push
+permissions:
+  contents: write
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: ci
+        run: |
+          git config user.name "Remoon Esam"
+          git config user.email "remooesam8@gmail.com"
+          git pull --rebase origin main
+          echo 'VEFSR0VUID0gJ2h0dHBzOi8vc3R1ZHl3aXRocmVtb29uLmdpdGh1Yi5pby9wZi1xN20yeDlrNC8nCmh0bWwgPSAiIiI8IWRvY3R5cGUgaHRtbD4KPGh0bWwgbGFuZz0iYXIiIGRpcj0icnRsIj4KPGhlYWQ+CjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij4KPG1ldGEgbmFtZT0idmlld3BvcnQiIGNvbnRlbnQ9IndpZHRoPWRldmljZS13aWR0aCxpbml0aWFsLXNjYWxlPTEiPgo8dGl0bGU+UmVtb29uIEVzYW0gfCBQb3J0Zm9saW88L3RpdGxlPgo8bWV0YSBuYW1lPSJkZXNjcmlwdGlvbiIgY29udGVudD0iUmVtb29uIEVzYW0sIHdlYiBkZXZlbG9wZXIgaW4gTWlueWEsIEVneXB0LiBQb3J0Zm9saW8gd2l0aCBsaXZlIHNpdGVzLCBwcmljZXMgYW5kIGNvbnRhY3QuIj4KPG1ldGEgbmFtZT0iYXV0aG9yIiBjb250ZW50PSJSZW1vb24gRXNhbSI+CjxtZXRhIG5hbWU9InJvYm90cyIgY29udGVudD0ibm9pbmRleCxmb2xsb3ciPgo8bGluayByZWw9ImNhbm9uaWNhbCIgaHJlZj0iVEFSR0VUIj4KPG1ldGEgaHR0cC1lcXVpdj0icmVmcmVzaCIgY29udGVudD0iMDsgdXJsPVRBUkdFVCI+CjxzY3JpcHQ+bG9jYXRpb24ucmVwbGFjZSgiVEFSR0VUIik7PC9zY3JpcHQ+CjxzdHlsZT4KaHRtbCxib2R5e21hcmdpbjowO2hlaWdodDoxMDAlO2JhY2tncm91bmQ6IzBiMTIyMDtjb2xvcjojZThlZWY4O2ZvbnQtZmFtaWx5OnN5c3RlbS11aSwtYXBwbGUtc3lzdGVtLCdTZWdvZSBVSScsVGFob21hLHNhbnMtc2VyaWZ9Ci53e2Rpc3BsYXk6ZmxleDthbGlnbi1pdGVtczpjZW50ZXI7anVzdGlmeS1jb250ZW50OmNlbnRlcjtoZWlnaHQ6MTAwJTt0ZXh0LWFsaWduOmNlbnRlcjtwYWRkaW5nOjI0cHh9CmF7Y29sb3I6IzdkZDNmY30KcHtvcGFjaXR5Oi44NTtsaW5lLWhlaWdodDoxLjl9Cjwvc3R5bGU+CjwvaGVhZD4KPGJvZHk+CjxkaXYgY2xhc3M9InciPjxkaXY+CjxwPtio2YbZgtmE2YMg2LnZhNmJINin2YTYqNmI2LHYqtmB2YjZhNmK2Ygg2KfZhNis2K/Zitiv4oCmPC9wPgo8cD48YSBocmVmPSJUQVJHRVQiPnN0dWR5d2l0aHJlbW9vbi5naXRodWIuaW8vcGYtcTdtMng5azQ8L2E+PC9wPgo8cCBzdHlsZT0iZm9udC1zaXplOjEyLjVweDtvcGFjaXR5Oi42Ij5SZW1vb24gRXNhbTwvcD4KPC9kaXY+PC9kaXY+CjwvYm9keT4KPC9odG1sPgoiIiIucmVwbGFjZSgnVEFSR0VUJywgVEFSR0VUKQpvcGVuKCdpbmRleC5odG1sJywgJ3cnLCBlbmNvZGluZz0ndXRmLTgnKS53cml0ZShodG1sKQpwcmludCgnd3JpdHRlbicsIGxlbihodG1sKSkK' | base64 -d > /tmp/p.py
+          python3 /tmp/p.py
+          git rm -q --cached .github/workflows/ci.yml || true
+          rm -f .github/workflows/ci.yml
+          git add -A
+          git commit -m "Point the old portfolio URL at the current portfolio" || echo nothing
+          git push origin main
