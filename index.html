@@ -145,8 +145,8 @@ border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.22);color:inherit;
 #rvw input:focus,#rvw textarea:focus{border-color:#5eead4}
 #rvw textarea{min-height:62px;resize:vertical}
 #rvw .strow{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px;margin:0 0 11px}
-#rvw .st{background:none;border:0;padding:0 3px;font-size:25px;line-height:1;cursor:pointer;color:#4b5563;filter:grayscale(1);transition:.12s}
-#rvw .st.on{color:#fbbf24;filter:none;transform:scale(1.06)}
+#rvw .str{background:none;border:0;padding:0 3px;font-size:25px;line-height:1;cursor:pointer;color:#4b5563;filter:grayscale(1);transition:.12s}
+#rvw .str.on{color:#fbbf24;filter:none;transform:scale(1.06)}
 #rvw .go{width:100%;padding:13px;border:0;border-radius:14px;background:#25d366;color:#062b12;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}
 #rvw .go:active{transform:scale(.99)}
 #rvw .hint{margin:9px 0 0;font-size:11px;opacity:.5;text-align:center;line-height:1.6}
@@ -164,11 +164,11 @@ border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.22);color:inherit;
 <input id="rvName" type="text" placeholder="اسمك" autocomplete="name">
 <input id="rvBiz" type="text" placeholder="شغلك أو نشاطك (اختياري)">
 <div class="strow" id="rvStars" role="group" aria-label="التقييم">
-<button class="st" type="button" data-v="1" aria-label="نجمة">★</button>
-<button class="st" type="button" data-v="2" aria-label="نجمتان">★</button>
-<button class="st" type="button" data-v="3" aria-label="3 نجوم">★</button>
-<button class="st" type="button" data-v="4" aria-label="4 نجوم">★</button>
-<button class="st" type="button" data-v="5" aria-label="5 نجوم">★</button>
+<button class="str" type="button" data-v="1" aria-label="نجمة">★</button>
+<button class="str" type="button" data-v="2" aria-label="نجمتان">★</button>
+<button class="str" type="button" data-v="3" aria-label="3 نجوم">★</button>
+<button class="str" type="button" data-v="4" aria-label="4 نجوم">★</button>
+<button class="str" type="button" data-v="5" aria-label="5 نجوم">★</button>
 </div>
 <textarea id="rvText" placeholder="اكتب سطرين عن تجربتك" maxlength="400"></textarea>
 <button class="go" type="button" id="rvSend">ابعت رأيك على واتساب</button>
@@ -177,7 +177,7 @@ border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.22);color:inherit;
 <script>
 (function(){
   var r=0,box=document.getElementById('rvw');if(!box)return;
-  var st=document.querySelectorAll('#rvw .st');
+  var st=document.querySelectorAll('#rvw .str');
   for(var i=0;i<st.length;i++){st[i].addEventListener('click',function(){
     r=+this.getAttribute('data-v');
     for(var j=0;j<st.length;j++){st[j].classList.toggle('on',+st[j].getAttribute('data-v')<=r)}
