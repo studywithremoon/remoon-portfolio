@@ -1,0 +1,36 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; connect-src 'self' https://jwxgewsmiltfhysbtpvn.supabase.co https://studywithremoon.goatcounter.com https://gc.zgo.at ">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الصفحة مش موجودة — CodeWithRemoon</title><link rel="icon" href="/icon.svg" type="image/svg+xml"><style>body{background:#080d16;color:#e9f0fa;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}a{color:#2dd4bf}</style><meta name="robots" content="noindex,nofollow"></head><body><div><h1>404</h1><p>الصفحة اللي بتدور عليها مش موجودة.</p><p><a href="./">رجوع للرئيسية</a></p></div><script data-goatcounter="https://studywithremoon.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<script>
+(function(){
+  var r=0,box=document.getElementById('rvw');if(!box)return;
+  var st=document.querySelectorAll('#rvw .st');
+  for(var i=0;i<st.length;i++){st[i].addEventListener('click',function(){
+    r=+this.getAttribute('data-v');
+    for(var j=0;j<st.length;j++){st[j].classList.toggle('on',+st[j].getAttribute('data-v')<=r)}
+  })}
+  function stars(n){var s='';for(var i=1;i<=5;i++){s+=i<=n?'★':'☆'}return s}
+  // one place to change when the Sheet endpoint goes live
+  function submit(data){
+    var t='رأي على الموقع: '+location.hostname+location.pathname+'\n'
+      +'الاسم: '+data.name+'\n'
+      +(data.business?'النشاط: '+data.business+'\n':'')
+      +'التقييم: '+stars(data.rating)+' ('+data.rating+'/5)\n'
+      +'الرأي: '+data.text;
+    window.open('https://wa.me/201223352462?text='+encodeURIComponent(t),'_blank');
+  }
+  document.getElementById('rvSend').addEventListener('click',function(){
+    var n=document.getElementById('rvName').value.trim();
+    var b=document.getElementById('rvBiz').value.trim();
+    var x=document.getElementById('rvText').value.trim();
+    if(!n){document.getElementById('rvName').focus();return}
+    if(!r){document.getElementById('rvStars').scrollIntoView({block:'center'});return}
+    if(x.length<8){document.getElementById('rvText').focus();return}
+    submit({name:n,business:b,rating:r,text:x});
+  });
+})();
+</script>
+<div style="text-align:center;padding:14px 0 22px"><div data-reviews></div>
+<script src="https://remoon.is-a.dev/reviews.js" data-site="codewithremoon" defer></script>
+<div class="rc-copy" dir="ltr" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate">© 2026 Remoon Esam. All rights reserved.</div></div></body></html>

@@ -1,0 +1,171 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co; media-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>إدارة المتجر</title><link rel="icon" href="/icon.svg" type="image/svg+xml"><meta name="description" content="لوحة إدارة المتجر: إضافة المنتجات ومراجعة الطلبات.">
+<style>
+*{box-sizing:border-box;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+body{margin:0;background:#fbf7f1;color:#1d1a16;padding:14px;max-width:560px;margin:auto}
+h1{font-size:20px;margin:6px 0 12px}
+input{width:100%;padding:12px;border:1.5px solid #eadfcc;border-radius:11px;font-size:15px;margin:4px 0 10px;background:#fff;color:#1d1a16}
+button{border:0;border-radius:11px;padding:11px 16px;font-size:14px;font-weight:700;cursor:pointer;background:#1d1a16;color:#fff}
+button.s{background:#fff;color:#1d1a16;border:1.5px solid #eadfcc}
+button.d{background:#b3261e;color:#fff}
+.card{background:#fff;border:1px solid #eadfcc;border-radius:16px;padding:12px;margin:10px 0;display:flex;gap:10px;align-items:center}
+.card img{width:64px;height:64px;border-radius:10px;object-fit:cover;background:#f6ecd9}
+.card .i{flex:1;font-size:13px;line-height:1.5}
+.card b{display:block;font-size:14px}
+.box{background:#fff;border:1px solid #eadfcc;border-radius:16px;padding:14px;margin:12px 0}
+.msg{color:#8a5a12;font-size:13px;min-height:18px;line-height:1.6}
+.err{color:#b3261e}
+#prev{width:120px;height:120px;object-fit:cover;border-radius:12px;display:none;margin-bottom:8px;background:#f6ecd9}
+label{font-size:12.5px;font-weight:700;color:#6b6257;display:block;margin-top:6px}
+.hide{display:none}
+</style></head><body>
+<h1>إدارة المتجر</h1>
+
+<div id="login" class="box hide">
+  <div style="font-size:13.5px;line-height:1.8;margin-bottom:10px">اكتب إيميلك، هنبعتلك رابط دخول على الإيميل. من غير باسورد.</div>
+  <label>الإيميل</label><input id="em" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
+  <button onclick="sendLink()">ابعتلي رابط الدخول</button>
+  <div class="msg" id="lm"></div>
+</div>
+
+<div id="sent" class="box hide">
+  <div style="font-size:14px;line-height:1.9">بعتنا رابط الدخول على إيميلك. افتح الرسالة واضغط الرابط، وهترجع هنا تلقائيًا.</div>
+  <div class="msg" id="sm"></div>
+</div>
+
+<div id="denied" class="box hide">
+  <div class="msg err" id="dm"></div>
+  <button class="s" onclick="signOut()">إيميل تاني</button>
+</div>
+
+<div id="app" class="hide">
+  <div class="box">
+    <b id="ft">إضافة منتج</b>
+    <input type="hidden" id="pid">
+    <label>اسم المنتج</label><input id="pn">
+    <label>القسم</label><input id="pc" list="cl" placeholder="عطور، سلاسل..."><datalist id="cl"></datalist>
+    <label>السعر (ج)</label><input id="pp" type="number" inputmode="numeric">
+    <label>السعر قبل الخصم (اختياري)</label><input id="po" type="number" inputmode="numeric">
+    <label>الصورة</label><img id="prev" alt=""><input id="pf" type="file" accept="image/*">
+    <div style="margin-top:10px"><button onclick="save()">حفظ</button> <button class="s" onclick="resetForm()">جديد</button></div>
+    <div class="msg" id="am"></div>
+  </div>
+  <div id="list"></div>
+  <div style="text-align:center;margin:18px 0"><button class="s" onclick="signOut()">خروج</button></div>
+</div>
+
+<script>
+const SB='https://jwxgewsmiltfhysbtpvn.supabase.co',SK='sb_publishable_VvYkTE4e2-zXEDTmPqI8GA_aUSysAxz';
+let IMG='',CUR=null,ROWS=[];
+const $=s=>document.querySelector(s);
+const KEY='lamsa_session';
+const getS=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}};
+const setS=s=>{if(s)localStorage.setItem(KEY,JSON.stringify(s));else localStorage.removeItem(KEY)};
+
+function storeFromHash(){
+  const h=location.hash.slice(1);
+  if(!h||h.indexOf('access_token')<0)return false;
+  const p=new URLSearchParams(h);
+  const at=p.get('access_token');
+  if(!at)return false;
+  setS({access_token:at,refresh_token:p.get('refresh_token'),expires_at:Date.now()+ (parseInt(p.get('expires_in')||'3600')*1000)});
+  history.replaceState(null,'',location.pathname);
+  return true;
+}
+async function refresh(){
+  const s=getS(); if(!s||!s.refresh_token)return null;
+  const r=await fetch(SB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:SK,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.refresh_token})});
+  if(!r.ok){setS(null);return null}
+  const d=await r.json();
+  setS({access_token:d.access_token,refresh_token:d.refresh_token,expires_at:Date.now()+(d.expires_in||3600)*1000});
+  return d.access_token;
+}
+async function api(path,opts,retry){
+  let s=getS(); if(!s)throw new Error('no session');
+  const r=await fetch(SB+path,{...opts,headers:{apikey:SK,'Content-Type':'application/json',Authorization:'Bearer '+s.access_token,...(opts.headers||{})}});
+  if(r.status===401&&!retry){const t=await refresh();if(!t)throw new Error('expired');return api(path,opts,true)}
+  const txt=await r.text();
+  if(!r.ok)throw new Error(r.status+':'+txt.slice(0,160));
+  return txt?JSON.parse(txt):null;
+}
+const rpc=(fn,body)=>api('/rest/v1/rpc/'+fn,{method:'POST',body:JSON.stringify(body||{})});
+
+async function sendLink(){
+  const em=$('#em').value.trim(); if(!em){$('#lm').textContent='اكتب الإيميل الأول';return}
+  $('#lm').textContent='بنراجع الإيميل...';
+  try{
+    try{localStorage.setItem('auth_next',location.pathname)}catch(e){}
+    const chk=await fetch(SB+'/rest/v1/rpc/lm_can_request',{method:'POST',headers:{apikey:SK,'Content-Type':'application/json'},body:JSON.stringify({p_email:em})});
+    const ok=await chk.json();
+    if(ok!==true){$('#lm').textContent='الإيميل ده مش مربوط بإدارة المتجر.';return}
+    $('#lm').textContent='بنبعت...';
+    const RED=location.origin+location.pathname;
+    const r=await fetch(SB+'/auth/v1/otp',{method:'POST',headers:{apikey:SK,'Content-Type':'application/json'},body:JSON.stringify({email:em,create_user:true,gotrue_meta_security:{},redirect_to:RED})});
+    if(!r.ok){const t=await r.text();$('#lm').textContent='مش قادر أبعت الرابط: '+t.slice(0,120);return}
+    $('#login').classList.add('hide');$('#sent').classList.remove('hide');
+  }catch(e){$('#lm').textContent='مشكلة اتصال، جرب تاني'}
+}
+function signOut(){setS(null);location.reload()}
+
+async function boot(){
+  storeFromHash();
+  const s=getS();
+  if(!s){$('#login').classList.remove('hide');return}
+  try{
+    const owner=await rpc('lm_is_owner',{});
+    if(owner===true){$('#app').classList.remove('hide');await load();return}
+    $('#dm').textContent='الإيميل ده مش إيميل صاحب المتجر، فمفيش صلاحية إدارة.';$('#denied').classList.remove('hide');
+  }catch(e){
+    if(String(e.message).startsWith('401')){setS(null);$('#login').classList.remove('hide');return}
+    $('#dm').textContent='مشكلة في التحقق: '+e.message;$('#denied').classList.remove('hide');
+  }
+}
+async function load(){
+  ROWS=await rpc('lm_admin_list',{});
+  $('#cl').innerHTML=[...new Set(ROWS.map(r=>r.cat))].map(c=>'<option value="'+c+'">').join('');
+  $('#list').innerHTML=ROWS.map(r=>'<div class="card"><img src="'+r.img+'" alt=""><div class="i"><b>'+r.name+'</b>'+r.cat+' · '+r.price+' ج'+(r.active?'':' · <span style="color:#b3261e">مخفي</span>')+'</div><div><button class="s" onclick="edit('+r.id+')">تعديل</button></div></div>').join('');
+}
+function resetForm(){
+  ['pid','pn','pc','pp','po'].forEach(i=>$('#'+i).value='');$('#pf').value='';IMG='';CUR=null;
+  $('#prev').style.display='none';$('#ft').textContent='إضافة منتج';$('#am').textContent='';$('#am').className='msg';
+}
+function edit(id){
+  const r=ROWS.find(x=>x.id==id);CUR=r;
+  $('#pid').value=r.id;$('#pn').value=r.name;$('#pc').value=r.cat;$('#pp').value=r.price;$('#po').value=r.old_price||'';
+  IMG=r.img;$('#prev').src=r.img;$('#prev').style.display='block';$('#ft').textContent='تعديل: '+r.name;
+  window.scrollTo(0,0);
+  $('#am').className='msg';
+  $('#am').innerHTML='<button class="s" onclick="toggle()">'+(r.active?'إخفاء المنتج':'إظهار المنتج')+'</button> <button class="d" onclick="del()">حذف</button>';
+}
+$('#pf').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{const im=new Image();
+    im.onload=()=>{const k=Math.min(1,700/Math.max(im.width,im.height));
+      const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height);IMG=c.toDataURL('image/jpeg',.82);
+      $('#prev').src=IMG;$('#prev').style.display='block'};
+    im.src=rd.result};
+  rd.readAsDataURL(f);
+};
+async function save(){
+  const n=$('#pn').value.trim(),c=$('#pc').value.trim(),p=parseInt($('#pp').value);
+  if(!n||!c||!p||!IMG){$('#am').className='msg err';$('#am').textContent='املأ الاسم والقسم والسعر واختار صورة';return}
+  try{
+    await rpc('lm_admin_save',{p_id:$('#pid').value?parseInt($('#pid').value):null,p_name:n,p_cat:c,p_price:p,p_old:parseInt($('#po').value)||null,p_img:IMG,p_active:CUR?CUR.active:true});
+    resetForm();await load();$('#am').textContent='تم الحفظ، بيظهر للزوار فورًا';
+  }catch(e){$('#am').className='msg err';$('#am').textContent='فشل الحفظ: '+e.message}
+}
+async function toggle(){
+  const r=CUR;
+  try{await rpc('lm_admin_save',{p_id:r.id,p_name:r.name,p_cat:r.cat,p_price:r.price,p_old:r.old_price,p_img:r.img,p_active:!r.active});resetForm();await load()}
+  catch(e){$('#am').className='msg err';$('#am').textContent='فشل: '+e.message}
+}
+async function del(){
+  if(!confirm('حذف المنتج نهائيًا؟'))return;
+  try{await rpc('lm_admin_delete',{p_id:CUR.id});resetForm();await load()}
+  catch(e){$('#am').className='msg err';$('#am').textContent='فشل: '+e.message}
+}
+boot();
+</script><div style="text-align:center;padding:14px 0 22px"><div class="rc-copy" dir="ltr" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate">© 2026 Remoon Esam. All rights reserved.</div></div></body></html>

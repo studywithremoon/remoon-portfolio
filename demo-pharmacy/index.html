@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://images.unsplash.com; object-src 'none'; base-uri 'self'; connect-src 'self' https://studywithremoon.goatcounter.com https://jwxgewsmiltfhysbtpvn.supabase.co">
+
+
+
+
+
+
+<meta name="theme-color" content="#06120f">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" href="cairo.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Cairo';font-style:normal;font-weight:400 800;font-display:swap;src:url(cairo.woff2) format('woff2')}</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Pharmacy","name":"صيدلية الشفاء","address":{"@type":"PostalAddress","streetAddress":"شارع الجمهورية","addressCountry":"EG"},"telephone":"+201223352462","openingHours":"Mo-Su 09:00-24:00"}
+</script>
+<style>
+:root{
+  --bg:#05100d;--bg2:#081a16;--card:#0c2420;--line:rgba(120,255,214,.14);
+  --mint:#5ef2c0;--mint2:#19c9a0;--teal:#0e7f6a;--ink:#eafff8;--mut:#9ec4ba;
+  --wa:#25D366;--wa2:#12a34f;
+  --grad:linear-gradient(135deg,#5ef2c0,#19c9a0 45%,#2bd6ff);
+  --r:22px;--sh:0 18px 40px rgba(0,0,0,.45);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Cairo',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;line-height:1.7}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:min(1120px,92vw);margin-inline:auto}
+.glow{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(60vw 60vw at 90% -10%,rgba(25,201,160,.16),transparent 60%),
+             radial-gradient(50vw 50vw at -10% 30%,rgba(43,214,255,.10),transparent 60%),
+             radial-gradient(70vw 40vw at 50% 110%,rgba(94,242,192,.08),transparent 60%)}
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:60;padding:14px 0;transition:.35s;background:transparent}
+header.solid{background:rgba(5,16,13,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:8px 0}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:19px;letter-spacing:.2px}
+.logo i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--grad);color:#03110d;font-style:normal;box-shadow:0 8px 20px rgba(94,242,192,.35)}
+.logo span{display:inline-block;line-height:1.5;padding-block:3px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hd nav{display:none;gap:22px;font-size:14px;font-weight:600;color:var(--mut)}
+.hd nav a:hover{color:var(--mint)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:800;border-radius:999px;padding:12px 22px;font-size:15px;transition:transform .2s,box-shadow .2s,filter .2s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-wa{background:linear-gradient(135deg,#3ee27c,#12a34f);color:#04210f;box-shadow:0 10px 26px rgba(37,211,102,.32)}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(37,211,102,.45)}
+.btn-ghost{border:1px solid rgba(94,242,192,.4);color:var(--mint);background:rgba(94,242,192,.06);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(94,242,192,.14)}
+/* hero */
+.hero{position:relative;min-height:92svh;display:flex;align-items:center;padding:110px 0 70px;overflow:hidden}
+.hero .bg{position:absolute;inset:0;z-index:-1}
+.hero .bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.06) translateY(0)}to{transform:scale(1.14) translateY(-2%)}}
+.hero .bg:after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(5,16,13,.55) 0%,rgba(5,16,13,.42) 38%,rgba(5,16,13,.92) 96%),
+             radial-gradient(80vw 60vw at 85% 15%,rgba(25,201,160,.30),transparent 62%)}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:7px 15px;border-radius:999px;border:1px solid rgba(94,242,192,.35);background:rgba(94,242,192,.10);color:#c9fff0;backdrop-filter:blur(8px)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(94,242,192,.7);animation:pulse 2.2s infinite}
+.dot.off{background:#ff9f6b;animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(94,242,192,.6)}70%{box-shadow:0 0 0 12px rgba(94,242,192,0)}100%{box-shadow:0 0 0 0 rgba(94,242,192,0)}}
+.hero h1{font-size:clamp(36px,9.4vw,70px);line-height:1.28;font-weight:900;margin:14px 0 12px;letter-spacing:-.5px;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.hero h1 em{font-style:normal;color:#fff;background:linear-gradient(180deg,rgba(94,242,192,0) 58%,rgba(94,242,192,.55) 58%,rgba(25,201,160,.55) 100%);padding:0 .06em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero p{color:#cbe6de;font-size:clamp(15px,4vw,19px);max-width:34ch;margin-bottom:26px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:38px;max-width:460px}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px 8px;text-align:center;backdrop-filter:blur(10px)}
+.stat b{display:block;font-size:22px;font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:11.5px;color:#bcd8d0}
+.scrollhint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:12px;color:#8fb6ac;display:none}
+/* sections */
+section{position:relative;z-index:1;padding:74px 0}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:2px;color:var(--mint);margin-bottom:10px}
+h2{font-size:clamp(26px,6.4vw,42px);font-weight:900;line-height:1.25;letter-spacing:-.3px}
+.sub{color:var(--mut);margin-top:10px;max-width:52ch}
+.head{margin-bottom:30px}
+/* features */
+.feats{display:grid;gap:14px;grid-template-columns:1fr}
+.feat{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:var(--r);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);transition:.3s}
+.feat:hover{transform:translateY(-4px);border-color:rgba(94,242,192,.4);box-shadow:0 18px 36px rgba(0,0,0,.35)}
+.feat .ic{width:46px;height:46px;flex:0 0 46px;border-radius:14px;display:grid;place-items:center;background:rgba(94,242,192,.12);border:1px solid rgba(94,242,192,.25)}
+.feat h3{font-size:16.5px;font-weight:800;margin-bottom:3px}
+.feat p{font-size:13.5px;color:var(--mut);line-height:1.6}
+/* chips */
+.chips{display:flex;gap:9px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:9px 16px;border-radius:999px;font-size:13.5px;font-weight:700;color:var(--mut);border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);transition:.25s}
+.chip.on{color:#04211a;background:var(--grad);border-color:transparent;box-shadow:0 8px 20px rgba(94,242,192,.3)}
+/* products */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.prod{position:relative;border-radius:var(--r);overflow:hidden;background:linear-gradient(180deg,#0d2621,#0a1c18);border:1px solid var(--line);transition:transform .35s,box-shadow .35s,border-color .35s}
+.prod:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(0,0,0,.5);border-color:rgba(94,242,192,.4)}
+.prod .ph{position:relative;aspect-ratio:1/1;overflow:hidden;background:#0a1c18}
+.prod .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.prod:hover .ph img{transform:scale(1.08)}
+.prod .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(6,20,17,.75))}
+.tag{position:absolute;top:9px;inset-inline-start:9px;z-index:2;font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:999px;background:rgba(94,242,192,.92);color:#04211a}
+.prod .bd{padding:11px 12px 13px}
+.prod h4{font-size:13.5px;font-weight:800;line-height:1.45;min-height:2.6em}
+.prod .meta{font-size:11.5px;color:var(--mut);margin:2px 0 9px}
+.prod .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font-weight:900;font-size:16px;color:var(--mint)}
+.price s{font-size:11px;color:#7d9a92;font-weight:600;margin-inline-start:5px}
+.add{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--grad);color:#04211a;font-weight:900;font-size:20px;line-height:1;box-shadow:0 8px 18px rgba(94,242,192,.3);transition:.2s}
+.add:active{transform:scale(.9)}
+/* cart bar */
+.cartbar{position:fixed;inset-inline:12px;bottom:12px;z-index:70;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;border-radius:20px;background:rgba(9,32,27,.94);border:1px solid rgba(94,242,192,.35);box-shadow:0 20px 44px rgba(0,0,0,.55);backdrop-filter:blur(14px);transform:translateY(140%);transition:transform .4s cubic-bezier(.2,.9,.25,1)}
+.cartbar.show{transform:none}
+.cartbar .info{font-size:12.5px;color:var(--mut)}
+.cartbar .info b{display:block;color:var(--ink);font-size:14px}
+.cartbar .go{padding:10px 18px;border-radius:14px;background:linear-gradient(135deg,#3ee27c,#12a34f);color:#04210f;font-weight:900;font-size:13.5px}
+/* delivery steps */
+.steps{display:grid;gap:12px;grid-template-columns:1fr}
+.step{position:relative;padding:20px 18px 18px;border-radius:var(--r);background:rgba(255,255,255,.04);border:1px solid var(--line);overflow:hidden}
+.step b.num{position:absolute;inset-block-start:-6px;inset-inline-end:10px;font-size:58px;font-weight:900;color:rgba(94,242,192,.10);line-height:1}
+.step h3{font-size:16px;margin-bottom:4px}
+.step p{font-size:13px;color:var(--mut)}
+/* quote band */
+.band{position:relative;border-radius:26px;overflow:hidden;padding:40px 22px;text-align:center;background:linear-gradient(135deg,rgba(25,201,160,.22),rgba(43,214,255,.14));border:1px solid rgba(94,242,192,.3)}
+.band:before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(94,242,192,.22),transparent 40%);animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.band>*{position:relative}
+.band h2{font-size:clamp(23px,5.6vw,34px)}
+.band p{color:#cfeae3;margin:10px auto 22px;max-width:40ch;font-size:14.5px}
+/* hours */
+.hours{display:grid;gap:12px}
+.hcard{padding:18px;border-radius:var(--r);background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.hcard h3{font-size:13px;color:var(--mint);letter-spacing:1px;margin-bottom:6px}
+.hcard p{font-size:15px;font-weight:700}
+.hcard small{color:var(--mut);font-size:12.5px}
+/* faq */
+.faq details{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);margin-bottom:10px;overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:16px;font-weight:700;font-size:14.5px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--mint);font-size:20px;font-weight:900;transition:.3s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq p{padding:0 16px 16px;color:var(--mut);font-size:13.5px}
+/* footer */
+footer{padding:40px 0 100px;border-top:1px solid var(--line);margin-top:20px;text-align:center;color:var(--mut);font-size:12.5px}
+footer .logo{justify-content:center;margin-bottom:10px}
+footer a{color:var(--mint);font-weight:700}
+.fab{position:fixed;inset-inline-start:14px;bottom:70px;z-index:9999;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#3ee27c,#12a34f);box-shadow:0 14px 30px rgba(37,211,102,.45);transition:.25s}
+.fab:active{transform:scale(.92)}
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media(min-width:760px){
+  .hd nav{display:flex}
+  .feats{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:repeat(3,1fr);gap:16px}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .hours{grid-template-columns:repeat(3,1fr)}
+  .scrollhint{display:block}
+  .fab{display:none}
+  .cartbar{inset-inline:auto;left:50%;transform:translate(-50%,140%);width:min(520px,90vw)}
+  .cartbar.show{transform:translate(-50%,0)}
+}
+@media(min-width:1040px){
+  .grid{grid-template-columns:repeat(4,1fr)}
+  .hero{padding-top:140px}
+}
+</style>
+<title>نموذج موقع صيدلية الشفاء</title><meta name="description" content="نموذج موقع صيدلية الشفاء — تصميم عربي سريع يشتغل على الموبايل، جاهز للتخصيص لأي مشروع."><meta name="robots" content="index,follow"><meta name="copyright" content="© 2026 Remoon Esam. All rights reserved."><link rel="canonical" href="https://remoon.is-a.dev/demo-pharmacy/"><meta property="og:type" content="website"><meta property="og:site_name" content="Remoon Esam"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="نموذج موقع صيدلية الشفاء"><meta property="og:description" content="نموذج موقع صيدلية الشفاء — تصميم عربي سريع يشتغل على الموبايل، جاهز للتخصيص لأي مشروع."><meta property="og:url" content="https://remoon.is-a.dev/demo-pharmacy/"><meta property="og:image" content="https://remoon.is-a.dev/og-demo.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="نموذج موقع صيدلية الشفاء"><meta name="twitter:description" content="نموذج موقع صيدلية الشفاء — تصميم عربي سريع يشتغل على الموبايل، جاهز للتخصيص لأي مشروع."><meta name="twitter:image" content="https://remoon.is-a.dev/og-demo.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "name": "Remoon Esam", "alternateName": "ريمون عصام", "url": "https://remoon.is-a.dev/pf-q7m2x9k4/", "jobTitle": "Web designer and developer", "address": {"@type": "PostalAddress", "addressCountry": "EG"}, "sameAs": ["https://github.com/studywithremoon", "https://remoon.is-a.dev/", "https://remoon.is-a.dev/pf-q7m2x9k4/", "https://remoon.is-a.dev/cv/", "https://remoon.is-a.dev/sites/", "https://remoon.is-a.dev/codewithremoon/"]}, {"@type": "WebPage", "@id": "https://remoon.is-a.dev/demo-pharmacy/#webpage", "url": "https://remoon.is-a.dev/demo-pharmacy/", "name": "نموذج موقع صيدلية الشفاء", "description": "نموذج موقع صيدلية الشفاء — تصميم عربي سريع يشتغل على الموبايل، جاهز للتخصيص لأي مشروع.", "inLanguage": "ar", "isPartOf": {"@type": "WebSite", "@id": "https://remoon.is-a.dev/#website", "url": "https://remoon.is-a.dev/", "name": "Remoon Esam", "publisher": {"@type": "Person", "name": "Remoon Esam", "alternateName": "ريمون عصام"}}, "author": {"@type": "Person", "name": "Remoon Esam", "alternateName": "ريمون عصام"}, "copyrightHolder": {"@type": "Person", "name": "Remoon Esam"}, "copyrightYear": 2026}]}</script><style>.skip{position:absolute;right:8px;top:-60px;z-index:999;background:#0f766e;color:#fff;padding:10px 16px;border-radius:0 0 12px 12px;text-decoration:none;font:600 14px/1.4 system-ui,sans-serif;transition:top .15s}.skip:focus{top:0}</style></head>
+<body>
+<div class="glow"></div>
+
+<header id="hd">
+  <div class="wrap hd">
+    <a class="logo" href="#top"><i>✚</i><span>صيدلية الشفاء</span></a>
+    <nav>
+      <a href="#products">المنتجات</a>
+      <a href="#how">التوصيل</a>
+      <a href="#hours">المواعيد</a>
+      <a href="#faq">أسئلة</a>
+    </nav>
+    <a class="btn btn-wa" href="https://wa.me/201223352462?text=%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B3%D8%A3%D9%84+%D8%B9%D9%84%D9%89+%D8%AF%D9%88%D8%A7%D8%A1" target="_blank" rel="noopener">اطلب واتساب</a>
+  </div>
+</header>
+
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a><a id="top" aria-hidden="true"></a>
+<main id="main">
+<section class="hero">
+  <div class="bg"><img src="hero.webp" alt="صيدلي بيجهز الدوا" fetchpriority="high"></div>
+  <div class="wrap">
+    <span class="pill"><span class="dot" id="liveDot"></span><span id="liveTxt">مفتوح دلوقتي — لحد ١٢ بالليل</span></span>
+    <h1>دواك <em>لحد باب بيتك</em><br>من غير ما تنزل</h1>
+    <p>ابعت طلبك على واتساب، والصيدلي يجهزه ويوصلك لحد البيت. مستحضرات وأجهزة وأدوية بضمان.</p>
+    <div class="cta">
+      <a class="btn btn-wa" href="https://wa.me/201223352462?text=%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B7%D9%84%D8%A8+%D9%85%D9%86+%D8%A7%D9%84%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9" target="_blank" rel="noopener">اطلب دلوقتي</a>
+      <a class="btn btn-ghost" href="#products">شوف المنتجات</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>+٣٠</b><span>دقيقة توصيل</span></div>
+      
+      
+    </div>
+  </div>
+  <div class="scrollhint">انزل شوف الأقسام ↓</div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">ليه تشتري مننا</span>
+      <h2>صيدلية بتفكر معاك</h2>
+      <p class="sub">مش بس بتبيع دوا — بتسأل، بتفهم حالتك، وبتفكرك بالميعاد.</p>
+    </div>
+    <div class="feats">
+      <div class="feat rv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5ef2c0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h3l2-4 3 8 2-5h8"/></svg></div><div><h3>استشارة صيدلي مجانًا</h3><p>قبل ما تشتري، اسأل عن الجرعة والبديل الأرخص — بنرد عليك على واتساب.</p></div></div>
+      <div class="feat rv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5ef2c0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><div><h3>توصيل لحد البيت</h3><p>في منطقتك خلال ٣٠–٦٠ دقيقة، والدفع كاش عند الاستلام.</p></div></div>
+      <div class="feat rv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5ef2c0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><div><h3>أصلية وبضمان</h3><p>مستحضرات وأجهزة أصلية بفاتورة وضمان سنة على الأجهزة.</p></div></div>
+      <div class="feat rv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5ef2c0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><h3>تذكير بالميعاد</h3><p>بنبعتلك رسالة على واتساب لما ميعاد الجرعة التالية يقرب.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">الأكثر طلبًا</span>
+      <h2>اختار وحطّ في السلة</h2>
+      <p class="sub">دوس + على اللي عايزه، والسلة هتجهزلك رسالة واتساب كاملة بالأسماء والأسعار.</p>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">التوصيل</span>
+      <h2>٣ خطوات ويوصلك</h2>
+    </div>
+    <div class="steps">
+      <div class="step rv"><b class="num">١</b><h3>ابعت الطلب</h3><p>صوّر الروشتة أو اكتب أسماء الأدوية على واتساب.</p></div>
+      <div class="step rv"><b class="num">٢</b><h3>بنأكد ونحضّر</h3><p>الصيدلي بيراجع الطلب، ويقولك السعر ووقت التوصيل.</p></div>
+      <div class="step rv"><b class="num">٣</b><h3>يوصلك للبيت</h3><p>المندوب بيوصلك الطلب وتدفع كاش عند الاستلام.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="band rv">
+      <h2>عندك روشتة؟ ابعتها واتساب</h2>
+      <p>صوّرها وابعتها، وإحنا نجهزلك الدوا ونقولك الإجمالي قبل ما نوصل.</p>
+      <a class="btn btn-wa" href="https://wa.me/201223352462?text=%D8%B9%D9%86%D8%AF%D9%8A+%D8%B1%D9%88%D8%B4%D8%AA%D8%A9+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B7%D9%84%D8%A8" target="_blank" rel="noopener">ابعت الروشتة</a>
+    </div>
+  </div>
+</section>
+
+<section id="hours">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">المواعيد والمكان</span>
+      <h2>إحنا جنبك</h2>
+    </div>
+    <div class="hours">
+      <div class="hcard rv"><h3>المواعيد</h3><p>يوميًا ٩ ص — ١٢ م</p><small>خدمة التوصيل لحد ١١ بالليل</small></div>
+      <div class="hcard rv"><h3>العنوان</h3><p>شارع الجمهورية</p><small>العنوان بيتحدد لمحلك</small></div>
+      <div class="hcard rv"><h3>للطلب والاستفسار</h3><p><span dir="ltr" style="unicode-bidi:isolate">0122 335 2462</span></p><small>واتساب أو تليفون</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">أسئلة شائعة</span><h2>كل اللي بتحتاجه</h2></div>
+    <div class="faq rv">
+      <details open><summary>التوصيل بياخد وقت قد إيه؟</summary><p>من ٣٠ لـ ٦٠ دقيقة داخل منطقتك، وأوقات الزحمة ممكن يوصل لساعة ونص.</p></details>
+      <details><summary>الدفع إزاي؟</summary><p>كاش عند الاستلام، أو فودافون كاش لو تحب تحوّل قبل التوصيل.</p></details>
+      <details><summary>بتوصلوا بره منطقتكم؟</summary><p>التوصيل داخل منطقتك بس دلوقتي. بره المنطقة بنجهز الطلب ويتم استلامه من الصيدلية.</p></details>
+      <details><summary>عندي روشتة، أبعتها إزاي؟</summary><p>صوّرها وابعتها على نفس رقم الواتساب، والصيدلي بيراجعها ويرد عليك بالتفاصيل.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<div data-reviews></div>
+<script src="/reviews.js" data-site="demo-pharmacy" defer></script>
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><i>✚</i><span>صيدلية الشفاء</span></a>
+    <p>شارع الجمهورية · واتساب <a href="https://wa.me/201223352462" target="_blank" rel="noopener">01223352462</a></p>
+    <p style="margin-top:8px">© صيدلية الشفاء — موقع تجريبي، الاسم والأسعار والأقسام بتتغير حسب طلب العميل</p>
+  </div>
+<div class="rc-copy" dir="ltr" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate">© 2026 Remoon Esam. All rights reserved.</div></footer>
+
+<a class="fab" href="https://wa.me/201223352462?text=%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B7%D9%84%D8%A8" target="_blank" rel="noopener" aria-label="اطلب واتساب">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#04210f"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.03c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-3.47-.72-2.94-1.16-4.8-4.22-4.94-4.42-.15-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.02-2.41.27-.29.58-.37.78-.37.2 0 .39.01.56.01.19 0 .43-.05.67.51.24.58.83 2 .9 2.14.07.15.12.32.02.51-.1.2-.2.32-.39.53-.19.22-.29.32-.19.51.1.2.44.73.94 1.18.65.58 1.19.76 1.39.85.2.1.32.08.44-.05.12-.15.53-.62.67-.83.15-.2.29-.17.49-.1.2.07 1.28.6 1.5.71.22.1.37.15.42.24.05.09.05.53-.19 1.21z"/></svg>
+</a>
+
+<div class="cartbar" id="cartbar">
+  <div class="info"><b id="cartCount">٠ أصناف</b><span id="cartTotal">الإجمالي ٠ ج.م</span></div>
+  <a class="go" id="cartGo" href="https://wa.me/201223352462" target="_blank" rel="noopener">اطلب السلة</a>
+</div>
+
+<script>
+(function(){
+  var WA='201223352462';
+  /* header */
+  var hd=document.getElementById('hd');
+  addEventListener('scroll',function(){hd.classList.toggle('solid',scrollY>40)},{passive:true});
+  /* live status */
+  (function(){
+    var h=new Date().getHours(), open=h>=9||h<24;
+    var t=document.getElementById('liveTxt'), d=document.getElementById('liveDot');
+    if(h>=9&&h<24){t.textContent='مفتوح دلوقتي — لحد ١٢ بالليل'}
+    else{t.textContent='مقفول دلوقتي — نفتح ٩ الصبح';d.classList.add('off')}
+  })();
+  /* products */
+  var P=[
+    {c:'فيتامينات',n:'فيتامين سي ١٠٠٠ فوار',d:'٢٠ قرص فوار',p:85,tag:'الأكثر طلبًا',img:'photo-1607619056574-7b8d3ee536b2'},
+    {c:'عناية',n:'سيرم فيتامين سي للوجه',d:'٣٠ مل — ترطيب وإشراق',p:220,old:280,img:'photo-1584362917165-526a968579e8'},
+    {c:'أطفال',n:'لبن أطفال ٤٠٠ جم',d:'من سن ٠ لـ ١٢ شهر',p:210,img:'photo-1579154204601-01588f351e67'},
+    {c:'أجهزة',n:'جهاز قياس ضغط رقمي',d:'ضمان سنة — شاشة كبيرة',p:650,old:720,tag:'بضمان',img:'photo-1515488042361-ee00e0ddd4e4'},
+    {c:'إسعافات',n:'شاش وبلاستر معقم',d:'علبة إسعافات كاملة',p:35,img:'photo-1556228578-8c89e6adf883'},
+    {c:'إسعافات',n:'معقم يدين ٢٥٠ مل',d:'٧٠٪ كحول',p:25,img:'photo-1583947215259-38e31be8751f'},
+    {c:'فيتامينات',n:'اوميجا ٣ كبسولات',d:'٦٠ كبسولة',p:180,img:'photo-1584634731339-252c581abfc5'},
+    {c:'عناية',n:'صن بلوك SPF50',d:'للوجه والجسم',p:190,img:'photo-1556228720-195a672e8a03'},
+    {c:'مسكنات',n:'باراسيتامول ٥٠٠',d:'٢٠ قرص',p:18,img:'photo-1550572017-edd951b55104'},
+    {c:'مسكنات',n:'مسكن سريع للصداع',d:'١٢ قرص فوار',p:42,img:'photo-1631549916768-4119b2e5f926'},
+    {c:'أجهزة',n:'ترمومتر رقمي',d:'قياس في ٣٠ ثانية',p:60,img:'photo-1584017911766-d451b3d0e843'},
+    {c:'أطفال',n:'كريم حفاض للأطفال',d:'٥٠ جم — لطيف على الجلد',p:75,img:'photo-1519689680058-324335c77eba'}
+  ];
+  var cats=['الكل'].concat(P.map(function(x){return x.c}).filter(function(v,i,a){return a.indexOf(v)===i}));
+  var chips=document.getElementById('chips'), grid=document.getElementById('grid'), cur='الكل';
+  cats.forEach(function(c,i){
+    var b=document.createElement('button');
+    b.className='chip'+(i===0?' on':''); b.textContent=c;
+    b.onclick=function(){cur=c;[].forEach.call(chips.children,function(x){x.classList.remove('on')});b.classList.add('on');render()};
+    chips.appendChild(b);
+  });
+  function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+  function render(){
+    grid.innerHTML='';
+    P.filter(function(x){return cur==='الكل'||x.c===cur}).forEach(function(x,i){
+      var el=document.createElement('article');
+      el.className='prod rv';
+      el.innerHTML='<div class="ph">'+(x.tag?'<span class="tag">'+x.tag+'</span>':'')+
+        '<img loading="lazy" src="https://images.unsplash.com/'+x.img+'?w=600&q=70" alt="'+x.n+'"></div>'+
+        '<div class="bd"><h4>'+x.n+'</h4><div class="meta">'+x.d+'</div>'+
+        '<div class="row"><span class="price">'+ar(x.p)+' ج.م'+(x.old?'<s>'+ar(x.old)+'</s>':'')+'</span>'+
+        '<button class="add" aria-label="ضيف للسلة">+</button></div></div>';
+      el.querySelector('.add').onclick=function(){add(x)};
+      grid.appendChild(el);
+      setTimeout(function(){el.classList.add('in')},60+i*55);
+    });
+  }
+  render();
+  /* cart */
+  var cart={};
+  function add(x){cart[x.n]=(cart[x.n]||0)+1;paint();bump()}
+  function bump(){
+    var bar=document.getElementById('cartbar');
+    bar.classList.remove('show'); void bar.offsetWidth; bar.classList.add('show');
+  }
+  function paint(){
+    var n=0,total=0,lines=[];
+    for(var k in cart){var item=P.filter(function(p){return p.n===k})[0];n+=cart[k];total+=item.p*cart[k];lines.push('• '+k+' × '+ar(cart[k])+' = '+ar(item.p*cart[k])+' ج.م')}
+    document.getElementById('cartCount').textContent=ar(n)+' أصناف';
+    document.getElementById('cartTotal').textContent='الإجمالي '+ar(total)+' ج.م';
+    var msg='عايز أطلب من صيدلية الشفاء:\n'+lines.join('\n')+'\n\nالإجمالي: '+ar(total)+' ج.م';
+    document.getElementById('cartGo').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+  }
+  /* reveal */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+  /* hero parallax */
+  var bg=document.querySelector('.hero .bg img');
+  addEventListener('scroll',function(){if(bg&&scrollY<900)bg.style.transform='scale(1.06) translateY('+scrollY*0.12+'px)'},{passive:true});
+})();
+</script>
+<script src="https://remoon.is-a.dev/demo-badge.js" defer></script><div class="rs-credit" dir="rtl" style="max-width:760px;margin:22px auto 26px;padding:14px 18px 0;border-top:1px solid rgba(128,128,128,.3);font-size:13.5px;line-height:1.9;text-align:center;color:inherit;opacity:.9;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif">إعداد <svg class="spk" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.12em;fill:currentColor"><path d="M12 1.6l2.3 6.9 7.2 2.1-7.2 2.1L12 19.6l-2.3-6.9L2.5 10.6l7.2-2.1z"/></svg> <b dir="ltr">Remoon Esam</b> <svg class="spk" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.12em;fill:currentColor"><path d="M12 1.6l2.3 6.9 7.2 2.1-7.2 2.1L12 19.6l-2.3-6.9L2.5 10.6l7.2-2.1z"/></svg></div><script data-goatcounter="https://studywithremoon.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){
+  var r=0,box=document.getElementById('rvw');if(!box)return;
+  var st=document.querySelectorAll('#rvw .st');
+  for(var i=0;i<st.length;i++){st[i].addEventListener('click',function(){
+    r=+this.getAttribute('data-v');
+    for(var j=0;j<st.length;j++){st[j].classList.toggle('on',+st[j].getAttribute('data-v')<=r)}
+  })}
+  function stars(n){var s='';for(var i=1;i<=5;i++){s+=i<=n?'★':'☆'}return s}
+  // one place to change when the Sheet endpoint goes live
+  function submit(data){
+    var t='رأي على الموقع: '+location.hostname+location.pathname+'\n'
+      +'الاسم: '+data.name+'\n'
+      +(data.business?'النشاط: '+data.business+'\n':'')
+      +'التقييم: '+stars(data.rating)+' ('+data.rating+'/5)\n'
+      +'الرأي: '+data.text;
+    window.open('https://wa.me/201223352462?text='+encodeURIComponent(t),'_blank');
+  }
+  document.getElementById('rvSend').addEventListener('click',function(){
+    var n=document.getElementById('rvName').value.trim();
+    var b=document.getElementById('rvBiz').value.trim();
+    var x=document.getElementById('rvText').value.trim();
+    if(!n){document.getElementById('rvName').focus();return}
+    if(!r){document.getElementById('rvStars').scrollIntoView({block:'center'});return}
+    if(x.length<8){document.getElementById('rvText').focus();return}
+    submit({name:n,business:b,rating:r,text:x});
+  });
+})();
+</script>
+<style>#rvw .strow{justify-content:flex-start!important}#rvw .st{flex:0 0 auto!important}</style>
+<div style="position:fixed;inset-inline-start:10px;bottom:10px;z-index:9999;background:rgba(15,15,15,.9);color:#fff;padding:6px 11px;border-radius:10px;font:600 12px/1 system-ui,'Segoe UI',Tahoma,sans-serif;pointer-events:none">نموذج توضيحي</div>
+
+<style id="minfont-mobile">@media (max-width:600px){
+  .pill{font-size:14px;line-height:1.45}
+  .stat span{font-size:14px;line-height:1.45}
+  .scrollhint{font-size:14px;line-height:1.45}
+  .eyebrow{font-size:14px;line-height:1.45}
+  .feat p{font-size:14px;line-height:1.45}
+  .chip{font-size:14px;line-height:1.45}
+  .tag{font-size:14px;line-height:1.45}
+  .prod h4{font-size:14px;line-height:1.45}
+  .prod .meta{font-size:14px;line-height:1.45}
+  .price s{font-size:14px;line-height:1.45}
+  .cartbar .info{font-size:14px;line-height:1.45}
+  .cartbar .go{font-size:14px;line-height:1.45}
+  .step p{font-size:14px;line-height:1.45}
+  .hcard h3{font-size:14px;line-height:1.45}
+  .hcard small{font-size:14px;line-height:1.45}
+  .faq p{font-size:14px;line-height:1.45}
+  #rvw .sub{font-size:14px;line-height:1.45}
+  #rvw .hint{font-size:14px;line-height:1.45}
+  #rvList .biz{font-size:14px;line-height:1.45}
+  #rvList .tx{font-size:14px;line-height:1.45}
+  #rvList .str{font-size:14px;line-height:1.45}
+}
+</style>
+<style id="mobile-fab">@media (max-width:600px){
+.fab{bottom:70px}
+}
+</style>
+<style id="touch-mobile">@media (max-width:600px){
+button,.btn,.chip,.add,.st,.fav,.go,.dmb,input[type=search],input[type=submit],select{min-height:44px}
+button,.st,.fav,.add,.chip{min-width:44px}
+a.logo{min-height:44px;display:inline-flex;align-items:center}
+}
+</style>
+<script src="/counter.js" data-site="demo-pharmacy" defer></script>
+<script src="/contact-cta.js" data-site="demo-pharmacy" defer></script>
+</body>
+</html>

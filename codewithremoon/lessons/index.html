@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang='ar' dir='rtl'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover'>
+<title>كل دروس الكورس (١) | CodeWithRemoon</title>
+<meta name='description' content='دروس كورس CodeWithRemoon بالعربي كاملة: ١٧ درس في ٤ وحدة، مجانًا وبدون تسجيل. الوحدات ١-٤ من ١٦.'>
+<link rel='canonical' href='https://remoon.is-a.dev/codewithremoon/lessons/'>
+<meta name='robots' content='index,follow'>
+<meta name='author' content='Remoon Esam'>
+<meta name='theme-color' content='#0b1220'>
+<meta property='og:type' content='article'>
+<meta property='og:title' content='كل دروس الكورس (١) | CodeWithRemoon'>
+<meta property='og:description' content='١٧ درس برمجة بالعربي، مجانًا.'>
+<meta property='og:url' content='https://remoon.is-a.dev/codewithremoon/lessons/'>
+<meta property='og:locale' content='ar_EG'>
+<meta property='og:site_name' content='Remoon Esam'>
+<link rel='icon' href='/icon.svg' type='image/svg+xml'>
+<link rel='apple-touch-icon' href='/apple-touch-icon.png'>
+<link rel='preconnect' href='https://fonts.googleapis.com'>
+<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
+<link href='https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap' rel='stylesheet'>
+<script type='application/ld+json'>{"@context": "https://schema.org", "@type": "Course", "name": "CodeWithRemoon — كورس برمجة كامل مجانًا بالعربي", "description": "كورس برمجة عربي مجاني: 16 وحدة و50 درس، بدون تسجيل وبدون فلوس.", "inLanguage": "ar", "isAccessibleForFree": true, "provider": {"@type": "Person", "name": "Remoon Esam", "url": "https://remoon.is-a.dev/"}, "hasPart": [{"@type": "LearningResource", "name": "إزاي تتعلم برمجة صح", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/#l-how-to-learn"}, {"@type": "LearningResource", "name": "جهّز بيئتك وأول برنامج", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/#l-setup"}, {"@type": "LearningResource", "name": "خطة الـ140 ساعة", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/#l-plan"}, {"@type": "LearningResource", "name": "أول برنامج وتشريح الكود", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/#l-hello"}, {"@type": "LearningResource", "name": "المتغيرات وأنواع البيانات", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/#l-variables"}, {"@type": "LearningResource", "name": "المدخلات والعمليات الحسابية", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/#l-io-operators"}, {"@type": "LearningResource", "name": "الشروط واتخاذ القرار", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/#l-conditions"}, {"@type": "LearningResource", "name": "الحلقات", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/#l-loops"}, {"@type": "LearningResource", "name": "الدوال وتقسيم البرنامج", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/#l-functions"}, {"@type": "LearningResource", "name": "المصفوفات والـ vector", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/#l-arrays-vectors"}, {"@type": "LearningResource", "name": "النصوص std::string", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/#l-strings"}, {"@type": "LearningResource", "name": "المؤشرات والمراجع", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/#l-pointers-refs"}, {"@type": "LearningResource", "name": "الذاكرة الديناميكية و RAII", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/#l-dynamic-memory"}, {"@type": "LearningResource", "name": "الـ struct وتجميع البيانات", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/#l-structs"}, {"@type": "LearningResource", "name": "مراحل دورة حياة البرمجيات", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/#l-sdlc"}, {"@type": "LearningResource", "name": "منهج حل المشكلات", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/#l-problem-solving"}, {"@type": "LearningResource", "name": "التصحيح ومراجعة الكود", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/#l-debugging-review"}]}</script>
+<style>
+:root{--bg:#0b1220;--ink:#e8eef8;--mut:#9db0c8;--acc:#7fe3ff;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.95}
+.wrap{max-width:820px;margin:0 auto;padding:28px 18px 60px}
+a{color:var(--acc);text-decoration:none}
+.toc a{border-bottom:0;padding:1px 3px;border-radius:6px;background:rgba(127,227,255,.10)}
+.toc a:hover{background:rgba(127,227,255,.18)}
+.back:hover{border-color:var(--acc)}
+.next a{font-weight:600}
+h1{font-size:clamp(26px,6vw,40px);line-height:1.3;margin:.2em 0 .3em;font-weight:800}
+.lead{color:var(--mut);font-size:15.5px;margin:0 0 18px}
+.back{display:inline-block;margin-bottom:18px;font-size:14.5px;text-decoration:none;border:1px solid var(--line);padding:7px 14px;border-radius:999px}
+.toc{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 30px}
+.toc h2{font-size:16px;margin:6px 0 10px;color:var(--mut);font-weight:600}
+.toc ol{margin:0;padding-inline-start:20px}
+.toc li{margin:5px 0;font-size:15px}
+.toc .c{color:var(--mut);font-size:12.5px}
+.mod{margin:34px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.mod h2{font-size:clamp(20px,4.6vw,26px);font-weight:800;display:flex;gap:10px;align-items:baseline;margin:0 0 4px}
+.mod h2 .n{color:var(--acc);font-size:14px;font-weight:600;min-width:26px}
+.sub{color:var(--mut);font-size:14.5px;margin:0 0 14px}
+.les{margin:18px 0 0}
+.les h3{font-size:17.5px;font-weight:700;margin:0 0 8px}
+.les h2{font-size:16.5px;font-weight:700;margin:14px 0 6px;color:var(--acc)}
+.les p,.les li{font-size:15.5px;color:#dbe6f5}
+.les pre{background:#07101c;border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow:auto;direction:ltr;text-align:left;font-size:13.5px}
+.les code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.next{margin:26px 0 0;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04)}
+.credit{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:13.5px;color:var(--mut)}
+.credit a{color:inherit}
+</style>
+</head>
+<body>
+<div class='wrap'>
+<a class='back' href='/codewithremoon/'>← رجوع للمنصة</a>
+<h1>كل دروس الكورس في صفحة واحدة</h1>
+<p class='lead'>١٧ درس برمجة بالعربي في ٤ وحدة (الوحدات ١-٤ من ١٦)، كلها مجانية وبدون تسجيل. المحتوى كامل هنا عشان تقراه أو تطبعه أو تلاقيه في البحث.</p>
+<div class='toc'><h2>الوحدات</h2><ol><li><a href="#m-intro">البداية الصح</a> <span class="c">٣ دروس</span></li><li><a href="#m-cpp-basics">أساسيات C++</a> <span class="c">٦ دروس</span></li><li><a href="#m-cpp-memory">المصفوفات والنصوص والمؤشرات</a> <span class="c">٥ دروس</span></li><li><a href="#m-sdlc-problem-solving">دورة حياة البرمجيات وحل المشكلات</a> <span class="c">٣ دروس</span></li></ol></div>
+<section class="mod" id="m-intro"><h2><span class="n">١</span>البداية الصح</h2><p class="sub">إزاي تتعلم برمجة بجد، وتجهّز بيئتك، وتخطط للوقت</p><article class="les" id="l-how-to-learn"><h3>إزاي تتعلم برمجة صح</h3><h2>البرمجة مهارة يد، مش مادة حفظ</h2>
+<p>أكبر غلطة بيقع فيها المبتدئ إنه يفتكر إن التعلم معناه إنه يقرأ أو يتفرج. البرمجة زي السواقة: مهما قريت عن السواقة، مش هتعرف تسوق غير لما تسوق. الفرق بين اللي بيخلص كورس واللي بيتعلم فعلاً هو عدد السطور اللي كتبها بإيده وعدد الأخطاء اللي صلّحها.</p>
+<p>القاعدة اللي بتمشي عليها: <strong>60% من وقتك كتابة كود، و40% قراءة وفهم</strong>. لو لقيت نفسك بتقرأ ساعتين ومش بتكتب، وقف واكتب.</p>
+<h2>دورة التعلم اللي بتشتغل</h2>
+<ol>
+<li><strong>اقرأ الفكرة</strong> مرة واحدة بسرعة، من غير ما تحاول تحفظ.</li>
+<li><strong>اكتب المثال بإيدك</strong> من غير نسخ. لو نسخت، عقلك مش بيعالج.</li>
+<li><strong>غيّر فيه</strong>: غيّر القيم، شيل سطر، شوف هيحصل إيه.</li>
+<li><strong>حل التمرين</strong> قبل ما تبص على الحل.</li>
+<li><strong>ارجع تاني بعد يوم</strong> من غير ما تبص، وجرّب تكتبه من الذاكرة.</li>
+</ol>
+<p>الخطوة الخامسة هي اللي بتفرق. الذاكرة بتثبت بالاسترجاع (Recall)، مش بإعادة القراءة.</p>
+<h2>الخطأ مش مشكلة، الخطأ هو الدرس</h2>
+<p>كل مبرمج محترف بيقعد ساعات بيدوّر على فاصلة منقوطة أو حرف زيادة. المهم إنك تتعلم تقرأ رسالة الخطأ بدل ما تخاف منها:</p>
+<ul>
+<li><code>error: expected &#39;;&#39; before &#39;}&#39; token</code> يعني ناقص <code>;</code> قبل القوس.</li>
+<li><code>error: &#39;x&#39; was not declared in this scope</code> يعني بتستخدم متغير مش معرّف في المكان ده.</li>
+<li><code>warning</code> مش غلطة بتمنع التشغيل، بس غالبًا بيقولك إن فيه حاجة مش مظبوطة.</li>
+</ul>
+<p><aside class="callout tip"><div class="callout-title">اقرأ الرسالة من أولها</div><div class="callout-body"><p>المترجم بيقولك رقم السطر بالظبط. ابدأ من <strong>أول</strong> خطأ، مش من آخر واحد، لأن أول خطأ بيعمل سلسلة أخطاء وهمية بعده.</p>
+</div></aside></p>
+<h2>إيقاع التعلم</h2>
+<p>نص ساعة كل يوم أقوى من خمس ساعات كل جمعة. المخ بيثبت المهارة بالتكرار المتباعد. لو عندك 140 ساعة قدامك، خططهم على 4–6 شهور بمعدل 6–8 ساعات في الأسبوع، مش شهر واحد بضغط.</p>
+<p><aside class="callout warn"><div class="callout-title">متجمّعش كورسات</div><div class="callout-body"><p>لو بتفتح كورس جديد كل ما تحس إنك مش فاهم، هتفضل في أول درس في كل كورس. اقفل كل حاجة، وامشي في مسار واحد لحد آخره.</p>
+</div></aside></p>
+<p><aside class="callout task"><div class="callout-title">تمرين</div><div class="callout-body"><p>اكتب في دفتر 3 حاجات عايز تعملها بالبرمجة (مثلاً: موقع لملخصات، بوت واتساب، لعبة صغيرة). هترجع لهم في آخر كل مرحلة، وهما اللي هيمنعوك تسيب.</p>
+</div></aside></p>
+</article><article class="les" id="l-setup"><h3>جهّز بيئتك وأول برنامج</h3><h2>إيه اللي محتاجه فعلاً؟</h2>
+<p>محتاج حاجتين بس: <strong>مترجم</strong> و<strong>محرر كود</strong>. الباقي تفاصيل.</p>
+<table>
+<thead>
+<tr>
+<th>الخيار</th>
+<th>مناسب لمين</th>
+<th>ملاحظات</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>g++ على Linux / MinGW على ويندوز</td>
+<td>أي حد عايز يفهم الأساسيات</td>
+<td>مجاني، وبيشتغل من التيرمنال</td>
+</tr>
+<tr>
+<td>Visual Studio Community</td>
+<td>ويندوز، مشاريع كبيرة</td>
+<td>مجاني للاستخدام الشخصي</td>
+</tr>
+<tr>
+<td>VS Code + إضافة C/C++</td>
+<td>الأغلبية</td>
+<td>محرر خفيف + مترجم منفصل</td>
+</tr>
+<tr>
+<td>مترجم أونلاين (OnlineGDB)</td>
+<td>أول يوم أو جهاز ضعيف</td>
+<td>مجاني، بس محتاج نت</td>
+</tr>
+</tbody></table>
+<h2>أول برنامج: افهم كل سطر</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">std</span>::<span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"Hello, Remoon!"</span> &lt;&lt; <span class="tok-kw">std</span>::<span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><ul>
+<li><code>#include &lt;iostream&gt;</code>: بنقول للمترجم هات مكتبة الإدخال والإخراج (input/output stream).</li>
+<li><code>int main()</code>: نقطة البداية. أي برنامج C++ بيبدأ من هنا. الـ <code>int</code> معناها إن الدالة بترجع رقم صحيح.</li>
+<li><code>std::cout</code>: قناة الخروج القياسية (الشاشة). <code>&lt;&lt;</code> بتحط اللي بعدها في القناة.</li>
+<li><code>std::endl</code>: سطر جديد + تفريغ المخزن المؤقت.</li>
+<li><code>return 0;</code>: كود الخروج. صفر معناه &quot;خلصت بنجاح&quot;.</li>
+</ul>
+<h2>الترجمة والتشغيل</h2>
+<figure class="code"><figcaption><span class="code-lang">BASH</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code>g++ main.cpp -o main
+./main</code></pre></figure><p>السطر الأول بيترجم الملف لبرنامج اسمه <code>main</code>. التاني بيشغّله. لو نسيت <code>-o main</code>، المترجم بيسمي الملف <code>a.out</code>.</p>
+<p><aside class="callout note"><div class="callout-title">ليه C++ صعبة في الأول؟</div><div class="callout-body"><p>لأنها بتخليك تتعامل مع تفاصيل الجهاز: الأنواع، الذاكرة، الملفات. ده مش عيب، ده سبب إن C++ لسه مستخدمة في الأنظمة والألعاب والبرامج اللي محتاجة سرعة. الصعوبة دي هي اللي بتعلمك تفكر صح.</p>
+</div></aside></p>
+<p><aside class="callout task"><div class="callout-title">تمرين</div><div class="callout-body"><ol>
+<li>اكتب البرنامج اللي فوق، وكمبله، وشغّله.</li>
+<li>غيّر النص لاسمك.</li>
+<li>شيل <code>;</code> من سطر <code>return 0</code>، واقرأ رسالة الخطأ كاملة.</li>
+<li>شيل <code>#include &lt;iostream&gt;</code> وشوف الخطأ شكله إيه.</li>
+</ol>
+</div></aside></p>
+</article><article class="les" id="l-plan"><h3>خطة الـ140 ساعة</h3><h2>إزاي توزّع 140 ساعة على المنهج</h2>
+<p>المنهج اللي قدامك مبني على مسار دبلومة برمجة كاملة. التوزيع الواقعي للوقت (بما فيه التمرين والمشاريع) بيبقى حاجة زي كده:</p>
+<table>
+<thead>
+<tr>
+<th>الجزء</th>
+<th>ساعات مقترحة</th>
+<th>الناتج</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>أساسيات C++ والمنطق</td>
+<td>25</td>
+<td>تكتب برامج صغيرة بنفسك</td>
+</tr>
+<tr>
+<td>المصفوفات والمؤشرات والدوال</td>
+<td>15</td>
+<td>تفهم الذاكرة والمراجع</td>
+</tr>
+<tr>
+<td>OOP وSOLID</td>
+<td>20</td>
+<td>تصمم كلاسات صح</td>
+</tr>
+<tr>
+<td>الخوارزميات وهياكل البيانات</td>
+<td>30</td>
+<td>تحلل وتختار الحل المناسب</td>
+</tr>
+<tr>
+<td>قواعد البيانات وSQL</td>
+<td>15</td>
+<td>تصمم جدول وتكتب استعلام</td>
+</tr>
+<tr>
+<td>STL والاستثناءات والملفات</td>
+<td>10</td>
+<td>تكتب كود C++ احترافي</td>
+</tr>
+<tr>
+<td>Design Patterns وTesting</td>
+<td>10</td>
+<td>كود قابل للتطوير والاختبار</td>
+</tr>
+<tr>
+<td>AI والمقابلات والمسارات</td>
+<td>15</td>
+<td>تجهز للسوق</td>
+</tr>
+</tbody></table>
+<h2>جدول أسبوعي بسيط</h2>
+<ul>
+<li><strong>يوميًا 45 دقيقة</strong>: درس واحد + تمرينه.</li>
+<li><strong>مرتين في الأسبوع ساعتين</strong>: مشروع صغير أو تمارين خوارزميات.</li>
+<li><strong>كل أسبوع ساعة</strong>: مراجعة فلاش كاردز + امتحان موديول.</li>
+</ul>
+<h2>إزاي تاخد ملاحظات صح</h2>
+<p>بلاش تنقل الشرح. اكتب تلات حاجات بس لكل درس:</p>
+<ol>
+<li><strong>الفكرة في سطر</strong>: &quot;المؤشر بيحفظ عنوان في الذاكرة&quot;.</li>
+<li><strong>مثال صغير</strong> انت كتبته.</li>
+<li><strong>غلطة عملتها</strong> وإزاي صلحتها.</li>
+</ol>
+<p>الملاحظات دي هي اللي هترجع لها قبل المقابلة، مش الكتاب.</p>
+<p><aside class="callout tip"><div class="callout-title">قاعدة المشروع</div><div class="callout-body"><p>بعد كل موديول، اعمل حاجة صغيرة تشتغل. مش لازم تكون جميلة. البرنامج اللي بيشتغل وبيعمل حاجة واحدة صح أقوى في الـCV من 10 كورسات خلصتها.</p>
+</div></aside></p>
+</article></section><section class="mod" id="m-cpp-basics"><h2><span class="n">٢</span>أساسيات C++</h2><p class="sub">من أول سطر كود لحد الحلقات والدوال</p><article class="les" id="l-hello"><h3>أول برنامج وتشريح الكود</h3><h2>البرنامج الأول سطر بسطر</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"أهلاً بيك في C++"</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><ul>
+<li><code>#include &lt;iostream&gt;</code>: تعليمات المعالج الأولي (preprocessor) بتحط محتوى مكتبة الإدخال والإخراج.</li>
+<li><code>using namespace std;</code>: بتخليك تكتب <code>cout</code> بدل <code>std::cout</code>. مريحة في التعلم، لكن في المشاريع الكبيرة الأفضل تكتب <code>std::</code> صريحة.</li>
+<li><code>cout &lt;&lt; &quot;...&quot;</code>: طباعة. علامة <code>&lt;&lt;</code> بتوجه البيانات للشاشة.</li>
+<li><code>endl</code>: سطر جديد.</li>
+<li><code>return 0;</code>: إنهاء بنجاح.</li>
+</ul>
+<h2>التعليقات (Comments)</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-com">// تعليق سطر واحد</span>
+<span class="tok-com">/* تعليق
+   على أكتر من سطر */</span></code></pre></figure><p>التعليقات للناس اللي هتقرأ الكود بعدين (ومنهم انت بعد شهر). اكتب <strong>ليه</strong> عملت كده، مش <strong>إيه</strong> اللي بتعمله.</p>
+<h2>أخطاء اليوم الأول</h2>
+<p><aside class="callout warn"><div class="callout-title">أشهر 5 أخطاء</div><div class="callout-body"><ol>
+<li>نسيان <code>;</code> في آخر السطر.</li>
+<li>استخدام <code>&lt;&lt;</code> بدل <code>&gt;&gt;</code> (أو العكس).</li>
+<li>كتابة <code>Main</code> بحرف كبير (C++ حساسة لحالة الحروف).</li>
+<li>نسيان <code>#include &lt;iostream&gt;</code>.</li>
+<li>علامات تنصيص عربية <code>&quot;</code> بدل الإنجليزية <code>&quot;</code> — دي مش بتتشاف بسهولة.</li>
+</ol>
+</div></aside></p>
+<h2>اختصار مفيد</h2>
+<p>لو مش عايز تكتب <code>std::</code> كل مرة ومش عايز <code>using namespace std;</code> في كل الملف، اكتب في أول الملف:</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">std</span>::<span class="tok-kw">cout</span>;
+<span class="tok-kw">using</span> <span class="tok-kw">std</span>::<span class="tok-kw">endl</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"مرحبا"</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><aside class="callout task"><div class="callout-title">تمرين</div><div class="callout-body"><p>اكتب برنامج بيطبع 3 سطور: اسمك، سنتك، والهدف اللي عايز توصله بالبرمجة. استخدم <code>cout</code> مرة واحدة بس مع كذا <code>&lt;&lt;</code>.</p>
+</div></aside></p>
+</article><article class="les" id="l-variables"><h3>المتغيرات وأنواع البيانات</h3><h2>المتغير: صندوق ليه نوع</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-kw">int</span> age = <span class="tok-num">19</span>;          <span class="tok-com">// عدد صحيح</span>
+<span class="tok-kw">double</span> price = <span class="tok-num">49.99</span>;  <span class="tok-com">// عدد عشري</span>
+<span class="tok-kw">char</span> grade = <span class="tok-str">'A'</span>;      <span class="tok-com">// حرف واحد</span>
+<span class="tok-kw">bool</span> isStudent = <span class="tok-kw">true</span>; <span class="tok-com">// صح أو غلط</span>
+<span class="tok-kw">string</span> name = <span class="tok-str">"Remoon"</span>; <span class="tok-com">// نص (محتاجة &lt;string&gt;)</span></code></pre></figure><p>كل نوع ليه حجم في الذاكرة، والحجم بيحدد أكبر قيمة ممكن يحملها:</p>
+<table>
+<thead>
+<tr>
+<th>النوع</th>
+<th>الحجم المعتاد</th>
+<th>المدى التقريبي</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>int</code></td>
+<td>4 بايت</td>
+<td>±2.1 مليار</td>
+</tr>
+<tr>
+<td><code>long long</code></td>
+<td>8 بايت</td>
+<td>±9.2 كوينتليون</td>
+</tr>
+<tr>
+<td><code>double</code></td>
+<td>8 بايت</td>
+<td>~15 رقم عشري دقيق</td>
+</tr>
+<tr>
+<td><code>char</code></td>
+<td>1 بايت</td>
+<td>حرف واحد أو -128..127</td>
+</tr>
+<tr>
+<td><code>bool</code></td>
+<td>1 بايت</td>
+<td>true/false</td>
+</tr>
+</tbody></table>
+<p>الحجم مش مضمون 100% في كل منصة، وعشان كده في C++ بنستخدم <code>sizeof</code> لو محتاجين نتأكد:</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-kw">sizeof</span>(<span class="tok-kw">int</span>) &lt;&lt; <span class="tok-str">" bytes"</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-kw">sizeof</span>(<span class="tok-kw">double</span>) &lt;&lt; <span class="tok-str">" bytes"</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><h2>التهيئة أهم من التعريف</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-kw">int</span> a;        <span class="tok-com">// معرّف من غير قيمة — قيمته غير محددة (garbage)</span>
+<span class="tok-kw">int</span> b = <span class="tok-num">0</span>;    <span class="tok-com">// تهيئة نسخ</span>
+<span class="tok-kw">int</span> c{<span class="tok-num">0</span>};     <span class="tok-com">// تهيئة بأقواس — الأفضل في C++ الحديثة</span></code></pre></figure><p>المتغير غير المهيأ بياخد قيمة عشوائية من الذاكرة، وده مصدر بجات غريبة. <strong>هيّئ كل متغير.</strong></p>
+<h2>const وauto</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-kw">const</span> <span class="tok-kw">double</span> <span class="tok-type">PI</span> = <span class="tok-num">3.14159</span>;  <span class="tok-com">// مينفعش تتغير بعد كده</span>
+<span class="tok-kw">auto</span> count = <span class="tok-num">10</span>;            <span class="tok-com">// المترجم يستنتج النوع (int)</span>
+<span class="tok-kw">auto</span> ratio = <span class="tok-num">1.5</span>;           <span class="tok-com">// double</span></code></pre></figure><p>استخدم <code>const</code> لأي قيمة المفروض متتغيرش. ده بيمنع أخطاء وبيكلّم القارئ إن القيمة ثابتة.</p>
+<h2>الأسماء</h2>
+<ul>
+<li>اسم واضح: <code>totalPrice</code> أحسن من <code>tp</code>.</li>
+<li>متبدأش برقم.</li>
+<li>متستخدمش كلمات محجوزة زي <code>int</code> أو <code>return</code>.</li>
+<li>C++ حساسة لحالة الحروف: <code>total</code> و<code>Total</code> مختلفين.</li>
+</ul>
+<p><aside class="callout warn"><div class="callout-title">الطفح (Overflow)</div><div class="callout-body"><p>لو حطيت رقم أكبر من مدى النوع، القيمة بتلف (wrap around) وبتديك رقم غلط من غير أي خطأ. مثال: <code>int</code> بيوصل 2147483647، ولو زودت واحد بيبقى -2147483648.</p>
+</div></aside></p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;climits&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">int</span> maxInt = <span class="tok-type">INT_MAX</span>;
+    <span class="tok-kw">cout</span> &lt;&lt; maxInt &lt;&lt; <span class="tok-kw">endl</span>;       <span class="tok-com">// 2147483647</span>
+    <span class="tok-kw">cout</span> &lt;&lt; maxInt + <span class="tok-num">1</span> &lt;&lt; <span class="tok-kw">endl</span>;   <span class="tok-com">// -2147483648 (overflow)</span>
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><aside class="callout task"><div class="callout-title">تمرين</div><div class="callout-body"><p>عرّف متغيرات لبيانات شخص: اسمه (string)، سنه (int)، طوله بالمتر (double)، وهل هو طالب (bool). اطبعهم في سطر واحد.</p>
+</div></aside></p>
+</article><article class="les" id="l-io-operators"><h3>المدخلات والعمليات الحسابية</h3><h2>القراءة من المستخدم</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">string</span>&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">string</span> name;
+    <span class="tok-kw">int</span> age;
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"اسمك؟ "</span>;
+    <span class="tok-kw">cin</span> &gt;&gt; name;
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"سنك؟ "</span>;
+    <span class="tok-kw">cin</span> &gt;&gt; age;
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"أهلاً "</span> &lt;&lt; name &lt;&lt; <span class="tok-str">"، عندك "</span> &lt;&lt; age &lt;&lt; <span class="tok-str">" سنة"</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><code>cin &gt;&gt;</code> بتقرأ لحد أول مسافة. لو عايز تقرأ سطر كامل فيه مسافات، استخدم <code>getline</code>:</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">string</span>&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">string</span> fullName;
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"اسمك بالكامل؟ "</span>;
+    getline(<span class="tok-kw">cin</span>, fullName);
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"أهلاً "</span> &lt;&lt; fullName &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><aside class="callout warn"><div class="callout-title">مشكلة cin مع getline</div><div class="callout-body"><p>لو استخدمت <code>cin &gt;&gt;</code> وبعدها <code>getline</code>، هتلاقي الـgetline قرأ سطر فاضي. السبب إن <code>cin &gt;&gt;</code> سابت حرف السطر الجديد في المخزن. الحل: <code>cin.ignore()</code> قبل الـgetline.</p>
+</div></aside></p>
+<h2>العمليات الحسابية</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-kw">int</span> a = <span class="tok-num">7</span>, b = <span class="tok-num">2</span>;
+<span class="tok-kw">cout</span> &lt;&lt; a + b &lt;&lt; <span class="tok-kw">endl</span>;  <span class="tok-com">// 9</span>
+<span class="tok-kw">cout</span> &lt;&lt; a - b &lt;&lt; <span class="tok-kw">endl</span>;  <span class="tok-com">// 5</span>
+<span class="tok-kw">cout</span> &lt;&lt; a * b &lt;&lt; <span class="tok-kw">endl</span>;  <span class="tok-com">// 14</span>
+<span class="tok-kw">cout</span> &lt;&lt; a / b &lt;&lt; <span class="tok-kw">endl</span>;  <span class="tok-com">// 3  ← قسمة صحيحة!</span>
+<span class="tok-kw">cout</span> &lt;&lt; a % b &lt;&lt; <span class="tok-kw">endl</span>;  <span class="tok-com">// 1  ← باقي القسمة</span></code></pre></figure><h2>قسمة الأعداد الصحيحة</h2>
+<p><code>7 / 2</code> بتساوي <code>3</code> مش <code>3.5</code>، لأن الطرفين <code>int</code>. عشان تحصل على الكسر، لازم واحد على الأقل يبقى عشري:</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">int</span> a = <span class="tok-num">7</span>, b = <span class="tok-num">2</span>;
+    <span class="tok-kw">cout</span> &lt;&lt; a / b &lt;&lt; <span class="tok-kw">endl</span>;              <span class="tok-com">// 3</span>
+    <span class="tok-kw">cout</span> &lt;&lt; (<span class="tok-kw">double</span>)a / b &lt;&lt; <span class="tok-kw">endl</span>;      <span class="tok-com">// 3.5</span>
+    <span class="tok-kw">cout</span> &lt;&lt; a / <span class="tok-num">2.0</span> &lt;&lt; <span class="tok-kw">endl</span>;            <span class="tok-com">// 3.5</span>
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><h2>الاختصارات</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-kw">int</span> x = <span class="tok-num">10</span>;
+x += <span class="tok-num">5</span>;   <span class="tok-com">// x = 15</span>
+x -= <span class="tok-num">3</span>;   <span class="tok-com">// x = 12</span>
+x *= <span class="tok-num">2</span>;   <span class="tok-com">// x = 24</span>
+x /= <span class="tok-num">4</span>;   <span class="tok-com">// x = 6</span>
+x++;      <span class="tok-com">// x = 7</span>
+x--;      <span class="tok-com">// x = 6</span></code></pre></figure><h2>أولوية العمليات</h2>
+<p>الضرب والقسمة قبل الجمع والطرح. الأقواس بتغيّر الترتيب:</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-kw">int</span> r1 = <span class="tok-num">2</span> + <span class="tok-num">3</span> * <span class="tok-num">4</span>;    <span class="tok-com">// 14</span>
+<span class="tok-kw">int</span> r2 = (<span class="tok-num">2</span> + <span class="tok-num">3</span>) * <span class="tok-num">4</span>;  <span class="tok-com">// 20</span></code></pre></figure><p><aside class="callout task"><div class="callout-title">تمرين</div><div class="callout-body"><p>اكتب برنامج بيقرأ سعر وجبة وعدد الأشخاص، ويحسب الإجمالي، ويضيف 14% ضريبة، ويطبع الناتج برقمين عشريين. استخدم <code>#include &lt;iomanip&gt;</code> و<code>fixed &lt;&lt; setprecision(2)</code>.</p>
+</div></aside></p>
+</article><article class="les" id="l-conditions"><h3>الشروط واتخاذ القرار</h3><h2>if / else</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">int</span> score;
+    <span class="tok-kw">cin</span> &gt;&gt; score;
+    <span class="tok-kw">if</span> (score &gt;= <span class="tok-num">90</span>) {
+        <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"امتياز"</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    } <span class="tok-kw">else</span> <span class="tok-kw">if</span> (score &gt;= <span class="tok-num">75</span>) {
+        <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"جيد جدًا"</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    } <span class="tok-kw">else</span> <span class="tok-kw">if</span> (score &gt;= <span class="tok-num">50</span>) {
+        <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"ناجح"</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    } <span class="tok-kw">else</span> {
+        <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"راسب"</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    }
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p>المترجم بيختبر الشروط بالترتيب، وأول شرط صح بيتنفذ والباقي بيتخطى. عشان كده الترتيب مهم: لو بدأت بـ<code>score &gt;= 50</code> الأول، أي حد فوق 50 هياخد &quot;ناجح&quot; حتى لو جايب 95.</p>
+<h2>عوامل المقارنة والمنطق</h2>
+<table>
+<thead>
+<tr>
+<th>العامل</th>
+<th>المعنى</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>==</code></td>
+<td>يساوي</td>
+</tr>
+<tr>
+<td><code>!=</code></td>
+<td>لا يساوي</td>
+</tr>
+<tr>
+<td><code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code></td>
+<td>مقارنات</td>
+</tr>
+<tr>
+<td><code>&amp;&amp;</code></td>
+<td>و (الاتنين لازم صح)</td>
+</tr>
+<tr>
+<td><code>||</code></td>
+<td>أو (واحد على الأقل صح)</td>
+</tr>
+<tr>
+<td><code>!</code></td>
+<td>النفي</td>
+</tr>
+</tbody></table>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-kw">int</span> age = <span class="tok-num">20</span>;
+<span class="tok-kw">bool</span> hasId = <span class="tok-kw">true</span>;
+<span class="tok-kw">if</span> (age &gt;= <span class="tok-num">18</span> &amp;&amp; hasId) {
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"مسموح بالدخول"</span> &lt;&lt; <span class="tok-kw">endl</span>;
+}</code></pre></figure><p><aside class="callout warn"><div class="callout-title">= مش ==</div><div class="callout-body"><p><code>if (x = 5)</code> بتعيّن 5 لـx وبترجع 5 (يعني true دايمًا). الصح <code>if (x == 5)</code>. لو الكومبايلر حذّرك، اسمع الكلام.</p>
+</div></aside></p>
+<h2>switch</h2>
+<p>لما بتقارن متغير واحد بعدة قيم ثابتة:</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">char</span> op;
+    <span class="tok-kw">cin</span> &gt;&gt; op;
+    <span class="tok-kw">switch</span> (op) {
+        <span class="tok-kw">case</span> <span class="tok-str">'+'</span>:
+            <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"جمع"</span> &lt;&lt; <span class="tok-kw">endl</span>;
+            <span class="tok-kw">break</span>;
+        <span class="tok-kw">case</span> <span class="tok-str">'-'</span>:
+            <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"طرح"</span> &lt;&lt; <span class="tok-kw">endl</span>;
+            <span class="tok-kw">break</span>;
+        <span class="tok-kw">default</span>:
+            <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"عملية غير معروفة"</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    }
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><code>break</code> مهمة: من غيرها التنفيذ بيكمل للحالة اللي بعدها (fall-through).</p>
+<h2>الشرط المختصر (Ternary)</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-kw">int</span> a = <span class="tok-num">5</span>, b = <span class="tok-num">9</span>;
+<span class="tok-kw">int</span> max = (a &gt; b) ? a : b;
+<span class="tok-kw">cout</span> &lt;&lt; max &lt;&lt; <span class="tok-kw">endl</span>;  <span class="tok-com">// 9</span></code></pre></figure><h2>التقييم القصير (Short-circuit)</h2>
+<p>في <code>A &amp;&amp; B</code>، لو A غلط، B مش هتتنفذ أصلًا. ده مفيد للأمان:</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-kw">if</span> (count != <span class="tok-num">0</span> &amp;&amp; total / count &gt; <span class="tok-num">10</span>) { <span class="tok-com">/* آمن */</span> }</code></pre></figure><p><aside class="callout task"><div class="callout-title">تمرين</div><div class="callout-body"><p>اكتب برنامج بيقرأ سنة ويقول هل هي كبيسة (leap year) ولا لأ. القاعدة: تقبل القسمة على 4، إلا لو على 100، إلا لو على 400.</p>
+</div></aside></p>
+</article><article class="les" id="l-loops"><h3>الحلقات</h3><h2>ليه الحلقات؟</h2>
+<p>لو عايز تطبع الأرقام من 1 لـ100، مش هتكتب 100 سطر <code>cout</code>. الحلقة بتكرر كتلة كود عدد مرات أو لحد ما شرط يتحقق.</p>
+<h2>for</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">1</span>; i &lt;= <span class="tok-num">5</span>; i++) {
+        <span class="tok-kw">cout</span> &lt;&lt; i &lt;&lt; <span class="tok-str">" "</span>;
+    }
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p>الـ<code>for</code> ليها 3 أجزاء: <strong>البداية</strong> (<code>int i = 1</code>)، <strong>الشرط</strong> (<code>i &lt;= 5</code>)، <strong>الخطوة</strong> (<code>i++</code>). الشرط بيتفحص قبل كل دورة.</p>
+<h2>while</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">int</span> n = <span class="tok-num">5</span>;
+    <span class="tok-kw">while</span> (n &gt; <span class="tok-num">0</span>) {
+        <span class="tok-kw">cout</span> &lt;&lt; n &lt;&lt; <span class="tok-str">" "</span>;
+        n--;
+    }
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><code>while</code> مناسبة لما عدد التكرارات مش معروف مقدمًا، زي القراءة لحد ما المستخدم يدخل 0.</p>
+<h2>do-while</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">int</span> x;
+    <span class="tok-kw">do</span> {
+        <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"ادخل رقم أكبر من صفر: "</span>;
+        <span class="tok-kw">cin</span> &gt;&gt; x;
+    } <span class="tok-kw">while</span> (x &lt;= <span class="tok-num">0</span>);
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"تمام: "</span> &lt;&lt; x &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p>الفرق: <code>do-while</code> بتنفذ الكتلة <strong>مرة على الأقل</strong> قبل ما تفحص الشرط.</p>
+<h2>break وcontinue</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">1</span>; i &lt;= <span class="tok-num">10</span>; i++) {
+        <span class="tok-kw">if</span> (i == <span class="tok-num">7</span>) <span class="tok-kw">break</span>;
+        <span class="tok-kw">if</span> (i % <span class="tok-num">2</span> == <span class="tok-num">0</span>) <span class="tok-kw">continue</span>;
+        <span class="tok-kw">cout</span> &lt;&lt; i &lt;&lt; <span class="tok-str">" "</span>;
+    }
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p>النتيجة: <code>1 3 5</code>. الـ<code>break</code> بتخرج من الحلقة، والـ<code>continue</code> بتتخطى باقي جسم الحلقة وتنتقل للدورة التالية.</p>
+<h2>حلقات متداخلة</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">1</span>; i &lt;= <span class="tok-num">3</span>; i++) {
+        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> j = <span class="tok-num">1</span>; j &lt;= <span class="tok-num">3</span>; j++) {
+            <span class="tok-kw">cout</span> &lt;&lt; i &lt;&lt; <span class="tok-str">"x"</span> &lt;&lt; j &lt;&lt; <span class="tok-str">"="</span> &lt;&lt; i * j &lt;&lt; <span class="tok-str">"\t"</span>;
+        }
+        <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    }
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p>الحلقة الداخلية بتكمل دورة كاملة لكل دورة من الخارجية. عدد التكرارات الكلي = حاصل ضربهم.</p>
+<p><aside class="callout warn"><div class="callout-title">حلقة لا نهائية</div><div class="callout-body"><p>لو الشرط بيفضل صح دايمًا (نسيت <code>i++</code> مثلًا)، البرنامج بيعلّق. لو حصل ده في التيرمنال، اضغط Ctrl+C.</p>
+</div></aside></p>
+<p><aside class="callout task"><div class="callout-title">تمرين</div><div class="callout-body"><p>اكتب برنامج بيطبع جدول ضرب من 1 لـ10 بشكل منظم، وبعدين يطبع مجموع كل الأرقام الزوجية من 1 لـ100.</p>
+</div></aside></p>
+</article><article class="les" id="l-functions"><h3>الدوال وتقسيم البرنامج</h3><h2>ليه الدوال؟</h2>
+<p>لما الكود بيكبر، بتحتاج تقسيمه لأجزاء صغيرة ليها اسم. الدالة (function) كتلة كود بتاخد مدخلات (parameters)، بتنفذ شغل، وبترجع نتيجة (return value). الفايدة: إعادة استخدام، اختبار أسهل، وكود مقروء.</p>
+<h2>أول دالة</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> add(<span class="tok-kw">int</span> a, <span class="tok-kw">int</span> b) {
+    <span class="tok-kw">return</span> a + b;
+}
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">cout</span> &lt;&lt; add(<span class="tok-num">3</span>, <span class="tok-num">4</span>) &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">cout</span> &lt;&lt; add(<span class="tok-num">10</span>, <span class="tok-num">20</span>) &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><ul>
+<li><code>int</code> قبل الاسم: نوع القيمة اللي بترجع.</li>
+<li><code>(int a, int b)</code>: المدخلات.</li>
+<li><code>return</code>: بترجع القيمة وتنهي الدالة.</li>
+</ul>
+<h2>دالة مش بترجع حاجة</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">void</span> printLine(<span class="tok-kw">int</span> n) {
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">0</span>; i &lt; n; i++) <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"-"</span>;
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-kw">endl</span>;
+}
+
+<span class="tok-kw">int</span> main() {
+    printLine(<span class="tok-num">12</span>);
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><code>void</code> معناها &quot;مفيش قيمة مرتجعة&quot;.</p>
+<h2>الـPrototype</h2>
+<p>لو الدالة معرّفة بعد <code>main</code>، لازم تعلن عنها قبلها:</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> square(<span class="tok-kw">int</span> x);
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">cout</span> &lt;&lt; square(<span class="tok-num">5</span>) &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}
+
+<span class="tok-kw">int</span> square(<span class="tok-kw">int</span> x) {
+    <span class="tok-kw">return</span> x * x;
+}</code></pre></figure><h2>Pass by value vs reference</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">void</span> byValue(<span class="tok-kw">int</span> x) { x = <span class="tok-num">100</span>; }
+<span class="tok-kw">void</span> byRef(<span class="tok-kw">int</span> &amp;x) { x = <span class="tok-num">100</span>; }
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">int</span> a = <span class="tok-num">5</span>, b = <span class="tok-num">5</span>;
+    byValue(a);
+    byRef(b);
+    <span class="tok-kw">cout</span> &lt;&lt; a &lt;&lt; <span class="tok-str">" "</span> &lt;&lt; b &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p>النتيجة <code>5 100</code>. <strong>بالقيمة</strong>: الدالة بتشتغل على نسخة. <strong>بالمرجع</strong> (<code>&amp;</code>): الدالة بتشتغل على الأصل.</p>
+<p>استخدم المرجع لما تحتاج تعدّل، أو لما النسخ يكون مكلف (زي string كبير)، و<code>const &amp;</code> لو عايز تقرأ من غير تعديل.</p>
+<h2>القيم الافتراضية والتحميل الزائد</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> power(<span class="tok-kw">int</span> base, <span class="tok-kw">int</span> exp = <span class="tok-num">2</span>) {
+    <span class="tok-kw">int</span> r = <span class="tok-num">1</span>;
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">0</span>; i &lt; exp; i++) r *= base;
+    <span class="tok-kw">return</span> r;
+}
+
+<span class="tok-kw">double</span> area(<span class="tok-kw">double</span> r) { <span class="tok-kw">return</span> <span class="tok-num">3.14159</span> * r * r; }
+<span class="tok-kw">int</span> area(<span class="tok-kw">int</span> w, <span class="tok-kw">int</span> h) { <span class="tok-kw">return</span> w * h; }
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">cout</span> &lt;&lt; power(<span class="tok-num">5</span>) &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">cout</span> &lt;&lt; power(<span class="tok-num">2</span>, <span class="tok-num">10</span>) &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">cout</span> &lt;&lt; area(<span class="tok-num">2.0</span>) &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">cout</span> &lt;&lt; area(<span class="tok-num">3</span>, <span class="tok-num">4</span>) &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><ul>
+<li><strong>قيمة افتراضية</strong>: لو المستخدم مش باعت، بتستخدم القيمة الافتراضية.</li>
+<li><strong>تحميل زائد (overloading)</strong>: أكتر من دالة بنفس الاسم ومدخلات مختلفة.</li>
+</ul>
+<h2>النطاق (Scope)</h2>
+<p>المتغير المعرّف جوّه دالة بيبقى محلي: بيتولد لما الدالة تتنفذ وبيموت بعدها. المتغيرات العامة (global) موجودة، لكن الأفضل تتجنبها لأنها بتخلي تتبع التغييرات صعب.</p>
+<p><aside class="callout task"><div class="callout-title">تمرين</div><div class="callout-body"><p>اكتب دالة <code>isPrime(int n)</code> بترجع <code>true</code> لو الرقم أولي، واستخدمها في <code>main</code> لطباعة كل الأعداد الأولية من 1 لـ100.</p>
+</div></aside></p>
+</article></section><section class="mod" id="m-cpp-memory"><h2><span class="n">٣</span>المصفوفات والنصوص والمؤشرات</h2><p class="sub">إزاي C++ بتتعامل مع الذاكرة فعلاً</p><article class="les" id="l-arrays-vectors"><h3>المصفوفات والـ vector</h3><h2>ليه محتاجين مصفوفة؟</h2>
+<p>لو عايز تخزّن درجات 30 طالب، مش هتعمل 30 متغير. المصفوفة بتحجز مكان لعدد من العناصر من نفس النوع، متجاورين في الذاكرة، وتوصل لكل واحد برقمه (index).</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">int</span> marks[<span class="tok-num">5</span>] = {<span class="tok-num">70</span>, <span class="tok-num">85</span>, <span class="tok-num">90</span>, <span class="tok-num">60</span>, <span class="tok-num">100</span>};
+    <span class="tok-kw">int</span> sum = <span class="tok-num">0</span>;
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">0</span>; i &lt; <span class="tok-num">5</span>; i++) {
+        sum += marks[i];
+    }
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"المجموع: "</span> &lt;&lt; sum &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"المتوسط: "</span> &lt;&lt; sum / <span class="tok-num">5.0</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p>الـ index بيبدأ من <strong>0</strong>. مصفوفة حجمها 5 عناصرها من <code>marks[0]</code> لحد <code>marks[4]</code>.</p>
+<p><aside class="callout warn"><div class="callout-title">الخطأ الأشهر</div><div class="callout-body"><p><code>marks[5]</code> برا الحدود. C++ مش هتوقف البرنامج ولا هتطلّع رسالة بالضرورة. ده <strong>سلوك غير معرّف (Undefined Behavior)</strong>: ممكن يطبع قيمة عشوائية، ممكن يبوّظ بيانات تانية، وممكن &quot;يشتغل&quot; النهارده ويفشل بكره. أغلب الثغرات الأمنية القديمة في C/C++ أصلها كده.</p>
+</div></aside></p>
+<h2>std::vector: الاختيار الافتراضي</h2>
+<p>المصفوفة الخام حجمها ثابت ومش بتعرف حجمها. <code>std::vector</code> بيكبر بنفسه وبيعرف حجمه.</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">vector</span>&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt; v;
+    v.<span class="tok-kw">push_back</span>(<span class="tok-num">10</span>);
+    v.<span class="tok-kw">push_back</span>(<span class="tok-num">20</span>);
+    v.<span class="tok-kw">push_back</span>(<span class="tok-num">30</span>);
+
+    <span class="tok-kw">for</span> (<span class="tok-kw">size_t</span> i = <span class="tok-num">0</span>; i &lt; v.size(); i++) {
+        <span class="tok-kw">cout</span> &lt;&lt; v[i] &lt;&lt; <span class="tok-str">" "</span>;
+    }
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-kw">endl</span>;
+
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> x : v) {        <span class="tok-com">// range-based for</span>
+        <span class="tok-kw">cout</span> &lt;&lt; x * <span class="tok-num">2</span> &lt;&lt; <span class="tok-str">" "</span>;
+    }
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-kw">endl</span>;
+
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"الأول: "</span> &lt;&lt; v.front() &lt;&lt; <span class="tok-str">", الأخير: "</span> &lt;&lt; v.back() &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"at(1) = "</span> &lt;&lt; v.at(<span class="tok-num">1</span>) &lt;&lt; <span class="tok-kw">endl</span>;   <span class="tok-com">// at() بيتحقق من الحدود ويرمي استثناء</span>
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><aside class="callout tip"><div class="callout-title">القاعدة</div><div class="callout-body"><p>في أي كود جديد استخدم <code>vector</code> ما لم يكن عندك سبب قوي للمصفوفة الخام. <code>at(i)</code> بيتحقق من الحدود، و <code>[i]</code> أسرع لكنه مش بيتحقق.</p>
+</div></aside></p>
+<h2>مصفوفة ثنائية الأبعاد</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">vector</span>&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">vector</span>&lt;<span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt;&gt; grid(<span class="tok-num">3</span>, <span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt;(<span class="tok-num">4</span>, <span class="tok-num">0</span>));   <span class="tok-com">// 3 صفوف × 4 أعمدة كلها أصفار</span>
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> r = <span class="tok-num">0</span>; r &lt; <span class="tok-num">3</span>; r++)
+        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> c = <span class="tok-num">0</span>; c &lt; <span class="tok-num">4</span>; c++)
+            grid[r][c] = r * <span class="tok-num">4</span> + c;
+
+    <span class="tok-kw">for</span> (<span class="tok-kw">const</span> <span class="tok-kw">auto</span>&amp; row : grid) {
+        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> x : row) <span class="tok-kw">cout</span> &lt;&lt; x &lt;&lt; <span class="tok-str">"\t"</span>;
+        <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    }
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><aside class="callout task"><div class="callout-title">جرّب بنفسك</div><div class="callout-body"><ol>
+<li>اكتب برنامج بيقرأ 10 أرقام في vector ويطبع <strong>أكبر</strong> رقم و<strong>أصغر</strong> رقم من غير ما يستخدم <code>sort</code>.</li>
+<li>اعمل دالة <code>reverseVector</code> بتقلب ترتيب العناصر في مكانها (استخدم مؤشرين: واحد من الأول وواحد من الآخر).</li>
+<li>اعمل جدول الضرب 1 لـ 10 في مصفوفة ثنائية وطبعه.</li>
+</ol>
+</div></aside></p>
+</article><article class="les" id="l-strings"><h3>النصوص std::string</h3><h2>النص في C++</h2>
+<p><code>std::string</code> بيدير ذاكرته لوحده ومعاه دوال جاهزة. (في C القديمة كان النص مصفوفة char بتنتهي بـ <code>&#39;\0&#39;</code>، وده مصدر أخطاء كتير. اتجنّبه في الكود الجديد.)</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">string</span>&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">string</span> s = <span class="tok-str">"Hello, World"</span>;
+    <span class="tok-kw">cout</span> &lt;&lt; s.size() &lt;&lt; <span class="tok-kw">endl</span>;            <span class="tok-com">// 12</span>
+    <span class="tok-kw">cout</span> &lt;&lt; s[<span class="tok-num">0</span>] &lt;&lt; <span class="tok-kw">endl</span>;                <span class="tok-com">// H</span>
+    <span class="tok-kw">cout</span> &lt;&lt; s.substr(<span class="tok-num">7</span>, <span class="tok-num">5</span>) &lt;&lt; <span class="tok-kw">endl</span>;      <span class="tok-com">// World  (من موضع 7، 5 حروف)</span>
+    <span class="tok-kw">cout</span> &lt;&lt; s.find(<span class="tok-str">"World"</span>) &lt;&lt; <span class="tok-kw">endl</span>;     <span class="tok-com">// 7</span>
+    <span class="tok-kw">cout</span> &lt;&lt; (s.find(<span class="tok-str">"xyz"</span>) == <span class="tok-kw">string</span>::npos ? <span class="tok-str">"مش موجود"</span> : <span class="tok-str">"موجود"</span>) &lt;&lt; <span class="tok-kw">endl</span>;
+
+    s += <span class="tok-str">"!"</span>;
+    s.insert(<span class="tok-num">0</span>, <span class="tok-str">"&gt;&gt; "</span>);
+    <span class="tok-kw">cout</span> &lt;&lt; s &lt;&lt; <span class="tok-kw">endl</span>;
+
+    <span class="tok-kw">string</span> a = <span class="tok-str">"apple"</span>, b = <span class="tok-str">"banana"</span>;
+    <span class="tok-kw">cout</span> &lt;&lt; (a &lt; b) &lt;&lt; <span class="tok-kw">endl</span>;             <span class="tok-com">// 1: المقارنة أبجدية</span>
+    <span class="tok-kw">cout</span> &lt;&lt; (a == <span class="tok-str">"apple"</span>) &lt;&lt; <span class="tok-kw">endl</span>;      <span class="tok-com">// 1</span>
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><h2>قراءة سطر كامل</h2>
+<p><code>cin &gt;&gt; s</code> بيقرأ كلمة واحدة بس (بيقف عند المسافة). لقراءة سطر كامل:</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">string</span>&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">int</span> age;
+    <span class="tok-kw">string</span> fullName;
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"العمر: "</span>;
+    <span class="tok-kw">cin</span> &gt;&gt; age;
+    <span class="tok-kw">cin</span>.ignore();                 <span class="tok-com">// يتخلص من الـ Enter اللي فاضل في الـ buffer</span>
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"الاسم كامل: "</span>;
+    getline(<span class="tok-kw">cin</span>, fullName);
+    <span class="tok-kw">cout</span> &lt;&lt; fullName &lt;&lt; <span class="tok-str">" ("</span> &lt;&lt; age &lt;&lt; <span class="tok-str">")"</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><aside class="callout warn"><div class="callout-title">لو نسيت cin.ignore()</div><div class="callout-body"><p>بعد <code>cin &gt;&gt; age</code> بيفضل الـ <code>\n</code> في الـ buffer، فأول <code>getline</code> بيقرأه كسطر فاضي وبيتخطى اللي إنت كتبته. ده من أكتر الأسئلة تكراراً عند المبتدئين.</p>
+</div></aside></p>
+<h2>تمرير النص للدوال</h2>
+<p>النسخ تكلفته بتزيد مع النص الكبير. لو الدالة مش هتعدّل النص مرّره بـ <code>const string&amp;</code>:</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">string</span>&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">bool</span> isPalindrome(<span class="tok-kw">const</span> <span class="tok-kw">string</span>&amp; s) {
+    <span class="tok-kw">int</span> i = <span class="tok-num">0</span>, j = (<span class="tok-kw">int</span>)s.size() - <span class="tok-num">1</span>;
+    <span class="tok-kw">while</span> (i &lt; j) {
+        <span class="tok-kw">if</span> (s[i] != s[j]) <span class="tok-kw">return</span> <span class="tok-kw">false</span>;
+        i++; j--;
+    }
+    <span class="tok-kw">return</span> <span class="tok-kw">true</span>;
+}
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">cout</span> &lt;&lt; isPalindrome(<span class="tok-str">"level"</span>) &lt;&lt; isPalindrome(<span class="tok-str">"hello"</span>) &lt;&lt; <span class="tok-kw">endl</span>;   <span class="tok-com">// 10</span>
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><aside class="callout task"><div class="callout-title">جرّب بنفسك</div><div class="callout-body"><ol>
+<li>اكتب دالة بتعدّ حروف العلة (a,e,i,o,u) في نص.</li>
+<li>اكتب دالة بتحوّل النص لحروف كبيرة باستخدام <code>toupper</code> من <code>&lt;cctype&gt;</code>.</li>
+<li>اقرأ جملة وعدّ عدد الكلمات فيها.</li>
+<li>اكتب دالة <code>isAnagram(a, b)</code> بتقول لو النصين نفس الحروف بترتيب مختلف (تلميح: عدّاد لكل حرف).</li>
+</ol>
+</div></aside></p>
+</article><article class="les" id="l-pointers-refs"><h3>المؤشرات والمراجع</h3><h2>الذاكرة والعناوين</h2>
+<p>كل متغير ليه <strong>عنوان</strong> في الذاكرة. المؤشر (pointer) متغير بيخزّن عنوان.</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">int</span> x = <span class="tok-num">42</span>;
+    <span class="tok-kw">int</span>* p = &amp;x;          <span class="tok-com">// p بيشاور على x</span>
+    <span class="tok-kw">cout</span> &lt;&lt; x &lt;&lt; <span class="tok-kw">endl</span>;    <span class="tok-com">// 42</span>
+    <span class="tok-kw">cout</span> &lt;&lt; *p &lt;&lt; <span class="tok-kw">endl</span>;   <span class="tok-com">// 42  (dereference: القيمة اللي p بيشاور عليها)</span>
+    *p = <span class="tok-num">100</span>;             <span class="tok-com">// بنعدّل x من خلال المؤشر</span>
+    <span class="tok-kw">cout</span> &lt;&lt; x &lt;&lt; <span class="tok-kw">endl</span>;    <span class="tok-com">// 100</span>
+
+    <span class="tok-kw">int</span>* q = <span class="tok-kw">nullptr</span>;     <span class="tok-com">// مؤشر مش بيشاور على حاجة</span>
+    <span class="tok-kw">if</span> (q == <span class="tok-kw">nullptr</span>) <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"q فاضي"</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><ul>
+<li><code>&amp;x</code>: عنوان x.</li>
+<li><code>int* p</code>: p مؤشر على int.</li>
+<li><code>*p</code>: القيمة اللي في العنوان.</li>
+<li>لا تعمل dereference لـ <code>nullptr</code>: ده سلوك غير معرّف وغالباً بيقفل البرنامج (crash).</li>
+</ul>
+<h2>المرجع Reference</h2>
+<p>المرجع اسم تاني لنفس المتغير. أبسط وأأمن من المؤشر في أغلب الحالات.</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">void</span> addOne(<span class="tok-kw">int</span>&amp; n) { n++; }       <span class="tok-com">// بالمرجع: بيعدّل الأصل</span>
+<span class="tok-kw">void</span> addOneCopy(<span class="tok-kw">int</span> n) { n++; }    <span class="tok-com">// بالقيمة: بيعدّل نسخة</span>
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">int</span> a = <span class="tok-num">5</span>;
+    addOneCopy(a);
+    <span class="tok-kw">cout</span> &lt;&lt; a &lt;&lt; <span class="tok-kw">endl</span>;   <span class="tok-com">// 5</span>
+    addOne(a);
+    <span class="tok-kw">cout</span> &lt;&lt; a &lt;&lt; <span class="tok-kw">endl</span>;   <span class="tok-com">// 6</span>
+
+    <span class="tok-kw">int</span>&amp; alias = a;      <span class="tok-com">// alias هو a نفسه</span>
+    alias = <span class="tok-num">50</span>;
+    <span class="tok-kw">cout</span> &lt;&lt; a &lt;&lt; <span class="tok-kw">endl</span>;   <span class="tok-com">// 50</span>
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><table>
+<thead>
+<tr>
+<th></th>
+<th>مؤشر</th>
+<th>مرجع</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ممكن يبقى فاضي (nullptr)</td>
+<td>أيوه</td>
+<td>لا</td>
+</tr>
+<tr>
+<td>ممكن يتغير يشاور على حاجة تانية</td>
+<td>أيوه</td>
+<td>لا</td>
+</tr>
+<tr>
+<td>لازم يتربط وقت التعريف</td>
+<td>لا</td>
+<td>أيوه</td>
+</tr>
+<tr>
+<td>الاستخدام الشائع</td>
+<td>ذاكرة ديناميكية، هياكل البيانات</td>
+<td>تمرير بارامترات</td>
+</tr>
+</tbody></table>
+<h2>المؤشرات والمصفوفات</h2>
+<p>اسم المصفوفة بيتحول في أغلب الأماكن لمؤشر على أول عنصر، وحساب المؤشرات بيتحرك بوحدات حجم النوع:</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">int</span> a[<span class="tok-num">4</span>] = {<span class="tok-num">10</span>, <span class="tok-num">20</span>, <span class="tok-num">30</span>, <span class="tok-num">40</span>};
+    <span class="tok-kw">int</span>* p = a;                    <span class="tok-com">// نفس &amp;a[0]</span>
+    <span class="tok-kw">cout</span> &lt;&lt; *p &lt;&lt; <span class="tok-str">" "</span> &lt;&lt; *(p + <span class="tok-num">1</span>) &lt;&lt; <span class="tok-str">" "</span> &lt;&lt; p[<span class="tok-num">2</span>] &lt;&lt; <span class="tok-kw">endl</span>;   <span class="tok-com">// 10 20 30</span>
+    p++;                           <span class="tok-com">// p دلوقتي على a[1]</span>
+    <span class="tok-kw">cout</span> &lt;&lt; *p &lt;&lt; <span class="tok-kw">endl</span>;            <span class="tok-com">// 20</span>
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><aside class="callout tip"><div class="callout-title">متى تستخدم إيه؟</div><div class="callout-body"><p>بارامتر مش هتعدّله: <code>const T&amp;</code>. بارامتر هتعدّله: <code>T&amp;</code>. اختياري (ممكن مفيش قيمة): مؤشر أو <code>std::optional</code>. في الكود الحديث تجنّب المؤشر الخام اللي بيمتلك ذاكرة وخلّي الـ vector و smart pointers يديروها.</p>
+</div></aside></p>
+<p><aside class="callout task"><div class="callout-title">جرّب بنفسك</div><div class="callout-body"><ol>
+<li>اكتب دالة <code>swapValues(int&amp; a, int&amp; b)</code> بتبدّل قيمتين. وبعدين اكتب نسخة بالمؤشرات <code>swapPtr(int* a, int* b)</code>.</li>
+<li>اطبع عناوين عناصر مصفوفة int من 4 عناصر. لاحظ إن الفرق بين كل عنوان والتاني 4 بايت (على أغلب الأنظمة). ليه؟</li>
+<li>اكتب دالة بتمشي على مصفوفة بمؤشر فقط (من غير [] ) وتجمع عناصرها.</li>
+</ol>
+</div></aside></p>
+</article><article class="les" id="l-dynamic-memory"><h3>الذاكرة الديناميكية و RAII</h3><h2>Stack و Heap</h2>
+<ul>
+<li><strong>Stack</strong>: المتغيرات المحلية. سريعة وتتحرر تلقائي لما الدالة تخلص. حجمها محدود.</li>
+<li><strong>Heap</strong>: بتحجز منها بـ <code>new</code> وإنت مسؤول تحرر بـ <code>delete</code>. حجمها كبير.</li>
+</ul>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">int</span>* p = <span class="tok-kw">new</span> <span class="tok-kw">int</span>(<span class="tok-num">7</span>);        <span class="tok-com">// حجز على الـ heap</span>
+    <span class="tok-kw">cout</span> &lt;&lt; *p &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">delete</span> p;                   <span class="tok-com">// تحرير</span>
+    p = <span class="tok-kw">nullptr</span>;                <span class="tok-com">// عشان ميبقاش dangling</span>
+
+    <span class="tok-kw">int</span> n = <span class="tok-num">5</span>;
+    <span class="tok-kw">int</span>* arr = <span class="tok-kw">new</span> <span class="tok-kw">int</span>[n];      <span class="tok-com">// مصفوفة ديناميكية</span>
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">0</span>; i &lt; n; i++) arr[i] = i * i;
+    <span class="tok-kw">cout</span> &lt;&lt; arr[<span class="tok-num">4</span>] &lt;&lt; <span class="tok-kw">endl</span>;     <span class="tok-com">// 16</span>
+    <span class="tok-kw">delete</span>[] arr;               <span class="tok-com">// [] ضرورية مع new[]</span>
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><h2>الأخطاء الشهيرة</h2>
+<table>
+<thead>
+<tr>
+<th>الخطأ</th>
+<th>النتيجة</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>نسيت delete</td>
+<td>Memory leak: الذاكرة تفضل مشغولة</td>
+</tr>
+<tr>
+<td>delete مرتين لنفس المؤشر</td>
+<td>Double free: سلوك غير معرّف</td>
+</tr>
+<tr>
+<td>استخدام المؤشر بعد delete</td>
+<td>Dangling pointer</td>
+</tr>
+<tr>
+<td>new[] مع delete (من غير [])</td>
+<td>سلوك غير معرّف</td>
+</tr>
+</tbody></table>
+<h2>الحل الحديث: RAII و smart pointers</h2>
+<p><strong>RAII</strong> معناها: الذاكرة ملك لكائن، والكائن بيحررها في الـ destructor تلقائياً. في C++ الحديثة (C++11 وأحدث) بنستخدم:</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;memory&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">vector</span>&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">auto</span> p = <span class="tok-kw">make_unique</span>&lt;<span class="tok-kw">int</span>&gt;(<span class="tok-num">7</span>);       <span class="tok-com">// unique_ptr: مالك واحد</span>
+    <span class="tok-kw">cout</span> &lt;&lt; *p &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-com">// مفيش delete: بيتحرر لوحده في آخر الـ scope</span>
+
+    <span class="tok-kw">auto</span> shared = make_shared&lt;<span class="tok-kw">int</span>&gt;(<span class="tok-num">99</span>); <span class="tok-com">// shared_ptr: عدة مالكين بعدّاد</span>
+    <span class="tok-kw">auto</span> other = shared;
+    <span class="tok-kw">cout</span> &lt;&lt; shared.use_count() &lt;&lt; <span class="tok-kw">endl</span>; <span class="tok-com">// 2</span>
+
+    <span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt; v(<span class="tok-num">1000</span>, <span class="tok-num">1</span>);             <span class="tok-com">// vector أيضاً RAII: بيحرر نفسه</span>
+    <span class="tok-kw">cout</span> &lt;&lt; v.size() &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><aside class="callout tip"><div class="callout-title">القاعدة العملية</div><div class="callout-body"><ul>
+<li>ما تكتبش <code>new</code> و <code>delete</code> في الكود العادي. استخدم <code>vector</code> و <code>string</code> و <code>make_unique</code>.</li>
+<li><code>unique_ptr</code> هو الاختيار الأول. <code>shared_ptr</code> بس لو فعلاً الملكية مشتركة.</li>
+<li><code>make_unique</code> متاحة من C++14، وإحنا بنترجم بـ C++17 فمفيش مشكلة.</li>
+</ul>
+</div></aside></p>
+<p><aside class="callout task"><div class="callout-title">جرّب بنفسك</div><div class="callout-body"><ol>
+<li>اكتب برنامج بيحجز مصفوفة ديناميكية بحجم يدخله المستخدم بـ new[]، يملأها، يطبعها، ويحررها. وبعدين اكتب نفس البرنامج بـ vector وقارن.</li>
+<li>اتعمد ننسى delete وشغّل البرنامج بالأداة <code>g++ -fsanitize=address -g</code> وشوف رسالة تسريب الذاكرة. (ده أسلوب تعلّم على كودك إنت.)</li>
+<li>حوّل مثال new/delete فوق لـ unique_ptr.</li>
+</ol>
+</div></aside></p>
+</article><article class="les" id="l-structs"><h3>الـ struct وتجميع البيانات</h3><h2>تجميع بيانات مختلفة</h2>
+<p>لو عايز تمثّل طالب (اسم، عمر، معدل)، الـ <code>struct</code> بيجمّعهم في نوع واحد.</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">string</span>&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">vector</span>&gt;
+#<span class="tok-kw">include</span> &lt;algorithm&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">struct</span> <span class="tok-type">Student</span> {
+    <span class="tok-kw">string</span> name;
+    <span class="tok-kw">int</span> age;
+    <span class="tok-kw">double</span> gpa;
+};
+
+<span class="tok-kw">void</span> print(<span class="tok-kw">const</span> <span class="tok-type">Student</span>&amp; s) {
+    <span class="tok-kw">cout</span> &lt;&lt; s.name &lt;&lt; <span class="tok-str">" | "</span> &lt;&lt; s.age &lt;&lt; <span class="tok-str">" | "</span> &lt;&lt; s.gpa &lt;&lt; <span class="tok-kw">endl</span>;
+}
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">vector</span>&lt;<span class="tok-type">Student</span>&gt; students = {
+        {<span class="tok-str">"Mona"</span>, <span class="tok-num">19</span>, <span class="tok-num">3.6</span>},
+        {<span class="tok-str">"Omar"</span>, <span class="tok-num">20</span>, <span class="tok-num">3.1</span>},
+        {<span class="tok-str">"Salma"</span>, <span class="tok-num">18</span>, <span class="tok-num">3.9</span>},
+    };
+
+    <span class="tok-kw">sort</span>(students.<span class="tok-kw">begin</span>(), students.<span class="tok-kw">end</span>(),
+         [](<span class="tok-kw">const</span> <span class="tok-type">Student</span>&amp; a, <span class="tok-kw">const</span> <span class="tok-type">Student</span>&amp; b) { <span class="tok-kw">return</span> a.gpa &gt; b.gpa; });
+
+    <span class="tok-kw">for</span> (<span class="tok-kw">const</span> <span class="tok-kw">auto</span>&amp; s : students) print(s);
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p>الـ <code>sort</code> هنا بياخد <strong>lambda</strong> بتحدد الترتيب (الأعلى معدل الأول). هنرجع للـ lambda في موديول STL.</p>
+<p><aside class="callout note"><div class="callout-title">الفرق بين struct و class</div><div class="callout-body"><p>في C++ الاتنين متطابقين تقريباً. الفرق الوحيد إن الأعضاء في <code>struct</code> عامة (public) افتراضياً وفي <code>class</code> خاصة (private). بنستخدم <code>struct</code> للبيانات البسيطة و <code>class</code> لما يبقى فيه سلوك وقيود، وده موضوع موديول OOP.</p>
+</div></aside></p>
+<p><aside class="callout task"><div class="callout-title">مشروع الموديول</div><div class="callout-body"><p>اعمل برنامج &quot;دفتر درجات&quot; (مكتوب في وصف الموديول): استخدم struct للطالب، و vector للطلاب، ودوال منفصلة للمتوسط والأعلى والأقل، وشوف إن كل دالة بتاخد const reference.</p>
+</div></aside></p>
+</article></section><section class="mod" id="m-sdlc-problem-solving"><h2><span class="n">٤</span>دورة حياة البرمجيات وحل المشكلات</h2><p class="sub">إزاي تفكر زي مبرمج قبل ما تكتب أي كود</p><article class="les" id="l-sdlc"><h3>مراحل دورة حياة البرمجيات</h3><h2>ليه فيه &quot;دورة حياة&quot;؟</h2>
+<p>البرنامج الحقيقي مش بيتكتب في يوم. لازم تعرف <strong>إيه المطلوب</strong> قبل ما تبنيه، وتتأكد إنه <strong>شغال</strong> بعد ما تبنيه، وتكمل <strong>تصلحه وتطوره</strong> بعد ما الناس تستخدمه. دورة الحياة بتنظم ده.</p>
+<table>
+<thead>
+<tr>
+<th>المرحلة</th>
+<th>السؤال</th>
+<th>الناتج</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>التخطيط</td>
+<td>هل ده يستاهل؟ بميزانية ووقت إيه؟</td>
+<td>خطة ونطاق</td>
+</tr>
+<tr>
+<td>تحليل المتطلبات</td>
+<td>إيه اللي المستخدم محتاجه فعلاً؟</td>
+<td>وثيقة متطلبات / User Stories</td>
+</tr>
+<tr>
+<td>التصميم</td>
+<td>هنبنيه إزاي؟</td>
+<td>معمارية، رسومات، تصميم قاعدة بيانات</td>
+</tr>
+<tr>
+<td>التنفيذ</td>
+<td>كتابة الكود</td>
+<td>كود شغال</td>
+</tr>
+<tr>
+<td>الاختبار</td>
+<td>هل بيعمل المطلوب؟</td>
+<td>تقارير واختبارات</td>
+</tr>
+<tr>
+<td>النشر</td>
+<td>وصّله للمستخدمين</td>
+<td>نسخة شغالة</td>
+</tr>
+<tr>
+<td>الصيانة</td>
+<td>إصلاح وتحسين</td>
+<td>تحديثات</td>
+</tr>
+</tbody></table>
+<p><aside class="callout note"><div class="callout-title">الحقيقة المهمة</div><div class="callout-body"><p>أغلب تكلفة أي برنامج بتيجي في <strong>الصيانة</strong>، مش في الكتابة الأولى. علشان كده الكود المقروء والمنظّم مش رفاهية.</p>
+</div></aside></p>
+<h2>النماذج الأساسية</h2>
+<p><strong>Waterfall:</strong> كل مرحلة بتخلص قبل اللي بعدها. سهل في الإدارة، لكن لو اكتشفت غلطة في المتطلبات متأخر بتبقى مكلفة. مناسب لمشاريع المتطلبات فيها ثابتة (أنظمة تحكم، مشاريع بتعاقد ثابت).</p>
+<p><strong>Agile:</strong> بتبني على دورات قصيرة (أسبوع لأربعة)، كل دورة بتطلّع حاجة شغالة، وبتاخد رأي المستخدم وتعدّل. مناسب لما المتطلبات مش واضحة أو بتتغير، وده أغلب المنتجات.</p>
+<p><strong>Scrum (أشهر إطار Agile):</strong></p>
+<ul>
+<li><strong>Product Backlog</strong>: قايمة بكل اللي المنتج محتاجه، مرتبة بالأولوية.</li>
+<li><strong>Sprint</strong>: دورة ثابتة المدة بتختار فيها الفريق جزء من الـ backlog.</li>
+<li><strong>Daily Standup</strong>: 15 دقيقة يومياً: عملت إيه، هعمل إيه، فيه حاجة معطلاني؟</li>
+<li><strong>Sprint Review</strong>: عرض الشغل.</li>
+<li><strong>Retrospective</strong>: إزاي نشتغل أحسن المرة الجاية.</li>
+</ul>
+<h2>User Story</h2>
+<p>الصيغة: <strong>كمستخدم [نوع]، عايز [حاجة]، علشان [فايدة].</strong></p>
+<p>مثال: &quot;كطالب، عايز أشوف نتيجتي بعد كل امتحان، علشان أعرف مستواي.&quot; وبعدين تضيف <strong>Acceptance Criteria</strong>: شروط واضحة تتحقق بيها القصة، زي &quot;النتيجة بتظهر خلال ثانيتين&quot; و&quot;مفيش حد تاني يقدر يشوف نتيجتي&quot;.</p>
+<p><aside class="callout task"><div class="callout-title">جرّب بنفسك</div><div class="callout-body"><p>اختار تطبيق بتستخدمه (واتساب مثلاً). اكتب 5 User Stories له، لكل واحدة اكتب 2 Acceptance Criteria. بعدين صنّف المتطلبات لـ Functional و Non-functional (مثال non-functional: الرسايل تتشفّر، التطبيق يفتح في أقل من 3 ثواني).</p>
+</div></aside></p>
+</article><article class="les" id="l-problem-solving"><h3>منهج حل المشكلات</h3><h2>خطوات ثابتة تنفعك في أي مشكلة</h2>
+<ol>
+<li><strong>افهم المشكلة.</strong> أعد صياغتها بكلامك. إيه المدخلات؟ إيه المخرجات المطلوبة؟ إيه القيود؟</li>
+<li><strong>جرّب أمثلة يدوياً.</strong> خد مثال صغير وحلّه بإيدك. لو معرفتش تحله بإيدك مش هتعرف تبرمجه.</li>
+<li><strong>حدّد الحالات الطرفية (Edge Cases).</strong> مدخل فاضي، صفر، سالب، أكبر قيمة، قيم متكررة.</li>
+<li><strong>قسّم المشكلة (Decomposition).</strong> المشكلة الكبيرة = مشاكل صغيرة، كل واحدة دالة.</li>
+<li><strong>اكتب الحل بـ Pseudocode.</strong> من غير تفاصيل لغة.</li>
+<li><strong>نفّذ.</strong> وإنت بتكتب اختبر كل جزء.</li>
+<li><strong>اختبر وراجع.</strong> جرّب الأمثلة والحالات الطرفية. وبعدين اسأل: ينفع أبسّطه؟ أسرّعه؟</li>
+</ol>
+<h2>مثال محلول: أكبر رقم ثاني</h2>
+<p><strong>المشكلة:</strong> اديني مصفوفة أرقام، رجّع ثاني أكبر رقم <strong>مختلف</strong> عن الأكبر.</p>
+<ul>
+<li>مثال: <code>[4, 9, 9, 2, 7]</code> الناتج 7 (لأن 9 هو الأكبر وتكراره مش بيحسب ثاني).</li>
+<li>حالات طرفية: مصفوفة فيها رقم واحد، كل الأرقام متساوية، سالبة.</li>
+</ul>
+<p><strong>Pseudocode:</strong></p>
+<figure class="code"><figcaption><span class="code-lang">CODE</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code>largest = -infinity
+second = -infinity
+for each x in array:
+    if x &gt; largest:
+        second = largest
+        largest = x
+    else if x &lt; largest and x &gt; second:
+        second = x
+if second is still -infinity: no answer</code></pre></figure><figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">vector</span>&gt;
+#<span class="tok-kw">include</span> &lt;limits&gt;
+#<span class="tok-kw">include</span> &lt;optional&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+optional&lt;<span class="tok-kw">int</span>&gt; secondLargest(<span class="tok-kw">const</span> <span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt;&amp; a) {
+    <span class="tok-kw">long</span> <span class="tok-kw">long</span> largest = numeric_limits&lt;<span class="tok-kw">long</span> <span class="tok-kw">long</span>&gt;::min();
+    <span class="tok-kw">long</span> <span class="tok-kw">long</span> second = numeric_limits&lt;<span class="tok-kw">long</span> <span class="tok-kw">long</span>&gt;::min();
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> x : a) {
+        <span class="tok-kw">if</span> (x &gt; largest) { second = largest; largest = x; }
+        <span class="tok-kw">else</span> <span class="tok-kw">if</span> (x &lt; largest &amp;&amp; x &gt; second) { second = x; }
+    }
+    <span class="tok-kw">if</span> (second == numeric_limits&lt;<span class="tok-kw">long</span> <span class="tok-kw">long</span>&gt;::min()) <span class="tok-kw">return</span> nullopt;
+    <span class="tok-kw">return</span> (<span class="tok-kw">int</span>)second;
+}
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">vector</span>&lt;<span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt;&gt; tests = {{<span class="tok-num">4</span>, <span class="tok-num">9</span>, <span class="tok-num">9</span>, <span class="tok-num">2</span>, <span class="tok-num">7</span>}, {<span class="tok-num">5</span>}, {<span class="tok-num">3</span>, <span class="tok-num">3</span>, <span class="tok-num">3</span>}, {-<span class="tok-num">1</span>, -<span class="tok-num">5</span>, -<span class="tok-num">3</span>}};
+    <span class="tok-kw">for</span> (<span class="tok-kw">const</span> <span class="tok-kw">auto</span>&amp; t : tests) {
+        <span class="tok-kw">auto</span> r = secondLargest(t);
+        <span class="tok-kw">if</span> (r) <span class="tok-kw">cout</span> &lt;&lt; *r &lt;&lt; <span class="tok-kw">endl</span>; <span class="tok-kw">else</span> <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"no answer"</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    }
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p>لاحظ إن <strong>اختبرنا الحالات الطرفية</strong> بنفس البرنامج. الناتج: <code>7</code> ثم <code>no answer</code> ثم <code>no answer</code> ثم <code>-3</code>.</p>
+<h2>لما تتعطل: خطوات عملية</h2>
+<ul>
+<li>اشرح المشكلة بصوت عالي لأي حد أو لدمية (Rubber Duck Debugging). غالباً هتلاقي الغلطة وإنت بتشرح.</li>
+<li>بسّط: صغّر المدخل لأصغر حالة بتفشل.</li>
+<li>ارجع لآخر نقطة كنت متأكد إنها شغالة.</li>
+<li>ابحث بدقة: رسالة الخطأ بالنص + اسم اللغة.</li>
+<li>خد استراحة. أغلب الحلول بتيجي بعد ما تبعد.</li>
+</ul>
+<p><aside class="callout tip"><div class="callout-title">التمرين اللي بيبني المهارة فعلاً</div><div class="callout-body"><p>حلّ 3 مسائل في الأسبوع على موقع تدريب مجاني (مثل Codeforces أو LeetCode أو HackerRank)، وبعد كل واحدة اكتب بكلامك: إيه الفكرة؟ إيه التعقيد؟ إيه الحالة الطرفية اللي كانت هتكسر حلي؟</p>
+</div></aside></p>
+<p><aside class="callout task"><div class="callout-title">جرّب بنفسك</div><div class="callout-body"><p>حل بالـ pseudocode ثم بالكود:</p>
+<ol>
+<li>هل نص بيحتوي على أقواس متوازنة؟ (تلميح: مكدس stack، هنتعلمه في هياكل البيانات.)</li>
+<li>اطبع أول N من متتالية فيبوناتشي.</li>
+<li>هات الرقم اللي بيتكرر أكتر من غيره في مصفوفة.
+لكل واحدة اكتب 5 حالات اختبار منها حالتين طرفيتين قبل ما تكتب الكود.</li>
+</ol>
+</div></aside></p>
+</article><article class="les" id="l-debugging-review"><h3>التصحيح ومراجعة الكود</h3><h2>Debugging بشكل علمي</h2>
+<p>الـ debugging مش تخمين. هو <strong>تجربة علمية</strong>:</p>
+<ol>
+<li><strong>أعد إنتاج الخطأ</strong> بشكل ثابت. لو مش بيتكرر مش هتقدر تصلحه.</li>
+<li><strong>كوّن فرضية</strong> عن السبب.</li>
+<li><strong>اختبرها</strong>: بـ print أو debugger أو اختبار.</li>
+<li><strong>صلّح</strong> وتأكد إن الخطأ اختفى.</li>
+<li><strong>اكتب اختبار</strong> يمنع رجوعه.</li>
+</ol>
+<h3>أدوات في C++</h3>
+<ul>
+<li><code>cout</code>/<code>cerr</code> في نقاط محددة: بسيطة وفعّالة.</li>
+<li><strong>gdb</strong>: حط breakpoint (<code>break main</code>)، شغّل (<code>run</code>)، اتحرك سطر سطر (<code>next</code>)، اطبع متغير (<code>print x</code>).</li>
+<li><strong>Sanitizers</strong>: ترجم بـ <code>g++ -g -fsanitize=address,undefined</code> وهتلاقي أخطاء الذاكرة (تجاوز حدود، use-after-free) والسلوك غير المعرّف وقت التشغيل.</li>
+<li><strong>التحذيرات</strong>: <code>-Wall -Wextra</code>. اعتبرها أخطاء.</li>
+</ul>
+<p><aside class="callout tip"><div class="callout-title">نصيحة</div><div class="callout-body"><p>أكتر خطأ بيضيع وقت: افتراض إن &quot;الكود ده أكيد مش المشكلة&quot;. الغلط غالباً في المكان اللي متأكد منه.</p>
+</div></aside></p>
+<h2>Code Review</h2>
+<p>قبل ما الكود يتدمج، حد تاني بيقراه. الفايدة: اكتشاف أخطاء، تعلّم، وتوحيد الأسلوب. قواعد مراجعة محترمة:</p>
+<ul>
+<li>راجع <strong>الكود</strong> مش الشخص: &quot;ممكن نسمّي المتغير ده أوضح؟&quot; بدل &quot;اسمك وحش&quot;.</li>
+<li>اسأل أسئلة بدل ما تفرض.</li>
+<li>ركز على: الصحة، الحالات الطرفية، الأمان، القراءة، الاختبارات.</li>
+<li>خلّي التغييرات صغيرة علشان تتراجع بسهولة.</li>
+</ul>
+<h2>كود نضيف</h2>
+<ul>
+<li>أسماء معبّرة: <code>calculateTotal</code> مش <code>ct</code>.</li>
+<li>دالة تعمل حاجة واحدة.</li>
+<li>تجنّب الأرقام السحرية: <code>const int MAX_RETRIES = 3;</code>.</li>
+<li>التعليق يشرح <strong>ليه</strong>، مش <strong>إيه</strong> (الكود بيشرح الإيه).</li>
+<li>ما تكرّرش نفس المنطق (DRY).</li>
+</ul>
+<p><aside class="callout task"><div class="callout-title">جرّب بنفسك</div><div class="callout-body"><ol>
+<li>اكتب برنامج فيه عمداً تجاوز حدود مصفوفة، ترجمه بـ <code>-fsanitize=address -g</code> وإقرأ رسالة الخطأ.</li>
+<li>خد كود كتبته قبل كده وطبّق عليه 3 تحسينات من قايمة &quot;كود نضيف&quot;.</li>
+<li>اطلب من صاحب يراجع كودك (أو راجع كود مفتوح المصدر صغير) واكتب 3 ملاحظات محترمة.</li>
+</ol>
+</div></aside></p>
+</article></section>
+<div class='next'><a href='/codewithremoon/lessons/2/'>الصفحة التانية: الوحدات ٥-٨ ←</a></div>
+<div class='credit'>إعداد ✨ <b dir='ltr'>Remoon Esam</b> ✨ · <a href='/sites/'>شوف كل المواقع</a></div>
+</div>
+<div style="text-align:center;padding:14px 0 22px"><div data-reviews></div>
+<script src="https://remoon.is-a.dev/reviews.js" data-site="codewithremoon" defer></script>
+<div class="rc-copy" dir="ltr" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate">© 2026 Remoon Esam. All rights reserved.</div></div></body>
+    </html>

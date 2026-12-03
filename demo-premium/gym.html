@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; connect-src 'self' https://jwxgewsmiltfhysbtpvn.supabase.co">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+
+
+
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" href="cairo.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Cairo';font-style:normal;font-weight:400 800;font-display:swap;src:url(cairo.woff2) format('woff2')}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HealthClub","name":"آيرون هاوس","address":{"@type":"PostalAddress","addressCountry":"EG"},"telephone":"+201223352462","openingHours":"Sa-Th 07:00-23:00"}</script>
+<style>
+:root{--bg:#0a0a0c;--bg2:#101014;--card:#141419;--line:#232329;--lime:#c8ff2e;--lime2:#a6e000;--ink:#f4f4f6;--mut:#9a9aa6;--wa:#25d366}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;line-height:1.7}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.5px;color:var(--lime);border:1px solid rgba(200,255,46,.35);background:rgba(200,255,46,.07);padding:6px 14px;border-radius:6px}
+h2.sec{font-size:clamp(26px,5vw,40px);font-weight:900;line-height:1.3;margin:12px 0 8px}
+p.sub{color:var(--mut);font-size:15px;max-width:560px}
+.reveal{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(10,10,12,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:19px;letter-spacing:-.3px}
+.logo i{width:26px;height:26px;border-radius:7px;background:var(--lime);display:grid;place-items:center;color:#0a0a0c;font-style:normal;font-weight:900;font-size:15px;transform:rotate(-6deg)}
+nav.m{display:flex;gap:24px}
+nav.m a{font-size:14.5px;color:#c9c9d2;font-weight:600;transition:color .2s}
+nav.m a:hover{color:var(--lime)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:15px;padding:13px 26px;border-radius:10px;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn-lime{background:var(--lime);color:#0a0a0c;box-shadow:0 8px 24px rgba(200,255,46,.25)}
+.btn-lime:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(200,255,46,.4)}
+.btn-ghost{border:1px solid var(--line);color:var(--ink);background:#141419}
+.btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
+.hd .btn{padding:10px 18px;font-size:14px}
+@media(max-width:820px){nav.m{display:none}}
+/* hero */
+.hero{position:relative;padding:54px 0 60px;background:radial-gradient(900px 500px at 80% -20%,rgba(200,255,46,.13),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(200,255,46,.06),transparent 60%)}
+.hero .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 72%);pointer-events:none}
+.hero-in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(34px,7vw,58px);font-weight:900;line-height:1.22;margin:18px 0 16px;letter-spacing:-1px}
+.hero h1 em{font-style:normal;color:var(--lime);position:relative;display:inline-block}
+.hero h1 em::after{content:"";position:absolute;right:0;left:0;bottom:2px;height:8px;background:rgba(200,255,46,.18);z-index:-1}
+.hero p.lead{color:#b9b9c4;font-size:16.5px;max-width:480px;margin-bottom:26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-img{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.hero-img img{width:100%;height:430px;object-fit:cover;filter:contrast(1.08) saturate(.95)}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,10,12,.85))}
+.badge{position:absolute;z-index:2;bottom:18px;right:18px;left:18px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(20,20,25,.9);border:1px solid rgba(200,255,46,.35);border-radius:14px;padding:12px 16px;backdrop-filter:blur(8px)}
+.badge b{color:var(--lime);font-size:15px}
+.badge span{font-size:12.5px;color:#b9b9c4}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px;max-width:520px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-size:24px;font-weight:900;color:var(--lime);line-height:1.2}
+.stat span{font-size:12.5px;color:var(--mut)}
+@media(max-width:880px){.hero-in{grid-template-columns:1fr}.hero-img img{height:300px}.hero{padding:34px 0 44px}}
+/* sections */
+section{padding:64px 0}
+.sec-head{margin-bottom:34px}
+/* features */
+.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;transition:transform .25s,border-color .25s}
+.fc:hover{transform:translateY(-5px);border-color:rgba(200,255,46,.45)}
+.fc .ic{width:42px;height:42px;border-radius:11px;background:rgba(200,255,46,.1);display:grid;place-items:center;font-size:20px;margin-bottom:14px}
+.fc h3{font-size:16.5px;margin-bottom:6px}
+.fc p{font-size:13.5px;color:var(--mut);line-height:1.8}
+@media(max-width:880px){.fgrid{grid-template-columns:1fr 1fr}}
+/* plans */
+.toggle{display:inline-flex;background:#15151a;border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:26px}
+.toggle button{border:0;background:transparent;color:#b9b9c4;font-family:inherit;font-weight:800;font-size:14px;padding:9px 20px;border-radius:9px;cursor:pointer}
+.toggle button.on{background:var(--lime);color:#0a0a0c}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plan{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 22px;display:flex;flex-direction:column}
+.plan.pop{border-color:var(--lime);background:linear-gradient(180deg,rgba(200,255,46,.08),var(--card) 45%)}
+.plan .tag{position:absolute;top:-12px;right:20px;background:var(--lime);color:#0a0a0c;font-size:11.5px;font-weight:900;padding:4px 12px;border-radius:20px}
+.plan h3{font-size:18px;margin-bottom:4px}
+.plan .price{font-size:36px;font-weight:900;color:var(--lime);line-height:1.2;margin:10px 0 2px}
+.plan .price small{font-size:13px;color:var(--mut);font-weight:600}
+.plan ul{list-style:none;margin:16px 0 22px;display:grid;gap:9px}
+.plan li{font-size:13.8px;color:#cfcfd8;display:flex;gap:8px;align-items:flex-start}
+.plan li::before{content:"✓";color:var(--lime);font-weight:900;flex:0 0 auto}
+.plan .btn{width:100%;margin-top:auto}
+@media(max-width:880px){.pgrid{grid-template-columns:1fr}}
+/* schedule */
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:20px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.days button{flex:0 0 auto;border:1px solid var(--line);background:#15151a;color:#c9c9d2;font-family:inherit;font-weight:700;font-size:13.5px;padding:9px 18px;border-radius:30px;cursor:pointer}
+.days button.on{background:var(--lime);color:#0a0a0c;border-color:var(--lime)}
+.slots{display:grid;gap:10px}
+.slot{display:grid;grid-template-columns:92px 1fr auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.slot .t{font-weight:900;color:var(--lime);font-size:14.5px}
+.slot .n b{display:block;font-size:15px}
+.slot .n span{font-size:12.5px;color:var(--mut)}
+.slot .k{font-size:12px;color:#0a0a0c;background:#c8ff2e;padding:4px 10px;border-radius:20px;font-weight:800}
+@media(max-width:560px){.slot{grid-template-columns:76px 1fr}.slot .k{display:none}}
+/* trainers */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tr{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.tr img{width:100%;height:230px;object-fit:cover;filter:grayscale(.25)}
+.tr .b{padding:16px 18px}
+.tr h3{font-size:16px}
+.tr span{font-size:12.8px;color:var(--lime);font-weight:700}
+.tr p{font-size:13px;color:var(--mut);margin-top:6px}
+@media(max-width:880px){.tgrid{grid-template-columns:1fr}}
+/* bmi */
+.bmi{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;background:linear-gradient(135deg,#131318,#0d0d11);border:1px solid var(--line);border-radius:22px;padding:34px}
+.bmi-form{display:grid;gap:12px}
+label{font-size:13px;color:#c9c9d2;font-weight:700;display:block;margin-bottom:6px}
+input,select{width:100%;font-family:inherit;font-size:15px;padding:13px 15px;border-radius:11px;border:1px solid var(--line);background:#0f0f13;color:var(--ink);outline:none}
+input:focus,select:focus{border-color:var(--lime)}
+.bmi-out{text-align:center;background:#0f0f13;border:1px dashed var(--line);border-radius:18px;padding:26px}
+.bmi-out .v{font-size:52px;font-weight:900;color:var(--lime);line-height:1}
+.bmi-out .c{font-size:16px;font-weight:800;margin-top:6px}
+.bmi-out .h{font-size:13px;color:var(--mut);margin-top:8px}
+@media(max-width:820px){.bmi{grid-template-columns:1fr;padding:24px}}
+/* quote */
+.q{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.qq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.qq p{font-size:14px;color:#d5d5de;line-height:1.9}
+.qq .who{display:flex;align-items:center;gap:10px;margin-top:14px}
+.qq .av{width:34px;height:34px;border-radius:50%;background:rgba(200,255,46,.15);display:grid;place-items:center;color:var(--lime);font-weight:900;font-size:13px}
+.qq .who b{font-size:13.5px;display:block}
+.qq .who span{font-size:11.5px;color:var(--mut)}
+@media(max-width:880px){.q{grid-template-columns:1fr}}
+/* form */
+.join{background:linear-gradient(135deg,rgba(200,255,46,.1),rgba(200,255,46,.02));border:1px solid rgba(200,255,46,.3);border-radius:22px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.join h2{font-size:clamp(24px,4.5vw,34px);font-weight:900;margin-bottom:10px}
+.join p{color:#c2c2cc;font-size:14.5px}
+.jform{display:grid;gap:12px}
+.jform .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note{font-size:12px;color:var(--mut)}
+@media(max-width:820px){.join{grid-template-columns:1fr;padding:24px}.jform .row2{grid-template-columns:1fr}}
+/* footer */
+footer{border-top:1px solid var(--line);padding:34px 0 90px;color:var(--mut);font-size:13px}
+.frow{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+footer b{color:var(--ink)}
+/* mobile bar */
+.mbar{position:fixed;bottom:0;right:0;left:0;z-index:60;display:none;gap:10px;padding:10px 14px;background:rgba(10,10,12,.95);border-top:1px solid var(--line);backdrop-filter:blur(12px)}
+.mbar a{flex:1;text-align:center;padding:13px;border-radius:11px;font-weight:900;font-size:14.5px}
+.mbar .w{background:var(--wa);color:#fff}
+.mbar .j{background:var(--lime);color:#0a0a0c}
+@media(max-width:820px){.mbar{display:flex}footer{padding-bottom:100px}}
+</style>
+<meta name="copyright" content="© 2026 Remoon Esam. All rights reserved."><title>آيرون هاوس | جيم ولياقة</title><meta name="description" content="آيرون هاوس — جيم حديث: أجهزة جديدة، مدربين، حصص جماعية، ومتابعة تغذية. اعرف باقات الاشتراك واحجز أول أسبوع مجانًا."><meta name="robots" content="index,follow"><link rel="canonical" href="https://remoon.is-a.dev/demo-premium/gym.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Remoon Esam"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="آيرون هاوس | جيم ولياقة"><meta property="og:description" content="آيرون هاوس — جيم حديث: أجهزة جديدة، مدربين، حصص جماعية، ومتابعة تغذية. اعرف باقات الاشتراك واحجز أول أسبوع مجانًا."><meta property="og:url" content="https://remoon.is-a.dev/demo-premium/gym.html"><meta property="og:image" content="https://remoon.is-a.dev/og-demo.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="آيرون هاوس | جيم ولياقة"><meta name="twitter:description" content="آيرون هاوس — جيم حديث: أجهزة جديدة، مدربين، حصص جماعية، ومتابعة تغذية. اعرف باقات الاشتراك واحجز أول أسبوع مجانًا."><meta name="twitter:image" content="https://remoon.is-a.dev/og-demo.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "name": "Remoon Esam", "alternateName": "ريمون عصام", "url": "https://remoon.is-a.dev/pf-q7m2x9k4/", "jobTitle": "Web designer and developer", "address": {"@type": "PostalAddress", "addressCountry": "EG"}, "sameAs": ["https://github.com/studywithremoon", "https://remoon.is-a.dev/", "https://remoon.is-a.dev/pf-q7m2x9k4/", "https://remoon.is-a.dev/cv/", "https://remoon.is-a.dev/sites/", "https://remoon.is-a.dev/codewithremoon/"]}, {"@type": "WebPage", "@id": "https://remoon.is-a.dev/demo-premium/gym.html#webpage", "url": "https://remoon.is-a.dev/demo-premium/gym.html", "name": "آيرون هاوس | جيم ولياقة", "description": "آيرون هاوس — جيم حديث: أجهزة جديدة، مدربين، حصص جماعية، ومتابعة تغذية. اعرف باقات الاشتراك واحجز أول أسبوع مجانًا.", "inLanguage": "ar", "isPartOf": {"@type": "WebSite", "@id": "https://remoon.is-a.dev/demo-premium/#website", "url": "https://remoon.is-a.dev/demo-premium/", "name": "نماذج مواقع جاهزة", "publisher": {"@type": "Person", "name": "Remoon Esam", "alternateName": "ريمون عصام"}}, "author": {"@type": "Person", "name": "Remoon Esam", "alternateName": "ريمون عصام"}, "copyrightHolder": {"@type": "Person", "name": "Remoon Esam"}, "copyrightYear": 2026}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://remoon.is-a.dev/#website","url":"https://remoon.is-a.dev/","name":"Remoon Esam","alternateName":"ريمون عصام","inLanguage":"ar","publisher":{"@type":"Person","name":"Remoon Esam","alternateName":"ريمون عصام","url":"https://remoon.is-a.dev/"}}</script></head>
+<body>
+
+<header><div class="wrap hd">
+  <a class="logo" href="#top"><i>IH</i> آيرون هاوس</a>
+  <nav class="m">
+    <a href="#plans">الباقات</a><a href="#schedule">الحصص</a><a href="#trainers">المدربين</a><a href="#bmi">احسب جسمك</a><a href="#join">اشترك</a>
+  </nav>
+  <a class="btn btn-lime" href="https://wa.me/201223352462?text=%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84+%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83+%D9%81%D9%8A+%D8%A2%D9%8A%D8%B1%D9%88%D9%86+%D9%87%D8%A7%D9%88%D8%B3" target="_blank" rel="noopener">واتساب</a>
+</div></header>
+
+<div id="top" class="hero">
+  <div class="grid"></div>
+  <div class="wrap hero-in">
+    <div>
+      <span class="eyebrow">جيم ولياقة </span>
+      <h1>ابني جسمك<br><em>على أصوله</em></h1>
+      <p class="lead">أجهزة حديثة، مدربين متابعين معاك خطوة بخطوة، وحصص جماعية كل يوم. تعال جرّب أول أسبوع مجانًا وشوف الفرق بنفسك.</p>
+      <div class="cta">
+        <a class="btn btn-lime" href="#plans">شوف الباقات</a>
+        <a class="btn btn-ghost" href="#schedule">جدول الحصص</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>٤٥٠+</b><span>عضو مشترك</span></div>
+        <div class="stat"><b>٦</b><span>مدربين معتمدين</span></div>
+        <div class="stat"><b>٧ أيام</b><span>مفتوح طول الأسبوع</span></div>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1778828494354-9b717d36dc99?auto=format&fit=crop&w=900&q=70" alt="صورة توضيحية لصالة أجهزة" loading="eager">
+      <div class="badge"><div><b>أول أسبوع مجانًا</b><br><span>من غير أي التزام</span></div><a class="btn btn-lime" style="padding:9px 16px;font-size:13px" href="#join">احجز</a></div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">ليه آيرون هاوس</span>
+      <h2 class="sec">كل حاجة محتاجها في مكان واحد</h2>
+      <p class="sub">مش بس أجهزة. نظام متابعة كامل يخليك تكمل وتشوف نتيجة.</p>
+    </div>
+    <div class="fgrid">
+      <div class="fc reveal"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6M7 6v12M17 6v12M20 9v6M7 12h10"/></svg></div><h3>أجهزة جديدة</h3><p>أوزان حرة، أجهزة كارديو، ومنطقة وظيفية واسعة.</p></div>
+      <div class="fc reveal"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 21a7 7 0 0114 0"/></svg></div><h3>مدرب شخصي</h3><p>برنامج مخصص لجسمك وهدفك، ومتابعة أسبوعية.</p></div>
+      <div class="fc reveal"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 5 6 5 9a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3 1-5 1-8z"/></svg></div><h3>حصص جماعية</h3><p>كروس فيت، بوكس، ويوجا في مواعيد ثابتة كل يوم.</p></div>
+      <div class="fc reveal"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 21a7 7 0 0114 0"/></svg></div><h3>خطة تغذية</h3><p>نظام أكل بسيط من أكل البيت، من غير حرمان.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="plans" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">الباقات</span>
+      <h2 class="sec">اختار اللي يناسبك</h2>
+      <p class="sub">الأسعار شاملة استخدام كل الأجهزة والحصص الجماعية.</p>
+    </div>
+    <div class="toggle" role="tablist" aria-label="مدة الاشتراك">
+      <button class="on" data-mode="m" role="tab" aria-selected="true">شهري</button>
+      <button data-mode="q" role="tab" aria-selected="false">٣ شهور (وفّر ١٥٪)</button>
+    </div>
+    <div class="pgrid">
+      <div class="plan reveal">
+        <h3>أساسي</h3><span class="note">للبداية والتمرين الحر</span>
+        <div class="price" data-m="350" data-q="900">٣٥٠ <small>جنيه / شهر</small></div>
+        <ul><li>دخول غير محدود طول اليوم</li><li>كل الأجهزة والكارديو</li><li>برنامج تمرين جاهز</li><li>قياس وزن شهري</li></ul>
+        <button class="btn btn-ghost pick" data-plan="أساسي">اشترك في أساسي</button>
+      </div>
+      <div class="plan pop reveal">
+        <span class="tag">الأكثر طلبًا</span>
+        <h3>بريميوم</h3><span class="note">أفضل قيمة مقابل السعر</span>
+        <div class="price" data-m="550" data-q="1400">٥٥٠ <small>جنيه / شهر</small></div>
+        <ul><li>كل مميزات الأساسي</li><li>حصص جماعية غير محدودة</li><li>خطة تغذية شخصية</li><li>متابعة أسبوعية مع المدرب</li></ul>
+        <button class="btn btn-lime pick" data-plan="بريميوم">اشترك في بريميوم</button>
+      </div>
+      <div class="plan reveal">
+        <h3>VIP</h3><span class="note">مدرب شخصي طول الوقت</span>
+        <div class="price" data-m="900" data-q="2400">٩٠٠ <small>جنيه / شهر</small></div>
+        <ul><li>كل مميزات بريميوم</li><li>٨ جلسات مدرب شخصي شهريًا</li><li>قياسات InBody كل أسبوعين</li><li>متابعة تغذية على واتساب</li></ul>
+        <button class="btn btn-ghost pick" data-plan="VIP">اشترك في VIP</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="schedule">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">الجدول</span>
+      <h2 class="sec">حصص النهاردة وبكرة</h2>
+      <p class="sub">اختار اليوم وشوف الحصص والمدرب المسؤول.</p>
+    </div>
+    <div class="days" id="days"></div>
+    <div class="slots" id="slots"></div>
+  </div>
+</section>
+
+<section id="trainers" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">الفريق</span>
+      <h2 class="sec">مدربين بيعرفوا يوصّلوا</h2>
+      <p class="sub">كل مدرب متخصص في حاجة، وكلهم معتمدين.</p>
+    </div>
+    <div class="tgrid">
+      <div class="tr reveal"><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=700&q=70" alt="مدرب أوزان" loading="lazy"><div class="b"><h3>كابتن أحمد</h3><span>أوزان وكمال أجسام</span><p>١٠ سنين خبرة في بناء العضل والتضخيم النظيف.</p></div></div>
+      <div class="tr reveal"><img src="https://images.unsplash.com/photo-1517438322307-e67111335449?auto=format&fit=crop&w=700&q=70" alt="مدرب بوكس" loading="lazy"><div class="b"><h3>كابتن كريم</h3><span>بوكس وكروس فيت</span><p>حصص حماسية بتحرق سعرات وبتقوي اللياقة.</p></div></div>
+      <div class="tr reveal"><img src="https://images.unsplash.com/photo-1616279969096-54b228f5f103?auto=format&fit=crop&w=700&q=70" alt="مدربة يوجا" loading="lazy"><div class="b"><h3>كابتن مريم</h3><span>يوجا وإطالة</span><p>مرونة وتوازن وتنفيس ضغط اليوم.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="bmi">
+  <div class="wrap">
+    <div class="bmi reveal">
+      <div>
+        <span class="eyebrow">احسب جسمك</span>
+        <h2 class="sec">إيه مؤشر كتلة جسمك؟</h2>
+        <p class="sub" style="margin-bottom:20px">اكتب طولك ووزنك، والموقع يحسبها لك ويقولك تحتاج إيه.</p>
+        <div class="bmi-form">
+          <div><label for="h">الطول (سم)</label><input id="h" type="number" inputmode="numeric" placeholder="170" min="100" max="230"></div>
+          <div><label for="w">الوزن (كجم)</label><input id="w" type="number" inputmode="numeric" placeholder="70" min="30" max="250"></div>
+          <button class="btn btn-lime" id="calc">احسب</button>
+        </div>
+      </div>
+      <div class="bmi-out">
+        <div class="v" id="bmiV">--</div>
+        <div class="c" id="bmiC">اكتب بياناتك</div>
+        <div class="h" id="bmiH">الحساب تقريبي ويساعد كبداية بس.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">كلام الأعضاء</span><h2 class="sec">ناس بدأت من الصفر</h2></div>
+    <div class="q">
+      <div class="qq reveal"><p>"كنت بخاف أدخل جيم. هنا المدرب وقف معايا أول أسبوع لحد ما بقيت داخلة لوحدي."</p><div class="who"><div class="av">م</div><div><b>مصطفى ع.</b><span>عضو من ٨ شهور</span></div></div></div>
+      <div class="qq reveal"><p>"خسّيت ١٤ كيلو في ٤ شهور من غير ما أحس إني محروم من أكل."</p><div class="who"><div class="av">ن</div><div><b>ندى م.</b><span>عضو من سنة</span></div></div></div>
+      <div class="qq reveal"><p>"المكان نضيف والمواعيد مريحة، وبقيت بروح بعد الشغل على طول."</p><div class="who"><div class="av">أ</div><div><b>أحمد س.</b><span>عضو من ٥ شهور</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="join" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="join reveal">
+      <div>
+        <span class="eyebrow">احجز مكانك</span>
+        <h2>ابدأ بأول أسبوع مجانًا</h2>
+        <p style="margin-top:10px">اكتب اسمك ورقمك والباقة اللي عاجبتك، وهيوصلك تأكيد على واتساب. الحجز بياخد دقيقة.</p>
+        <p class="note" style="margin-top:16px">مفتوح السبت للخميس ٧ الصبح — ١١ بالليل، والجمعة ٢ العصر — ١١ بالليل.</p>
+      </div>
+      <form class="jform" id="jf">
+        <div class="row2">
+          <div><label for="jn">الاسم</label><input id="jn" required placeholder="اسمك"></div>
+          <div><label for="jp">رقم الموبايل</label><input id="jp" required inputmode="tel" placeholder="01xxxxxxxxx"></div>
+        </div>
+        <div><label for="jpl">الباقة</label><select id="jpl"><option>أساسي</option><option selected>بريميوم</option><option>VIP</option><option>لسه مش متأكد</option></select></div>
+        <button class="btn btn-lime" type="submit">ابعت الحجز على واتساب</button>
+        <p class="note">الحجز بيتم على واتساب، ومفيش دفع أونلاين على الموقع.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div data-reviews></div>
+<script src="/reviews.js" data-site="remoon.is-a.dev" defer></script>
+<footer><div class="wrap frow">
+  <div><b>آيرون هاوس</b> · جيم ولياقة </div>
+  <div>واتساب: <b dir="ltr"><span dir="ltr" style="unicode-bidi:isolate">+20 122 335 2462</span></b></div>
+</div><div class="rc-copy" dir="ltr" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate">© 2026 Remoon Esam. All rights reserved.</div></footer>
+
+<div class="mbar">
+  <a class="w" href="https://wa.me/201223352462" target="_blank" rel="noopener">واتساب</a>
+  <a class="j" href="#join">اشترك</a>
+</div>
+
+<script>
+var WA='201223352462';
+function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
+document.querySelectorAll('.mbar .w').forEach(function(a){a.href=wa('عايز أعرف تفاصيل الاشتراك في آيرون هاوس')});
+document.querySelector('header .btn-lime').href=wa('عايز أعرف تفاصيل الاشتراك في آيرون هاوس');
+
+// reveal
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+// plans toggle
+var mode='m';
+document.querySelectorAll('.toggle button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.toggle button').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-selected','false')});
+    b.classList.add('on');b.setAttribute('aria-selected','true');mode=b.dataset.mode;
+    document.querySelectorAll('.price').forEach(function(p){
+      var v=p.dataset[mode];
+      p.innerHTML=(mode==='m'?v+' <small>جنيه / شهر</small>':v+' <small>جنيه / ٣ شهور</small>');
+    });
+  });
+});
+document.querySelectorAll('.pick').forEach(function(b){
+  b.addEventListener('click',function(){
+    var sel=document.getElementById('jpl');sel.value=b.dataset.plan;
+    document.getElementById('join').scrollIntoView({behavior:'smooth'});
+  });
+});
+
+// schedule
+var SCH={
+ 'السبت':[['٧:٠٠ ص','كارديو وحرق','كابتن كريم','صباحي'],['٦:٠٠ م','أوزان — دفع','كابتن أحمد','كل المستويات'],['٨:٣٠ م','بوكس','كابتن كريم','متقدم']],
+ 'الأحد':[['٧:٣٠ ص','يوجا وإطالة','كابتن مريم','هادئ'],['٦:٣٠ م','كروس فيت','كابتن كريم','كل المستويات'],['٩:٠٠ م','أرجل وبطن','كابتن أحمد','متوسط']],
+ 'الاثنين':[['٧:٠٠ ص','كارديو HIIT','كابتن كريم','متقدم'],['٦:٠٠ م','ظهر وصدر','كابتن أحمد','كل المستويات'],['٨:٣٠ م','تمدد واستشفاء','كابتن مريم','هادئ']],
+ 'الثلاثاء':[['٧:٣٠ ص','أوزان حرة','كابتن أحمد','متوسط'],['٦:٣٠ م','بوكس','كابتن كريم','كل المستويات'],['٩:٠٠ م','يوجا','كابتن مريم','هادئ']],
+ 'الأربعاء':[['٧:٠٠ ص','كارديو وحرق','كابتن كريم','صباحي'],['٦:٠٠ م','كتف وذراع','كابتن أحمد','كل المستويات'],['٨:٣٠ م','كروس فيت','كابتن كريم','متقدم']],
+ 'الخميس':[['٧:٣٠ ص','يوجا وإطالة','كابتن مريم','هادئ'],['٦:٣٠ م','أوزان — سحب','كابتن أحمد','كل المستويات'],['٩:٠٠ م','بطن وكارديو','كابتن كريم','متوسط']],
+ 'الجمعة':[['٢:٣٠ م','حصص مفتوحة','الفريق','كل المستويات'],['٦:٠٠ م','كروس فيت','كابتن كريم','متقدم']]
+};
+var dk=Object.keys(SCH),cur=dk[0];
+var daysEl=document.getElementById('days'),slotsEl=document.getElementById('slots');
+dk.forEach(function(d){
+  var b=document.createElement('button');b.textContent=d;if(d===cur)b.className='on';
+  b.addEventListener('click',function(){cur=d;document.querySelectorAll('#days button').forEach(function(x){x.className=''});b.className='on';render()});
+  daysEl.appendChild(b);
+});
+function render(){
+  slotsEl.innerHTML='';
+  SCH[cur].forEach(function(s){
+    var el=document.createElement('div');el.className='slot';
+    el.innerHTML='<div class="t">'+s[0]+'</div><div class="n"><b>'+s[1]+'</b><span>'+s[2]+'</span></div><div class="k">'+s[3]+'</div>';
+    slotsEl.appendChild(el);
+  });
+}
+render();
+
+// bmi
+document.getElementById('calc').addEventListener('click',function(){
+  var h=parseFloat(document.getElementById('h').value)/100,w=parseFloat(document.getElementById('w').value);
+  var v=document.getElementById('bmiV'),c=document.getElementById('bmiC'),t=document.getElementById('bmiH');
+  if(!h||!w||h<1||h>2.3||w<25||w>300){v.textContent='--';c.textContent='اكتب طول ووزن صح';t.textContent='الطول بالسنتيمتر والوزن بالكيلو.';return}
+  var bmi=w/(h*h);v.textContent=bmi.toFixed(1);
+  var cat,adv;
+  if(bmi<18.5){cat='نحيف';adv='محتاج تزود وزن عضل — برنامج تضخيم وتغذية أعلى سعرات.'}
+  else if(bmi<25){cat='وزن مثالي';adv='تمام! حافظ على اللياقة وزوّد قوة.'}
+  else if(bmi<30){cat='زيادة بسيطة';adv='كارديو + أوزان ٣ مرات في الأسبوع وضبط الأكل.'}
+  else{cat='سمنة';adv='نبدأ بخطة تدريجية ومتابعة تغذية، ويفضل استشارة دكتور.'}
+  c.textContent=cat;c.style.color=bmi<25?'#c8ff2e':'#ffd166';t.textContent=adv;
+});
+
+// join form
+document.getElementById('jf').addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=document.getElementById('jn').value.trim(),p=document.getElementById('jp').value.trim(),pl=document.getElementById('jpl').value;
+  if(!n||p.length<8){alert('اكتب اسمك ورقم موبايل صح');return}
+  window.open(wa('أنا '+n+' وعايز أحجز في آيرون هاوس.\nالباقة: '+pl+'\nرقمي: '+p),'_blank');
+});
+</script>
+<script src="https://remoon.is-a.dev/demo-badge.js" defer></script><div class="rs-credit" dir="rtl" style="max-width:760px;margin:22px auto 26px;padding:14px 18px 0;border-top:1px solid rgba(128,128,128,.3);font-size:13.5px;line-height:1.9;text-align:center;color:inherit;opacity:.9;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif">إعداد <svg class="spk" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.12em;fill:currentColor"><path d="M12 1.6l2.3 6.9 7.2 2.1-7.2 2.1L12 19.6l-2.3-6.9L2.5 10.6l7.2-2.1z"/></svg> <b dir="ltr">Remoon Esam</b> <svg class="spk" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.12em;fill:currentColor"><path d="M12 1.6l2.3 6.9 7.2 2.1-7.2 2.1L12 19.6l-2.3-6.9L2.5 10.6l7.2-2.1z"/></svg> · <a href="https://remoon.is-a.dev/sites/" style="color:inherit;text-decoration:underline">شوف كل المواقع</a></div>
+<script>
+(function(){
+  var r=0,box=document.getElementById('rvw');if(!box)return;
+  var st=document.querySelectorAll('#rvw .st');
+  for(var i=0;i<st.length;i++){st[i].addEventListener('click',function(){
+    r=+this.getAttribute('data-v');
+    for(var j=0;j<st.length;j++){st[j].classList.toggle('on',+st[j].getAttribute('data-v')<=r)}
+  })}
+  function stars(n){var s='';for(var i=1;i<=5;i++){s+=i<=n?'★':'☆'}return s}
+  // one place to change when the Sheet endpoint goes live
+  function submit(data){
+    var t='رأي على الموقع: '+location.hostname+location.pathname+'\n'
+      +'الاسم: '+data.name+'\n'
+      +(data.business?'النشاط: '+data.business+'\n':'')
+      +'التقييم: '+stars(data.rating)+' ('+data.rating+'/5)\n'
+      +'الرأي: '+data.text;
+    window.open('https://wa.me/201223352462?text='+encodeURIComponent(t),'_blank');
+  }
+  document.getElementById('rvSend').addEventListener('click',function(){
+    var n=document.getElementById('rvName').value.trim();
+    var b=document.getElementById('rvBiz').value.trim();
+    var x=document.getElementById('rvText').value.trim();
+    if(!n){document.getElementById('rvName').focus();return}
+    if(!r){document.getElementById('rvStars').scrollIntoView({block:'center'});return}
+    if(x.length<8){document.getElementById('rvText').focus();return}
+    submit({name:n,business:b,rating:r,text:x});
+  });
+})();
+</script>
+</body>
+</html>
