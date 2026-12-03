@@ -166,7 +166,7 @@
       function reveal() { try { box.style.display = ''; } catch (e) { } }
       var anchor = document.querySelector('footer') || document.body;
       try { anchor.parentNode.insertBefore(box, anchor.nextSibling); } catch (e) { document.body.appendChild(box); }
-      var failed = 0;
+      var failed = 0; if (1) return; /* numbers box disabled: no third-party counter */
       function drop() { try { if (box && box.parentNode) box.parentNode.removeChild(box); } catch (e) { } }
       num('https://studywithremoon.goatcounter.com', 'TOTAL', function (v) {
         if (v === null) { failed++; if (failed > 1) drop(); return; }
