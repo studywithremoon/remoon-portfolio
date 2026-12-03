@@ -2,26 +2,82 @@
 
 
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://remoon.is-a.dev https://remoon-counter.pages.dev; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://remoon.is-a.dev; connect-src 'self' https://jwxgewsmiltfhysbtpvn.supabase.co https://remoon-counter.pages.dev; media-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
-<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08100d">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08070a">
 
 
 
 
-<style>
-:root{--bg:#08100d;--ink:#f1ecdf;--mut:#a5b4ad;--gold:#e8bd62;--teal:#3fd9ae;--card:#101d18;--line:#1f3029}
-*{box-sizing:border-box;margin:0}body{font:16px/1.85 'Noto Naskh Arabic','Noto Sans Arabic',Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-.w{max-width:860px;margin:auto;padding:28px 20px 70px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:22px;font:600 13px system-ui}
-.top a,.top button{color:var(--ink);background:none;border:1px solid var(--line);border-radius:99px;padding:6px 15px;text-decoration:none;cursor:pointer;font:600 13px system-ui}.top a:hover,.top button:hover{border-color:var(--gold);color:var(--gold)}
-header{background:linear-gradient(135deg,#12261f,#0d1713);border:1px solid var(--line);border-radius:24px;padding:30px}
-h1{font:800 clamp(30px,6vw,46px)/1.2 Georgia,serif;direction:ltr;text-align:start}h1 em{font-style:normal;color:var(--gold)}
-.role{color:var(--teal);font-weight:700;margin:6px 0 16px}
-.ct{display:flex;flex-wrap:wrap;gap:8px 18px;font:14px system-ui;direction:ltr}.ct a,.ct span{color:var(--ink);text-decoration:none;opacity:.9}.ct a:hover{color:var(--gold)}
-section{margin-top:26px}h2{font:700 12px system-ui;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:12px}
-.it{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:10px}.it b{display:block;font-size:17px}.it small{color:var(--mut);display:block}.it p{color:#c4d0ca;font-size:15px;margin-top:4px}.it a{color:var(--gold);text-decoration:none;font:600 13px system-ui;direction:ltr;display:inline-block;margin-top:4px}
-.tg{display:flex;flex-wrap:wrap;gap:8px}.tg span{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:3px 14px;font-size:14px}
-.cta{margin-top:30px;text-align:center}.cta a{display:inline-block;background:linear-gradient(100deg,var(--gold),#f4d58b);color:#10140f;padding:13px 28px;border-radius:99px;font:700 15px Tahoma,system-ui;text-decoration:none}
-@media print{body{background:#fff;color:#111}header,.it,.tg span{background:#fff;border-color:#ccc}h1 em{color:#8a6a1d}.top,.cta{display:none}.it p,.it small,.ct a,.ct span{color:#333}.role{color:#0a6b50}h2{color:#8a6a1d}.it a{color:#8a6a1d}}
+<style>:root{--bg:#08070a;--ink:#f4efe4;--mut:#a9a297;--gold:#d4af37;--gold2:#f0d68a;--card:#111014;--line:#26212a}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font:16px/1.9 'Noto Naskh Arabic','Noto Sans Arabic',Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+a{color:var(--gold2);text-decoration:none}
+.w{max-width:900px;margin:auto;padding:22px 18px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:20px;font:600 13px system-ui}
+.top a,.top button{color:var(--ink);background:none;border:1px solid var(--line);border-radius:99px;padding:7px 15px;cursor:pointer;font:600 13px system-ui}
+.top a:hover,.top button:hover{border-color:var(--gold);color:var(--gold)}
+/* intro */
+.intro{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;animation:introOut .5s ease 1.5s forwards;pointer-events:none}
+.intro b{font:800 clamp(40px,12vw,76px)/1.2 'Noto Naskh Arabic',Tahoma,sans-serif;color:var(--gold2);opacity:0;animation:fadeUp .7s ease .25s forwards}
+.intro i{display:block;height:2px;width:0;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:line 1s ease .1s forwards}
+.intro span{font:600 12px system-ui;letter-spacing:.4em;color:var(--mut);opacity:0;animation:fadeUp .6s ease .7s forwards}
+@keyframes line{to{width:min(70vw,320px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+/* hero */
+header.hero{border:1px solid var(--line);border-radius:26px;padding:34px 22px 26px;background:linear-gradient(165deg,#131018,#0a090c 70%);text-align:center;position:relative;overflow:hidden}
+h1{font:800 clamp(38px,10vw,64px)/1.1 Georgia,'Times New Roman',serif;direction:ltr;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--gold)}
+.ar-name{font:800 clamp(24px,6vw,34px)/1.5 'Noto Naskh Arabic',Tahoma,sans-serif;color:var(--gold2);margin-top:6px}
+.role{color:var(--ink);font-weight:700;margin-top:4px;font-size:17px}
+.sub{color:var(--mut);font-size:15px;margin-top:2px}
+.ct{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font:14px system-ui;direction:ltr;margin-top:16px}
+.ct a,.ct span{color:var(--ink);opacity:.9}.ct a:hover{color:var(--gold)}
+.btns{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:18px}
+.btn{display:inline-block;border-radius:99px;padding:12px 24px;font:700 14.5px system-ui,Tahoma;border:1px solid var(--line);color:var(--ink)}
+.btn:hover{border-color:var(--gold);color:var(--gold)}
+.btn.gold{background:linear-gradient(100deg,var(--gold),var(--gold2));color:#171208;border-color:transparent}
+.btn.gold:hover{color:#171208}
+/* scene */
+.scene{margin:22px auto 0;max-width:560px;direction:ltr;border:1px solid var(--line);border-radius:14px;background:#0c0b0f;overflow:hidden;text-align:left}
+.bar{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);background:#100e13}
+.bar u{width:9px;height:9px;border-radius:50%;background:#2c2733;display:block}
+.bar s{margin-left:10px;flex:1;font:600 11px system-ui;color:var(--mut);background:#0a090c;border-radius:99px;padding:3px 12px;text-decoration:none}
+.page{padding:14px;display:grid;gap:9px;height:190px;overflow:hidden;position:relative}
+.page div{border-radius:8px;background:#1a1620;transform-origin:left;animation:build 7s ease infinite both}
+.p1{height:26px;width:100%;animation-delay:.1s!important}
+.p2{height:14px;width:62%;background:linear-gradient(90deg,var(--gold),var(--gold2))!important;animation-delay:.6s!important}
+.p3{height:10px;width:84%;animation-delay:.9s!important}
+.p4{height:10px;width:70%;animation-delay:1.1s!important}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.row3 div{height:58px;animation-delay:1.5s!important}.row3 div:nth-child(2){animation-delay:1.8s!important}.row3 div:nth-child(3){animation-delay:2.1s!important}
+.chip{position:absolute;right:14px;bottom:12px;background:var(--gold);color:#171208;border-radius:99px;padding:5px 14px;font:700 11.5px system-ui;animation:pop 7s ease infinite both;animation-delay:2.7s}
+@keyframes build{0%{transform:scaleX(0);opacity:0}8%{opacity:1}16%,88%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@keyframes pop{0%,2%{transform:scale(0);opacity:0}8%,86%{transform:scale(1);opacity:1}100%{opacity:0}}
+.scene-cap{font:12px system-ui;color:var(--mut);text-align:center;margin-top:8px}
+/* sections */
+section{margin-top:34px}
+h2{font:700 12px system-ui;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:14px}
+h3{font:700 14px system-ui;color:var(--mut);margin:16px 0 8px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 6px;text-align:center}
+.stats b{display:block;font:800 clamp(24px,6vw,34px)/1.2 Georgia,serif;color:var(--gold2)}
+.stats span{font-size:13px;color:var(--mut)}
+.it{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin-bottom:10px;color:var(--ink);transition:border-color .2s,transform .2s}
+a.it:hover{border-color:var(--gold);transform:translateY(-2px)}
+.it b{display:block;font-size:17px}.it small{color:var(--mut);display:block;font-size:14.5px}
+.it p{color:#d6cfc2;font-size:15px;margin-top:4px}
+.it .go{display:inline-block;margin-top:6px;font:600 13px system-ui;color:var(--gold)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2 .it{margin:0}
+.tg{display:flex;flex-wrap:wrap;gap:8px}.tg span{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:3px 15px;font-size:14px}
+.cta{margin-top:34px;text-align:center}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
+@media(max-width:620px){.grid2{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){.intro{display:none}.page div,.chip{animation:none!important;transform:none;opacity:1}.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}a.it:hover{transform:none}}
+@media print{.intro,.scene,.scene-cap,.top,.btns,.cta{display:none}body{background:#fff;color:#111}.it,.stats div,.tg span,header.hero{background:#fff;border-color:#ccc}.it p,.it small,.sub,.stats span{color:#333}h1 em,.ar-name,h2,.stats b,.it .go{color:#8a6a1d}.js .rv{opacity:1;transform:none}}
 </style><meta name="copyright" content="© 2026 Remoon Esam. All rights reserved."><title>Remoon Esam | ريمون عصام · السيرة الذاتية (CV)</title><meta name="description" content="السيرة الذاتية: مصمم ومطوّر مواقع وطالب في جامعة اللوتس. مواقع عربية سريعة تشتغل على الموبايل."><meta name="robots" content="index,follow"><meta name="copyright" content="© 2026 Remoon Esam. All rights reserved."><link rel="canonical" href="https://remoon.is-a.dev/cv/"><meta property="og:type" content="profile"><meta property="og:site_name" content="السيرة الذاتية (CV)"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="السيرة الذاتية (CV)"><meta property="og:description" content="السيرة الذاتية: مصمم ومطوّر مواقع وطالب في جامعة اللوتس. مواقع عربية سريعة تشتغل على الموبايل."><meta property="og:url" content="https://remoon.is-a.dev/cv/"><meta property="og:image" content="https://remoon.is-a.dev/og-portfolio.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="السيرة الذاتية (CV)"><meta name="twitter:description" content="السيرة الذاتية: مصمم ومطوّر مواقع وطالب في جامعة اللوتس. مواقع عربية سريعة تشتغل على الموبايل."><meta name="twitter:image" content="https://remoon.is-a.dev/og-portfolio.jpg"><script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -85,37 +141,55 @@ section{margin-top:26px}h2{font:700 12px system-ui;letter-spacing:.22em;text-tra
   }
  ]
 }
-</script><style>@media print{*[style*="position:fixed"]{display:none!important}.skip{display:none!important}a[href^="http"]{text-decoration:none}.cv-dl{display:none!important}}</style></head><body><div class="w">
-<div class="top"><a href="https://remoon.is-a.dev/all-work/" data-ar="← أعمالي" data-en="← Portfolio"></a><a href="https://remoon.is-a.dev/about/" data-ar="صفحتي الشخصية" data-en="About me"></a><button id="lg">EN</button></div>
-<header><h1>Remoon <em>Esam</em></h1>
-<div class="role" data-ar="مصمم ومطوّر مواقع عربية للأعمال الصغيرة" data-en="Web designer and developer · Management and Economics student"></div>
-<div class="ct"><span data-ar="أونلاين، من أي مكان" data-en="Online, from anywhere"></span><a href="https://wa.me/201223352462">WhatsApp <span dir="ltr" style="unicode-bidi:isolate">0122 335 2462</span></a><a href="mailto:remooesam8@gmail.com"><span dir="ltr" style="unicode-bidi:isolate">remooesam8@gmail.com</span></a><a href="https://www.linkedin.com/in/remoon-esam/">LinkedIn</a></div></header>
-<p class="cv-dl" style="margin:14px auto 0;text-align:center"><a href="https://remoon.is-a.dev/cv/2-Remoon_Esam_CV_ar.pdf" download style="display:inline-block;padding:11px 18px;border-radius:12px;background:#d4af37;color:#111;text-decoration:none;font-weight:700;margin:4px">تحميل السيرة (عربي)</a><a href="https://remoon.is-a.dev/cv/1-Remoon_Esam_CV_en.pdf" download style="display:inline-block;padding:11px 18px;border-radius:12px;background:#d4af37;color:#111;text-decoration:none;font-weight:700;margin:4px" dir="ltr">Download CV (English)</a></p><style>.ps{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px auto 4px;max-width:760px;padding:0 12px;font-family:inherit}.ps div{flex:1 1 120px;min-width:104px;text-align:center;padding:10px 8px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}.ps b{display:block;font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.5px}.ps span{display:block;font-size:11.5px;opacity:.72;margin-top:2px}@media(prefers-color-scheme:light){.ps div{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.08)}}</style>
+</script><style>@media print{*[style*="position:fixed"]{display:none!important}.skip{display:none!important}a[href^="http"]{text-decoration:none}.cv-dl{display:none!important}}</style></head><body><div class="intro" aria-hidden="true"><i></i><b>ريمون عصام</b><span>REMOON ESAM</span></div>
+<div class="w">
+<div class="top"><a href="/all-work/" data-en="← Portfolio">← أعمالي</a><a href="/about/" data-en="About me">صفحتي الشخصية</a><button id="lg" type="button">EN</button></div>
 
-<section><h2 data-ar="نبذة" data-en="Profile"></h2><div class="it"><p style="margin:0" data-ar="طالب في الفرقة التانية، ومصمم ومطوّر مواقع بتعلّم بنفسي. بعمل مواقع عربية سريعة على الموبايل (RTL) بـ HTML وCSS وJavaScript، منها مواقع محلات بطلب عن طريق واتساب ومواقع تعليمية. متاح لمشاريع جديدة وشغل فريلانس أتعلم فيه على مشاريع حقيقية." data-en="Second-year student and self-taught web designer and developer. I build fast, mobile-first Arabic (RTL) websites with HTML, CSS and JavaScript, including shop sites with WhatsApp ordering and learning sites. I am looking for an internship or freelance work where I can learn on real projects."></p></div></section>
+<header class="hero">
+<h1>Remoon <em>Esam</em></h1>
+<div class="ar-name"><a href="/remoon-esam/" style="color:inherit">ريمون عصام</a> · <span data-en="Web design and development">تصميم وبرمجة مواقع عربية</span></div>
+<div class="role" data-en="Web designer and developer · Management and Economics student">مصمم ومطوّر مواقع عربية للأعمال الصغيرة</div>
+<div class="ct"><span data-en="Online, from anywhere">أونلاين، من أي مكان</span><a href="https://wa.me/201223352462">WhatsApp <span dir="ltr" style="unicode-bidi:isolate">0122 335 2462</span></a><a href="mailto:remooesam8@gmail.com"><span dir="ltr" style="unicode-bidi:isolate">remooesam8@gmail.com</span></a><a href="https://www.linkedin.com/in/remoon-esam/">LinkedIn</a></div>
+<div class="scene" aria-hidden="true"><div class="bar"><u></u><u></u><u></u><s>remoon.is-a.dev</s></div><div class="page"><div class="p1"></div><div class="p2"></div><div class="p3"></div><div class="p4"></div><div class="row3"><div></div><div></div><div></div></div><span class="chip">WhatsApp</span></div></div>
+<p class="scene-cap" aria-hidden="true" data-en="A page being built, animated in CSS">صفحة بتتبني، حركة CSS</p>
+<div class="btns"><a class="btn gold" href="https://wa.me/201223352462" data-en="Message me on WhatsApp">كلمني على واتساب</a><a class="btn" href="/cv/2-Remoon_Esam_CV_ar.pdf" download data-en="Download CV (Arabic)">تحميل السيرة (عربي)</a><a class="btn" href="/cv/1-Remoon_Esam_CV_en.pdf" download dir="ltr" data-en="Download CV (English)">Download CV (English)</a></div>
+</header>
 
-<section><h2 data-ar="التعليم" data-en="Education"></h2><div class="it"><b data-ar="جامعة اللوتس" data-en="Lotus University"></b><small data-ar="كلية الإدارة والاقتصاد والعلوم السياسية · الفرقة التانية · الحالي" data-en="Faculty of Management, Economics and Political Science · Second year · Current"></small></div></section>
+<div class="stats rv"><div><b data-n="12">12</b><span data-en="courses">كورس</span></div><div><b data-n="101">101</b><span data-en="short lessons">درس قصير</span></div><div><b data-n="5">5</b><span data-en="real projects">مشاريع حقيقية</span></div><div><b data-n="8">8</b><span data-en="shop site demos">نماذج مواقع محلات</span></div></div>
 
-<section><h2 data-ar="مشاريع" data-en="Projects"></h2><h3 data-ar="أعمال حقيقية" data-en="Real work"></h3>
+<section class="rv"><h2 data-en="Profile">نبذة</h2><div class="it"><p style="margin:0" data-en="Second-year student and self-taught web designer and developer. I build fast, mobile-first Arabic (RTL) websites with HTML, CSS and JavaScript, including shop sites with WhatsApp ordering and learning sites. I am looking for an internship or freelance work where I can learn on real projects.">طالب في الفرقة التانية، ومصمم ومطوّر مواقع بتعلّم بنفسي. بعمل مواقع عربية سريعة على الموبايل (RTL) بـ HTML وCSS وJavaScript، منها مواقع محلات بطلب عن طريق واتساب ومواقع تعليمية. متاح لمشاريع جديدة وشغل فريلانس أتعلم فيه على مشاريع حقيقية.</p></div></section>
 
-<div class="it"><b>Today Skill</b><p data-ar="منصة تعليم عربي مبسّط: ١٢ كورس و١٠١ درس قصير بصوت مصري، مع تمارين وامتحانات." data-en="A plain-Arabic learning platform: 12 courses and 101 short lessons with an Egyptian voice, plus drills and exams."></p><a href="https://remoon.is-a.dev/ra-k7f3q9/"><span data-ar="زيارة المشروع ←" data-en="Open project ←"></span></a></div>
-<div class="it"><b data-ar="رفيق، رفيق المذاكرة" data-en="Rafeeq, study companion"></b><p data-ar="تطبيق مذاكرة مجاني بيعمل ملخصات وكروت مراجعة." data-en="A free study app that makes summaries and revision cards."></p><a href="https://remoon.is-a.dev/rafeeq/"><span data-ar="زيارة المشروع ←" data-en="Open project ←"></span></a></div> <div class="it"><b data-ar="شجرة الأمنيات" data-en="Giftree"></b><p data-ar="موقع شجرة هدايا: أصحابك يكتبوا رسايل ويهدوا زينة، والكل يشوفها في مكان واحد." data-en="A gift tree site: friends write messages and gift ornaments, and everyone sees them in one place."></p><a href="https://giftree.pages.dev/">giftree.pages.dev</a></div>
-<div class="it"><b data-ar="موقع اجتماع الشباب" data-en="Youth meeting site"></b><p data-ar="تسجيل حضور، آية اليوم، أسئلة ولعبة." data-en="Attendance, verse of the day, questions and a game."></p><a href="https://remoon.is-a.dev/youth-meeting/"><span data-ar="زيارة المشروع ←" data-en="Open project ←"></span></a></div>
-<div class="it"><b data-ar="مشروع Code with Remoon" data-en="Code with Remoon"></b><p data-ar="منهج برمجة مجاني بالعربي: C++ من الصفر، هياكل البيانات، قواعد البيانات وغيرها، بدروس تفاعلية واختبارات." data-en="A free Arabic programming course: C++ from scratch, data structures, databases and more, with interactive lessons and quizzes."></p><a href="https://remoon.is-a.dev/codewithremoon/"><span data-ar="زيارة المشروع ←" data-en="Open project ←"></span></a></div>
-<h3 data-ar="نماذج للعرض" data-en="Samples for display"></h3>
-<div class="it"><b data-ar="مواقع نماذج لمحلات (عروض تجريبية)" data-en="Sample sites for shops (demos)"></b><p data-ar="كافيه، مطعم، صيدلية، عيادة، صالون حلاقة، عقارات، متجر ملابس، متجر إكسسوارات: منيو وأسعار وطلب بواتساب، بتصميم يشتغل على الموبايل." data-en="Cafe, restaurant, pharmacy, clinic, barber, real estate, clothing and accessories stores: menus, prices and WhatsApp ordering, designed for phones."></p><a href="https://remoon.is-a.dev/all-work/"><span data-ar="زيارة المشروع ←" data-en="Open project ←"></span></a></div>
+<section class="rv"><h2 data-en="Education">التعليم</h2><div class="it"><b data-en="Lotus University">جامعة اللوتس</b><small data-en="Faculty of Management, Economics and Political Science · Second year · Current">كلية الإدارة والاقتصاد والعلوم السياسية · الفرقة التانية · الحالي</small></div></section>
+
+<section><h2 data-en="Projects">مشاريع</h2><h3 data-en="Real work">أعمال حقيقية</h3>
+<div class="grid2">
+<a class="it rv" href="/ra-k7f3q9/"><b>Today Skill</b><p data-en="A plain-Arabic learning platform: 12 courses and 101 short lessons with an Egyptian voice, plus drills and exams.">منصة تعليم عربي مبسّط: 12 كورس و101 درس قصير بصوت مصري، مع تمارين وامتحانات.</p><span class="go" data-en="Open project ←">زيارة المشروع ←</span></a>
+<a class="it rv" href="/rafeeq/"><b data-en="Rafeeq, study companion">رفيق، رفيق المذاكرة</b><p data-en="A free study app that makes summaries and revision cards.">تطبيق مذاكرة مجاني بيعمل ملخصات وكروت مراجعة.</p><span class="go" data-en="Open project ←">زيارة المشروع ←</span></a>
+<a class="it rv" href="https://giftree.pages.dev/"><b data-en="Giftree">شجرة الأمنيات</b><p data-en="A gift tree site: friends write messages and gift ornaments, and everyone sees them in one place.">موقع شجرة هدايا: أصحابك يكتبوا رسايل ويهدوا زينة، والكل يشوفها في مكان واحد.</p><span class="go">giftree.pages.dev</span></a>
+<a class="it rv" href="/youth-meeting/"><b data-en="Youth meeting site">موقع اجتماع الشباب</b><p data-en="Attendance, verse of the day, questions and a game.">تسجيل حضور، آية اليوم، أسئلة ولعبة.</p><span class="go" data-en="Open project ←">زيارة المشروع ←</span></a>
+<a class="it rv" href="/codewithremoon/"><b data-en="Code with Remoon">مشروع Code with Remoon</b><p data-en="A free Arabic programming course: C++ from scratch, data structures, databases and more, with interactive lessons and quizzes.">منهج برمجة مجاني بالعربي: C++ من الصفر، هياكل البيانات، قواعد البيانات وغيرها، بدروس تفاعلية واختبارات.</p><span class="go" data-en="Open project ←">زيارة المشروع ←</span></a>
+</div>
+<h3 data-en="Samples for display">نماذج للعرض</h3>
+<a class="it rv" href="/all-work/"><b data-en="Sample sites for shops (demos)">مواقع نماذج لمحلات (عروض تجريبية)</b><p data-en="Cafe, restaurant, pharmacy, clinic, barber, real estate, clothing and accessories stores: menus, prices and WhatsApp ordering, designed for phones.">كافيه، مطعم، صيدلية، عيادة، صالون حلاقة، عقارات، متجر ملابس، متجر إكسسوارات: منيو وأسعار وطلب بواتساب، بتصميم يشتغل على الموبايل.</p><span class="go" data-en="Open project ←">زيارة المشروع ←</span></a>
 </section>
 
-<section><h2 data-ar="المهارات" data-en="Skills"></h2><div class="tg"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span data-ar="مواقع عربية RTL" data-en="Arabic RTL layouts"></span><span data-ar="تصميم للموبايل أولاً" data-en="Mobile-first design"></span><span data-ar="طلب عن طريق واتساب" data-en="WhatsApp ordering flow"></span><span>Web Performance</span></div></section>
+<section class="rv"><h2 data-en="Skills">المهارات</h2><div class="tg"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span data-en="Arabic RTL layouts">مواقع عربية RTL</span><span data-en="Mobile-first design">تصميم للموبايل أولاً</span><span data-en="WhatsApp ordering flow">طلب عن طريق واتساب</span><span>Web Performance</span></div></section>
 
+<section class="rv"><h2 data-en="Languages">اللغات</h2><div class="tg"><span data-en="Arabic: native">العربية: لغة أم</span><span data-en="English: beginner to lower-intermediate">الإنجليزية: مبتدئ إلى متوسط</span></div></section>
 
-
-<section><h2 data-ar="اللغات" data-en="Languages"></h2><div class="tg"><span data-ar="العربية: لغة أم" data-en="Arabic: native"></span><span data-ar="الإنجليزية: مبتدئ إلى متوسط" data-en="English: beginner to lower-intermediate"></span></div></section>
-
-<div class="cta"><a href="https://wa.me/201223352462" data-ar="كلمني على واتساب" data-en="Message me on WhatsApp"></a></div>
-</div><script>
-var lang='ar',B=document.getElementById('lg');function ap(){document.querySelectorAll('[data-ar]').forEach(function(e){e.textContent=e.dataset[lang]});document.documentElement.lang=lang;document.documentElement.dir=lang=='ar'?'rtl':'ltr';B.textContent=lang=='ar'?'EN':'عربي'}
-B.onclick=function(){lang=lang=='ar'?'en':'ar';ap()};if(/lang=en/.test(location.search))lang='en';ap();
+<div class="cta rv"><a class="btn gold" href="https://wa.me/201223352462" data-en="Message me on WhatsApp">كلمني على واتساب</a></div>
+</div>
+<script>(function(){var d=document,r=d.documentElement,B=d.getElementById('lg'),lang='ar',red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+r.classList.add('js');
+var L=d.querySelectorAll('[data-en]');for(var i=0;i<L.length;i++)L[i].setAttribute('data-ar',L[i].textContent);
+function ap(){for(var i=0;i<L.length;i++)L[i].textContent=L[i].getAttribute('data-'+lang);r.lang=lang;r.dir=lang=='ar'?'rtl':'ltr';B.textContent=lang=='ar'?'EN':'عربي'}
+B.onclick=function(){lang=lang=='ar'?'en':'ar';ap()};if(/lang=en/.test(location.search)){lang='en';ap()}
+var R=d.querySelectorAll('.rv');
+if(!('IntersectionObserver' in window)||red){for(var j=0;j<R.length;j++)R[j].classList.add('in')}
+else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);var n=e.target.querySelectorAll('[data-n]');n.forEach(count)}})},{threshold:.15});
+R.forEach(function(x){io.observe(x)})}
+function count(el){var t=+el.getAttribute('data-n'),s=null;function f(ts){if(!s)s=ts;var p=Math.min((ts-s)/900,1);el.textContent=Math.round(t*p);if(p<1)requestAnimationFrame(f)}if(red)return;el.textContent='0';requestAnimationFrame(f)}
+})();
 </script><div class="cr-credit" style="margin:26px auto 64px;max-width:760px;padding:14px 16px 0;border-top:1px solid rgba(128,128,128,.28);text-align:center;font-size:13px;line-height:1.85;color:inherit;opacity:.9"><div>إعداد <b dir="ltr">Remoon Esam</b> · <a href="https://remoon.is-a.dev/sites/" style="color:inherit;text-decoration:underline">شوف كل المواقع</a> </div></div>
 <script src="https://remoon.is-a.dev/share.js" defer></script><div data-reviews></div>
 <script src="/reviews.js" data-site="cv" defer></script>
