@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SQL from Zero to Real Work: free 20-lesson course | Today Skill</title>
+<meta name="description" content="A free 20-lesson SQL course for beginners: SELECT, joins without doubled totals, GROUP BY, CTEs, window functions and a capstone project with 10 business questions.">
+<link rel="canonical" href="https://remoon.is-a.dev/ra-k7f3q9/en/sql/">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="ar" href="https://remoon.is-a.dev/ra-k7f3q9/#/course/sqlpro">
+<link rel="alternate" hreflang="en" href="https://remoon.is-a.dev/ra-k7f3q9/en/sql/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Today Skill">
+<meta property="og:title" content="SQL from Zero to Real Work: free 20-lesson course">
+<meta property="og:description" content="Learn SQL step by step: read a table, filter it, group it, join it, and answer real business questions. Free, no sign-up.">
+<meta property="og:url" content="https://remoon.is-a.dev/ra-k7f3q9/en/sql/">
+<meta property="og:image" content="https://remoon.is-a.dev/ra-k7f3q9/og-cover.jpg">
+<meta name="theme-color" content="#0a0f1f">
+
+<style>
+:root{--bg:#0a0f1f;--card:#101a2e;--ink:#e8eefc;--mut:#9aa8c4;--acc:#5eead4;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--acc)}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);padding:14px 0}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px;color:var(--ink);text-decoration:none}
+.brand span{color:var(--acc)}
+header.top nav a{color:var(--mut);text-decoration:none;font-size:14px;margin-inline-start:14px}
+h1{font-size:34px;line-height:1.25;margin:34px 0 10px}
+.lede{font-size:18px;color:var(--mut);margin:0 0 22px}
+h2{font-size:24px;margin:38px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:22px 0 8px}
+ul,ol{padding-inline-start:22px}
+li{margin:6px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+th{background:rgba(94,234,212,.08)}
+code{background:rgba(255,255,255,.07);padding:1px 5px;border-radius:5px;font-size:.93em}
+pre{background:#0d1729;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow:auto;font-size:14px}
+.box{border:1px solid var(--line);border-left:3px solid var(--acc);background:var(--card);border-radius:10px;padding:12px 14px;margin:14px 0}
+.box.warn{border-left-color:#fbbf24}
+.box.task{border-left-color:#a78bfa}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--acc);font-weight:600}
+.lesson{border-top:1px solid var(--line);padding-top:6px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin:34px 0 10px;flex-wrap:wrap}
+.pager a{border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 40px;color:var(--mut);font-size:13px}
+footer a{color:var(--mut)}
+.toc{columns:2;column-gap:26px}
+@media(max-width:620px){.toc{columns:1}h1{font-size:27px}}
+</style>
+<style>pre{max-width:100%;overflow-x:auto}table{display:block;max-width:100%;overflow-x:auto}table tr{display:table-row}@media(min-width:760px){table{display:table}}</style></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "SQL from Zero to Real Work", "description": "A free 20-lesson SQL course for beginners: SELECT and WHERE, NULL, GROUP BY and HAVING, joins without doubled totals, subqueries and CTEs, window functions, a sales-funnel case study, a capstone project with 10 business questions and a 21-day practice plan.", "url": "https://remoon.is-a.dev/ra-k7f3q9/en/sql/", "inLanguage": "en", "isAccessibleForFree": true, "provider": {"@type": "Person", "name": "Remoon Esam"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT10H"}, "teaches": ["SELECT and WHERE", "NULL handling", "GROUP BY and HAVING", "JOINs and fan-out", "Subqueries and CTEs", "Window functions", "Reporting metrics"]}</script>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../">Today <span>Skill</span></a><nav><a href="./">SQL course</a><a href="https://remoon.is-a.dev/ra-k7f3q9/#/course/sqlpro" hreflang="ar" lang="ar">العربية</a></nav></div></header>
+<main class="wrap">
+<h1>SQL from Zero to Real Work</h1>
+<p class="lede">A free 20-lesson course. You start with one table and finish able to answer a business question from raw data, check the number, and write what it means. Every lesson has an exercise with a solution you can open. No sign-up, no email, nothing to pay.</p>
+<div class="box"><b>How to use this page:</b> read one lesson, then run the exercise in any SQL tool (SQLite, PostgreSQL, MySQL, BigQuery, or the free in-browser ones). The queries here use standard SQL; where a database differs, the lesson says so. The whole course takes about 10 hours of focused work, or 21 days at 30 minutes a day.</div>
+<h2>What you will be able to do at the end</h2>
+<ul>
+<li>Read a table you have never seen and know what one row means.</li>
+<li>Filter and sort without guessing which rows you dropped.</li>
+<li>Total by group and tell the difference between a filter and a group filter.</li>
+<li>Join two tables and explain why your totals did or did not double.</li>
+<li>Break a hard question into CTEs someone else can read.</li>
+<li>Rank and compare inside groups with window functions.</li>
+<li>Turn a query into a finding: the number, the check, and the one sentence that says what it means.</li>
+</ul>
+<h2>The path</h2>
+<table><tr><th>Stage</th><th>Lessons</th><th>You come out able to</th></tr>
+<tr><td>1. Foundations</td><td>1-4</td><td>Read a table, pick the columns you need, filter rows, and handle missing values</td></tr>
+<tr><td>2. Grouping</td><td>5-8</td><td>Total by group, filter groups, and pivot with plain SQL</td></tr>
+<tr><td>3. Joins</td><td>9-12</td><td>Combine tables without doubling your totals</td></tr>
+<tr><td>4. Subqueries and CTEs</td><td>13-15</td><td>Break a hard question into readable steps</td></tr>
+<tr><td>5. Window functions</td><td>16-17</td><td>Rank inside groups and build running totals</td></tr>
+<tr><td>6. Real work</td><td>18-20</td><td>A sales-funnel case study, a written finding, and a capstone project</td></tr>
+</table>
+<h2>Contents</h2>
+<div class="toc"><ol>
+<li><a href="#l1">What a table is, and what one row means</a></li>
+<li><a href="#l2">SELECT: choosing the columns you need</a></li>
+<li><a href="#l3">WHERE: keeping only the rows you asked about</a></li>
+<li><a href="#l4">NULL, sorting, and taking the top rows</a></li>
+<li><a href="#l5">COUNT, SUM, AVG, MIN, MAX: turning rows into numbers</a></li>
+<li><a href="#l6">GROUP BY: one row per group</a></li>
+<li><a href="#l7">HAVING: filtering the groups, not the rows</a></li>
+<li><a href="#l8">Conditional aggregation: a pivot table in plain SQL</a></li>
+<li><a href="#l9">Keys: how two tables relate</a></li>
+<li><a href="#l10">INNER JOIN: two tables, one result</a></li>
+<li><a href="#l11">LEFT JOIN and the doubled-total trap</a></li>
+<li><a href="#l12">Three tables, and a table joined to itself</a></li>
+<li><a href="#l13">Subqueries: a query inside a query</a></li>
+<li><a href="#l14">Derived tables: query the result of a query</a></li>
+<li><a href="#l15">CTEs: give a step a name</a></li>
+<li><a href="#l16">Window functions: rank inside a group</a></li>
+<li><a href="#l17">Running totals, previous rows, and moving averages</a></li>
+<li><a href="#l18">Case study: a sales funnel, and how to prove where it leaks</a></li>
+<li><a href="#l19">From query to report: define the metric, check the number, say what it means</a></li>
+<li><a href="#l20">Capstone project and a 21-day plan</a></li>
+</ol></div>
+<section class="lesson" id="l1">
+<h2>Lesson 1: What a table is, and what one row means</h2>
+
+<p>A database is a set of tables. A table is a grid with named columns, and every row in it is one thing that happened: one order, one sign-up, one payment. That is the sentence to hold on to, because almost every wrong number in reporting comes from not knowing what one row means.</p>
+<p>Here is a small orders table we will use through the whole course:</p>
+<table><tr><th>order_id</th><th>order_date</th><th>customer</th><th>city</th><th>product</th><th>qty</th><th>unit_price</th><th>channel</th></tr>
+<tr><td>1001</td><td>2026-01-04</td><td>Nour</td><td>Cairo</td><td>Keyboard</td><td>2</td><td>450</td><td>web</td></tr>
+<tr><td>1002</td><td>2026-01-05</td><td>Hana</td><td>Giza</td><td>Mouse</td><td>5</td><td>120</td><td>web</td></tr>
+<tr><td>1003</td><td>2026-01-09</td><td>Nour</td><td>Cairo</td><td>Monitor</td><td>1</td><td>3200</td><td>store</td></tr>
+<tr><td>1004</td><td>2026-02-02</td><td>Omar</td><td>Alexandria</td><td>Mouse</td><td>3</td><td>120</td><td>store</td></tr>
+<tr><td>1005</td><td>2026-02-11</td><td>Hana</td><td>Giza</td><td>Keyboard</td><td>1</td><td>450</td><td>web</td></tr>
+<tr><td>1006</td><td>2026-02-18</td><td>Sara</td><td></td><td>Monitor</td><td>2</td><td>3200</td><td>web</td></tr></table>
+<p>Read it as a sentence: row <code>1001</code> says that on 4 January 2026, Nour from Cairo bought two keyboards at 450 each through the website. Nothing else. One row, one order.</p>
+<h3>The columns that matter most</h3>
+<ul>
+<li><b>A key</b> is a column that is unique per row. Here <code>order_id</code> is the key: no two orders share one. Keys are how you point at exactly one row.</li>
+<li><b>A category</b> column groups rows: <code>city</code>, <code>product</code>, <code>channel</code>. These are what you will count and total later.</li>
+<li><b>A number</b> column is what you measure: <code>qty</code>, <code>unit_price</code>. Numbers can be added; categories cannot.</li>
+<li><b>A date</b> column puts rows in time order: <code>order_date</code>.</li>
+</ul>
+<p>One thing already visible in the data: row 1006 has no city. That is not a zero and not a typo to fix here; it is a missing value, and lesson 4 is about it.</p>
+<h3>Why "one row per what" comes first</h3>
+<p>Before you write a query, say out loud what one row is. If the table is one row per order, then <code>COUNT(*)</code> counts orders. If someone later joins it to a table that is one row per order <i>line</i>, the same query counts lines, and the total silently grows. Nothing warns you. Deciding what a row means is the habit that prevents that.</p>
+<div class="box warn"><b>Do not clean the data yet.</b> New people often delete rows that look odd and lose the very thing they were asked about. Look first, ask what a row means, then change.</div>
+<div class="box task"><b>Exercise.</b> Using the table above: (1) which column is the key, (2) what does row 1004 mean in one sentence, (3) how many orders are in the table, and how many are in Cairo?
+<details><summary>Show the answer</summary><p>(1) <code>order_id</code>: every value is different, so it identifies one order. (2) On 2 February 2026, Omar from Alexandria bought three mice at 120 each in the store. (3) Six orders in total; two of them are in Cairo (1001 and 1003). Counting rows is <code>SELECT COUNT(*) FROM orders;</code> and counting Cairo is <code>SELECT COUNT(*) FROM orders WHERE city = 'Cairo';</code>. You will write both in the next two lessons.</p></details></div>
+<div class="box"><b>Check yourself:</b> can you say what one row means for the next table you open? If not, stop and find out before querying.</div>
+
+</section>
+<section class="lesson" id="l2">
+<h2>Lesson 2: SELECT: choosing the columns you need</h2>
+
+<p><code>SELECT</code> answers "which columns, from which table". The simplest query is a list of columns:</p>
+<pre>SELECT order_id, customer, product
+FROM orders;</pre>
+<p>That returns all six rows and only those three columns. The order of the columns in your list is the order you get them back, so put the key first and the thing you are measuring next; the result becomes readable without extra work.</p>
+<h3>Renaming and calculating</h3>
+<p><code>AS</code> renames a column in the result. It does not change the table:</p>
+<pre>SELECT customer AS who,
+       qty * unit_price AS line_total
+FROM orders;</pre>
+<p><code>line_total</code> is computed per row: 2 keyboards at 450 give 900, one monitor gives 3200. The table still holds only <code>qty</code> and <code>unit_price</code>; the total exists in the answer, not on disk. That is normal and it is safer: a stored total can disagree with its parts, a calculated one cannot.</p>
+<h3>DISTINCT: which values exist</h3>
+<p>To see the list of products, not the list of orders:</p>
+<pre>SELECT DISTINCT product FROM orders;</pre>
+<p>Four orders mention keyboards or mice, but <code>DISTINCT</code> gives each product once. This is the first question to ask of any unfamiliar table: what values live in this column?</p>
+<h3>Three habits</h3>
+<ul>
+<li><b>Name your columns.</b> <code>SELECT *</code> is fine for a first look at a table you do not know, and a bad habit in anything you keep: it breaks when a column is added and it hides what you actually used.</li>
+<li><b>Keep the key in the result</b> while you are exploring. When a number looks wrong, the key is how you go back to the exact row.</li>
+<li><b>Alias with meaning.</b> <code>line_total</code> is a name a colleague can read; <code>x1</code> is not.</li>
+</ul>
+<div class="box task"><b>Exercise.</b> Write a query that returns, for every order: the order id, the product, and the order value (quantity times unit price), with the value column named <code>order_value</code>. Then list the distinct channels.
+<details><summary>Show the answer</summary><pre>SELECT order_id, product, qty * unit_price AS order_value
+FROM orders;
+
+SELECT DISTINCT channel FROM orders;</pre><p>The first returns six rows with values 900, 600, 3200, 360, 450, 6400. The second returns <code>web</code> and <code>store</code>.</p></details></div>
+<div class="box"><b>Check yourself:</b> is every column in your SELECT one you could explain to someone else? Drop the ones you cannot.</div>
+
+</section>
+<section class="lesson" id="l3">
+<h2>Lesson 3: WHERE: keeping only the rows you asked about</h2>
+
+<p><code>WHERE</code> decides which rows survive. It is checked row by row, before anything is counted or sorted:</p>
+<pre>SELECT order_id, customer, qty
+FROM orders
+WHERE city = 'Cairo';</pre>
+<p>Two rows come back. Text values go in single quotes, numbers do not, and dates are written as <code>'2026-01-31'</code> (year first) because every database understands that order.</p>
+<h3>The comparisons worth memorising</h3>
+<table><tr><th>You want</th><th>Write</th><th>Note</th></tr>
+<tr><td>Exactly this</td><td><code>city = 'Cairo'</code></td><td>One equals sign, not two</td></tr>
+<tr><td>Not this</td><td><code>city &lt;&gt; 'Cairo'</code></td><td><code>!=</code> also works in most databases</td></tr>
+<tr><td>Bigger than</td><td><code>qty &gt;= 3</code></td><td><code>&gt;</code>, <code>&lt;</code>, <code>&lt;=</code> work the same way</td></tr>
+<tr><td>Between two values</td><td><code>qty BETWEEN 2 AND 5</code></td><td>Includes both ends</td></tr>
+<tr><td>One of a list</td><td><code>channel IN ('web','store')</code></td><td>Shorter than many ORs</td></tr>
+<tr><td>Contains text</td><td><code>product LIKE 'Key%'</code></td><td><code>%</code> is any ending, <code>_</code> one character</td></tr>
+<tr><td>Two conditions</td><td><code>city = 'Cairo' AND qty &gt; 1</code></td><td>AND needs both, OR needs either</td></tr>
+</table>
+<h3>AND beats OR</h3>
+<p>When you mix them, <code>AND</code> binds tighter than <code>OR</code>. This query:</p>
+<pre>WHERE city = 'Cairo' OR city = 'Giza' AND qty &gt; 2</pre>
+<p>does not mean "Cairo or Giza, with more than two". It means "Cairo (any quantity), or Giza with more than two". Put brackets around the group you mean:</p>
+<pre>WHERE (city = 'Cairo' OR city = 'Giza') AND qty &gt; 2</pre>
+<div class="box warn"><b>A filter that returns nothing is an answer.</b> If <code>WHERE city = 'cairo'</code> returns zero rows, the data is fine: text matching is exact, and the stored value starts with a capital. Check the real values with <code>SELECT DISTINCT city FROM orders;</code> before deciding the table is empty.</div>
+<div class="box task"><b>Exercise.</b> Return the orders placed in January 2026 from Cairo with a quantity of 2 or more. Then return the orders whose product name starts with "Mou".
+<details><summary>Show the answer</summary><pre>SELECT order_id, customer, product, qty
+FROM orders
+WHERE order_date BETWEEN '2026-01-01' AND '2026-01-31'
+  AND city = 'Cairo'
+  AND qty &gt;= 2;
+
+SELECT order_id, product
+FROM orders
+WHERE product LIKE 'Mou%';</pre><p>The first returns order 1001 only: 1003 is in Cairo but has quantity 1. The second returns 1002 and 1004. Note that comparing dates with BETWEEN includes both the first and last day.</p></details></div>
+<div class="box"><b>Check yourself:</b> can you say in words what each line of your WHERE keeps? If a line surprises you, remove it and compare the row counts.</div>
+
+</section>
+<section class="lesson" id="l4">
+<h2>Lesson 4: NULL, sorting, and taking the top rows</h2>
+
+<p>Row 1006 has no city. That empty cell is <code>NULL</code>: not zero, not an empty text, but "unknown". The difference matters because <code>NULL</code> never equals anything, not even another <code>NULL</code>:</p>
+<pre>SELECT order_id FROM orders WHERE city = NULL;   -- always empty
+SELECT order_id FROM orders WHERE city IS NULL;  -- finds 1006</pre>
+<p>Use <code>IS NULL</code> and <code>IS NOT NULL</code>. Never <code>= NULL</code>.</p>
+<h3>What NULL does to your numbers</h3>
+<table><tr><th>Situation</th><th>What happens</th><th>What to do</th></tr>
+<tr><td><code>COUNT(*)</code></td><td>Counts every row, including the one with no city</td><td>Use it when you want rows</td></tr>
+<tr><td><code>COUNT(city)</code></td><td>Counts only rows where city is not NULL</td><td>Use it when you want "how many have a city"</td></tr>
+<tr><td><code>SUM</code>, <code>AVG</code></td><td>Ignore NULL rows entirely</td><td>Know that your average is over fewer rows</td></tr>
+<tr><td>Any arithmetic with NULL</td><td>The whole result becomes NULL</td><td>Replace it: <code>COALESCE(city,'unknown')</code></td></tr>
+</table>
+<p><code>COALESCE</code> returns the first value that is not NULL. <code>COALESCE(city, 'unknown') AS city</code> makes the report readable without pretending the data is complete.</p>
+<h3>ORDER BY and LIMIT</h3>
+<p>Rows come back in no particular order unless you ask. <code>ORDER BY</code> sorts, <code>LIMIT</code> cuts:</p>
+<pre>SELECT order_id, product, qty * unit_price AS order_value
+FROM orders
+ORDER BY order_value DESC
+LIMIT 3;</pre>
+<p><code>DESC</code> is biggest first; without it you get smallest first. <code>LIMIT 3</code> keeps the top three: order 1006 (6400), 1003 (3200) and 1001 (900). This pair is how you answer "the biggest", "the latest" and "the first ten".</p>
+<div class="box warn"><b>LIMIT without ORDER BY is a lottery.</b> "Give me any five rows" is rarely what someone wants, and the five can change between runs. Always sort when you limit.</div>
+<div class="box task"><b>Exercise.</b> (1) List the orders with no city. (2) Show every order with a readable city column where missing values say <code>unknown</code>. (3) Return the three largest orders by value, biggest first.
+<details><summary>Show the answer</summary><pre>-- 1
+SELECT order_id, customer FROM orders WHERE city IS NULL;
+
+-- 2
+SELECT order_id, customer, COALESCE(city,'unknown') AS city
+FROM orders;
+
+-- 3
+SELECT order_id, qty * unit_price AS order_value
+FROM orders
+ORDER BY order_value DESC
+LIMIT 3;</pre><p>(1) returns 1006. (2) returns all six rows, with 1006 showing <code>unknown</code>. (3) returns 1006, 1003, 1001.</p></details></div>
+<div class="box"><b>Check yourself:</b> if a total looks too high or too low, check the NULLs before you check the arithmetic.</div>
+
+</section>
+<section class="lesson" id="l5">
+<h2>Lesson 5: COUNT, SUM, AVG, MIN, MAX: turning rows into numbers</h2>
+
+<p>Until now every query returned rows. An aggregate function returns one number for a set of rows, and that is how a table becomes a report.</p>
+<pre>SELECT COUNT(*)      AS orders,
+       SUM(qty)      AS units,
+       AVG(unit_price) AS avg_price,
+       MIN(order_date) AS first_order,
+       MAX(order_date) AS last_order
+FROM orders;</pre>
+<p>Five numbers, one row. Each one is a different question: how many orders, how many units in total, what the average price of one unit was, and the date range the data covers.</p>
+<h3>The five functions and what they answer</h3>
+<table><tr><th>Function</th><th>Answers</th><th>Watch out for</th></tr>
+<tr><td><code>COUNT(*)</code></td><td>How many rows</td><td>Counts rows with missing values too</td></tr>
+<tr><td><code>COUNT(col)</code></td><td>How many rows have a value in that column</td><td>Skips NULLs, so it can be smaller than <code>COUNT(*)</code></td></tr>
+<tr><td><code>SUM(col)</code></td><td>The total</td><td>Skips NULLs; a text column cannot be summed</td></tr>
+<tr><td><code>AVG(col)</code></td><td>The mean</td><td>Divides by the number of non-NULL rows, not by all rows</td></tr>
+<tr><td><code>MIN</code> / <code>MAX</code></td><td>The smallest and largest</td><td>Work on dates and text as well as numbers</td></tr>
+</table>
+<h3>Count and count-of-a-column are different questions</h3>
+<pre>SELECT COUNT(*) AS rows_all, COUNT(city) AS rows_with_city FROM orders;</pre>
+<p>Six and five. The gap is row 1006. If someone asks "how many orders have a city on file", the honest answer is 5, and this pair of numbers is how you show the missing 1 instead of hiding it.</p>
+<h3>Average of what</h3>
+<p><code>AVG(unit_price)</code> averages the price per unit across order rows: a row with 5 mice counts once, exactly like a row with one monitor. If what you want is "the average value of an order", average the order value instead:</p>
+<pre>SELECT AVG(qty * unit_price) AS avg_order_value FROM orders;</pre>
+<p>Two different questions, two different numbers, and both are correct. Say which one you mean before you quote it.</p>
+<div class="box task"><b>Exercise.</b> Answer in one query: how many orders are in the table, how many units were sold in total, and what was the value of the largest single order?
+<details><summary>Show the answer</summary><pre>SELECT COUNT(*) AS orders,
+       SUM(qty) AS units,
+       MAX(qty * unit_price) AS biggest_order
+FROM orders;</pre><p>6 orders, 14 units, biggest order 6400 (row 1006). Note that <code>MAX(qty * unit_price)</code> calculates the value per row first, then takes the largest; that is allowed inside an aggregate.</p></details></div>
+<div class="box"><b>Check yourself:</b> before quoting an average, can you say exactly which rows it divided by?</div>
+
+</section>
+<section class="lesson" id="l6">
+<h2>Lesson 6: GROUP BY: one row per group</h2>
+
+<p><code>GROUP BY</code> splits the rows into groups and gives you one result row per group. This is the single most useful idea in SQL:</p>
+<pre>SELECT city,
+       COUNT(*) AS orders,
+       SUM(qty * unit_price) AS revenue
+FROM orders
+GROUP BY city
+ORDER BY revenue DESC;</pre>
+<p>Now you have a small report instead of a wall of rows: one line per city, with how many orders and how much money.</p>
+<h3>The rule that trips everyone</h3>
+<p>Every column in <code>SELECT</code> must either be in <code>GROUP BY</code> or be inside an aggregate. This is wrong:</p>
+<pre>SELECT city, customer, COUNT(*) FROM orders GROUP BY city;  -- error in most databases</pre>
+<p>Because a city group can hold several customers, and the database cannot guess which one you want. Either add <code>customer</code> to <code>GROUP BY</code> (one row per city and customer) or wrap it in <code>MIN(customer)</code> if you truly just want one example.</p>
+<h3>Group by more than one column</h3>
+<pre>SELECT city, product, SUM(qty) AS units
+FROM orders
+GROUP BY city, product
+ORDER BY city, units DESC;</pre>
+<p>One row per city and product combination. Rows where that combination does not exist simply do not appear; the report is not padded with zeros, which is normal and worth knowing before you draw conclusions from gaps.</p>
+<h3>Grouping by a date part</h3>
+<pre>-- SQLite and PostgreSQL
+SELECT substr(order_date, 1, 7) AS month, SUM(qty * unit_price) AS revenue
+FROM orders
+GROUP BY month
+ORDER BY month;</pre>
+<p><code>substr(order_date,1,7)</code> cuts <code>2026-01-04</code> down to <code>2026-01</code>. MySQL has <code>DATE_FORMAT(order_date,'%Y-%m')</code> and SQL Server has <code>FORMAT(order_date,'yyyy-MM')</code>. The idea is the same everywhere: turn a date into a month label, then group by the label.</p>
+<div class="box task"><b>Exercise.</b> Build a revenue report per channel: one row per channel, with the number of orders, total units and total revenue, biggest revenue first.
+<details><summary>Show the answer</summary><pre>SELECT channel,
+       COUNT(*) AS orders,
+       SUM(qty) AS units,
+       SUM(qty * unit_price) AS revenue
+FROM orders
+GROUP BY channel
+ORDER BY revenue DESC;</pre><p>web: 4 orders, 10 units, 11 350. store: 2 orders, 4 units, 680. Same six rows as before, two lines out.</p></details></div>
+<div class="box"><b>Check yourself:</b> does each line of your report answer "one row per what"? If two lines describe the same thing, your GROUP BY is missing a column.</div>
+
+</section>
+<section class="lesson" id="l7">
+<h2>Lesson 7: HAVING: filtering the groups, not the rows</h2>
+
+<p><code>WHERE</code> filters rows before grouping. <code>HAVING</code> filters groups after they are built. They are not interchangeable, and mixing them up produces wrong reports quietly.</p>
+<pre>SELECT city, COUNT(*) AS orders
+FROM orders
+GROUP BY city
+HAVING COUNT(*) &gt; 1;</pre>
+<p>Only groups with more than one order survive: Cairo and Giza. Writing <code>WHERE COUNT(*) &gt; 1</code> would be an error, because at the time <code>WHERE</code> runs the groups do not exist yet.</p>
+<h3>The order of operations, in one line</h3>
+<p><code>FROM</code> → <code>WHERE</code> → <code>GROUP BY</code> → <code>HAVING</code> → <code>SELECT</code> → <code>ORDER BY</code> → <code>LIMIT</code>. Read it once and most "why is this number wrong" questions answer themselves.</p>
+<h3>Both at once</h3>
+<pre>SELECT city, SUM(qty * unit_price) AS revenue
+FROM orders
+WHERE order_date &gt;= '2026-02-01'      -- rows: only February
+GROUP BY city
+HAVING SUM(qty * unit_price) &gt; 1000  -- groups: only big enough
+ORDER BY revenue DESC;</pre>
+<p>February only, per city, and only cities above 1000. Alexandria falls out (360). If you had put the date condition in <code>HAVING</code> it would still run in some databases, but it would be filtering after the work, not before it, and it reads as a mistake.</p>
+<div class="box warn"><b>Filtering early is also faster.</b> <code>WHERE</code> throws rows away before the database groups them. On a table of millions of rows that is the difference between a report and a coffee break.</div>
+<div class="box task"><b>Exercise.</b> For January 2026 only, list the cities with more than one order, showing the order count and the revenue.
+<details><summary>Show the answer</summary><pre>SELECT city, COUNT(*) AS orders, SUM(qty * unit_price) AS revenue
+FROM orders
+WHERE order_date BETWEEN '2026-01-01' AND '2026-01-31'
+GROUP BY city
+HAVING COUNT(*) &gt; 1;</pre><p>Only Cairo, with 2 orders and 4100. Giza had one January order, so it is filtered out by HAVING; Alexandria and the unknown city have no January rows at all, so WHERE removed them first.</p></details></div>
+<div class="box"><b>Check yourself:</b> is your condition about a single row, or about a group? Row → WHERE. Group → HAVING.</div>
+
+</section>
+<section class="lesson" id="l8">
+<h2>Lesson 8: Conditional aggregation: a pivot table in plain SQL</h2>
+
+<p>You will be asked for "revenue from web versus store" as two columns, not two rows. <code>SUM(CASE WHEN ... THEN ... END)</code> does it, and once you know the pattern you will use it constantly.</p>
+<pre>SELECT SUM(CASE WHEN channel = 'web'   THEN qty * unit_price ELSE 0 END) AS web_revenue,
+       SUM(CASE WHEN channel = 'store' THEN qty * unit_price ELSE 0 END) AS store_revenue
+FROM orders;</pre>
+<p>One row, two columns: 11 350 and 680. <code>CASE WHEN</code> returns the row's value when the condition is true and zero otherwise, so each <code>SUM</code> only adds the rows you named.</p>
+<h3>Counting by condition</h3>
+<p>The same trick counts:</p>
+<pre>SELECT COUNT(*) AS all_orders,
+       SUM(CASE WHEN qty &gt;= 3 THEN 1 ELSE 0 END) AS big_orders,
+       SUM(CASE WHEN city IS NULL THEN 1 ELSE 0 END) AS missing_city
+FROM orders;</pre>
+<p>Six, two, one. Every count is a sum of ones, which is why one pattern covers both money and counts.</p>
+<h3>Adding a percentage</h3>
+<pre>SELECT channel,
+       SUM(qty * unit_price) AS revenue,
+       ROUND(100.0 * SUM(qty * unit_price) / (SELECT SUM(qty * unit_price) FROM orders), 1) AS pct
+FROM orders
+GROUP BY channel;</pre>
+<p>Each channel's share of the total. The subquery in brackets is the overall total; lesson 13 takes it apart. <code>100.0</code> with a decimal point matters: with plain <code>100</code> some databases do whole-number division and give you 0.</p>
+<div class="box warn"><b>Do not confuse "no rows" with "zero".</b> A channel with no orders in the period will not appear in a <code>GROUP BY</code> report at all, while this two-column version will show 0 for it. When the absence itself matters, this pattern is the safer one.</div>
+<div class="box task"><b>Exercise.</b> In one row, show: total revenue, revenue from Cairo, and revenue from orders where the city is missing.
+<details><summary>Show the answer</summary><pre>SELECT SUM(qty * unit_price) AS total,
+       SUM(CASE WHEN city = 'Cairo' THEN qty * unit_price ELSE 0 END) AS cairo,
+       SUM(CASE WHEN city IS NULL THEN qty * unit_price ELSE 0 END) AS unknown_city
+FROM orders;</pre><p>Total 12 030, Cairo 4 100, unknown city 6 400. Note the third condition uses <code>IS NULL</code>; <code>= NULL</code> would have matched nothing and given 0.</p></details></div>
+<div class="box"><b>Check yourself:</b> can you turn any "how many X versus Y" question into two SUM(CASE...) columns?</div>
+
+</section>
+<section class="lesson" id="l9">
+<h2>Lesson 9: Keys: how two tables relate</h2>
+
+<p>Real answers rarely live in one table. Orders know what was bought; a customers table knows who they are and when they signed up. The link between them is a key.</p>
+<table><tr><th>customer_id</th><th>customer</th><th>city</th><th>signup_date</th></tr>
+<tr><td>1</td><td>Nour</td><td>Cairo</td><td>2025-11-02</td></tr>
+<tr><td>2</td><td>Hana</td><td>Giza</td><td>2025-12-14</td></tr>
+<tr><td>3</td><td>Omar</td><td>Alexandria</td><td>2026-01-20</td></tr>
+<tr><td>4</td><td>Sara</td><td></td><td>2026-02-15</td></tr>
+<tr><td>5</td><td>Youssef</td><td>Mansoura</td><td>2026-02-20</td></tr></table>
+<p>Here <code>customer_id</code> is the <b>primary key</b>: unique, one per customer. In the orders table, <code>customer</code> is a name, which is a weak link: two people can share a name, and a name can be corrected in one table and not the other. Good schemas store the id in both tables. Our sample orders table kept names for readability, so we join on the name and remember that a real project would join on <code>customer_id</code>.</p>
+<h3>Three kinds of relationship</h3>
+<table><tr><th>Relationship</th><th>Example</th><th>What it means for a query</th></tr>
+<tr><td>One to many</td><td>One customer, many orders</td><td>The customer's fields repeat on every order row</td></tr>
+<tr><td>Many to one</td><td>Many orders, one product</td><td>Totals per product need a group by</td></tr>
+<tr><td>Many to many</td><td>Orders and products with a quantity</td><td>Needs a middle table; joining two tables directly doubles rows</td></tr>
+</table>
+<p>Youssef (id 5) has signed up and has no orders. Sara (id 4) has an order but no city on file. Those two rows are why the next two lessons exist: an inner join would quietly drop Youssef, and a careless join would quietly double a total.</p>
+<div class="box task"><b>Exercise.</b> For the two tables above: which rows would disappear if you kept only customers who have at least one order, and which would disappear if you kept only orders whose customer exists in the customers table?
+<details><summary>Show the answer</summary><p>Customers without orders: Youssef only, so 4 of 5 customers remain. Orders whose customer is missing from the customers table: none, all five names (Nour, Hana, Omar, Sara) exist there, so all six orders remain. The first case is normal and is what <code>INNER JOIN</code> does; the second case would be a data problem worth reporting.</p></details></div>
+<div class="box"><b>Check yourself:</b> before joining, name the key on each side and say whether it is unique. If it is not unique, expect rows to multiply.</div>
+
+</section>
+<section class="lesson" id="l10">
+<h2>Lesson 10: INNER JOIN: two tables, one result</h2>
+
+<p><code>JOIN</code> puts two tables side by side on a matching condition. <code>INNER JOIN</code> keeps only rows that match on both sides.</p>
+<pre>SELECT o.order_id, o.product, c.city, c.signup_date
+FROM orders AS o
+INNER JOIN customers AS c
+        ON o.customer = c.customer
+ORDER BY o.order_id;</pre>
+<p>Each order row now carries the customer's city and signup date. <code>o</code> and <code>c</code> are aliases so you can say which table a column comes from; when both tables have a column with the same name, the alias is not optional.</p>
+<h3>What it returns, and what it drops</h3>
+<p>Six orders in, six rows out, because every customer name matched. If one order had a customer that was not in the customers table, that order would vanish. That is the inner join's personality: it answers "only where both sides exist".</p>
+<h3>The join condition is not a filter</h3>
+<pre>SELECT o.order_id, c.city
+FROM orders AS o
+INNER JOIN customers AS c ON o.customer = c.customer
+WHERE c.city = 'Cairo';</pre>
+<p>The <code>ON</code> line says how the tables connect; the <code>WHERE</code> line says which rows you want. Putting a filter in <code>ON</code> by accident is a common bug: it changes which rows match, not which rows you see, and with outer joins it changes the answer completely.</p>
+<h3>Naming columns to avoid surprises</h3>
+<ul>
+<li>Select only what you need; <code>SELECT *</code> on a join returns both tables' columns, duplicates included.</li>
+<li>Prefix every column with its table alias once a join is involved. Future you will thank present you.</li>
+<li>Check the row count before and after. If six rows became seven, the join matched more than one row per order, and you need to know why.</li>
+</ul>
+<div class="box task"><b>Exercise.</b> Return every order with the customer's signup date, and then only the orders from customers who signed up before 2026.
+<details><summary>Show the answer</summary><pre>SELECT o.order_id, o.customer, o.order_date, c.signup_date
+FROM orders AS o
+INNER JOIN customers AS c ON o.customer = c.customer;
+
+SELECT o.order_id, o.customer, c.signup_date
+FROM orders AS o
+INNER JOIN customers AS c ON o.customer = c.customer
+WHERE c.signup_date &lt; '2026-01-01';</pre><p>The first returns six rows. The second returns three: Nour (2025-11-02) twice and Hana (2025-12-14) once. Omar and Sara signed up in 2026, so their orders fall out.</p></details></div>
+<div class="box"><b>Check yourself:</b> after every join, compare the row count with the row count of the table you started from.</div>
+
+</section>
+<section class="lesson" id="l11">
+<h2>Lesson 11: LEFT JOIN and the doubled-total trap</h2>
+
+<p><code>LEFT JOIN</code> keeps every row from the left table, whether or not it matches on the right. Unmatched right-side columns come back as NULL.</p>
+<pre>SELECT c.customer, c.city, COUNT(o.order_id) AS orders
+FROM customers AS c
+LEFT JOIN orders AS o ON o.customer = c.customer
+GROUP BY c.customer, c.city
+ORDER BY orders DESC;</pre>
+<p>Youssef appears with <code>0</code> orders. With an inner join he would have disappeared, and a report that says "5 customers, 4 of them bought" is more useful than one that silently shows 4.</p>
+<h3>The trap: one row becomes many</h3>
+<p>If you join a table that has several rows per match, every measure from the left table repeats. Imagine joining orders to a table of order lines, three lines per order. A <code>SUM</code> over the orders side would count each order three times and your revenue would triple. Nothing errors; the number is just wrong.</p>
+<pre>-- the safe shape: aggregate first, then join
+SELECT c.customer, COALESCE(t.revenue, 0) AS revenue
+FROM customers AS c
+LEFT JOIN (
+    SELECT customer, SUM(qty * unit_price) AS revenue
+    FROM orders
+    GROUP BY customer
+) AS t ON t.customer = c.customer
+ORDER BY revenue DESC;</pre>
+<p>Here the orders are summed to one row per customer first, so the join cannot multiply anything. This "aggregate, then join" pattern solves most doubling problems.</p>
+<h3>Spotting it</h3>
+<ul>
+<li>Compare <code>COUNT(*)</code> before and after the join.</li>
+<li>Compare one known total before and after. If it doubled, look for a one-to-many join on the measure side.</li>
+<li>Use <code>COUNT(DISTINCT o.order_id)</code> when you only need to count orders through a join that multiplies rows.</li>
+</ul>
+<div class="box warn"><b>Sums do not average out.</b> Duplicated rows inflate <code>SUM</code> and <code>AVG</code> both. A wrong total from a join looks perfectly normal on a dashboard, which is why the check is worth the ten seconds.</div>
+<div class="box task"><b>Exercise.</b> List every customer with their total revenue, including customers with no orders, highest first.
+<details><summary>Show the answer</summary><pre>SELECT c.customer, COALESCE(SUM(o.qty * o.unit_price), 0) AS revenue
+FROM customers AS c
+LEFT JOIN orders AS o ON o.customer = c.customer
+GROUP BY c.customer
+ORDER BY revenue DESC;</pre><p>Nour 4 100, Sara 6 400, Hana 1 050, Omar 360, Youssef 0. This version is safe because each order row appears once; <code>COALESCE</code> turns Youssef's NULL into 0 so the report reads as a number.</p></details></div>
+<div class="box"><b>Check yourself:</b> does the left table's row count still match the result's row count when you group by the left key?</div>
+
+</section>
+<section class="lesson" id="l12">
+<h2>Lesson 12: Three tables, and a table joined to itself</h2>
+
+<p>Joins chain. Each <code>JOIN</code> adds one table and one condition, and the query stays readable as long as you keep the conditions short and named.</p>
+<pre>SELECT c.city,
+       COUNT(DISTINCT o.order_id) AS orders,
+       SUM(o.qty * o.unit_price) AS revenue
+FROM customers AS c
+LEFT JOIN orders AS o    ON o.customer = c.customer
+LEFT JOIN customers AS c2 ON c2.city = c.city   -- second link, for illustration
+WHERE c.city IS NOT NULL
+GROUP BY c.city;</pre>
+<p>The second join is there to show the shape, not because the question needs it. Add a table only when the answer needs a column from it; every extra join is another chance to multiply rows.</p>
+<h3>Self-join: a table against itself</h3>
+<p>Some tables point at themselves. An employees table with a <code>manager_id</code> column that references the same table is the classic case:</p>
+<pre>SELECT e.name AS employee, m.name AS manager
+FROM employees AS e
+LEFT JOIN employees AS m ON m.employee_id = e.manager_id;</pre>
+<p>Two aliases, one table. The top boss has no manager, so a <code>LEFT JOIN</code> keeps them with a NULL manager; an inner join would drop the boss from the list, which is rarely what an org chart wants.</p>
+<h3>Joining on more than one condition</h3>
+<pre>SELECT o.order_id, o.product
+FROM orders AS o
+INNER JOIN customers AS c
+        ON o.customer = c.customer
+       AND o.city = c.city;</pre>
+<p>Both conditions must hold. This is how you join on a pair of columns when a single column is not unique on either side.</p>
+<div class="box task"><b>Exercise.</b> For each city that has customers, show the number of customers and the number of orders. Keep cities whose customers have no orders.
+<details><summary>Show the answer</summary><pre>SELECT c.city,
+       COUNT(DISTINCT c.customer) AS customers,
+       COUNT(DISTINCT o.order_id) AS orders
+FROM customers AS c
+LEFT JOIN orders AS o ON o.customer = c.customer
+WHERE c.city IS NOT NULL
+GROUP BY c.city
+ORDER BY orders DESC;</pre><p>Cairo 1 customer / 2 orders, Giza 1 / 2, Alexandria 1 / 1, Mansoura 1 / 0. The <code>DISTINCT</code> inside COUNT protects the counts if a later join multiplies rows; the city with no orders stays visible thanks to the left join.</p></details></div>
+<div class="box"><b>Check yourself:</b> can you draw the join as a line between two keys before you write it? If not, the query will not fix that.</div>
+
+</section>
+<section class="lesson" id="l13">
+<h2>Lesson 13: Subqueries: a query inside a query</h2>
+
+<p>Some questions need the answer to another question first. "Which orders are bigger than the average order?" needs the average before it can compare anything. A subquery is that inner question.</p>
+<pre>SELECT order_id, qty * unit_price AS order_value
+FROM orders
+WHERE qty * unit_price &gt; (SELECT AVG(qty * unit_price) FROM orders);</pre>
+<p>The bracket returns one number (2 005), and the outer query compares each row against it. A subquery that returns one value is called scalar, and it can stand anywhere a number can.</p>
+<h3>Three shapes worth knowing</h3>
+<table><tr><th>Shape</th><th>Looks like</th><th>Use it for</th></tr>
+<tr><td>Scalar</td><td><code>WHERE x &gt; (SELECT AVG(x) ...)</code></td><td>Comparing a row against a total or average</td></tr>
+<tr><td>List</td><td><code>WHERE customer IN (SELECT customer ...)</code></td><td>"Only rows whose key appears in that other list"</td></tr>
+<tr><td>Existence</td><td><code>WHERE EXISTS (SELECT 1 ...)</code></td><td>"Only rows that have at least one match over there"</td></tr>
+</table>
+<h3>IN and EXISTS</h3>
+<pre>-- customers who have ordered at least once
+SELECT customer
+FROM customers
+WHERE customer IN (SELECT customer FROM orders);
+
+-- the same question with EXISTS
+SELECT c.customer
+FROM customers AS c
+WHERE EXISTS (SELECT 1 FROM orders AS o WHERE o.customer = c.customer);</pre>
+<p>Both return Nour, Hana, Omar and Sara. <code>EXISTS</code> stops at the first match, which is faster on large tables, and it can look at more than one column of the inner table. <code>IN</code> is easier to read when the inner query returns a simple list.</p>
+<div class="box warn"><b>NULL inside an IN list is a trap.</b> If the inner query can return NULL, <code>NOT IN</code> can return no rows at all, because "not equal to unknown" is never true. When the list might contain NULLs, use <code>NOT EXISTS</code> instead.</div>
+<div class="box task"><b>Exercise.</b> Return the customers who have never placed an order, using <code>NOT EXISTS</code>.
+<details><summary>Show the answer</summary><pre>SELECT c.customer
+FROM customers AS c
+WHERE NOT EXISTS (SELECT 1 FROM orders AS o WHERE o.customer = c.customer);</pre><p>Youssef only. Writing it as <code>NOT IN</code> would also work here because the customer column has no NULLs, but <code>NOT EXISTS</code> is the version that stays correct when the data gets messier.</p></details></div>
+<div class="box"><b>Check yourself:</b> run the inner query alone. If it returns one number, it is scalar; if it returns a list, check the NULLs before using NOT IN.</div>
+
+</section>
+<section class="lesson" id="l14">
+<h2>Lesson 14: Derived tables: query the result of a query</h2>
+
+<p>A subquery in <code>FROM</code> behaves like a temporary table you can filter and join. That is a derived table, and it is how you do things in two steps without creating anything permanent.</p>
+<pre>SELECT city, revenue
+FROM (
+    SELECT city, SUM(qty * unit_price) AS revenue
+    FROM orders
+    GROUP BY city
+) AS per_city
+WHERE revenue &gt; 1000
+ORDER BY revenue DESC;</pre>
+<p>Inside the brackets, the data is already summarised per city. Outside, it is an ordinary table with columns <code>city</code> and <code>revenue</code>, so you can filter on a number that did not exist in the original table. The alias after the bracket (<code>AS per_city</code>) is required in most databases.</p>
+<h3>Why this beats one giant query</h3>
+<ul>
+<li><b>It is testable.</b> Run the inner query alone and look at it; if the summary is right, the outer filter is a small thing to check.</li>
+<li><b>It avoids repeating an expression.</b> Without it you would write <code>SUM(qty * unit_price)</code> in both SELECT and HAVING, and eventually change one and not the other.</li>
+<li><b>It names things.</b> <code>revenue</code> is easier to reason about than a formula.</li>
+</ul>
+<h3>Two-step reports</h3>
+<pre>-- average revenue per order, by channel, then only channels above the overall average
+SELECT channel, avg_order
+FROM (
+    SELECT channel, AVG(qty * unit_price) AS avg_order
+    FROM orders
+    GROUP BY channel
+) AS per_channel
+WHERE avg_order &gt; (SELECT AVG(qty * unit_price) FROM orders);</pre>
+<p>A summary inside a summary. Each layer answers one question, and you can check each layer on its own.</p>
+<div class="box task"><b>Exercise.</b> Using a derived table, list the cities whose number of orders is above 1, showing the count and the revenue.
+<details><summary>Show the answer</summary><pre>SELECT city, orders, revenue
+FROM (
+    SELECT city, COUNT(*) AS orders, SUM(qty * unit_price) AS revenue
+    FROM orders
+    WHERE city IS NOT NULL
+    GROUP BY city
+) AS per_city
+WHERE orders &gt; 1
+ORDER BY revenue DESC;</pre><p>Cairo (2 orders, 4 100) and Giza (2 orders, 1 050). The same answer as a GROUP BY with HAVING, written as two readable steps.</p></details></div>
+<div class="box"><b>Check yourself:</b> if a query has two "levels" of thinking in it, a derived table is usually clearer than a clever WHERE.</div>
+
+</section>
+<section class="lesson" id="l15">
+<h2>Lesson 15: CTEs: give a step a name</h2>
+
+<p><code>WITH</code> names a query before you use it. It does the same job as a derived table with far better reading order: the steps come first, top to bottom, like a recipe.</p>
+<pre>WITH per_city AS (
+    SELECT city, SUM(qty * unit_price) AS revenue
+    FROM orders
+    WHERE city IS NOT NULL
+    GROUP BY city
+)
+SELECT city, revenue
+FROM per_city
+WHERE revenue &gt; 1000
+ORDER BY revenue DESC;</pre>
+<p>Read it as: "call this first block <code>per_city</code>; now use it". When a query has three steps, the CTE version reads in the order you thought of them, instead of inside-out.</p>
+<h3>Several CTEs in a row</h3>
+<pre>WITH cleaned AS (
+    SELECT order_id, customer, COALESCE(city,'unknown') AS city,
+           qty * unit_price AS order_value
+    FROM orders
+),
+per_city AS (
+    SELECT city, COUNT(*) AS orders, SUM(order_value) AS revenue
+    FROM cleaned
+    GROUP BY city
+)
+SELECT city, orders, revenue,
+       ROUND(100.0 * revenue / (SELECT SUM(revenue) FROM per_city), 1) AS pct
+FROM per_city
+ORDER BY revenue DESC;</pre>
+<p>First block cleans, second summarises, final block adds a percentage. Each block can be run on its own while you build, which is the practical reason people like CTEs.</p>
+<h3>CTE or derived table?</h3>
+<table><tr><th>Use</th><th>When</th></tr>
+<tr><td>CTE</td><td>More than one step, or the same step used twice</td></tr>
+<tr><td>Derived table</td><td>One quick step inside a bigger query</td></tr>
+</table>
+<div class="box task"><b>Exercise.</b> Write a CTE that computes revenue per customer, then list the customers whose revenue is above 1 000, highest first.
+<details><summary>Show the answer</summary><pre>WITH per_customer AS (
+    SELECT customer, SUM(qty * unit_price) AS revenue
+    FROM orders
+    GROUP BY customer
+)
+SELECT customer, revenue
+FROM per_customer
+WHERE revenue &gt; 1000
+ORDER BY revenue DESC;</pre><p>Sara 6 400, Nour 4 100, Hana 1 050. Omar (360) falls below the line. Note that Youssef, who never ordered, cannot appear: he has no rows in the orders table, so no CTE over orders can invent him. Lesson 11's left join is the tool for that.</p></details></div>
+<div class="box"><b>Check yourself:</b> can a colleague read your CTE names and follow the steps without the comments? If not, rename them.</div>
+
+</section>
+<section class="lesson" id="l16">
+<h2>Lesson 16: Window functions: rank inside a group</h2>
+
+<p><code>GROUP BY</code> collapses rows. A window function keeps every row and adds a calculation across a set of related rows. That difference is what makes "the top product in each city" possible in one query.</p>
+<pre>SELECT city, product, qty * unit_price AS order_value,
+       ROW_NUMBER() OVER (PARTITION BY city ORDER BY qty * unit_price DESC) AS rn
+FROM orders
+WHERE city IS NOT NULL;</pre>
+<p><code>PARTITION BY city</code> means "restart the numbering for each city"; <code>ORDER BY ... DESC</code> means "biggest first". Cairo's two rows get 1 and 2, Giza's get 1 and 2, and so on.</p>
+<h3>Three numbering functions</h3>
+<table><tr><th>Function</th><th>On ties</th><th>Typical use</th></tr>
+<tr><td><code>ROW_NUMBER()</code></td><td>Gives different numbers, arbitrarily</td><td>Pick exactly one row per group</td></tr>
+<tr><td><code>RANK()</code></td><td>Same number for ties, then skips</td><td>Competitions: 1, 1, 3</td></tr>
+<tr><td><code>DENSE_RANK()</code></td><td>Same number for ties, no skip</td><td>Grade bands: 1, 1, 2</td></tr>
+</table>
+<h3>The top-N-per-group pattern</h3>
+<p>Windows cannot be used in <code>WHERE</code> directly, because the window is calculated after filtering. Wrap it:</p>
+<pre>WITH ranked AS (
+    SELECT city, product, qty * unit_price AS order_value,
+           ROW_NUMBER() OVER (PARTITION BY city ORDER BY qty * unit_price DESC) AS rn
+    FROM orders
+    WHERE city IS NOT NULL
+)
+SELECT city, product, order_value
+FROM ranked
+WHERE rn = 1;</pre>
+<p>One row per city: the biggest order in each. Change <code>rn = 1</code> to <code>rn &lt;= 2</code> for the top two. This pattern replaces a whole family of awkward queries.</p>
+<div class="box warn"><b>Always order inside the window.</b> <code>ROW_NUMBER() OVER (PARTITION BY city)</code> with no <code>ORDER BY</code> numbers rows in whatever order the database happens to read them, so "number 1" means nothing.</div>
+<div class="box task"><b>Exercise.</b> For each channel, show the largest single order and its product.
+<details><summary>Show the answer</summary><pre>WITH ranked AS (
+    SELECT channel, product, qty * unit_price AS order_value,
+           ROW_NUMBER() OVER (PARTITION BY channel ORDER BY qty * unit_price DESC) AS rn
+    FROM orders
+)
+SELECT channel, product, order_value FROM ranked WHERE rn = 1;</pre><p>web: Monitor, 6 400. store: Monitor, 3 200. Two rows out of six, one per channel.</p></details></div>
+<div class="box"><b>Check yourself:</b> does your window need a PARTITION (inside groups) or not (across the whole table)? Decide before writing the OVER clause.</div>
+
+</section>
+<section class="lesson" id="l17">
+<h2>Lesson 17: Running totals, previous rows, and moving averages</h2>
+
+<p>The same <code>OVER</code> clause does time-series work: a total that grows row by row, a comparison with the previous row, and an average over the last few rows.</p>
+<pre>SELECT order_date,
+       qty * unit_price AS order_value,
+       SUM(qty * unit_price) OVER (ORDER BY order_date) AS running_total
+FROM orders
+ORDER BY order_date;</pre>
+<p>Each row shows its own value and the total up to that date. With no <code>PARTITION BY</code>, the window covers the whole table.</p>
+<h3>Previous and next row</h3>
+<pre>SELECT order_date,
+       qty * unit_price AS order_value,
+       LAG(qty * unit_price)  OVER (ORDER BY order_date) AS previous_order,
+       LEAD(qty * unit_price) OVER (ORDER BY order_date) AS next_order
+FROM orders
+ORDER BY order_date;</pre>
+<p><code>LAG</code> looks one row back, <code>LEAD</code> one row forward. With them you can compute growth without a self-join:</p>
+<pre>SELECT order_date, order_value,
+       order_value - LAG(order_value) OVER (ORDER BY order_date) AS change_from_previous
+FROM (SELECT order_date, qty * unit_price AS order_value FROM orders) AS t
+ORDER BY order_date;</pre>
+<h3>Moving average</h3>
+<pre>SELECT order_date,
+       AVG(qty * unit_price) OVER (ORDER BY order_date ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) AS ma_3
+FROM orders
+ORDER BY order_date;</pre>
+<p><code>ROWS BETWEEN 2 PRECEDING AND CURRENT ROW</code> means "this row and the two before it". The first two rows average over fewer rows, which is correct: there is nothing before them.</p>
+<div class="box warn"><b>Windows do not sort your output.</b> The <code>ORDER BY</code> inside <code>OVER</code> only defines the calculation order. Add a final <code>ORDER BY</code> if you want the rows displayed in that order.</div>
+<div class="box task"><b>Exercise.</b> Show revenue per month for 2026 with a running total across the months.
+<details><summary>Show the answer</summary><pre>WITH monthly AS (
+    SELECT substr(order_date,1,7) AS month, SUM(qty * unit_price) AS revenue
+    FROM orders
+    GROUP BY month
+)
+SELECT month, revenue,
+       SUM(revenue) OVER (ORDER BY month) AS running_total
+FROM monthly
+ORDER BY month;</pre><p>2026-01: 4 700, running 4 700. 2026-02: 7 330, running 12 030. The CTE summarises first, the window accumulates after; that order matters, because a running total over raw order rows would climb by order, not by month.</p></details></div>
+<div class="box"><b>Check yourself:</b> is your running total accumulating rows or groups? Summarise first when the report is per month.</div>
+
+</section>
+<section class="lesson" id="l18">
+<h2>Lesson 18: Case study: a sales funnel, and how to prove where it leaks</h2>
+
+<p>A funnel is a sequence of steps people pass through. The question is always the same: between which two steps do we lose the most people, and is the loss real or a counting mistake?</p>
+<p>Say the events table is one row per event, with a user, a step and a timestamp:</p>
+<table><tr><th>user_id</th><th>step</th><th>event_time</th></tr>
+<tr><td>1</td><td>signup</td><td>2026-02-01 10:00</td></tr>
+<tr><td>1</td><td>view</td><td>2026-02-01 10:04</td></tr>
+<tr><td>1</td><td>cart</td><td>2026-02-01 10:09</td></tr>
+<tr><td>2</td><td>signup</td><td>2026-02-01 11:20</td></tr>
+<tr><td>2</td><td>view</td><td>2026-02-01 11:25</td></tr>
+<tr><td>3</td><td>signup</td><td>2026-02-02 09:15</td></tr></table>
+<p>Three signed up, two viewed, one added to cart, none paid.</p>
+<h3>Count users, not events</h3>
+<pre>SELECT step, COUNT(DISTINCT user_id) AS users
+FROM events
+WHERE event_time &gt;= '2026-02-01'
+GROUP BY step
+ORDER BY users DESC;</pre>
+<p><code>COUNT(DISTINCT user_id)</code> is the important part. If someone views five products, <code>COUNT(*)</code> counts five views and the funnel looks healthier than it is. A funnel counts people.</p>
+<h3>One row per step, in order</h3>
+<pre>WITH steps AS (
+    SELECT 'signup' AS step, 1 AS position UNION ALL
+    SELECT 'view',   2 UNION ALL
+    SELECT 'cart',   3 UNION ALL
+    SELECT 'pay',    4
+),
+counts AS (
+    SELECT step, COUNT(DISTINCT user_id) AS users
+    FROM events
+    GROUP BY step
+)
+SELECT s.position, s.step, COALESCE(c.users, 0) AS users,
+       ROUND(100.0 * COALESCE(c.users,0) / MAX(COALESCE(c.users,0)) OVER (), 0) AS pct_of_signups
+FROM steps AS s
+LEFT JOIN counts AS c ON c.step = s.step
+ORDER BY s.position;</pre>
+<p>The <code>steps</code> CTE is a hand-written list of the four steps so a step with zero users still appears. Joining it with a left join is what stops a missing step from vanishing. <code>MAX(...) OVER ()</code> takes the largest count across all rows, so the percentage is against sign-ups.</p>
+<h3>Step-to-step conversion</h3>
+<pre>WITH counts AS (
+    SELECT step, COUNT(DISTINCT user_id) AS users FROM events GROUP BY step
+)
+SELECT step, users,
+       ROUND(100.0 * users / LAG(users) OVER (ORDER BY users DESC), 0) AS pct_of_previous_step
+FROM counts;</pre>
+<p>Now each line answers "what share of the people who reached the previous step reached this one". The biggest drop is the leak.</p>
+<div class="box warn"><b>Two questions before you call it a leak.</b> Is the period the same for every step, and does every step record the same kind of user? A funnel that mixes a month of sign-ups with a week of payments will always show a cliff.</div>
+<div class="box task"><b>Exercise.</b> Using the events table above, write the query that returns users per step in funnel order, including the <code>pay</code> step even though nobody reached it.
+<details><summary>Show the answer</summary><pre>WITH steps AS (
+    SELECT 'signup' AS step, 1 AS position UNION ALL
+    SELECT 'view', 2 UNION ALL
+    SELECT 'cart', 3 UNION ALL
+    SELECT 'pay',  4
+),
+counts AS (
+    SELECT step, COUNT(DISTINCT user_id) AS users FROM events GROUP BY step
+)
+SELECT s.position, s.step, COALESCE(c.users,0) AS users
+FROM steps AS s
+LEFT JOIN counts AS c ON c.step = s.step
+ORDER BY s.position;</pre><p>signup 3, view 2, cart 1, pay 0. The <code>pay</code> row exists because the step list is written by hand and joined with a left join; without that, the most important number in the report (zero payments) would have been invisible.</p></details></div>
+<div class="box"><b>Check yourself:</b> does your funnel count people or events, and does every step still appear when it has no rows?</div>
+
+</section>
+<section class="lesson" id="l19">
+<h2>Lesson 19: From query to report: define the metric, check the number, say what it means</h2>
+
+<p>A query is not a report. A report is a number someone will act on, with a definition behind it and a check that it is right. This lesson is the short version of that discipline.</p>
+<h3>1. Define the metric in one sentence</h3>
+<p>Before writing SQL, write the sentence: "Revenue is the sum of quantity times unit price for orders placed in the period, including cancelled orders only if they were paid." Then check the data agrees. Most arguments about numbers are arguments about definitions, and the definition costs one sentence.</p>
+<table><tr><th>Vague ask</th><th>Precise definition</th></tr>
+<tr><td>How many customers?</td><td>Distinct customers with at least one paid order in the period</td></tr>
+<tr><td>Average order value</td><td>Total revenue divided by the number of distinct orders</td></tr>
+<tr><td>Active user</td><td>A user with at least one event in the last 30 days</td></tr>
+</table>
+<h3>2. Check the number three ways</h3>
+<ul>
+<li><b>Small filter first.</b> Run the query on one day or one customer and add the rows by hand. If one day is right, a month is probably right.</li>
+<li><b>Two routes to the same total.</b> Sum the detail rows in one query and the summary in another; the totals must match. This catches join fan-out immediately.</li>
+<li><b>Look for the impossible.</b> Negative quantities, dates in the future, totals bigger than the whole. Each one is a data question, not a SQL question.</li>
+</ul>
+<pre>-- route 1: sum the detail
+SELECT SUM(qty * unit_price) AS total FROM orders WHERE order_date &gt;= '2026-02-01';
+
+-- route 2: sum the summary
+SELECT SUM(revenue) AS total FROM (
+    SELECT customer, SUM(qty * unit_price) AS revenue
+    FROM orders WHERE order_date &gt;= '2026-02-01'
+    GROUP BY customer
+) AS per_customer;</pre>
+<p>Both give 7 330. When they disagree, the join or the group by is wrong, and you know it before anyone else sees the report.</p>
+<h3>3. Write the finding, not the query</h3>
+<p>The person reading the report does not want your SQL. They want the number and what it means:</p>
+<div class="box"><b>Example finding:</b> "February revenue was 7 330, up 56% on January's 4 700. The rise comes from one order (monitor, 6 400) and not from more customers: February had four orders from four customers, January had three from two. Without that order, February would be 930, below January."</div>
+<p>Three sentences: the number, the driver, and the caveat. That last sentence is the one that stops a decision being made on a coincidence.</p>
+<div class="box task"><b>Exercise.</b> Write the finding for this query's result: <code>SELECT channel, COUNT(*) AS orders, SUM(qty*unit_price) AS revenue FROM orders GROUP BY channel;</code> gives web 4 / 11 350 and store 2 / 680.
+<details><summary>Show the answer</summary><p>"Web brought 11 350 of the 12 030 total (94%) from 4 of the 6 orders, and store brought 680 from 2. Web's average order is 2 838 against 340 in store. Both figures rest on very few orders, so one more store sale would change the store average by a lot: treat the difference as a lead to check, not a conclusion."</p></details></div>
+<div class="box"><b>Check yourself:</b> could someone read your finding and make a decision you would defend a week later? If not, the caveat is missing.</div>
+
+</section>
+<section class="lesson" id="l20">
+<h2>Lesson 20: Capstone project and a 21-day plan</h2>
+
+<p>This is the part that turns lessons into skill. Build the dataset once, then answer ten questions with SQL. Keep every query in one file with a comment above it; that file is your proof of work.</p>
+<h3>The dataset</h3>
+<p>Create three tables in any SQL tool, with about 50 rows in <code>orders</code>, 10 in <code>customers</code> and 30 in <code>events</code>:</p>
+<pre>CREATE TABLE customers (
+  customer_id  INTEGER PRIMARY KEY,
+  name         TEXT,
+  city         TEXT,
+  signup_date  DATE
+);
+
+CREATE TABLE orders (
+  order_id     INTEGER PRIMARY KEY,
+  order_date   DATE,
+  customer_id  INTEGER,
+  product      TEXT,
+  qty          INTEGER,
+  unit_price   REAL,
+  channel      TEXT
+);
+
+CREATE TABLE events (
+  user_id      INTEGER,
+  step         TEXT,
+  event_time   TIMESTAMP
+);</pre>
+<p>You can write the rows by hand, or copy a small public sample dataset (many databases ship one). Deliberately include a customer with no orders, an order with a missing city, and one duplicated-looking order: the awkward rows are the exercise.</p>
+<h3>The ten questions</h3>
+<ol>
+<li>How many orders and how much revenue in total?</li>
+<li>Revenue per month, with a running total.</li>
+<li>Revenue per channel, with each channel's share of the total.</li>
+<li>Top three products by revenue.</li>
+<li>Average order value, and the median-ish middle order: how close are they?</li>
+<li>Customers with no orders.</li>
+<li>The biggest order in each city, using a window function.</li>
+<li>Each customer's first and last order date, and the days between them.</li>
+<li>The funnel: users per step and the conversion between steps.</li>
+<li>One finding in three sentences: the number, what drives it, and the caveat.</li>
+</ol>
+<h3>How to mark your own work</h3>
+<table><tr><th>Check</th><th>Pass looks like</th></tr>
+<tr><td>Totals agree</td><td>Detail sum and summary sum match to the last digit</td></tr>
+<tr><td>Row counts explained</td><td>Every difference between two counts has a reason you can name</td></tr>
+<tr><td>NULLs handled</td><td>No <code>= NULL</code>, and missing values are visible rather than silently dropped</td></tr>
+<tr><td>Readable</td><td>CTE names say what the step does; a stranger can follow the file top to bottom</td></tr>
+<tr><td>Finding is honest</td><td>The caveat is there when the sample is small</td></tr>
+</table>
+<h3>A 21-day plan</h3>
+<table><tr><th>Days</th><th>What to do</th></tr>
+<tr><td>1-4</td><td>Lessons 1-4 again on your own tables, from memory, no peeking</td></tr>
+<tr><td>5-8</td><td>Lessons 5-8; write each query twice, once with GROUP BY and once with SUM(CASE)</td></tr>
+<tr><td>9-12</td><td>Lessons 9-12; after every join, print the row counts and explain them out loud</td></tr>
+<tr><td>13-15</td><td>Lessons 13-15; rewrite your earliest queries as CTEs</td></tr>
+<tr><td>16-17</td><td>Lessons 16-17; top-N per group and running totals, on your own data</td></tr>
+<tr><td>18-19</td><td>Build the funnel, then write the finding in three sentences</td></tr>
+<tr><td>20-21</td><td>The ten capstone questions in one file, then check every row count by hand once</td></tr>
+</table>
+<div class="box"><b>What comes next:</b> the same discipline applied to a bigger tool. SQL reads the data; Power BI and Python visualise and automate what you found. The English course for Power BI follows this one, written the same way.</div>
+<div class="box task"><b>Final exercise.</b> Do question 6 (customers with no orders) and question 7 (biggest order per city) in one file, with a comment above each saying what the query answers and how you checked it.
+<details><summary>Show one way to do it</summary><pre>-- Q6: customers with no orders. Check: 10 customers, 9 with orders, so this must return 1 row.
+SELECT c.customer_id, c.name
+FROM customers AS c
+WHERE NOT EXISTS (SELECT 1 FROM orders AS o WHERE o.customer_id = c.customer_id);
+
+-- Q7: biggest order per city. Check: one row per city, and the values match the top rows of a manual sort.
+WITH ranked AS (
+    SELECT o.city, o.order_id, o.product, o.qty * o.unit_price AS order_value,
+           ROW_NUMBER() OVER (PARTITION BY o.city ORDER BY o.qty * o.unit_price DESC) AS rn
+    FROM orders AS o
+    WHERE o.city IS NOT NULL
+)
+SELECT city, order_id, product, order_value
+FROM ranked
+WHERE rn = 1
+ORDER BY order_value DESC;</pre><p>Two queries, two comments, two checks. That habit is the whole course in one file.</p></details></div>
+
+</section>
+</main>
+<div data-reviews></div>
+<script src="https://remoon.is-a.dev/reviews.js" data-site="ra-k7f3q9" defer></script>
+<footer><div class="wrap">Free and complete, no account needed. Content and design by <b dir="ltr">Remoon Esam</b> · <a href="https://wa.me/201223352462" rel="noopener">WhatsApp</a> · <a href="https://remoon.is-a.dev/ra-k7f3q9/">Arabic platform</a></div><div class="rc-copy" dir="ltr" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate">© 2026 Remoon Esam. All rights reserved.</div></footer>
+</body>
+</html>

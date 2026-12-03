@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Statistics That Hold Up: free 20-lesson course | Today Skill</title>
+<meta name="description" content="A free 20-lesson statistics course for real work: describing a column, distributions, percentiles, sampling and bias, uncertainty, p-values, sample size, comparing groups, effect size, regression, confounders, seasonality, forecasting, nominal and real money, rates and base rates, weighted averages, the mistakes that cost most, and a capstone with a 21-day plan.">
+<link rel="canonical" href="https://remoon.is-a.dev/ra-k7f3q9/en/stats/">
+<link rel="alternate" hreflang="ar" href="https://remoon.is-a.dev/ra-k7f3q9/#/course/stats">
+<link rel="alternate" hreflang="en" href="https://remoon.is-a.dev/ra-k7f3q9/en/stats/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Today Skill">
+<meta property="og:title" content="Data Analysis from Zero to a Real Finding: free 20-lesson course">
+<meta property="og:description" content="Learn the statistics a job actually uses: describe the data, put a range around your answer, test a claim honestly, and know when the numbers are lying. Free, no sign-up.">
+<meta property="og:url" content="https://remoon.is-a.dev/ra-k7f3q9/en/stats/">
+<meta property="og:image" content="https://remoon.is-a.dev/ra-k7f3q9/og-cover.png">
+<meta name="theme-color" content="#0a0f1f">
+
+<style>
+:root{--bg:#0a0f1f;--card:#101a2e;--ink:#e8eefc;--mut:#9aa8c4;--acc:#5eead4;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--acc)}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);padding:14px 0}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px;color:var(--ink);text-decoration:none}
+.brand span{color:var(--acc)}
+header.top nav a{color:var(--mut);text-decoration:none;font-size:14px;margin-inline-start:14px}
+h1{font-size:34px;line-height:1.25;margin:34px 0 10px}
+.lede{font-size:18px;color:var(--mut);margin:0 0 22px}
+h2{font-size:24px;margin:38px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:22px 0 8px}
+ul,ol{padding-inline-start:22px}
+li{margin:6px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+th{background:rgba(94,234,212,.08)}
+code{background:rgba(255,255,255,.07);padding:1px 5px;border-radius:5px;font-size:.93em}
+pre{background:#0d1729;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow:auto;font-size:14px}
+.box{border:1px solid var(--line);border-left:3px solid var(--acc);background:var(--card);border-radius:10px;padding:12px 14px;margin:14px 0}
+.box.warn{border-left-color:#fbbf24}
+.box.task{border-left-color:#a78bfa}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--acc);font-weight:600}
+.lesson{border-top:1px solid var(--line);padding-top:6px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin:34px 0 10px;flex-wrap:wrap}
+.pager a{border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 40px;color:var(--mut);font-size:13px}
+footer a{color:var(--mut)}
+.toc{columns:2;column-gap:26px}
+@media(max-width:620px){.toc{columns:1}h1{font-size:27px}}
+</style>
+</head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Statistics That Hold Up", "description": "A free 20-lesson statistics course for real work: describing a column, distributions, percentiles, sampling and bias, uncertainty, p-values, sample size, comparing groups, effect size, regression, confounders, seasonality, forecasting, nominal and real money, rates and base rates, weighted averages, the mistakes that cost most, and a capstone with a 21-day plan.", "url": "https://remoon.is-a.dev/ra-k7f3q9/en/stats/", "inLanguage": "en", "isAccessibleForFree": true, "provider": {"@type": "Person", "name": "Remoon Esam"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT10H"}, "teaches": ["Describing data", "Distributions and percentiles", "Sampling and bias", "Uncertainty and ranges", "Hypothesis tests", "Sample size", "Regression basics", "Rates and base rates"]}</script>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../">Today <span>Skill</span></a><nav><a href="./">Statistics course</a><a href="https://remoon.is-a.dev/ra-k7f3q9/#/course/stats" hreflang="ar" lang="ar">العربية</a></nav></div></header>
+<main class="wrap">
+<h1>Statistics That Hold Up</h1>
+<p class="lede">A free 20-lesson course in the statistics a job actually uses. You start with a column of numbers and finish able to describe it, put a range around your answer, test a claim honestly, and say when a number is lying. Every lesson has an exercise with a solution you can open. No sign-up, no email, nothing to pay.</p>
+<div class="box"><b>What you need:</b> a spreadsheet, or any tool that opens a CSV, a place to write notes, and a calculator you can trust. Every example uses the small tables printed in the lessons, ten orders, seven days of latency and three tests, so you can check each number by hand. No paid tool is needed anywhere in this course. The whole course takes about 10 hours, or 21 days at 30 minutes a day.</div>
+<h2>What you will be able to do at the end</h2>
+<ul>
+<li>Describe any column with the right center, the right spread and a sentence on its shape.</li>
+<li>Read a p50, p90 and p99 and explain what each one means for a user.</li>
+<li>Say whether a sample can support the claim someone is making from it.</li>
+<li>Put a range around an estimate instead of a single number.</li>
+<li>Read a p-value, a confidence interval and an effect size without overclaiming.</li>
+<li>Compare groups, periods and currencies on a fair basis.</li>
+<li>Spot the common mistakes before they reach a report.</li>
+</ul>
+<h2>The path</h2>
+<table><tr><th>Stage</th><th>Lessons</th><th>You come out able to</th></tr>
+<tr><td>1. Foundations</td><td>1-4</td><td>Say what a column looks like, where its center is, and what a percentile means</td></tr>
+<tr><td>2. Evidence</td><td>5-8</td><td>Judge a sample, put a range around an answer, and read a p-value without being fooled</td></tr>
+<tr><td>3. Comparing</td><td>9-12</td><td>Compare groups fairly, tell practical from statistical, and read a regression line</td></tr>
+<tr><td>4. Over time</td><td>13-16</td><td>Separate trend from season, forecast with a range, and compare money and rates honestly</td></tr>
+<tr><td>5. Pitfalls</td><td>17-18</td><td>Weight and standardise before comparing, and catch the dozen mistakes that cost most</td></tr>
+<tr><td>6. Real work</td><td>19-20</td><td>A full analysis on real-shaped data, a capstone, and a 21-day plan</td></tr>
+</table>
+<div class="box"><b>Want to check yourself first?</b> The <a href="#selftest">ten-question self-test</a> at the end scores your answers in the browser and explains every one. Free, no sign-up.</div>
+<h2>Contents</h2>
+<div class="toc"><ol>
+<li><a href="#l1">What statistics is for: a sample, a population, and a claim</a></li>
+<li><a href="#l2">Describing a column: center, spread, shape</a></li>
+<li><a href="#l3">Distributions: the histogram tells you which summary to use</a></li>
+<li><a href="#l4">Percentiles in business: p50, p90, p99 and the promise you make</a></li>
+<li><a href="#l5">Sampling and bias: who is in the data, and who is missing</a></li>
+<li><a href="#l6">Uncertainty: margin of error and confidence in plain words</a></li>
+<li><a href="#l7">Hypothesis tests: what a p-value says, and what it does not</a></li>
+<li><a href="#l8">Sample size and stopping rules: how long to run a test</a></li>
+<li><a href="#l9">Comparing two groups: differences in means and proportions</a></li>
+<li><a href="#l10">Practical versus statistical significance: what a lift is worth</a></li>
+<li><a href="#l11">Regression: the line, the slope, and the limits</a></li>
+<li><a href="#l12">Confounders and Simpson&#x27;s paradox, with worked tables</a></li>
+<li><a href="#l13">Seasonality and trend: reading a series honestly</a></li>
+<li><a href="#l14">Forecasting: a simple method and an honest range</a></li>
+<li><a href="#l15">Nominal and real: comparing money across time</a></li>
+<li><a href="#l16">Rates versus counts: base rates and per-capita thinking</a></li>
+<li><a href="#l17">Weighted averages and standardising before you compare</a></li>
+<li><a href="#l18">The mistakes that cost the most, and how to catch them</a></li>
+<li><a href="#l19">Project: a full analysis of one small table</a></li>
+<li><a href="#l20">Capstone and the 21-day plan</a></li>
+</ol></div>
+<section class="lesson" id="l1">
+<h2>Lesson 1: What statistics is for: a sample, a population, and a claim</h2>
+
+<p>Statistics exists because you almost never have all the data. You have this month's orders, not every order that will ever happen. You have 5,000 visitors in a test, not all future visitors. Statistics is the set of tools for saying something honest about the whole from a part of it.</p>
+<h3>The three words that matter</h3>
+<table><tr><th>Word</th><th>Means</th><th>Example</th></tr>
+<tr><td>Population</td><td>Everyone you want to talk about</td><td>All customers who will visit next quarter</td></tr>
+<tr><td>Sample</td><td>The part you actually measured</td><td>This month's 532 orders</td></tr>
+<tr><td>Inference</td><td>Going from the sample to the population, with a stated uncertainty</td><td>"Conversion is 3.1 percent, give or take 0.2"</td></tr>
+</table>
+<p>Most bad analysis skips the third word. It states a number from the sample as if it were a fact about the population, with no sense of how much it could move.</p>
+<h3>What a statistic can and cannot do</h3>
+<ul>
+<li><b>It can describe</b> what you measured, exactly: 10 orders, total 13,920, median 470.</li>
+<li><b>It can estimate</b> the wider picture, with a range: the average order is around 470, and the mean is dragged to 1,392 by two big orders.</li>
+<li><b>It cannot rescue a biased sample.</b> No formula fixes data collected from the wrong people.</li>
+<li><b>It cannot turn a correlation into a cause.</b> That needs a design, not a calculation.</li>
+</ul>
+<h3>The order of work</h3>
+<ol>
+<li>State the claim you want to make, in one sentence.</li>
+<li>Ask what data would support it, and whether you have it.</li>
+<li>Describe what you have, honestly.</li>
+<li>Say how far it might be from the truth.</li>
+<li>Write the claim with its uncertainty attached.</li>
+</ol>
+<div class="box warn"><b>A bigger sample does not fix a biased one.</b> A million responses from people who chose to answer is still a million responses from people who chose to answer. Bias is about who is in the data, not how many.</div>
+<div class="box task"><b>Exercise.</b> For each claim, say whether it is a description, an estimate, or a claim that needs an experiment: (1) our 10 orders totalled 13,920, (2) most customers prefer web, (3) the new button will raise conversion by 0.3 points.
+<details><summary>Show the answer</summary><p>(1) A description: it is exactly what the table says, no inference needed. (2) An estimate about a population, and a weak one from 10 orders, because it needs a sample that represents all customers. (3) A claim about a cause, which needs an experiment or a strong natural comparison, not an estimate from one period.</p></details></div>
+<div class="box"><b>Check yourself:</b> does every number you report say whether it describes the sample or estimates the population?</div>
+
+</section>
+<section class="lesson" id="l2">
+<h2>Lesson 2: Describing a column: center, spread, shape</h2>
+
+<p>Three questions describe any column of numbers: where is the middle, how wide is the spread, and what shape does it have. Skip the third and the first two mislead you.</p>
+<table><tr><th>order</th><th>value</th><th>city</th><th>channel</th></tr>
+<tr><td>1</td><td>450</td><td>Cairo</td><td>web</td></tr>
+<tr><td>2</td><td>470</td><td>Cairo</td><td>web</td></tr>
+<tr><td>3</td><td>3000</td><td>Cairo</td><td>store</td></tr>
+<tr><td>4</td><td>460</td><td>Giza</td><td>web</td></tr>
+<tr><td>5</td><td>600</td><td>Giza</td><td>web</td></tr>
+<tr><td>6</td><td>6400</td><td>Cairo</td><td>web</td></tr>
+<tr><td>7</td><td>360</td><td>Alex</td><td>store</td></tr>
+<tr><td>8</td><td>360</td><td>Alex</td><td>store</td></tr>
+<tr><td>9</td><td>470</td><td>Giza</td><td>store</td></tr>
+<tr><td>10</td><td>1350</td><td>Cairo</td><td>web</td></tr></table>
+<p>Ten order values: 450, 470, 3000, 460, 600, 6400, 360, 360, 470, 1350. Total 13,920.</p>
+<h3>Center: three answers</h3>
+<pre>mean    13,920 / 10 = 1,392
+median  middle of the sorted list = (470 + 470) / 2 = 470
+mode    470 appears twice, more than any other value</pre>
+<p>The mean is three times the median. Two orders, 3,000 and 6,400, do that on their own. If you report "average order value 1,392" you have described no customer's experience.</p>
+<h3>Spread: how far from the middle</h3>
+<table><tr><th>Measure</th><th>Value here</th><th>What it tells you</th></tr>
+<tr><td>Range</td><td>360 to 6,400</td><td>The extremes, easily distorted by one row</td></tr>
+<tr><td>Interquartile range</td><td>about 455 to 1,163, so roughly 708</td><td>The middle half of the data, ignores the tails</td></tr>
+<tr><td>Standard deviation</td><td>about 1,950</td><td>Average distance from the mean, in the same units</td></tr>
+</table>
+<p>Standard deviation is larger than the mean here, which is a signal: the data has a long tail and the mean is not a good summary. When SD is close to or bigger than the mean, look at the distribution before quoting either.</p>
+<h3>Shape: the part people skip</h3>
+<ul>
+<li><b>Skewed right</b> (long tail of big values): mean above median, as here. Income, order value, session length, file size.</li>
+<li><b>Skewed left</b>: mean below median. Test scores near a ceiling, time to failure.</li>
+<li><b>Two peaks</b>: two different populations mixed in, for example weekday and weekend traffic. Splitting the data is usually the right response.</li>
+</ul>
+<h3>The summary worth writing</h3>
+<pre>10 orders, median 470, middle half between 455 and 1,163,
+two orders above 3,000 pull the mean to 1,392.</pre>
+<p>Three lines, and nobody can be misled by them. That is the standard: a summary that would still be true if someone checked it row by row.</p>
+<div class="box warn"><b>Never report a mean without looking at the shape.</b> A mean over skewed data is not wrong, it is just answering a different question: the total divided by the count, not the typical value.</div>
+<div class="box task"><b>Exercise.</b> Add one order of 20,000 to the table. Recompute the mean and the median, and say which one moved and why that matters for a report about typical order size.
+<details><summary>Show the answer</summary><p>New total 33,920 over 11 orders, so the mean is 3,084, nearly doubled. The median moves from 470 to 470 (the middle value stays in the small orders). The mean is now describing a customer who does not exist. For typical order size, report the median and mention that one order of 20,000 is 59 percent of the total, which is the honest way to say the period was carried by one deal.</p></details></div>
+<div class="box"><b>Check yourself:</b> does your summary survive one extreme row?</div>
+
+</section>
+<section class="lesson" id="l3">
+<h2>Lesson 3: Distributions: the histogram tells you which summary to use</h2>
+
+<p>A histogram puts the values into buckets and counts how many fall in each. It is the fastest way to see the shape of a column, and it decides which summary is honest.</p>
+<h3>Reading one</h3>
+<pre>bucket (order value)   count
+0 to 500               5   #####
+500 to 1,000           2   ##
+1,000 to 2,000         1   #
+2,000 to 3,000         0
+3,000 to 4,000         1   #
+4,000 to 6,500         1   #</pre>
+<p>Half the orders are under 500 and there is a thin tail out to 6,400. That shape is called right-skewed, and it means the mean sits to the right of the median. Every business distribution of money looks like this: revenue per customer, order value, claim size, session length.</p>
+<h3>Bucket choices change the picture</h3>
+<ul>
+<li><b>Too few buckets</b> hides a second peak.</li>
+<li><b>Too many buckets</b> makes noise look like structure.</li>
+<li><b>Uneven buckets</b> misleads by area: a bucket twice as wide looks twice as full.</li>
+</ul>
+<p>Five to fifteen buckets is usually enough. If the story changes when you change the buckets, you do not have a story yet.</p>
+<h3>The distributions worth recognising</h3>
+<table><tr><th>Shape</th><th>Where it appears</th><th>What it means for your summary</th></tr>
+<tr><td>Bell-shaped, symmetric</td><td>Measurement error, heights, test scores</td><td>Mean and SD are fine</td></tr>
+<tr><td>Right-skewed</td><td>Money, time, counts of events</td><td>Median and percentiles, or log the values</td></tr>
+<tr><td>Two peaks</td><td>Mixed populations</td><td>Split first, then describe each</td></tr>
+<tr><td>Flat</td><td>Random arrivals over a fixed window</td><td>Mean is fine, range is wide by design</td></tr>
+</table>
+<h3>The check before any average</h3>
+<p>Plot the histogram, or at least print the smallest ten and largest ten values. Ten seconds, and it catches the 999,999 placeholder, the negative refund, the two populations mixed together, and the column that is mostly zeros.</p>
+<div class="box warn"><b>A mean over a two-peak distribution describes nobody.</b> If weekdays run at 400 and weekends at 1,200, the overall mean of 800 is a number no day ever produced.</div>
+<div class="box task"><b>Exercise.</b> A latency column has p50 of 180 ms, p90 of 420 ms and a mean of 310 ms. Is the distribution symmetric, and which number would you put in a service level agreement?
+<details><summary>Show the answer</summary><p>Not symmetric: the mean is well above the median, so there is a tail of slow requests pulling it up. For an agreement about what users experience, use p90 or p95, because that is what a tenth of requests actually suffer, and it is the number a slow tail shows up in. The mean hides both the typical experience and the worst one.</p></details></div>
+<div class="box"><b>Check yourself:</b> have you looked at the shape before choosing a summary?</div>
+
+</section>
+<section class="lesson" id="l4">
+<h2>Lesson 4: Percentiles in business: p50, p90, p99 and the promise you make</h2>
+
+<p>A percentile answers a concrete question: what value is this percentage of the data below? The p90 is the value 90 percent of rows fall under, which also means one row in ten is above it.</p>
+<table><tr><th>day</th><th>requests</th><th>p50 ms</th><th>p90 ms</th><th>p99 ms</th></tr>
+<tr><td>Mon</td><td>12000</td><td>180</td><td>420</td><td>1400</td></tr>
+<tr><td>Tue</td><td>13000</td><td>175</td><td>430</td><td>1500</td></tr>
+<tr><td>Wed</td><td>12500</td><td>182</td><td>440</td><td>1450</td></tr>
+<tr><td>Thu</td><td>14000</td><td>190</td><td>520</td><td>2600</td></tr>
+<tr><td>Fri</td><td>15000</td><td>200</td><td>610</td><td>3200</td></tr>
+<tr><td>Sat</td><td>9000</td><td>170</td><td>400</td><td>1300</td></tr>
+<tr><td>Sun</td><td>8000</td><td>168</td><td>395</td><td>1250</td></tr></table>
+<h3>Reading the latency table</h3>
+<p>Friday is the worst day on every measure: p50 of 200 ms, p90 of 610, p99 of 3,200. The p99 is five times the p50, which means one request in a hundred took more than three seconds while the typical request was fine.</p>
+<p>If you only watched the average, Friday would look like a mild bad day. The p99 says a hundred-odd people waited three seconds, and those are the ones who complain.</p>
+<h3>Why percentiles beat averages for promises</h3>
+<ul>
+<li><b>An average hides the tail.</b> One request at 30 seconds barely moves the mean of 15,000 and ruins a person's afternoon.</li>
+<li><b>A percentile is a promise you can test.</b> "90 percent of requests under 500 ms" is checkable every day.</li>
+<li><b>They are comparable across periods.</b> p90 this week against p90 last week is a fair comparison; mean against median is not.</li>
+</ul>
+<h3>Percentiles have traps too</h3>
+<table><tr><th>Trap</th><th>Why it bites</th></tr>
+<tr><td>Averaging percentiles</td><td>The p90 of two days is not the average of their p90s; recompute from the raw data</td></tr>
+<tr><td>Small samples</td><td>A p99 over 50 requests is one request, dressed up as a metric</td></tr>
+<tr><td>Percentile of percentiles across groups</td><td>Different group sizes need weighting, or recompute from raw</td></tr>
+<tr><td>Changing the definition</td><td>p90 over all requests versus p90 over successful ones are different numbers</td></tr>
+</table>
+<p>The last one is the quiet killer: if errors are fast, excluding them from the latency calculation makes the number look better and the service look worse to the user.</p>
+<h3>The one-line summary</h3>
+<pre>Friday: p50 200 ms, p90 610 ms, p99 3,200 ms over 15,000 requests.</pre>
+<p>Three numbers and a count. Anyone can check it, anyone can compare it with another day, and nobody can claim the service was fine.</p>
+<div class="box warn"><b>Do not set a promise on a percentile you cannot measure.</b> If your monitoring samples one request in ten, your p99 is really a p90 of the sample, and it will disagree with the complaint you are trying to answer.</div>
+<div class="box task"><b>Exercise.</b> Using the latency table, compute the average of the p90 column across the seven days, then explain why that average is not the p90 for the week.
+<details><summary>Show the answer</summary><p>The seven p90 values are 420, 430, 440, 520, 610, 400, 395, so the average is about 459. That is not the week's p90: the true weekly p90 requires the raw latency of all 83,500 requests, and it depends on how the slow requests cluster on Friday. The average of the daily p90s gives Friday, the worst day, the same weight as Sunday, the best. Recompute from raw data, or report per-day values and let the worst day be visible.</p></details></div>
+<div class="box"><b>Check yourself:</b> is every promise in your report a percentile with a period and a sample size beside it?</div>
+
+</section>
+<section class="lesson" id="l5">
+<h2>Lesson 5: Sampling and bias: who is in the data, and who is missing</h2>
+
+<p>Every dataset is a sample of something, chosen by someone, for some reason. The first statistical question is not "what does it say" but "who is in here, and who is not".</p>
+<h3>The four biases you will meet</h3>
+<table><tr><th>Bias</th><th>How it happens</th><th>What it does to a number</th></tr>
+<tr><td>Selection</td><td>Only people who chose to respond are counted</td><td>Makes satisfaction look better or worse, unpredictably</td></tr>
+<tr><td>Survivorship</td><td>Only current customers are in the file</td><td>Makes retention and satisfaction look excellent</td></tr>
+<tr><td>Coverage</td><td>One channel or city is missing from the export</td><td>Makes totals too low and shares wrong</td></tr>
+<tr><td>Recency</td><td>Only the last 30 days are in the table</td><td>Makes seasonal comparisons meaningless</td></tr>
+</table>
+<h3>Survivorship, in one example</h3>
+<p>You survey your customers and find that 80 percent are happy. But the file only contains people who are still customers. The unhappy ones left and are not in the file to be surveyed. The 80 percent is true of the sample and useless as a statement about everyone who ever bought.</p>
+<h3>The checks that catch most of it</h3>
+<ol>
+<li><b>Count the rows you expect against the rows you have.</b> If the export should have 30 days and has 22, something is missing.</li>
+<li><b>Compare the sample's mix to the known mix.</b> If 40 percent of sales are store sales but the survey is 90 percent web, the survey is not the business.</li>
+<li><b>Ask who could not appear in this data.</b> People who left, people who never signed up, people whose orders failed.</li>
+<li><b>Ask how the rows got here.</b> An export, a form, a log, a manual spreadsheet. Each one drops different things.</li>
+</ol>
+<h3>What to write when the sample is imperfect</h3>
+<p>You rarely get a perfect sample. What you can do is say what you have: "Survey of 240 customers who are still active, 90 percent web; store customers and churned customers are under-represented." That sentence turns a fragile number into a usable one, because the reader knows exactly how far to trust it.</p>
+<div class="box warn"><b>A response rate of 5 percent is a sample of the people who like filling in forms.</b> That is not the same population as your customers. Say so, or do not report the percentage at all.</div>
+<div class="box task"><b>Exercise.</b> A report says "90 percent of our users are on mobile" based on a survey of 300 people recruited from an in-app banner. Name two reasons the number may be too high and one way to check it.
+<details><summary>Show the answer</summary><p>Reason one: the banner only appears in the app, so desktop users never see the invitation, which is selection bias. Reason two: app users are more likely to answer a mobile survey, which compounds it. The check: compare with the server logs, where device type is recorded for every request, and see what share is mobile. Logs cover everyone; the survey covers the people who could see the banner.</p></details></div>
+<div class="box"><b>Check yourself:</b> can you name who is missing from your dataset?</div>
+
+</section>
+<section class="lesson" id="l6">
+<h2>Lesson 6: Uncertainty: margin of error and confidence in plain words</h2>
+
+<p>A number from a sample is an estimate. The honest way to report it is with a range: the estimate, plus how much it could reasonably move.</p>
+<h3>The intuition, without formulas</h3>
+<p>Flip a coin ten times and you might get seven heads. Flip it a thousand times and you will be close to half. Small samples swing; large samples settle. A confidence interval is that swing, expressed in the units of your metric.</p>
+<pre>532 orders from 17,400 visits  ->  conversion 3.06 percent
+rough margin of error for a proportion of this size  ->  about 0.26 points
+report  ->  conversion 3.06 percent, give or take 0.26</pre>
+<p>That means the true rate is plausibly somewhere between 2.8 and 3.3 percent. Not "exactly 3.06", and not "anywhere from 0 to 100".</p>
+<h3>What changes the width</h3>
+<table><tr><th>Change</th><th>Effect on the range</th></tr>
+<tr><td>More rows</td><td>Narrower, by the square root of the count: four times the data halves the width</td></tr>
+<tr><td>A rate near 0 or 1</td><td>Narrower, because there is less room to vary</td></tr>
+<tr><td>A rate near 50 percent</td><td>Widest, because that is where a coin flip is most uncertain</td></tr>
+</table>
+<h3>Two things people get wrong</h3>
+<ul>
+<li><b>A 95 percent interval does not mean "95 percent chance the truth is inside".</b> It means the method produces an interval that contains the truth 95 times out of 100, across repeated samples. In practice, say "plausibly between X and Y" and move on.</li>
+<li><b>Overlapping intervals are not automatically "no difference".</b> They suggest caution, not proof. A proper comparison of two groups is lesson 9.</li>
+</ul>
+<h3>When to report a range and when not to</h3>
+<p>Report a range whenever the number will inform a decision and the sample is small. For a full count, no range is needed: if you have every order in March, the March revenue is exact. The range matters when you are generalising beyond the rows you have.</p>
+<div class="box warn"><b>Two decimal places on an estimate from 40 rows is a lie about precision.</b> Round to the precision the sample supports: whole numbers for small samples, one decimal for rates.</div>
+<div class="box task"><b>Exercise.</b> A survey of 100 customers finds 62 would recommend you. Another survey of 1,000 finds 62 percent. Which number would you quote to a manager, and how would you phrase it?
+<details><summary>Show the answer</summary><p>Quote the 1,000-person result, because the range around it is much narrower, roughly plus or minus 3 points, against roughly plus or minus 10 for the hundred. Phrase it as: "62 percent would recommend us, plus or minus 3 points, from a sample of 1,000 customers." If only the 100-person survey existed, you would say 62 percent with a wide range and avoid quoting it to one decimal.</p></details></div>
+<div class="box"><b>Check yourself:</b> does every estimate in your report carry the sample size it came from?</div>
+
+</section>
+<section class="lesson" id="l7">
+<h2>Lesson 7: Hypothesis tests: what a p-value says, and what it does not</h2>
+
+<p>A test answers one narrow question: if nothing real were happening, how often would I see a difference this big by chance? The answer is the p-value, and it is one of the most misused numbers in business.</p>
+<h3>The logic, in four steps</h3>
+<ol>
+<li><b>Assume nothing changed.</b> Version B is exactly as good as version A. This assumption is the null hypothesis.</li>
+<li><b>Measure the difference.</b> A converted 3.00 percent, B converted 3.30 percent.</li>
+<li><b>Ask how surprising that is under the assumption.</b> With 5,000 visitors each, a 0.30 point gap happens often by chance.</li>
+<li><b>Decide.</b> If the gap is common under "nothing changed", you cannot claim a change.</li>
+</ol>
+<table><tr><th>test</th><th>visitors A</th><th>orders A</th><th>visitors B</th><th>orders B</th></tr>
+<tr><td>Checkout button</td><td>5000</td><td>150</td><td>5000</td><td>165</td></tr>
+<tr><td>Price display</td><td>20000</td><td>600</td><td>20000</td><td>660</td></tr>
+<tr><td>Home banner</td><td>800</td><td>24</td><td>800</td><td>40</td></tr></table>
+<h3>The same lift, three different verdicts</h3>
+<p>All three tests show B ahead. What separates them is the sample size.</p>
+<ul>
+<li><b>Checkout button:</b> 5,000 visitors each, 3.00 to 3.30 percent. A 0.30 point lift on 15 extra orders is well within noise. Verdict: no clear difference yet.</li>
+<li><b>Price display:</b> 20,000 each, the same 0.30 points, but 60 extra orders. The same size of lift on four times the data is much harder to explain as chance. Verdict: likely real, still worth confirming on revenue.</li>
+<li><b>Home banner:</b> 800 each, 3.00 to 5.00 percent, 16 extra orders. A big percentage on a tiny sample. Verdict: promising, not proven.</li>
+</ul>
+<p>That is the whole skill: the size of the effect and the size of the sample decide together, and neither alone is enough.</p>
+<h3>What a p-value is not</h3>
+<table><tr><th>Claim</th><th>Reality</th></tr>
+<tr><td>"p is 0.04, so there is a 4 percent chance B is no better"</td><td>It is the chance of data this extreme if B were no better, not the chance that B is no better</td></tr>
+<tr><td>"p is above 0.05, so B does not work"</td><td>It means you did not detect a difference, which may mean too little data</td></tr>
+<tr><td>"p is small, so the effect is large"</td><td>A tiny real effect becomes significant with enough rows</td></tr>
+<tr><td>"We tested 20 things and 2 were significant"</td><td>With 20 tests at the 5 percent level, one false positive is expected</td></tr>
+</table>
+<div class="box warn"><b>Statistical significance is not business significance.</b> A 0.05 point lift on conversion, proven beyond doubt, may not be worth the engineering cost. Say what the lift is worth in money before recommending it.</div>
+<div class="box task"><b>Exercise.</b> For the price display test, the lift is 0.30 points on 20,000 visitors each side. If the average order is 460, what is the extra revenue per 20,000 visitors, and is it worth a two-week engineering project?
+<details><summary>Show the answer</summary><p>60 extra orders times 460 is 27,600 per 20,000 visitors. If the site does 100,000 visitors a month, that is about 138,000 a month, which is worth two weeks of work. The arithmetic is the part that turns a statistical result into a decision, and it takes one line. Note that it is only valid if the lift is real, which is why the test continues before the spend is committed.</p></details></div>
+<div class="box"><b>Check yourself:</b> for every test you quote, can you state the effect size, the sample, and what it is worth?</div>
+
+</section>
+<section class="lesson" id="l8">
+<h2>Lesson 8: Sample size and stopping rules: how long to run a test</h2>
+
+<p>The most common test mistake is not a wrong formula. It is stopping when the result looks good.</p>
+<h3>Decide before you look</h3>
+<p>Before a test starts, write down three things: the metric, the smallest effect worth acting on, and the number of visitors per side. Then do not change them.</p>
+<pre>metric            conversion rate
+smallest useful   0.30 percentage points
+baseline          3.0 percent
+visitors per side roughly 5,000 to 20,000 depending on the noise</pre>
+<h3>Why peeking ruins it</h3>
+<p>If you check every day and stop the first time the difference looks convincing, you will find a difference almost every time, real or not. Each check is another chance for a random good day to look like a win. The fix is simple: fix the end date, or use a method built for continuous monitoring.</p>
+<h3>The practical rules</h3>
+<table><tr><th>Rule</th><th>Why</th></tr>
+<tr><td>Run for whole weeks</td><td>Weekday and weekend traffic behave differently</td></tr>
+<tr><td>At least one full business cycle</td><td>Paydays, weekly habits, delivery schedules</td></tr>
+<tr><td>Enough rows for the smallest effect you care about</td><td>Small effects need large samples</td></tr>
+<tr><td>No mid-test changes to the page</td><td>You would be testing two things</td></tr>
+<tr><td>Decide the outcome in advance</td><td>Otherwise the metric becomes whatever moved</td></tr>
+</table>
+<h3>When you cannot get enough traffic</h3>
+<p>Small sites cannot run a 20,000-per-side test in a month. Options, in order of honesty:</p>
+<ul>
+<li><b>Test a bigger change.</b> A change worth 0.05 points is not testable on your traffic; a change worth 2 points is.</li>
+<li><b>Use a proxy metric</b> that moves faster, such as add-to-cart instead of paid orders, and say that is what you measured.</li>
+<li><b>Accept a wider range.</b> Report "somewhere between a 1 point loss and a 3 point gain" and decide with your eyes open.</li>
+</ul>
+<p>What you must not do is run the test, see a good week, and call it a result. That is not a small sample problem; it is a claim you cannot support.</p>
+<div class="box warn"><b>A test that stops early on a bad result is just as wrong.</b> Stopping because B looks worse is the same bias in the other direction, and it kills good ideas.</div>
+<div class="box task"><b>Exercise.</b> Your site gets 3,000 visitors a week. You want to test a change you believe is worth 0.2 percentage points on a 3 percent baseline. What would you do?
+<details><summary>Show the answer</summary><p>0.2 points on 3 percent is a small relative lift, so it needs a lot of rows, likely tens of thousands per side. At 1,500 per side per week, that is months. The honest options: test a bigger change instead, use add-to-cart as a faster proxy and confirm later with revenue, or accept a wide range and treat the result as a direction rather than a proof. Running it for two weeks and declaring a winner is not one of the options.</p></details></div>
+<div class="box"><b>Check yourself:</b> did you write the sample size and the decision rule down before the test started?</div>
+
+</section>
+<section class="lesson" id="l9">
+<h2>Lesson 9: Comparing two groups: differences in means and proportions</h2>
+
+<p>Most business questions are comparisons: this group against that one, this month against last. Two kinds of number get compared, and they behave differently.</p>
+<h3>Averages compared</h3>
+<p>Web orders average 1,930, store orders average 1,240, from the order table. The difference is 690. Is it real? With five web orders and three store orders, one order of 6,400 does most of the work, so the honest answer is that the sample cannot separate the two channels.</p>
+<p>The comparison is only as good as the overlap check: if every big order is web and every small one is store, you have learned about order size, not about channels.</p>
+<h3>Proportions compared</h3>
+<p>Two proportions, such as conversion rates, are compared the same way: the gap, and whether it is bigger than the noise. The noise depends on both sample sizes and on how close the rates are to 0 or 100.</p>
+<table><tr><th>Comparison</th><th>Gap</th><th>Rows</th><th>Read</th></tr>
+<tr><td>3.00 vs 3.30 percent</td><td>0.30 points</td><td>5,000 each</td><td>Within noise</td></tr>
+<tr><td>3.00 vs 3.30 percent</td><td>0.30 points</td><td>20,000 each</td><td>Likely real</td></tr>
+<tr><td>3.00 vs 5.00 percent</td><td>2.00 points</td><td>800 each</td><td>Suggestive, not proven</td></tr>
+</table>
+<p>Same metric, three different conclusions, decided entirely by the sample size.</p>
+<h3>The paired comparison, when it is available</h3>
+<p>When the same units are measured twice, before and after, compare the differences rather than the two totals. The same 200 customers before and after a redesign give a much sharper comparison than 200 different customers before and 200 after, because each person acts as their own control.</p>
+<h3>What to report</h3>
+<ul>
+<li><b>The two numbers</b> and the gap, in the units people use: points for rates, money for values.</li>
+<li><b>The two sample sizes</b>, always.</li>
+<li><b>The range</b> around the gap, or a plain statement that the sample cannot settle it.</li>
+</ul>
+<div class="box warn"><b>Comparing averages of different groups without checking the mix is the classic error.</b> A channel can look better simply because it sells the expensive product. Compare like with like, or split by product first.</div>
+<div class="box task"><b>Exercise.</b> Web converts at 3.2 percent on 10,000 visits, store at 2.4 percent on 9,000 visits. Compute the orders each produced and the gap in orders per 10,000 visits.
+<details><summary>Show the answer</summary><p>Web: 320 orders. Store: 216 orders. The gap is 0.8 points, which on 10,000 visits is 80 orders. That is a large enough gap, on samples this size, to be worth investigating, but before acting check whether the two channels see the same visitors: store traffic is often people who already know what they want, which would explain the difference without the channel doing anything.</p></details></div>
+<div class="box"><b>Check yourself:</b> does every comparison in your report carry both sample sizes?</div>
+
+</section>
+<section class="lesson" id="l10">
+<h2>Lesson 10: Practical versus statistical significance: what a lift is worth</h2>
+
+<p>A result can be real and still not worth acting on. Separating "is it true" from "does it matter" is the step that turns statistics into a decision.</p>
+<h3>The two questions</h3>
+<table><tr><th>Question</th><th>Answered by</th><th>Fails when</th></tr>
+<tr><td>Is the difference real?</td><td>Sample size and noise</td><td>Huge samples make tiny effects "significant"</td></tr>
+<tr><td>Is it worth it?</td><td>Effect size times volume, minus cost</td><td>Nobody does the arithmetic</td></tr>
+</table>
+<h3>The arithmetic, in one line</h3>
+<pre>value = lift in orders x average order value x monthly volume - cost of the change</pre>
+<p>On the price display test: 0.30 points of lift on 20,000 visitors is 60 orders, at 460 each, so 27,600 per 20,000 visitors. At 100,000 visitors a month that is 138,000 a month, against a two-week build. Worth it.</p>
+<p>Now a different case: a 0.02 point lift proven on a million rows. That is 200 extra orders per million visitors, real beyond doubt, and probably not worth a redesign.</p>
+<h3>The three-way decision</h3>
+<ul>
+<li><b>Real and worth it:</b> ship it, and keep measuring after launch in case the effect fades.</li>
+<li><b>Real and not worth it:</b> say so, and do not ship. A proven effect that costs more than it earns is a finding, not a win.</li>
+<li><b>Not proven:</b> say what would be needed to settle it, and decide whether that is affordable.</li>
+</ul>
+<h3>Beware the second-order effect</h3>
+<p>A change that lifts conversion can lower order value, raise refunds, or slow the page. Check the numbers either side of your metric before you call a test a win. A checkout that converts 5 percent better because it hides the shipping cost will convert worse next month when the parcels arrive.</p>
+<div class="box warn"><b>Never ship a proven result without checking the guardrail metrics.</b> Pick two: refund rate, page load, support tickets, repeat purchase. If one of them moves the wrong way, the win is not a win.</div>
+<div class="box task"><b>Exercise.</b> A test lifts add-to-cart by 4 percent, proven. Orders do not move. Is that a win? What would you check next?
+<details><summary>Show the answer</summary><p>Not a win yet: add-to-cart is a proxy, and if the extra carts do not reach checkout, the change moved people one step and lost them the next. Check the cart-to-checkout rate for the two versions, and whether the extra carts are the same products. A likely explanation is that the button is easier to press but the next page is unchanged and still confusing, which means the real work is downstream.</p></details></div>
+<div class="box"><b>Check yourself:</b> have you converted the effect into money before recommending it?</div>
+
+</section>
+<section class="lesson" id="l11">
+<h2>Lesson 11: Regression: the line, the slope, and the limits</h2>
+
+<p>Regression fits a line through two variables so you can say how much one moves when the other does. It is the most useful model in business analysis and the easiest to over-read.</p>
+<h3>What the numbers mean</h3>
+<pre>revenue = 12,000 + 14.2 x visits
+
+slope 14.2   each extra visit is associated with 14.2 more revenue
+intercept    the model's guess at revenue with zero visits, often meaningless
+R squared 0.93  the share of the variation in revenue explained by visits</pre>
+<p>An R squared of 0.93 means visits explain most of the movement in revenue in this data. It does not mean visits cause revenue, and it does not mean the line will hold outside the range you measured.</p>
+<h3>Three ways a regression misleads</h3>
+<ul>
+<li><b>Extrapolating.</b> A line fitted on 900 to 2,000 visits says nothing useful about 20,000. The relationship may bend, saturate, or break.</li>
+<li><b>A confounder.</b> Both variables may be driven by a third, such as a marketing push that raised visits and orders together.</li>
+<li><b>One influential point.</b> A single extreme row can set the slope. Remove it and refit; if the slope collapses, you have a one-point model.</li>
+</ul>
+<h3>What to check before quoting a slope</h3>
+<table><tr><th>Check</th><th>Why</th></tr>
+<tr><td>Plot the points</td><td>A curve or two clusters will not show in the numbers</td></tr>
+<tr><td>Look at the range</td><td>The slope is only valid where you have data</td></tr>
+<tr><td>Remove the biggest point and refit</td><td>Shows how much one row drives the result</td></tr>
+<tr><td>Ask what else moved</td><td>The confounder question, again</td></tr>
+</table>
+<h3>Using it for prediction, carefully</h3>
+<p>A regression on your own history is a reasonable way to forecast next month if nothing changed. It is a bad way to answer "what will happen if we double the ad spend", because doubling is outside the range you have seen and the world will react. Use a regression to describe and to sanity-check, and use an experiment to decide.</p>
+<div class="box warn"><b>A high R squared is not a good model.</b> It says the line fits the data you have. It says nothing about whether the line is the right shape, or whether it will hold next month.</div>
+<div class="box task"><b>Exercise.</b> A regression of revenue on visits gives a slope of 14.2 with an R squared of 0.93 over twelve weeks. What would you say to someone who proposes using it to predict revenue at 10,000 visits a week?
+<details><summary>Show the answer</summary><p>That 10,000 is five times the highest week in the data, so the prediction is an extrapolation with no evidence behind it. The line may not be straight out there: the site could run out of stock, the audience could be different, or the cost per visit could rise. Say the model is a fair description of 900 to 2,000 visits a week, and that a prediction at 10,000 needs either more history at that level or a test.</p></details></div>
+<div class="box"><b>Check yourself:</b> is every slope you quote inside the range you measured?</div>
+
+</section>
+<section class="lesson" id="l12">
+<h2>Lesson 12: Confounders and Simpson&#x27;s paradox, with worked tables</h2>
+
+<p>Two tables show the same data grouped two ways, and the conclusion flips. This is not a trick of arithmetic; it is what happens when groups differ in size and in baseline.</p>
+<h3>The worked case</h3>
+<p>A site redesign was tested in two countries. Conversion rates:</p>
+<table><tr><th>Country</th><th>Old</th><th>New</th></tr>
+<tr><td>A</td><td>5.0 percent of 1,000 = 50</td><td>5.5 percent of 200 = 11</td></tr>
+<tr><td>B</td><td>2.0 percent of 200 = 4</td><td>2.5 percent of 1,000 = 25</td></tr>
+<tr><td><b>Overall</b></td><td><b>54 / 1,200 = 4.50 percent</b></td><td><b>36 / 1,200 = 3.00 percent</b></td></tr>
+</table>
+<p>The new version is better in both countries and worse overall. The reason is the mix: the new version got most of its traffic in country B, where conversion is low for everyone. Country is the confounder, and the overall number is a mix effect, not a verdict.</p>
+<h3>What this means in practice</h3>
+<ul>
+<li><b>Always split by the biggest structural difference</b> before comparing totals: country, channel, device, new versus returning.</li>
+<li><b>Report both</b> the split and the total, and say which one answers the question.</li>
+<li><b>When a total contradicts every group</b>, the mix changed. Find it before you write a conclusion.</li>
+</ul>
+<h3>Spotting a confounder</h3>
+<p>Ask what could cause both sides of the relationship. In the example, the assignment of traffic caused both the conversion difference and the mix. In general: time of year, a campaign, a price change, a policy change, a change in who is being counted.</p>
+<p>The test that settles it: hold the confounder constant. Compare A with A and B with B, or weight the groups so the mix is the same on both sides.</p>
+<div class="box warn"><b>Do not adjust for something the change itself caused.</b> If the redesign changed which country got traffic, adjusting for country removes part of the redesign's real effect. Adjust for what was fixed before the change, not for what the change moved.</div>
+<div class="box task"><b>Exercise.</b> A company finds that customers who use the mobile app spend 40 percent more. Name two confounders and say what comparison would control for them.
+<details><summary>Show the answer</summary><p>Confounders: engagement (keen customers install apps) and tenure (long-standing customers have had more time to install and more time to buy). The control: compare new customers only, matched on signup month and first purchase size, some of whom were prompted to install and some not. If the app group still spends more, the app is doing something; if not, the difference was the kind of customer who installs apps.</p></details></div>
+<div class="box"><b>Check yourself:</b> when a total disagrees with its parts, do you look for the mix before the conclusion?</div>
+
+</section>
+<section class="lesson" id="l13">
+<h2>Lesson 13: Seasonality and trend: reading a series honestly</h2>
+
+<p>A series of monthly numbers contains at least three things at once: the long-run direction, the yearly rhythm, and noise. Comparing two adjacent points mixes all three.</p>
+<h3>The three parts</h3>
+<table><tr><th>Part</th><th>What it is</th><th>How to see it</th></tr>
+<tr><td>Trend</td><td>The slow direction over years</td><td>Compare year totals, or a 12-month moving average</td></tr>
+<tr><td>Seasonality</td><td>The same shape repeating each year</td><td>Compare the same month across years</td></tr>
+<tr><td>Noise</td><td>Everything else, including one-off events</td><td>Average several periods, or look at the spread</td></tr>
+</table>
+<h3>Why month over month fails with a seasonal business</h3>
+<p>A retailer that sells 100 in November and 60 in December has not lost 40 percent of its business. December is smaller than November every year. The honest comparison is December against last December, and the honest question is whether the ratio changed.</p>
+<p>With only three monthly points, as in the figures below, you cannot see seasonality at all. Saying "revenue rose three months in a row" is fine; saying "we are growing" is a claim about a trend you have not measured for long enough.</p>
+<h3>The checks before calling anything a trend</h3>
+<ol>
+<li><b>How many points?</b> Three is a direction, twelve is a year, twenty-four lets you compare years.</li>
+<li><b>Same length periods?</b> A 28-day February against a 31-day January is not a fair comparison.</li>
+<li><b>Same definition?</b> A change in how orders are counted looks exactly like growth.</li>
+<li><b>Same mix?</b> A new channel can lift the total while the old channels shrink.</li>
+</ol>
+<h3>The 12-month moving average</h3>
+<p>Add the last twelve months and divide by twelve, then slide one month forward and repeat. The result is a smooth line with the seasonality removed, which is what you want to describe direction. It lags: a turning point appears several months late. Use it to describe, never to react.</p>
+<div class="box warn"><b>Do not annualise a short period.</b> Three good months multiplied by four is a forecast built on the assumption that nothing changes, which is the one assumption you know is false.</div>
+<div class="box task"><b>Exercise.</b> January 59,590, February 82,870, March 104,230. A manager says "we will hit 125,000 in April at this rate". What is wrong with the reasoning, and what would you check?
+<details><summary>Show the answer</summary><p>It assumes the same absolute increase repeats, roughly 21,000 a month, which is the same mistake as assuming a percentage growth rate continues, only worse. Growth in rate terms is already slowing, from 39.1 to 25.8 percent. What to check: whether the rise came from a campaign that has ended, whether April has the same number of selling days, and whether last April exists for comparison. Without those, the honest statement is that the last three months rose, and the next month is unknown.</p></details></div>
+<div class="box"><b>Check yourself:</b> does your "trend" have enough points, and are the periods comparable?</div>
+
+</section>
+<section class="lesson" id="l14">
+<h2>Lesson 14: Forecasting: a simple method and an honest range</h2>
+
+<p>A forecast is a guess with an error bar. The error bar is the part that makes it useful, because it tells the reader how much to plan for.</p>
+<h3>The simplest useful method</h3>
+<pre>forecast next month = average of the last three months
+range = the spread of the last six months' errors</pre>
+<p>With monthly revenue of 59,590, 82,870 and 104,230, the last three months average 82,230. If past monthly changes have varied by plus or minus 20,000, the honest forecast is "around 82,000, plausibly between 62,000 and 102,000". That is far more useful to a stock planner than a single number.</p>
+<h3>Three methods, in order of effort</h3>
+<table><tr><th>Method</th><th>Good for</th><th>Fails when</th></tr>
+<tr><td>Last value, or average of recent</td><td>Stable series</td><td>Anything with a trend or season</td></tr>
+<tr><td>Moving average with a range</td><td>Slightly noisy series</td><td>Sharp turning points</td></tr>
+<tr><td>Trend plus seasonality</td><td>Retail, travel, anything annual</td><td>Structural change, one-off events</td></tr>
+</table>
+<h3>Rules that keep a forecast honest</h3>
+<ul>
+<li><b>Always give a range.</b> A single number invites someone to plan on it exactly.</li>
+<li><b>Say what is excluded.</b> A forecast that ignores a price rise or a new competitor is not a forecast, it is an extrapolation.</li>
+<li><b>Check your own past forecasts.</b> Keep them, compare them with the outcome, and report the error. That habit alone puts you ahead of most forecasters.</li>
+<li><b>Do not forecast past a structural change.</b> If a new store opens, or a channel closes, the history no longer describes the future.</li>
+</ul>
+<h3>The one number that matters</h3>
+<p>Forecast error, not forecast accuracy. "We were within 8 percent in nine of the last twelve months" tells a planner how much buffer to hold. "Our model has an R squared of 0.9" tells them nothing they can use.</p>
+<div class="box warn"><b>A confident forecast with no range is a promise you cannot keep.</b> If the number is wrong, and it will sometimes be, the missing range is what people remember.</div>
+<div class="box task"><b>Exercise.</b> Monthly revenue: 59,590, 82,870, 104,230. Produce a forecast for April with a range, and state one assumption you are making.
+<details><summary>Show the answer</summary><p>Average of the three months is 82,230, which is a poor forecast here because the series is trending. A better simple approach: the last value plus the average increase, about 104,230 + 21,000 = 125,000, with a range of roughly 105,000 to 145,000 given how much the monthly changes have varied. The assumption: the conditions that produced the rise, more visitors, continue. If the campaign behind it ended in March, the forecast is too high and should be built on a lower traffic assumption.</p></details></div>
+<div class="box"><b>Check yourself:</b> does your forecast come with a range and a stated assumption?</div>
+
+</section>
+<section class="lesson" id="l15">
+<h2>Lesson 15: Nominal and real: comparing money across time</h2>
+
+<p>A revenue chart that goes up is not automatically growth. Prices rise, currencies move, and a currency's value changes. Comparing money across time needs one adjustment before the comparison means anything.</p>
+<h3>Nominal and real</h3>
+<table><tr><th>Term</th><th>Means</th><th>Example</th></tr>
+<tr><td>Nominal</td><td>The money as it was, at the time</td><td>Revenue of 100,000 in 2025 and 110,000 in 2026</td></tr>
+<tr><td>Real</td><td>The money adjusted for price changes</td><td>110,000 in 2026 money is 104,000 in 2025 money at 5 percent inflation</td></tr>
+</table>
+<p>Nominal growth of 10 percent against 5 percent inflation is real growth of about 4.8 percent. The rest is the currency doing the work.</p>
+<h3>Where this bites in normal work</h3>
+<ul>
+<li><b>Multi-year revenue charts</b> in a country with high inflation: the line looks like a rocket and the business is flat.</li>
+<li><b>Cost per unit over time:</b> a rise may be entirely input prices, not inefficiency.</li>
+<li><b>Salaries and budgets:</b> a 10 percent raise during 15 percent inflation is a pay cut.</li>
+<li><b>Cross-currency totals:</b> summing revenue in two currencies without converting is a number with no meaning.</li>
+</ul>
+<h3>The minimum honest practice</h3>
+<ol>
+<li><b>Label the axis</b> nominal or real, and which price index you used.</li>
+<li><b>Convert to one currency</b> at a stated rate and date before summing.</li>
+<li><b>Show the like-for-like comparison</b> when the mix changed: same stores, same products, same basket.</li>
+</ol>
+<h3>Like-for-like, the retail version</h3>
+<p>Total revenue can rise because you opened stores. Like-for-like revenue counts only stores open in both periods, which is the only fair way to say whether the existing business is growing. Both numbers are honest; only one answers "is what we already have getting better".</p>
+<div class="box warn"><b>Never mix currencies in one total.</b> It is the most common silent error in international reporting, and it produces a number that cannot be checked by anyone.</div>
+<div class="box task"><b>Exercise.</b> Revenue was 100,000 last year and 112,000 this year, with 8 percent inflation. Compute nominal and real growth, and say which one you would put in a report to an investor.
+<details><summary>Show the answer</summary><p>Nominal growth is 12 percent. Real growth is about 3.7 percent, since 112,000 divided by 1.08 is about 103,700, a 3.7 percent rise on 100,000. Report both, clearly labelled: 12 percent nominal and about 3.7 percent real. An investor who is told only the first number will eventually find out, and the second number is the one that describes the business.</p></details></div>
+<div class="box"><b>Check yourself:</b> is every money comparison over time labelled nominal or real?</div>
+
+</section>
+<section class="lesson" id="l16">
+<h2>Lesson 16: Rates versus counts: base rates and per-capita thinking</h2>
+
+<p>A big number is not a big rate, and a big rate is not a big effect. Two habits fix most of the confusion: divide by the population, and check the base.</p>
+<h3>The base-rate trap</h3>
+<p>A fraud system flags 1 percent of transactions. Of the flagged ones, 10 percent are actually fraudulent. That sounds weak, until you know the base rate: only 0.1 percent of all transactions are fraudulent. The flag has raised the odds a hundredfold, and still most flags are wrong.</p>
+<pre>1,000,000 transactions
+100 fraudulent in total
+10,000 flagged
+10 of the flagged are fraudulent  ->  1 in 1,000 flags is right</pre>
+<p>This is why "the test is 90 percent accurate" tells you nothing without the base rate. The same arithmetic explains why a rare disease screening produces mostly false alarms.</p>
+<h3>Counts versus rates in a business</h3>
+<table><tr><th>Count</th><th>Rate</th><th>Which to use</th></tr>
+<tr><td>1,200 complaints</td><td>1.2 percent of orders</td><td>The rate, when comparing periods or teams of different sizes</td></tr>
+<tr><td>50 churned customers</td><td>5 percent of the base</td><td>The rate, but only if the base is the right one</td></tr>
+<tr><td>3,000 orders in Cairo</td><td>0.4 orders per capita</td><td>The rate, when comparing cities of very different size</td></tr>
+</table>
+<p>Counts are honest and easy to argue with. Rates let you compare. Use counts to show scale and rates to show performance, and label which is which.</p>
+<h3>The denominator you choose is the analysis</h3>
+<ul>
+<li>Complaints per order or per customer? Per order is fairer across big and small buyers.</li>
+<li>Churn per customer or per account? A family account and a single user are not the same.</li>
+<li>Revenue per store or per square metre? The second compares stores of different size fairly.</li>
+</ul>
+<div class="box warn"><b>A rate can be inflated by shrinking the denominator.</b> Conversion rose because bot traffic was filtered out of visits. That may be the right thing to do, but it is a change in measurement, not an improvement in the business.</div>
+<div class="box task"><b>Exercise.</b> Two cities: Cairo with 3,000 orders and a population of 10 million, Alex with 900 orders and a population of 5 million. Which city performs better per person, and what would you check before recommending where to invest?
+<details><summary>Show the answer</summary><p>Cairo: 0.3 orders per 1,000 people. Alex: 0.18 per 1,000. Cairo is stronger per person. Before investing, check whether the population figure covers the same catchment, whether Cairo's orders come from a few large business customers, and whether the delivery area is the same. A per-capita rate built on a mismatched population is worse than a count.</p></details></div>
+<div class="box"><b>Check yourself:</b> does every rate you report name its denominator?</div>
+
+</section>
+<section class="lesson" id="l17">
+<h2>Lesson 17: Weighted averages and standardising before you compare</h2>
+
+<p>Two branches, two conversion rates, and one overall rate that matches neither. That is not a mistake, it is weighting, and it explains a large share of business numbers that look wrong.</p>
+<h3>The weighted average</h3>
+<pre>overall rate = total events / total exposure
+             = (r1 x n1 + r2 x n2) / (n1 + n2)</pre>
+<p>Branch A converts 6.0 percent on 1,000 visits, branch B converts 2.0 percent on 4,000 visits. The simple average of the two rates is 4.0 percent. The true overall rate is 14,000 visits giving 60 + 80 = 140 orders, which is 3.5 percent. The simple average is wrong because it gives a 1,000-visit branch the same weight as a 4,000-visit one.</p>
+<h3>Simpson's paradox, in plain words</h3>
+<p>Branch A is better than branch B in every single month, and worse overall. That can happen when the mix of traffic differs: A gets small months with high rates, B gets the big months with low rates. The fix is to compare like with like, by month, or to weight both branches to the same traffic mix before comparing.</p>
+<h3>Standardising: compare on the same basis</h3>
+<table><tr><th>Situation</th><th>Unfair comparison</th><th>Fair comparison</th></tr>
+<tr><td>Two branches, different traffic</td><td>Raw conversion rate</td><td>Rate per month, weighted to a common traffic mix</td></tr>
+<tr><td>Two agents, different ticket mix</td><td>Average handling time</td><td>Time by ticket type, then combined with the same mix</td></tr>
+<tr><td>Two hospitals, different case severity</td><td>Raw mortality rate</td><td>Rate adjusted for case mix</td></tr>
+</table>
+<p>This is what "adjusted" means in any report you read: the numbers were put on a common basis before being compared. Ask what was adjusted for.</p>
+<h3>The z-score, the simplest standardisation</h3>
+<pre>z = (value - average) / spread</pre>
+<p>A z-score of plus 2 means "two spreads above average". It lets you compare things measured in different units, like delivery time and order value, on one chart. It does not make the data normal, and it does not remove the need to look at the shape.</p>
+<div class="box warn"><b>Never average percentages without the counts behind them.</b> It is the single most common arithmetic error in business reporting, and it always flatters the small group.</div>
+<div class="box task"><b>Exercise.</b> Team A closes 20 percent of 50 deals, team B closes 10 percent of 200 deals. What is the overall close rate, and what is the simple average of the two rates?
+<details><summary>Show the answer</summary><p>Overall: 10 + 20 = 30 wins out of 250 deals, 12 percent. Simple average of the two rates: 15 percent. The simple average is three points too high because it treats 50 deals like 200. Report 12 percent and, if you want to compare the teams, compare them on deals of similar size.</p></details></div>
+<div class="box"><b>Check yourself:</b> did every percentage you combined come with its count?</div>
+
+</section>
+<section class="lesson" id="l18">
+<h2>Lesson 18: The mistakes that cost the most, and how to catch them</h2>
+
+<p>Most analysis errors are not subtle. They are the same dozen mistakes, made by everyone, and they are caught by the same checks.</p>
+<h3>The list worth memorising</h3>
+<table><tr><th>Mistake</th><th>How it looks</th><th>The check</th></tr>
+<tr><td>Averaging percentages</td><td>"The average conversion is 4 percent"</td><td>Recompute from totals</td></tr>
+<tr><td>Wrong denominator</td><td>Churn counted against all customers, not those at risk</td><td>Name the base in the title</td></tr>
+<tr><td>Survivorship</td><td>Only the surviving customers are in the data</td><td>Ask who is missing</td></tr>
+<tr><td>Cherry-picked window</td><td>Starts the chart where the line goes up</td><td>Show the full period, then zoom</td></tr>
+<tr><td>Comparing unequal periods</td><td>28-day February against a 31-day January</td><td>Use per-day rates</td></tr>
+<tr><td>Mixing currencies</td><td>One total from two currencies</td><td>Convert at a stated rate</td></tr>
+<tr><td>Duplicates</td><td>One order counted twice after a join</td><td>Count distinct order ids</td></tr>
+<tr><td>Correlation as cause</td><td>"The email caused the lift"</td><td>Look for a comparison group</td></tr>
+<tr><td>Precision theatre</td><td>"Conversion is 4.237 percent"</td><td>Round to what the data supports</td></tr>
+<tr><td>Aggregation hiding segments</td><td>Total is flat, every segment is moving</td><td>Break down before concluding</td></tr>
+<tr><td>Definition drift</td><td>Metric changed mid-series</td><td>One definition per series</td></tr>
+<tr><td>No sanity check</td><td>Total bigger than the market</td><td>Compare with a known quantity</td></tr>
+</table>
+<h3>The three checks that catch most of them</h3>
+<ol>
+<li><b>The total check.</b> Do the parts add up to the whole? Does the count match a known system figure?</li>
+<li><b>The plausibility check.</b> Is the result physically possible? A conversion rate above 100 percent, a delivery faster than the drive.</li>
+<li><b>The one-row check.</b> Pick a random row and trace it by hand through the query. If you cannot, you do not understand the query.</li>
+</ol>
+<h3>The duplicates check, in SQL</h3>
+<pre>SELECT COUNT(*) AS rows, COUNT(DISTINCT order_id) AS real_orders
+FROM orders;</pre>
+<p>If those two numbers differ, every sum in your report is inflated. Run it before you build anything.</p>
+<div class="box warn"><b>Precision theatre destroys trust.</b> A number given to three decimals invites the reader to believe it to three decimals. Report at the precision the data supports, and say so.</div>
+<div class="box task"><b>Exercise.</b> A report says "average order value rose 8 percent" and is based on the mean. What would you check before repeating it?
+<details><summary>Show the answer</summary><p>Whether one very large order moved the mean, which you can see by comparing the mean with the median. Whether the number of orders changed, since a small number of big orders raises the average without anyone buying more. Whether the currency or the definition of order value changed. If the mean rose and the median did not, say so plainly: the typical order did not change, a few large ones did.</p></details></div>
+<div class="box"><b>Check yourself:</b> which of the twelve mistakes could be present in your last report?</div>
+
+</section>
+<section class="lesson" id="l19">
+<h2>Lesson 19: Project: a full analysis of one small table</h2>
+
+<p>This is the whole workflow end to end on the ten orders you have used throughout the course. The table is small on purpose: you can check every number by hand, and the method is the same one you will use on ten million rows.</p>
+<h3>The question</h3>
+<p>Someone asks: "how big is a typical order, and is there a channel we should look at?" That is two questions in one sentence, and both are answerable from this table.</p>
+<table><tr><th>order</th><th>value</th><th>city</th><th>channel</th></tr>
+<tr><td>1</td><td>450</td><td>Cairo</td><td>web</td></tr>
+<tr><td>2</td><td>470</td><td>Cairo</td><td>web</td></tr>
+<tr><td>3</td><td>3000</td><td>Cairo</td><td>store</td></tr>
+<tr><td>4</td><td>460</td><td>Giza</td><td>web</td></tr>
+<tr><td>5</td><td>600</td><td>Giza</td><td>web</td></tr>
+<tr><td>6</td><td>6400</td><td>Cairo</td><td>web</td></tr>
+<tr><td>7</td><td>360</td><td>Alex</td><td>store</td></tr>
+<tr><td>8</td><td>360</td><td>Alex</td><td>store</td></tr>
+<tr><td>9</td><td>470</td><td>Giza</td><td>store</td></tr>
+<tr><td>10</td><td>1350</td><td>Cairo</td><td>web</td></tr></table>
+<h3>Step 1: profile before computing</h3>
+<p>Ten rows. Four columns: order number, value, city, channel. One row is one order, so the value column is already at the level we want, no summing needed. There is no date column, so nothing here can say anything about a trend. Write that down now, because it is the limit of the whole analysis.</p>
+<h3>Step 2: the typical order, two ways</h3>
+<pre>total = 13,920
+count = 10
+mean  = 13,920 / 10 = 1,392
+sorted values: 360, 360, 450, 460, 470, 470, 600, 1,350, 3,000, 6,400
+median = (470 + 470) / 2 = 470</pre>
+<p>The mean is three times the median. That gap is the finding: two orders, 3,000 and 6,400, carry almost all the weight. If the question is "what does a normal customer spend", the answer is 470. If the question is "what does an average order bring in", the answer is 1,392, and both are correct answers to different questions.</p>
+<h3>Step 3: split by channel</h3>
+<table><tr><th>Channel</th><th>Orders</th><th>Revenue</th><th>Mean order</th><th>Median order</th></tr>
+<tr><td>web</td><td>6</td><td>9,730</td><td>1,621.67</td><td>535</td></tr>
+<tr><td>store</td><td>4</td><td>4,190</td><td>1,047.50</td><td>415</td></tr>
+</table>
+<p>Web brings 70 percent of revenue from 60 percent of the orders, and its mean is high only because of the 6,400 order. Remove that one order and the web mean falls to 666. The honest sentence is: web has the higher average, and one order is doing most of the work.</p>
+<h3>Step 4: split by city</h3>
+<table><tr><th>City</th><th>Orders</th><th>Revenue</th><th>Mean order</th></tr>
+<tr><td>Cairo</td><td>5</td><td>11,670</td><td>2,334</td></tr>
+<tr><td>Giza</td><td>3</td><td>1,530</td><td>510</td></tr>
+<tr><td>Alex</td><td>2</td><td>720</td><td>360</td></tr>
+</table>
+<p>Cairo looks five times better than Giza per order, and again the 3,000 and 6,400 orders are both in Cairo. With ten rows, one order can move a whole city. Say so before someone builds a plan on it.</p>
+<h3>Step 5: what this data cannot answer</h3>
+<ul>
+<li><b>No trend.</b> There is no date, so "are we growing" is unanswerable here.</li>
+<li><b>No customers.</b> If the 6,400 order is a business buyer, mixing it with consumer orders is a mistake.</li>
+<li><b>No visits.</b> There is no traffic column, so no conversion rate can be computed.</li>
+</ul>
+<h3>Step 6: the write-up</h3>
+<pre>Finding: the typical order is 470, while the mean is 1,392, because two orders
+of 3,000 and 6,400 carry most of the value.
+Web is 60 percent of orders and 70 percent of revenue, and its higher mean depends
+on the single 6,400 order; without it the web mean is 666.
+Caveat: ten orders, no dates, no customer identity, so nothing here describes a
+trend or a customer group.
+Next: add a date and a customer id to the export, then repeat by month and by
+new versus returning customer.
+</pre>
+<div class="box warn"><b>Report the median next to the mean, every time.</b> When they differ by a factor of three, the mean is describing a handful of orders and the reader deserves to know that.</div>
+<div class="box task"><b>Your turn.</b> Recompute the web mean without the 6,400 order and confirm it is 666. Then write the finding sentence in your own words, with the caveat attached.
+<details><summary>Show the answer</summary><p>Web without the 6,400 order: 9,730 - 6,400 = 3,330 across 5 orders, which is 666. A model sentence: "Web orders average 1,622, but with the single 6,400 order excluded they average 666, so the channel looks strong because of one large purchase and not because its typical order is bigger; ten rows cannot tell us which." Finding, number, caveat, all in one sentence.</p></details></div>
+<div class="box"><b>Check yourself:</b> does your write-up say what the data cannot answer?</div>
+
+</section>
+<section class="lesson" id="l20">
+<h2>Lesson 20: Capstone and the 21-day plan</h2>
+
+<p>You have the method. This lesson is the plan to keep it, and the capstone that proves it.</p>
+<h3>The capstone</h3>
+<p>Pick one dataset you actually care about: your own spending, your team's tickets, your site's traffic, a public dataset about your city. Answer one question with it, and produce a one-page write-up with these five parts.</p>
+<ol>
+<li><b>Question</b> in one sentence, with the decision it informs.</li>
+<li><b>Data</b>: source, period, row count, and what is missing.</li>
+<li><b>Three numbers</b> that answer the question, each with its denominator.</li>
+<li><b>One chart</b> that makes the main point without a caption.</li>
+<li><b>Caveats and next step</b>: what could be wrong, and what you would check next.</li>
+</ol>
+<p>One page. If it does not fit on one page, the question is too broad.</p>
+<h3>The 21-day plan</h3>
+<table><tr><th>Days</th><th>Focus</th><th>Output</th></tr>
+<tr><td>1 to 3</td><td>Questions and data</td><td>One question written down, one dataset in a spreadsheet</td></tr>
+<tr><td>4 to 6</td><td>Descriptive statistics</td><td>Mean, median, spread for three columns, and one sentence on what the spread means</td></tr>
+<tr><td>7 to 9</td><td>SQL</td><td>Five queries: filter, group, join, aggregate, subquery</td></tr>
+<tr><td>10 to 12</td><td>Charts</td><td>Three charts, each with the right chart type and a written takeaway</td></tr>
+<tr><td>13 to 15</td><td>Comparison and segments</td><td>One finding that only appears when you break the data down</td></tr>
+<tr><td>16 to 18</td><td>Uncertainty and honesty</td><td>A range instead of a point, and a caveat paragraph</td></tr>
+<tr><td>19 to 21</td><td>Capstone</td><td>The one-page write-up, plus one paragraph on what you would do differently</td></tr>
+</table>
+<h3>How to know you are getting better</h3>
+<ul>
+<li>You catch an error in someone else's number, politely, with the check that found it.</li>
+<li>You say "I do not know yet, here is how I would find out" instead of guessing.</li>
+<li>Your write-ups get shorter while your findings get sharper.</li>
+<li>You ask for the denominator before the percentage.</li>
+</ul>
+<h3>What to keep doing</h3>
+<p>Recompute one published number a week from its source. Keep your queries in a file with comments, so the next person, including you in six months, can rerun them. Write the caveat before the conclusion, because the caveat is the part that keeps you honest.</p>
+<div class="box warn"><b>Never present a number you cannot reproduce.</b> If someone asks how you got it and you cannot rerun it, you have a guess with a decimal point.</div>
+<div class="box task"><b>Final exercise.</b> Write your capstone question now, in one sentence, and name the decision it informs.
+<details><summary>Show a model answer</summary><p>"Which channel should we invest in next quarter, based on revenue per visitor over the last six months, to decide where the marketing budget goes." One question, one decision, one period, one metric. That sentence is the whole project, and everything you do afterwards either answers it or is a distraction.</p></details></div>
+<div class="box"><b>Check yourself:</b> is your capstone question one sentence, and does it name a decision?</div>
+
+</section>
+
+<section class="lesson" id="selftest">
+<h2>Self-test: ten questions, scored in your browser</h2>
+<p>Ten questions taken from the course, one per idea that matters most. Pick an answer for each, press the button, and you get a score plus the reason for every answer. Nothing is sent anywhere: the scoring runs in your browser, and there is no sign-up.</p>
+<style>
+.quiz .q{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:14px 0;background:var(--card)}
+.quiz .qt{margin:0 0 10px;font-size:16px}
+.quiz label{display:block;padding:9px 11px;border:1px solid var(--line);border-radius:8px;margin:7px 0;cursor:pointer;font-size:15px;line-height:1.5}
+.quiz label:hover{border-color:var(--acc)}
+.quiz input{margin-inline-end:8px;accent-color:var(--acc)}
+.quiz label.ok{border-color:#34d399;background:rgba(52,211,153,.12)}
+.quiz label.bad{border-color:#f87171;background:rgba(248,113,113,.12)}
+.quiz .why{display:none;margin:10px 0 0;color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:8px}
+.quiz .why.show{display:block}
+.quiz .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0 6px}
+.quiz button{background:var(--acc);color:#06231f;border:0;border-radius:10px;padding:12px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}
+.quiz button.ghost{background:transparent;color:var(--mut);border:1px solid var(--line);font-weight:600}
+.quiz .score{font-weight:700;margin:0;font-size:16px}
+.quiz .score.big{color:var(--acc)}
+@media(max-width:620px){.quiz button{width:100%}.quiz .row{display:block}.quiz .score{margin-top:10px}}
+</style>
+<div class="quiz">
+<div class="q" data-correct="1"><p class="qt"><b>1.</b> Ten orders: nine sit between 360 and 1,350, and one is 6,400. The mean is 1,392 and the median is 470. Someone asks what a typical order looks like. Which number do you give, and why?</p>
+<label><input type="radio" name="q1" value="0"> The mean, 1,392, because it uses every order.</label>
+<label><input type="radio" name="q1" value="1"> The median, 470, because one large order does not describe the typical one.</label>
+<label><input type="radio" name="q1" value="2"> Neither, the data is too small to say anything.</label>
+<p class="why">One order of 6,400 pulls the mean far above the rest. The median ignores how large the biggest values are, so it describes the typical order. Report both, and say which question each answers.</p></div>
+<div class="q" data-correct="1"><p class="qt"><b>2.</b> A service reports p99 latency of 3,200 ms. What does that mean for a user?</p>
+<label><input type="radio" name="q2" value="0"> The average request takes 3,200 ms.</label>
+<label><input type="radio" name="q2" value="1"> 99 out of 100 requests finished at or below 3,200 ms, so about 1 in 100 was slower.</label>
+<label><input type="radio" name="q2" value="2"> Every request takes at least 3,200 ms.</label>
+<p class="why">A percentile is a position, not an average. p99 is the value that 99 percent of requests fall at or below, which is why the slowest 1 percent is where users complain.</p></div>
+<div class="q" data-correct="1"><p class="qt"><b>3.</b> A test comes back with p = 0.03. Which sentence is correct?</p>
+<label><input type="radio" name="q3" value="0"> There is a 3 percent chance the null hypothesis is true.</label>
+<label><input type="radio" name="q3" value="1"> If there were no real difference, a result this large would appear about 3 times in 100 by chance alone.</label>
+<label><input type="radio" name="q3" value="2"> The change has a 97 percent chance of working in production.</label>
+<p class="why">A p-value describes how surprising the data would be if nothing were going on. It says nothing about the chance the null is true, and nothing about the size or the business value of the effect.</p></div>
+<div class="q" data-correct="1"><p class="qt"><b>4.</b> You email a satisfaction survey to 400 customers. Twelve reply, and their average is 4.6 out of 5. What is the main problem with reporting 4.6 as the customer score?</p>
+<label><input type="radio" name="q4" value="0"> Twelve is an odd number.</label>
+<label><input type="radio" name="q4" value="1"> The 388 people who did not reply are missing, and unhappy customers reply less often.</label>
+<label><input type="radio" name="q4" value="2"> 4.6 is too precise for a five-point scale.</label>
+<p class="why">This is non-response bias. The people in the data are not a random sample of the customers you asked, so the average describes the twelve who replied, not the 400.</p></div>
+<div class="q" data-correct="1"><p class="qt"><b>5.</b> Branch A converts 6 percent of 1,000 visits. Branch B converts 2 percent of 4,000 visits. What is the overall conversion rate?</p>
+<label><input type="radio" name="q5" value="0"> 4 percent, the average of 6 and 2.</label>
+<label><input type="radio" name="q5" value="1"> 2.8 percent, because 140 orders from 5,000 visits.</label>
+<label><input type="radio" name="q5" value="2"> 8 percent, the sum of the two rates.</label>
+<p class="why">Never average percentages without their counts. 60 plus 80 is 140 orders from 5,000 visits, which is 2.8 percent. The simple average of 4 percent overweights the small branch.</p></div>
+<div class="q" data-correct="1"><p class="qt"><b>6.</b> Revenue rose 12 percent this year while prices rose 8 percent. What is the real growth?</p>
+<label><input type="radio" name="q6" value="0"> 12 percent, the revenue figure is already real.</label>
+<label><input type="radio" name="q6" value="1"> About 3.7 percent, after adjusting for the price change.</label>
+<label><input type="radio" name="q6" value="2"> 20 percent, because both changes add up.</label>
+<p class="why">112 divided by 1.08 is about 103.7, so real growth is roughly 3.7 percent. Report both numbers, clearly labelled nominal and real.</p></div>
+<div class="q" data-correct="0"><p class="qt"><b>7.</b> You have 24 months of monthly revenue and want to describe the direction with the yearly rhythm removed. What do you use?</p>
+<label><input type="radio" name="q7" value="0"> A 12-month moving average.</label>
+<label><input type="radio" name="q7" value="1"> Month-over-month percentage change.</label>
+<label><input type="radio" name="q7" value="2"> A pie chart of the twelve biggest months.</label>
+<p class="why">A 12-month moving average smooths away the seasonal shape and leaves the direction. It lags, so use it to describe, not to react.</p></div>
+<div class="q" data-correct="1"><p class="qt"><b>8.</b> Ad spend and revenue have a correlation of 0.8 over two years. What can you say?</p>
+<label><input type="radio" name="q8" value="0"> Ads caused the revenue, since the correlation is strong.</label>
+<label><input type="radio" name="q8" value="1"> They move together, and that alone does not show which one causes the other.</label>
+<label><input type="radio" name="q8" value="2"> Revenue caused the ad spend, since revenue came first.</label>
+<p class="why">Correlation measures how closely two series move together. To claim cause you need a comparison: a period without ads, a holdout group, or a test.</p></div>
+<div class="q" data-correct="1"><p class="qt"><b>9.</b> A 95 percent confidence interval for average order value is 42 to 48. What does it mean?</p>
+<label><input type="radio" name="q9" value="0"> 95 percent of orders fall between 42 and 48.</label>
+<label><input type="radio" name="q9" value="1"> If the study were repeated many times, about 95 percent of intervals built this way would contain the true average.</label>
+<label><input type="radio" name="q9" value="2"> There is a 95 percent chance the true average is 45.</label>
+<p class="why">The interval describes the method, not one number. It is also a reminder to report a range rather than a single figure, because the range is what a planner can use.</p></div>
+<div class="q" data-correct="1"><p class="qt"><b>10.</b> You want to detect a lift in conversion from 3 percent to 4 percent, and you run 800 visitors per arm. What is the problem?</p>
+<label><input type="radio" name="q10" value="0"> Nothing, 800 per arm is plenty.</label>
+<label><input type="radio" name="q10" value="1"> The sample is too small: a one-point lift at that base rate needs thousands of visitors per arm to separate from noise.</label>
+<label><input type="radio" name="q10" value="2"> You should stop the test as soon as one arm leads.</label>
+<p class="why">Small effects need large samples. With 800 per arm, the difference between 3 and 4 percent is well inside normal variation, so the test would mostly measure noise.</p></div>
+<div class="row"><button type="button" id="quizcheck">Check my answers</button><button type="button" class="ghost" id="quizreset">Clear</button><p class="score" id="quizscore" aria-live="polite"></p></div>
+</div>
+<noscript><p>This self-test needs JavaScript to score your answers. Every question above still works as a plain reading exercise: the answer for each one is in the lesson it comes from.</p></noscript>
+<script>
+(function(){
+  var root=document.querySelector('.quiz'); if(!root) return;
+  var qs=[].slice.call(root.querySelectorAll('.q'));
+  function clear(){ qs.forEach(function(q){ [].forEach.call(q.querySelectorAll('label'),function(l){l.classList.remove('ok','bad');}); q.querySelector('.why').classList.remove('show'); }); document.getElementById('quizscore').textContent=''; document.getElementById('quizscore').classList.remove('big'); }
+  document.getElementById('quizcheck').addEventListener('click',function(){
+    var right=0, answered=0;
+    qs.forEach(function(q){
+      var correct=parseInt(q.getAttribute('data-correct'),10);
+      var picked=q.querySelector('input:checked');
+      [].forEach.call(q.querySelectorAll('label'),function(l,i){ l.classList.remove('ok','bad'); if(i===correct) l.classList.add('ok'); });
+      if(picked){ answered++; var idx=[].slice.call(q.querySelectorAll('input')).indexOf(picked); if(idx===correct){ right++; } else { picked.parentNode.classList.add('bad'); } }
+      q.querySelector('.why').classList.add('show');
+    });
+    var el=document.getElementById('quizscore');
+    el.textContent=right+' out of 10 correct. '+(answered<10? 'You answered '+answered+' of 10, so the rest count as missed.' : (right===10? 'Everything right. Try the capstone next.' : 'Open the explanation for each one you missed; that is where the learning is.'));
+    if(right>=8) el.classList.add('big');
+  });
+  document.getElementById('quizreset').addEventListener('click',function(){ [].forEach.call(root.querySelectorAll('input'),function(i){i.checked=false;}); clear(); });
+})();
+</script>
+</section>
+</main>
+<footer><div class="wrap">Free and complete, no account needed. Content and design by <b dir="ltr">Remoon Esam</b> · <a href="https://wa.me/201223352462" rel="noopener">WhatsApp</a> · <a href="https://remoon.is-a.dev/ra-k7f3q9/">Arabic platform</a></div></footer>
+</body>
+</html>

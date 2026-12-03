@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://remoon.is-a.dev/ra-k7f3q9/sitemap.xml
