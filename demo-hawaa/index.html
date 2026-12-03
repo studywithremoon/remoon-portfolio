@@ -429,12 +429,12 @@ document.body.addEventListener("click",e=>{
 });
 function waLink(m){return `https://wa.me/${WA}?text=${encodeURIComponent(m)}`;}
 $("#cartPill").addEventListener("click",()=>{
-  let lines=["السلام عليكم، عايز أطلب من كافيه حواء:"],sum=0;
+  let lines=["عايز أطلب من كافيه حواء:"],sum=0;
   cart.forEach((q,id)=>{const it=ITEMS.find(x=>x.id===id);lines.push(`• ${it.name} ×${q} — ${it.p*q} ج.م`);sum+=q*it.p;});
   lines.push(`الإجمالي: ${sum} ج.م`);
   window.open(waLink(lines.join("\n")),"_blank");
 });
-const hello=waLink("السلام عليكم، عايز أحجز ترابيزة في كافيه حواء");
+const hello=waLink("عايز أحجز ترابيزة في كافيه حواء");
 $("#fab").href=hello;$("#hdWa").href=hello;
 
 (function(){

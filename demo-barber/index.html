@@ -149,7 +149,7 @@ footer b{display:block;color:var(--ink);font-size:15px;margin-bottom:6px}
 <header id="hd">
   <div class="wrap hd">
     <a class="logo" href="#top"><span class="m">K</span><b>صالون <span>كينج</span></b></a>
-    <a class="btn btn-wa" href="https://wa.me/201223352462?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%AF%D9%88%D8%B1" target="_blank" rel="noopener">احجز واتساب</a>
+    <a class="btn btn-wa" href="https://wa.me/201223352462?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%AF%D9%88%D8%B1" target="_blank" rel="noopener">احجز واتساب</a>
   </div>
 </header>
 
@@ -293,7 +293,7 @@ footer b{display:block;color:var(--ink);font-size:15px;margin-bottom:6px}
   function paint(){
     var names=Object.keys(chosen).filter(function(k){return chosen[k]});
     var total=names.reduce(function(a,k){return a+S.filter(function(s){return s.n===k})[0].p},0);
-    var msg='السلام عليكم 👋\nعايز أحجز في صالون كينج:\n'+
+    var msg='عايز أحجز في صالون كينج:\n'+
       (names.length?('الخدمات: '+names.join(' + ')+'\nالإجمالي: '+ar(total)+' ج.م\n'):'')+
       'اليوم: '+dSel+'\nالميعاد: '+tSel;
     document.getElementById('send').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
