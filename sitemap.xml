@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://remoon.is-a.dev/remoon-esam/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
   <url><loc>https://remoon.is-a.dev/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://remoon.is-a.dev/en/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://remoon.is-a.dev/about/</loc><lastmod>2026-12-03</lastmod></url>
