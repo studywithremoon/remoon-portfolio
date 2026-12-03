@@ -70,9 +70,9 @@ a{color:var(--gold2);text-decoration:none}
 .top a:hover,.top button:hover{border-color:var(--gold);color:var(--gold)}
 /* intro */
 .intro{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;animation:introOut .5s ease 1.5s forwards;pointer-events:none}
-.intro b{font:800 clamp(40px,12vw,76px)/1.2 'Noto Naskh Arabic',Tahoma,sans-serif;color:var(--gold2);opacity:0;animation:fadeUp .7s ease .25s forwards}
+.intro b{font:800 clamp(38px,11vw,70px)/1.2 Georgia,serif;color:var(--gold2);opacity:0;animation:fadeUp .7s ease .25s forwards}
 .intro i{display:block;height:2px;width:0;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:line 1s ease .1s forwards}
-.intro span{font:600 12px system-ui;letter-spacing:.4em;color:var(--mut);opacity:0;animation:fadeUp .6s ease .7s forwards}
+.intro span{font:600 18px 'Noto Naskh Arabic',Tahoma,sans-serif;letter-spacing:0;color:var(--mut);opacity:0;animation:fadeUp .6s ease .7s forwards}
 @keyframes line{to{width:min(70vw,320px)}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes introOut{to{opacity:0;visibility:hidden}}
@@ -144,14 +144,14 @@ a.it:hover{border-color:var(--gold);transform:translateY(-2px)}
 @media(prefers-reduced-motion:reduce){.knot:before,.float,.spin,.shine{animation:none}.shine{display:none}.spin{transform:rotateY(-12deg) rotateX(4deg)}.tilt{transform:none;transition:none}}
 </style>
 </head>
-<body><div class="intro" aria-hidden="true"><i></i><b>ريمون عصام</b><span>REMOON ESAM</span></div>
+<body><div class="intro" aria-hidden="true"><i></i><b>Remoon Esam</b><span>ريمون عصام</span></div>
 <div class="w">
 <div class="top"><a href="/">← الرئيسية</a><a href="/cv/">السيرة الذاتية</a></div>
 
 <header class="hero">
 <div class="knot" aria-hidden="true"><div class="tilt"><div class="float"><div class="spin"><picture><source srcset="/img/knot-384.webp 384w,/img/knot-640.webp 640w" sizes="260px" type="image/webp"><img src="/img/knot-640.png" width="640" height="640" alt="" fetchpriority="high"></picture><i class="shine"></i></div></div></div></div>
-<h1 style="font:800 clamp(40px,11vw,68px)/1.25 'Noto Naskh Arabic',Tahoma,sans-serif;direction:rtl;color:var(--gold2)">ريمون عصام</h1>
-<div class="ar-name" style="font:700 clamp(18px,4.6vw,24px)/1.5 Georgia,serif;direction:ltr;color:var(--ink)">Remoon Esam</div>
+<h1 style="font:800 clamp(38px,10.5vw,64px)/1.25 Georgia,serif;direction:ltr;color:var(--gold2)">Remoon Esam</h1>
+<div class="ar-name" style="font:700 clamp(20px,5vw,28px)/1.5 'Noto Naskh Arabic',Tahoma,sans-serif;direction:rtl;color:var(--ink)">ريمون عصام</div>
 <div class="role">مشاريعي وروابطي في مكان واحد.</div>
 <div class="scene" aria-hidden="true"><div class="bar"><u></u><u></u><u></u><s>remoon.is-a.dev</s></div><div class="page"><div class="p1"></div><div class="p2"></div><div class="p3"></div><div class="p4"></div><div class="row3"><div></div><div></div><div></div></div><span class="chip">WhatsApp</span></div></div>
 <div class="btns"><a class="btn gold" href="https://wa.me/201223352462">كلّمني على واتساب</a><a class="btn" href="/work/">كل الشغل</a><a class="btn" href="/cv/">السيرة الذاتية</a></div>
