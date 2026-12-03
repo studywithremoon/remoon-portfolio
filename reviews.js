@@ -1,6 +1,6 @@
 /* Remoon Esam - reviews block (shared backend on Supabase).
    Usage: <div data-reviews></div>
-          <script src="https://studywithremoon.github.io/reviews.js" data-site="studywithremoon.github.io" defer></script>
+          <script src="https://remoon.is-a.dev/reviews.js" data-site="studywithremoon.github.io" defer></script>
    Reads only approved reviews; every submission waits for Remoon's approval. */
 (function () {
   var me = document.currentScript;

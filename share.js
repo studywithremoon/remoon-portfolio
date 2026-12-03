@@ -1,6 +1,6 @@
 /* Remoon Esam - share button + optional live numbers block.
-   Usage: <script src="https://studywithremoon.github.io/share.js" defer></script>
-          <script src="https://studywithremoon.github.io/share.js" data-nums="1" data-site="pf" defer></script>
+   Usage: <script src="https://remoon.is-a.dev/share.js" defer></script>
+          <script src="https://remoon.is-a.dev/share.js" data-nums="1" data-site="pf" defer></script>
    Adds a small share button (WhatsApp first + copy link). With data-nums="1" it also
    shows a small live visitor block using the public GoatCounter counter.
    Never blocks the page, never throws, no third-party libraries. */
