@@ -57,7 +57,7 @@ function openSheet(title,sub,body,foot){$('sTitle').textContent=title;$('sSub').
 function closeSheet(){$('back').classList.remove('on');$('sheet').classList.remove('on')}
 $('back').onclick=closeSheet;$('sClose').onclick=closeSheet;
 function pingView(id){try{if(window.__pv)return;window.__pv=1;const b=JSON.stringify({p_tree:id||null,p_path:location.pathname});fetch(SBc.url+'/rest/v1/rpc/xt_view',{method:'POST',keepalive:true,headers:{apikey:SBc.key,Authorization:'Bearer '+SBc.key,'Content-Type':'application/json'},body:b}).catch(()=>{})}catch(e){}}
-const url=id=>location.origin+'/t/'+id;
+const url=id=>location.origin+(location.hostname==='remoon.is-a.dev'?'/tree/#/t/':'/t/')+id;
 let T=null,G=[],timer=null,OPEN=Date.parse('2026-12-31T22:00:00Z'),SKEW=0,cdt=null;
 const now=()=>Date.now()+SKEW,locked=()=>now()<OPEN;
 function cdText(){let d=Math.max(0,OPEN-now()),D=Math.floor(d/864e5),H=Math.floor(d%864e5/36e5),M=Math.floor(d%36e5/6e4),S=Math.floor(d%6e4/1e3);return (D+' يوم  '+H+' ساعة  '+M+' دقيقة  '+S+' ثانية').replace(/\d/g,x=>'٠١٢٣٤٥٦٧٨٩'[x])}
@@ -99,7 +99,7 @@ function formSheet(edit){const t=edit?T:{};emo=edit?(t.emoji||''):EMO[0];
   else{const r=await sb('rpc/xt_create_tree',{method:'POST',body:JSON.stringify({p_name:name,p_title:title,p_emoji:emo})});const id=r[0].id,key=r[0].edit_key;const m=mine();m.unshift({id,key});localStorage.setItem('xt_mine',JSON.stringify(m));if(AU.get())rpcA('xt_claim',{p_id:id,p_key:key}).catch(()=>{});navTree(id);setTimeout(shareSheet,700)}}
   catch(e){$('fErr').textContent=errMsg(e);$('fGo').disabled=false;$('fGo').textContent='حاول تاني'}}}
 /* share */
-function shareSheet(){const u=location.origin+'/t/'+T.id,base=(T.title||'شجرتي')+'\nسيب لي هدية على شجرتي:\n';
+function shareSheet(){const u=url(T.id),base=(T.title||'شجرتي')+'\nسيب لي هدية على شجرتي:\n';
  const mkq=s=>{try{const q=qrcode(0,'M');q.addData(s);q.make();return q.createDataURL(6,4)}catch(e){return ''}};
  let cur=u;const waURL=s=>'https://wa.me/?text='+encodeURIComponent(base+s),SH=!!(navigator.share);
  openSheet('شجرتك جاهزة','شاركها مع أصحابك وخليهم يسيبوا لك هدايا','<div class="stack"><input class="linkbox" id="lnk" readonly value="'+esc(u)+'"><div class="ok" id="cp"></div><div class="qrw"><img id="qri" alt="QR" src="'+mkq(u)+'"></div><p class="hint" style="margin:0;text-align:center;font-size:.78rem">امسح الكود بالموبايل يفتح شجرتك على طول</p></div>','<a class="pill wa" id="wa" href="'+waURL(u)+'">شارك على واتساب</a>'+(SH?'<button class="pill ghost" id="shn">مشاركة من الموبايل</button>':'')+'<button class="pill ghost" id="cpb">انسخ الرابط</button><button class="pill ghost" id="qdl">حمّل صورة الكود</button>');
@@ -173,7 +173,7 @@ async function download(){if(!T)return;const W=1080,H=1500,c=document.createElem
  g=x.createRadialGradient(W/2,H*.52,10,W/2,H*.52,620);g.addColorStop(0,'rgba(255,207,112,.30)');g.addColorStop(1,'rgba(255,207,112,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
  const th=1000,tw=th*760/1014,tx=(W-tw)/2,ty=290;const h=await loadImg(window.HERO_SRC);x.drawImage(h,tx,ty,tw,th);
  for(let i=0;i<G.length;i++){const s=SLOTS[i%SLOTS.length],d=Math.floor(i/SLOTS.length),im=await loadImg(ORN[G[i].ornament]||ORN.ball),w=tw*.085,hh=w*im.height/im.width;x.drawImage(im,tx+tw*(s[0]-6+d*2)/100,ty+th*(s[1]+d*2.5)/100,w,hh)}
- x.textAlign='center';x.direction='rtl';x.fillStyle='#fff';x.font='700 76px Amiri,Cairo,serif';x.fillText(((T.emoji?T.emoji+' ':'')+(T.title||'')).trim(),W/2,170);x.fillStyle='#e9cf93';x.font='400 38px Cairo,sans-serif';x.fillText(G.length+' هدية على الشجرة',W/2,240);x.font='400 30px Cairo,sans-serif';x.fillStyle='#ffffffaa';x.direction='ltr';x.fillText(location.host+location.pathname.replace(/\/$/,''),W/2,H-50);
+ x.textAlign='center';x.direction='rtl';x.fillStyle='#fff';x.font='700 76px Amiri,Cairo,serif';x.fillText(((T.emoji?T.emoji+' ':'')+(T.title||'')).trim(),W/2,170);x.fillStyle='#e9cf93';x.font='400 38px Cairo,sans-serif';x.fillText(G.length+' هدية على الشجرة',W/2,240);x.font='400 30px Cairo,sans-serif';x.fillStyle='#ffffffaa';x.direction='ltr';x.fillText(url(T.id).replace(/^https?:\/\//,''),W/2,H-50);
  c.toBlob(async b=>{const f=new File([b],'christmas-tree.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){}}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='christmas-tree.png';document.body.appendChild(a);a.click();a.remove()})}
 /* music: Silent Night (public domain), soft music-box, scheduled on the audio clock */
 let au=null,on=false,mt=null,bus=null,nextT=0,idx=0;
