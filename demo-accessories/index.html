@@ -164,7 +164,7 @@ body{background:var(--bg);color:#1d1a16}body::before{display:none}
 </div>
 </div>
 <div class="toast" id="toast"></div>
-<script defer src="/lib/twemoji.min.js" integrity="sha384-32KMvAMS4DUBcQtHG6fzADguo/tpN1Nh6BAJa2QqZc6/i0K+YPQE+bWiqBRAWuFs" crossorigin="anonymous"></script>
+
 <script>
 const WA='201223352462';
 const P=[
@@ -190,7 +190,7 @@ const fmt=n=>n.toLocaleString('en-US')+' ج';
 function stars(r){return '★'.repeat(r)+'☆'.repeat(5-r)}
 function save(){localStorage.setItem('lamsa_cart',JSON.stringify(cart));localStorage.setItem('lamsa_fav',JSON.stringify(favs))}
 function render(){
- setTimeout(()=>{window.twemoji&&twemoji.parse(document.body)},50);
+ 
  $('#cats').innerHTML=CATS.map(c=>`<span class="${c===cat?'on':''}" onclick="cat='${c}';render()">${c}</span>`).join('');
  const q=$('#q').value.trim();
  const list=P.filter(x=>(cat==='الكل'||x.c===cat)&&(!q||x.n.includes(q)||x.c.includes(q)));
