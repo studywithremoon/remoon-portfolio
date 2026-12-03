@@ -8,7 +8,7 @@
   var CFG = (window.RAFEEQ_CONFIG && window.RAFEEQ_CONFIG.reviews) || {};
   var API = (CFG.url || '').replace(/\/+$/, '');
   var KEY = CFG.key || '';
-  var GC = (CFG.counter || 'https://studywithremoon.goatcounter.com').replace(/\/+$/, '');
+  var API = (CFG.counter || 'https://remoon-counter.pages.dev').replace(/\/+$/, '');
   var SITE = CFG.site || 'rafeeq';
 
   function ar(n) { try { return Number(n || 0).toLocaleString('ar-EG'); } catch (e) { return String(n || 0); } }
@@ -48,19 +48,15 @@
 
   /* ---------- عدّاد الزوار ---------- */
   var visitsCache = null;
-  function gcGet(path) {
-    return fetch(GC + '/counter/' + path + '.json', { cache: 'no-store' })
+  function apiStats() {
+    return fetch(API + '/stats?s=' + encodeURIComponent(location.hostname), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) { return j ? parseInt(j.count, 10) || 0 : null; })
       .catch(function () { return null; });
   }
-  function d2(n) { return (n < 10 ? '0' : '') + n; }
   function getVisits() {
     if (visitsCache) return Promise.resolve(visitsCache);
-    var now = new Date();
-    var today = now.getFullYear() + '-' + d2(now.getMonth() + 1) + '-' + d2(now.getDate());
-    return Promise.all([gcGet(SITE), gcGet(SITE + '/d/' + today)]).then(function (v) {
-      visitsCache = { total: v[0], today: v[1] };
+    return apiStats().then(function (j) {
+      visitsCache = j ? { total: j.total, today: j.today } : null;
       return visitsCache;
     });
   }
