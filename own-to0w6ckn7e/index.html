@@ -34,58 +34,33 @@ a{color:var(--teal)}
 </style><meta property="og:site_name" content="لوحة الزوار"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://remoon.is-a.dev/#website","url":"https://remoon.is-a.dev/","name":"Remoon Esam","alternateName":"ريمون عصام","inLanguage":"ar","publisher":{"@type":"Person","name":"Remoon Esam","alternateName":"ريمون عصام","url":"https://remoon.is-a.dev/"}}</script></head><body><div class="w" id="app"></div>
 <script>
 (function(){
-var H={a:'',b:'https://skilllab-k7f3.goatcounter.com'};
-var SITES=[
- {id:'home',    label:'الصفحة الرئيسية',        paths:[['a','/'],['a','/home/']],            daily:'home',     note:'/  +  /home/'},
- {id:'term1',   label:'مذاكرة الفرقة التانية',   paths:[['a','/term1/']],                      daily:'term1',    note:'/term1/'},
- {id:'rafeeq',  label:'رفيق',                   paths:[['a','/rafeeq/']],                     daily:'rafeeq',   note:'/rafeeq/'},
- {id:'pf',      label:'البورتفوليو',             paths:[['a','/all-work/']],   daily:'pf',       note:'/all-work/'},
- {id:'cv',      label:'السيرة الذاتية',          paths:[['a','/cv/']],                         daily:'cv',       note:'/cv/'},
- {id:'awwal',   label:'مذاكرة الفرقة الأولى',    paths:[['a','/awwal/'],['a','/awwal-fani/']], daily:'awwal',    note:'/awwal-fani/'},
- {id:'skill',   label:'Today Skill',            paths:[['b','/ra-k7f3q9/'],['a','/skill/']],  daily:null,       note:'/ra-k7f3q9/'},
- {id:'delivery',label:'موقع التوصيل',            paths:[['a','/delivery/'],['a','/d-1d1a6a/']],daily:null,       note:'/d-1d1a6a/'},
- {id:'codewith',label:'CodeWithRemoon',         paths:[['a','/codewith/'],['a','/codewithremoon/']],daily:null,      note:'/codewithremoon/'}
-];
+var API='https://remoon-counter.pages.dev';
+var LABEL={'remoon.is-a.dev':'الموقع الأساسي','giftree.pages.dev':'شجرة الأمنيات','studywithremoon.github.io':'نسخة GitHub'};
 var app=document.getElementById('app');
 function own(){try{var q=new URLSearchParams(location.search);if(q.get('owner')==='1'){localStorage.setItem('rc-owner','1');return true}return localStorage.getItem('rc-owner')==='1'}catch(e){return false}}
 if(!own()){
  app.innerHTML='<div class="gate"><h1>لوحة الزوار</h1><p class="sub">مساحة خاصة بصاحب الموقع.</p><p>افتح اللينك الخاص من رسالة ريمون، أو أضف <b style="direction:ltr;display:inline-block">?owner=1</b> لآخر العنوان مرة واحدة.</p></div>';
  return;
 }
-function d2(n){return(n<10?'0':'')+n}
-function dayOff(i){var d=new Date();d.setDate(d.getDate()-i);return d.getFullYear()+'-'+d2(d.getMonth()+1)+'-'+d2(d.getDate())}
-function get(host,path){
- var u=H[host]+'/counter/'+encodeURI(path)+'.json?cb='+Date.now()+Math.random().toString(36).slice(2,6);
- return fetch(u,{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){return parseInt(j.count||0,10)||0}).catch(function(){return null});
+app.innerHTML='<h1>لوحة الزوار</h1><p class="sub">أرقام كل المواقع — بتتحدث لما تفتح الصفحة</p><div class="tot" id="tot"><span>إجمالي الزيارات في كل المواقع</span><b>…</b></div><div id="list"></div><div class="act"><button id="rf">تحديث الأرقام</button></div><div class="note">الزيارة = كل مرة حد يفتح صفحة. «النهارده» = عدد الزيارات النهارده. «آخر 7 أيام» = مجموع آخر 7 أيام. الأرقام بتتجمّع على السيرفر من غير كوكيز ولا IP ولا أي بيانات شخصية.</div>';
+function fmt(n){return (n||0).toLocaleString('en-US')}
+function card(s){
+ var d=document.createElement('div'); d.className='card';
+ d.innerHTML='<h2>'+(LABEL[s.site]||s.site)+'</h2><div class="u">'+s.site+'</div><div class="row">'
+  +'<div><b>'+fmt(s.total)+'</b><small>إجمالي الزيارات</small></div>'
+  +'<div><b>'+fmt(s.today)+'</b><small>النهارده</small></div>'
+  +'<div><b>'+fmt(s.week)+'</b><small>آخر 7 أيام</small></div></div>';
+ return d;
 }
-function sum(list){
- return Promise.all(list.map(function(p){return get(p[0],p[1])})).then(function(arr){
-   var bad=false, t=0;
-   arr.forEach(function(v){if(v===null)bad=true;else t+=v});
-   return bad&&t===0?null:t;
- });
-}
-app.innerHTML='<h1>لوحة الزوار</h1><p class="sub">أرقام مواقعك — بتتحدث لما تفتح الصفحة</p><div class="tot" id="tot"><span>إجمالي الزيارات في كل المواقع</span><b>…</b></div><div id="list"></div><div class="act"><button id="rf">تحديث الأرقام</button></div><div class="note">الزيارة = كل مرة حد يفتح صفحة. «النهارده» = عدد الأجهزة المختلفة اللي فتحت الموقع النهارده (مش عدد الزيارات). «آخر 7 أيام» = مجموع أجهزة كل يوم من آخر 7 أيام. المواقع اللي جانبها شرطة (–) عندها عدّاد إجمالي قديم بس، من غير تفصيل يومي. الأرقام مجمّعة على السيرفر وبتظهر هنا بعد دقيقة أو دقيقتين من الزيارة.</div>';
 function load(){
- var list=document.getElementById('list'); list.innerHTML=''; var grand=0, shown=0;
- document.querySelector('#tot b').textContent='…';
- SITES.forEach(function(s){
-  var card=document.createElement('div'); card.className='card';
-  card.innerHTML='<h2>'+s.label+'</h2><div class="u">'+s.note+'</div><div class="row"><div><b id="t-'+s.id+'">…</b><small>إجمالي الزيارات</small></div><div><b id="d-'+s.id+'">…</b><small>النهارده</small></div><div><b id="w-'+s.id+'">…</b><small>آخر 7 أيام</small></div></div>';
-  list.appendChild(card);
-  sum(s.paths).then(function(total){
-    var tEl=document.getElementById('t-'+s.id);
-    if(total===null){tEl.textContent='—'}else{tEl.textContent=total;grand+=total;shown++}
-    document.querySelector('#tot b').textContent=shown?grand:'—';
-    if(!s.daily){document.getElementById('d-'+s.id).textContent='—';document.getElementById('w-'+s.id).textContent='—';return}
-    var days=[]; for(var i=0;i<7;i++)days.push(dayOff(i));
-    Promise.all(days.map(function(d){return get('a','/'+s.daily+'/d/'+d)})).then(function(arr){
-      var today=arr[0], week=arr.reduce(function(a,b){return a+(b||0)},0);
-      document.getElementById('d-'+s.id).textContent=(today===null?'—':today);
-      document.getElementById('w-'+s.id).textContent=week;
-    });
-  });
- });
+ var list=document.getElementById('list'); list.innerHTML='';
+ var tot=document.querySelector('#tot b'); tot.textContent='…';
+ fetch(API+'/all?cb='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+   var sites=(j&&j.sites)||[]; var T=0;
+   sites.forEach(function(s){T+=(s.total||0); list.appendChild(card(s));});
+   tot.textContent=sites.length?fmt(T):'—';
+   if(!sites.length){list.innerHTML='<div class="card"><div class="u">لسه مفيش زيارات مسجّلة</div></div>';}
+ }).catch(function(){tot.textContent='—';});
 }
 document.getElementById('rf').onclick=load; load();
 })();
