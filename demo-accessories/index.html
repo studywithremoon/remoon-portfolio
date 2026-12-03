@@ -1,0 +1,322 @@
+<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://remoon.is-a.dev https://gc.zgo.at; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://images.unsplash.com https://remoon.is-a.dev https://cdn.jsdelivr.net https://twemoji.maxcdn.com; connect-src 'self' https://*.supabase.co https://studywithremoon.goatcounter.com https://jwxgewsmiltfhysbtpvn.supabase.co; media-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#0a0a10"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://images.unsplash.com" crossorigin><link rel="dns-prefetch" href="https://images.unsplash.com"><style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+:root{--gold:#f5c451;--gold2:#e09b2d;--bg:#0a0a10;--card:#15151f;--line:#26263a;--mut:#9b98b3}
+body{background:var(--bg);color:#f4f3fa;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(600px 300px at 85% -60px,rgba(245,196,81,.13),transparent 65%),radial-gradient(500px 300px at 0% 20%,rgba(124,58,237,.14),transparent 60%);pointer-events:none}
+.wrap{max-width:520px;margin:0 auto;padding:0 14px 90px;position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 4px 0;position:sticky;top:0;z-index:20;background:linear-gradient(to bottom,rgba(10,10,16,.95),rgba(10,10,16,.75) 80%,transparent);backdrop-filter:blur(6px)}
+.brand{font-size:19px;font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,var(--gold),#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cart{position:relative;width:40px;height:40px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:17px;cursor:pointer}
+.cart i{position:absolute;top:-5px;left:-5px;background:var(--gold);color:#111;font-style:normal;font-size:10px;font-weight:900;min-width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0 3px}
+.hero{margin-top:16px;border-radius:22px;overflow:hidden;position:relative;border:1px solid rgba(245,196,81,.25);box-shadow:0 14px 44px rgba(0,0,0,.5)}
+.hero img{width:100%;height:190px;object-fit:cover;display:block}
+.hero .ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,5,10,.93) 8%,rgba(5,5,10,.25) 55%,transparent);display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
+.hero .tag{align-self:flex-start;background:linear-gradient(90deg,var(--gold),var(--gold2));color:#1a1206;font-size:11px;font-weight:900;padding:5px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(245,196,81,.4)}
+.hero h1{font-size:23px;margin-top:9px;line-height:1.35}
+.hero p{font-size:12.5px;color:#d8d5e8;margin-top:4px}
+.search{margin-top:14px;display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.search input{flex:1;border:0;background:none;padding:13px 14px;font-size:14px;font-family:inherit;color:#fff;outline:none}
+.search input::placeholder{color:var(--mut)}
+.search button{border:0;background:linear-gradient(135deg,var(--gold),var(--gold2));padding:0 17px;font-size:15px;cursor:pointer}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:15px 2px 2px;scrollbar-width:none}
+.cats span{flex:none;background:var(--card);border:1px solid var(--line);color:var(--mut);font-weight:700;font-size:12.5px;padding:8px 15px;border-radius:999px;cursor:pointer;transition:.15s}
+.cats span.on{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1206;border-color:transparent}
+.sec{margin-top:22px;display:flex;align-items:center;justify-content:space-between}
+.sec b{font-size:17px}
+.sec span{font-size:11.5px;color:var(--gold);font-weight:700}
+.flash{margin-top:12px;background:linear-gradient(135deg,#1c1030,#2a0f1e);border:1px solid #3d2b52;border-radius:18px;padding:13px 14px;display:flex;align-items:center;gap:12px}
+.flash .ic{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#f43f5e,#a855f7);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none;box-shadow:0 6px 18px rgba(168,85,247,.35)}
+.flash b{font-size:14px;display:block}
+.flash .mut{font-size:11.5px;color:var(--mut);margin-top:2px}
+.flash .timer{margin-right:auto;direction:ltr;display:flex;gap:4px;flex:none}
+.flash .timer i{font-style:normal;background:#0c0c14;border:1px solid #3d2b52;color:var(--gold);font-weight:900;font-size:13px;border-radius:8px;padding:6px 7px;min-width:30px;text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;position:relative}
+.prod .ph{position:relative;height:130px;overflow:hidden}
+.prod .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.prod .ph::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,16,.55),transparent 45%)}
+.off-tag{position:absolute;top:9px;right:9px;background:linear-gradient(90deg,#f43f5e,#fb7185);color:#fff;font-size:10.5px;font-weight:900;padding:4px 9px;border-radius:999px;z-index:2;box-shadow:0 4px 12px rgba(244,63,94,.45)}
+.fav{position:absolute;top:9px;left:9px;width:28px;height:28px;border-radius:50%;background:rgba(10,10,16,.55);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;font-size:13px;z-index:2;cursor:pointer;border:0}
+.prod .info{padding:11px 12px 12px}
+.prod .cat{font-size:10.5px;color:var(--mut);font-weight:700}
+.prod b{font-size:13.5px;display:block;margin-top:3px;line-height:1.5}
+.rate{margin-top:5px;font-size:11px;color:var(--gold)}
+.rate span{color:var(--mut)}
+.prod .pr{margin-top:6px;display:flex;align-items:baseline;gap:7px}
+.prod .pr b{color:var(--gold);font-size:15px}
+.prod .pr s{color:#6b6880;font-size:11.5px}
+.prod button.add{width:100%;margin-top:9px;border:0;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1206;border-radius:11px;padding:9px;font-size:12.5px;font-weight:900;box-shadow:0 5px 16px rgba(245,196,81,.25);cursor:pointer;transition:.12s}
+.prod button.add:active{transform:scale(.96)}
+.empty{margin-top:26px;text-align:center;color:var(--mut);font-size:13px;padding:30px 0;display:none}
+.banner{margin-top:22px;border-radius:20px;position:relative;overflow:hidden;border:1px solid rgba(245,196,81,.35);background:linear-gradient(135deg,#191024,#0d0d14);padding:20px 18px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.banner::before{content:'';position:absolute;top:-60px;left:-40px;width:200px;height:200px;background:radial-gradient(circle,rgba(245,196,81,.22),transparent 65%)}
+.banner .big{font-size:20px;font-weight:900}
+.banner .big em{font-style:normal;color:var(--gold)}
+.banner p{font-size:12.5px;color:var(--mut);margin-top:6px}
+.code{margin-top:12px;display:inline-block;border:1.5px dashed var(--gold);color:var(--gold);font-weight:900;font-size:14px;letter-spacing:2px;border-radius:10px;padding:8px 18px;cursor:pointer}
+.req{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.req b{font-size:15px}
+.req p{font-size:12px;color:var(--mut);margin-top:5px;line-height:1.8}
+.req textarea{width:100%;margin-top:11px;background:#0d0d16;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font-size:13.5px;font-family:inherit;color:#fff;resize:vertical;min-height:64px;outline:none}
+.req textarea:focus{border-color:var(--gold)}
+.req button{margin-top:10px;border:0;background:#fff;color:#0d0d14;font-weight:900;font-size:13.5px;border-radius:11px;padding:11px 24px;cursor:pointer}
+.trust{display:flex;justify-content:space-around;margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 8px}
+.trust div{text-align:center;font-size:10.5px;color:var(--mut);font-weight:700}
+.trust b{display:block;font-size:19px;margin-bottom:3px}
+.foot{margin-top:24px;text-align:center;color:#57546e;font-size:12px}
+/* cart drawer */
+.overlay{position:fixed;inset:0;background:rgba(4,4,8,.7);backdrop-filter:blur(3px);z-index:40;opacity:0;pointer-events:none;transition:.25s}
+.overlay.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(380px,88vw);background:#0f0f18;border-left:1px solid var(--line);z-index:50;transform:translateX(-105%);transition:.3s cubic-bezier(.2,.8,.25,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer .dh{display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid var(--line)}
+.drawer .dh b{font-size:16px}
+.drawer .dh button{background:var(--card);border:1px solid var(--line);color:#fff;width:34px;height:34px;border-radius:10px;cursor:pointer;font-size:14px}
+.ditems{flex:1;overflow-y:auto;padding:12px 14px}
+.ditem{display:flex;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:10px;margin-bottom:10px;align-items:center}
+.ditem img{width:56px;height:56px;border-radius:11px;object-fit:cover;flex:none}
+.ditem .di{flex:1;min-width:0}
+.ditem b{font-size:12.5px;display:block;line-height:1.5}
+.ditem .p{color:var(--gold);font-size:12.5px;font-weight:800;margin-top:3px}
+.qty{display:flex;align-items:center;gap:8px;flex:none}
+.qty button{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:#0d0d16;color:var(--gold);font-weight:900;cursor:pointer;font-size:14px}
+.qty span{font-size:13px;font-weight:800;min-width:16px;text-align:center}
+.dempty{text-align:center;color:var(--mut);font-size:13px;padding:44px 10px}
+.dfoot{border-top:1px solid var(--line);padding:14px}
+.drow{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:6px}
+.drow.tot{color:#fff;font-size:15px;font-weight:900;margin:9px 0 12px}
+.drow.tot span:last-child{color:var(--gold)}
+.form label{display:block;font-size:11.5px;font-weight:700;color:var(--mut);margin:9px 0 4px}
+.form input,.form textarea{width:100%;background:#0d0d16;border:1.5px solid var(--line);border-radius:11px;padding:11px 12px;font-size:13.5px;font-family:inherit;color:#fff;outline:none}
+.form input:focus,.form textarea:focus{border-color:var(--gold)}
+.wabtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:13px;border:0;background:#22c55e;color:#062b14;font-weight:900;font-size:14.5px;border-radius:13px;padding:14px;cursor:pointer;box-shadow:0 8px 24px rgba(34,197,94,.3)}
+.note{font-size:10.5px;color:var(--mut);text-align:center;margin-top:9px;line-height:1.7}
+.toast{position:fixed;bottom:22px;right:50%;transform:translateX(50%) translateY(80px);background:#1c1c2b;border:1px solid var(--gold);color:#fff;font-size:13px;font-weight:700;padding:12px 22px;border-radius:999px;z-index:60;transition:.3s;box-shadow:0 10px 30px rgba(0,0,0,.5);white-space:nowrap}
+.toast.on{transform:translateX(50%) translateY(0)}
+img.emoji{height:1em;width:1em;vertical-align:-.12em;display:inline;margin:0 1px}
+:root{--gold:#b8862b;--gold2:#c99a3e;--bg:#fbf7f1;--card:#fff;--line:#eadfcc;--mut:#8a7e6c}
+body{background:var(--bg);color:#1d1a16}body::before{display:none}
+.top{background:linear-gradient(to bottom,rgba(251,247,241,.97),rgba(251,247,241,.8) 80%,transparent)}
+.brand{display:flex;align-items:center;gap:9px;background:none;-webkit-text-fill-color:#1d1a16;color:#1d1a16;font-size:13px;letter-spacing:.5px;font-weight:800}
+.brand img{width:56px;height:56px;border-radius:50%;box-shadow:0 2px 10px rgba(30,30,60,.25)}
+.cart{background:#fff;border-color:var(--line)}.cart i{background:#1d1a16;color:#fff}
+.hero{border:1px solid var(--line);box-shadow:0 10px 30px rgba(120,90,30,.12)}
+.hero .ov{background:linear-gradient(to top,rgba(251,247,241,.97) 12%,rgba(251,247,241,.35) 55%,transparent);color:#1d1a16}
+.hero .tag{background:#1d1a16;color:#fff;box-shadow:none}.hero p{color:#5d5446}
+.search input{color:#1d1a16}.search button{background:#1d1a16;color:#fff}
+.cats span.on{background:#1d1a16;color:#fff}
+.flash{background:#fff;border:1px solid var(--line)}.flash .ic{background:#f6ecd9;box-shadow:none}
+.prod .ph{background:#f6ecd9}.prod .ph::after{display:none}
+.fav{background:rgba(255,255,255,.85)}
+.off-tag{background:#1d1a16;box-shadow:none}
+.prod b{color:#1d1a16}.prod .pr s{color:#a39884}
+.prod button.add{background:#1d1a16;color:#fff;box-shadow:none}
+.banner{background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px rgba(120,90,30,.08)}.banner::before{display:none}.banner .big{color:#1d1a16}
+.req textarea,.form input,.form textarea{background:#fffdf9;color:#1d1a16}
+.req button{background:#1d1a16;color:#fff}
+.foot{color:#8a7e6c}
+.drawer{background:#fbf7f1}.overlay{background:rgba(30,25,15,.45)}
+.drawer .dh button{color:#1d1a16}.qty button{background:#fff}
+.drow.tot{color:#1d1a16}
+.wabtn{background:#25d366;color:#fff}
+
+@keyframes lm-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes lm-pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.prod{opacity:0;animation:lm-up .5s ease forwards;transition:transform .2s,box-shadow .2s}
+.prod:nth-child(2n){animation-delay:.06s}.prod:nth-child(3n){animation-delay:.1s}
+.prod:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(120,90,30,.14)}
+.prod .ph img{transition:transform .5s}.prod:hover .ph img{transform:scale(1.05)}
+.hero img{animation:lm-up .7s ease both}.brand img{animation:lm-up .6s ease both}
+.cart.bump i{animation:lm-pop .35s}
+.ditem{animation:lm-up .3s ease both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.prod{opacity:1}}
+.fav{background:rgba(29,26,22,.72)!important;width:32px!important;height:32px!important;box-shadow:0 2px 8px rgba(0,0,0,.25)}</style><link rel="icon" href="https://remoon.is-a.dev/icon.svg" type="image/svg+xml"><meta name="copyright" content="© 2026 Remoon Esam. All rights reserved."><title>نموذج متجر عطور وإكسسوارات</title><meta name="description"" content="نموذج متجر عطور وإكسسوارات: اختار واطلب على واتساب، جاهز للتخصيص لأي محل."><meta name="robots" content="index,follow"><link rel="canonical" href="https://remoon.is-a.dev/demo-accessories/"><meta property="og:type" content="website"><meta property="og:site_name" content="نموذج متجر إكسسوارات"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="نموذج متجر عطور وإكسسوارات"><meta property="og:description" content="نموذج متجر عطور وإكسسوارات: اختار واطلب على واتساب، جاهز للتخصيص لأي محل."><meta property="og:url" content="https://remoon.is-a.dev/demo-accessories/"><meta property="og:image" content="https://remoon.is-a.dev/og-demo.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="نموذج متجر عطور وإكسسوارات"><meta name="twitter:description" content="نموذج متجر عطور وإكسسوارات: اختار واطلب على واتساب، جاهز للتخصيص لأي محل."><meta name="twitter:image" content="https://remoon.is-a.dev/og-demo.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "name": "Remoon Esam", "alternateName": "ريمون عصام", "url": "https://remoon.is-a.dev/pf-q7m2x9k4/", "jobTitle": "Web designer and developer", "address": {"@type": "PostalAddress", "addressCountry": "EG"}, "sameAs": ["https://github.com/studywithremoon", "https://remoon.is-a.dev/", "https://remoon.is-a.dev/pf-q7m2x9k4/", "https://remoon.is-a.dev/cv/", "https://remoon.is-a.dev/sites/", "https://remoon.is-a.dev/codewithremoon/"]}, {"@type": "WebPage", "@id": "https://remoon.is-a.dev/demo-accessories/#webpage", "url": "https://remoon.is-a.dev/demo-accessories/", "name": "نموذج متجر عطور وإكسسوارات", "description": "نموذج متجر عطور وإكسسوارات: اختار واطلب على واتساب، جاهز للتخصيص لأي محل.", "inLanguage": "ar", "isPartOf": {"@type": "WebSite", "@id": "https://remoon.is-a.dev/demo-accessories/#website", "url": "https://remoon.is-a.dev/demo-accessories/", "name": "نموذج متجر إكسسوارات", "publisher": {"@type": "Person", "name": "Remoon Esam", "alternateName": "ريمون عصام"}}, "author": {"@type": "Person", "name": "Remoon Esam", "alternateName": "ريمون عصام"}, "copyrightHolder": {"@type": "Person", "name": "Remoon Esam"}, "copyrightYear": 2026}]}</script></head><body><div class="wrap">
+<div class="top"><div class="brand"><img src="logo.webp" alt="Beauty &amp; Accessories"><span>Beauty &amp; Accessories</span></div><div class="cart" onclick="openCart()">🛒<i id="cart-n">0</i></div></div>
+<div class="hero"><img src="9-p-perfumew.jpg" alt="" fetchpriority="high" decoding="async"><div class="ov"><span class="tag">وصل حديثًا</span><h1>عطور وإكسسوارات بلمسة مميزة</h1><p>اختار واطلب بسهولة على واتساب · عروض على أول أوردر</p></div></div>
+<div class="search"><input id="q" placeholder="دوّر على عطر أو سلسلة أو ساعة..." oninput="render()"><button onclick="render()">⌕</button></div>
+<div class="cats" id="cats"></div>
+<div class="sec"><b>⚡ عروض الفلاش</b><span>عرض تجريبي</span></div>
+<div class="flash"><div class="ic">🏷️</div><div><b>عروض تجريبية على العطور والساعات</b><div class="mut">مثال لشكل العروض في متجرك</div></div></div>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty" style="display:none">مفيش نتايج مطابقة — جرّب كلمة تانية 👀</div>
+<div class="banner"><div class="big">مثال: خصم <em>٢٠٪</em> على أول أوردر 🎉</div><p>عرض تجريبي لتوضيح شكل الأكواد — اضغط على الكود ينتسخ</p><span class="code" onclick="copyCode(this)">AHLAN20</span></div>
+<div class="req"><b>مش لاقي اللي بتدوّر عليه؟ 🤔</b><p>اكتب أي منتج في دماغك — نوع، لون، مقاس، خامة — وهنجيبهولك بأحسن سعر ونرد عليك واتساب.</p><textarea id="req-t" placeholder="مثال: سلسلة بحرف معين، عطر بعينه، لون..."></textarea><button onclick="sendReq()">ابعت الطلب واتساب 💬</button></div>
+<div class="trust"><div><b>💬</b>اطلب<br>على واتساب</div><div><b>🎁</b>هدايا<br>مميزة</div><div><b>🏷️</b>عروض<br>مستمرة</div><div><b>✨</b>تصميمات<br>عصرية</div></div>
+<div class="foot">نسخة تجريبية للعرض · المنتجات والأسعار والصور أمثلة فقط</div>
+</div>
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="drawer" id="drawer">
+<div class="dh"><b>🛒 سلة المشتريات</b><button onclick="closeCart()">✕</button></div>
+<div class="ditems" id="ditems"></div>
+<div class="dfoot" id="dfoot">
+<div class="drow"><span>المجموع الفرعي</span><span id="d-sub"></span></div>
+<div class="drow tot"><span>الإجمالي</span><span id="d-tot"></span></div>
+<div class="form">
+<label>الاسم</label><input id="o-name" placeholder="اسمك بالكامل">
+<label>رقم الموبايل</label><input id="o-phone" inputmode="tel" placeholder="01xxxxxxxxx">
+<label>العنوان</label><input id="o-addr" placeholder="المحافظة - المنطقة - الشارع">
+<label>ملاحظات (اختياري)</label><input id="o-notes" placeholder="مقاس معين، لون، موعد تسليم...">
+</div>
+<button class="wabtn" onclick="checkout()">تأكيد الطلب على واتساب 💬</button>
+<div class="note">الطلب بيتحول رسالة واتساب فيها كل التفاصيل، وبنتواصل معاك لتأكيده</div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<script defer src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/dist/twemoji.min.js" integrity="sha384-32KMvAMS4DUBcQtHG6fzADguo/tpN1Nh6BAJa2QqZc6/i0K+YPQE+bWiqBRAWuFs" crossorigin="anonymous"></script>
+<script>
+const WA='201223352462';
+const P=[
+ {id:1,n:'عطر حريمي فاخر 100مل',c:'عطور',p:650,o:850,r:5,rc:128,img:'9-p-perfumew.jpg'},
+ {id:2,n:'عطر رجالي أنيق 100مل',c:'عطور',p:700,o:900,r:5,rc:96,img:'8-p-perfumem.jpg'},
+ {id:3,n:'سلسلة قلب ذهبي',c:'سلاسل',p:220,o:300,r:5,rc:210,img:'7-p-necklace.jpg'},
+ {id:4,n:'سلسلة حرف ناعمة',c:'سلاسل',p:260,o:340,r:4,rc:87,img:'6-p-namenecklace.jpg'},
+ {id:5,n:'خاتم زركون لامع',c:'خواتم',p:180,o:250,r:4,rc:64,img:'10-p-ring.jpg'},
+ {id:6,n:'حلق لؤلؤ كلاسيك',c:'حلقان',p:140,o:190,r:5,rc:142,img:'4-p-earrings.jpg'},
+ {id:7,n:'إسورة سلسلة بتعليقات',c:'أساور',p:160,o:220,r:4,rc:58,img:'3-p-bracelet.jpg'},
+ {id:8,n:'ساعة حريمي روز جولد',c:'ساعات',p:450,o:600,r:5,rc:176,img:'13-p-watchw.jpg'},
+ {id:9,n:'ساعة رجالي ستانلس',c:'ساعات',p:520,o:700,r:4,rc:121,img:'12-p-watchm.jpg'},
+ {id:10,n:'شنطة كروس جلد',c:'شنط ومحافظ',p:380,o:520,r:4,rc:73,img:'2-p-bag.jpg'},
+ {id:11,n:'محفظة رجالي جلد',c:'شنط ومحافظ',p:240,o:320,r:5,rc:109,img:'11-p-wallet.jpg'},
+ {id:12,n:'نضارة شمس عصرية',c:'نضارات',p:210,o:290,r:4,rc:52,img:'5-p-glasses.jpg'},
+];
+let CATS=['الكل'];
+let cat='الكل',cart={},favs={};
+try{cart=JSON.parse(localStorage.getItem('lamsa_cart')||'{}');favs=JSON.parse(localStorage.getItem('lamsa_fav')||'{}')}catch(e){}
+const $=s=>document.querySelector(s);
+const im=u=>u;
+const fmt=n=>n.toLocaleString('en-US')+' ج';
+function stars(r){return '★'.repeat(r)+'☆'.repeat(5-r)}
+function save(){localStorage.setItem('lamsa_cart',JSON.stringify(cart));localStorage.setItem('lamsa_fav',JSON.stringify(favs))}
+function render(){
+ setTimeout(()=>{window.twemoji&&twemoji.parse(document.body)},50);
+ $('#cats').innerHTML=CATS.map(c=>`<span class="${c===cat?'on':''}" onclick="cat='${c}';render()">${c}</span>`).join('');
+ const q=$('#q').value.trim();
+ const list=P.filter(x=>(cat==='الكل'||x.c===cat)&&(!q||x.n.includes(q)||x.c.includes(q)));
+ $('#grid').innerHTML=list.map(x=>`<div class="prod"><div class="ph">${x.o>x.p?`<span class="off-tag">-${Math.round((1-x.p/x.o)*100)}%</span>`:''}<button class="fav" onclick="fav(${x.id})">${favs[x.id]?'❤️':'🤍'}</button><img src="${im(x.img)}" alt="${x.n}" loading="lazy" decoding="async"></div><div class="info"><div class="cat">${x.c}</div><b>${x.n}</b><div class="pr"><b>${fmt(x.p)}</b>${x.o>x.p?`<s>${x.o.toLocaleString('en-US')}</s>`:''}</div><button class="add" onclick="add(${x.id})">ضيف للسلة 🛒</button></div></div>`).join('');
+ $('#empty').style.display=list.length?'none':'block';
+ const n=Object.values(cart).reduce((a,b)=>a+b,0);$('#cart-n').textContent=n;
+ renderCart();
+}
+function fav(id){favs[id]=!favs[id];if(!favs[id])delete favs[id];save();render()}
+function add(id){cart[id]=(cart[id]||0)+1;save();render();toast('اتضاف للسلة ✅');var c=document.querySelector('.cart');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}
+function setQ(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];save();render()}
+function totals(){let s=0;for(const id in cart){const p=P.find(x=>x.id==id);s+=p.p*cart[id]}const ship=0;return{s,ship,t:s+ship}}
+function renderCart(){
+ const ids=Object.keys(cart);
+ if(!ids.length){$('#ditems').innerHTML='<div class="dempty">السلة فاضية 🛒<br>ضيف منتجات وارجع هنا</div>';$('#dfoot').style.display='none';return}
+ $('#dfoot').style.display='block';
+ $('#ditems').innerHTML=ids.map(id=>{const p=P.find(x=>x.id==id);return `<div class="ditem"><img src="${im(p.img)}" loading="lazy" decoding="async"><div class="di"><b>${p.n}</b><div class="p">${fmt(p.p)}</div></div><div class="qty"><button onclick="setQ(${id},1)">+</button><span>${cart[id]}</span><button onclick="setQ(${id},-1)">−</button></div></div>`}).join('');
+ const t=totals();
+ $('#d-sub').textContent=fmt(t.s);$('#d-tot').textContent=fmt(t.t);
+}
+function openCart(){$('#overlay').classList.add('on');$('#drawer').classList.add('on')}
+function closeCart(){$('#overlay').classList.remove('on');$('#drawer').classList.remove('on')}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(window._t);window._t=setTimeout(()=>t.classList.remove('on'),2200)}
+function copyCode(el){navigator.clipboard&&navigator.clipboard.writeText('AHLAN20');toast('الكود اتنسخ ✅ AHLAN20')}
+function checkout(){
+ const name=$('#o-name').value.trim(),phone=$('#o-phone').value.trim(),addr=$('#o-addr').value.trim(),notes=$('#o-notes').value.trim();
+ if(!name||!phone||!addr)return toast('املأ الاسم والموبايل والعنوان 🙏');
+ if(!Object.keys(cart).length)return toast('السلة فاضية 🛒');
+ const lines=Object.keys(cart).map(id=>{const p=P.find(x=>x.id==id);return `• ${p.n} × ${cart[id]} = ${(p.p*cart[id]).toLocaleString('en-US')} ج`});
+ const t=totals();
+ const msg=`🛒 طلب جديد من المتجر\n\n${lines.join('\n')}\n\nالإجمالي: ${t.t.toLocaleString('en-US')} ج\n\n👤 الاسم: ${name}\n📱 الموبايل: ${phone}\n📍 العنوان: ${addr}${notes?'\n📝 ملاحظات: '+notes:''}`;
+ window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');
+ toast('بيفتح واتساب لتأكيد الطلب ✅');
+}
+function sendReq(){
+ const t=$('#req-t').value.trim();if(!t)return toast('اكتب اللي بتدوّر عليه الأول ✍️');
+ window.open('https://wa.me/'+WA+'?text='+encodeURIComponent('🔎 طلب منتج خاص من المتجر:\n\n'+t),'_blank');
+ toast('بيفتح واتساب لطلبك ✅');$('#req-t').value='';
+}
+// countdown
+const SB='https://jwxgewsmiltfhysbtpvn.supabase.co',SK='sb_publishable_VvYkTE4e2-zXEDTmPqI8GA_aUSysAxz';
+function applyRows(rows){P.length=0;rows.forEach(r=>P.push({id:r.id,n:r.name,c:r.cat,p:r.price,o:r.old_price||r.price,img:r.img}));CATS=['الكل'].concat([...new Set(P.map(x=>x.c))]);if(!CATS.includes(cat))cat='الكل';render()}
+CATS=['الكل'].concat([...new Set(P.map(x=>x.c))]);
+render();
+fetch(SB+'/rest/v1/dm_products?select=*&active=eq.true&order=sort,id',{headers:{apikey:SK,Authorization:'Bearer '+SK}}).then(r=>r.ok?r.json():Promise.reject()).then(rows=>{if(rows&&rows.length)applyRows(rows)}).catch(()=>{});
+</script>
+
+<script src="https://remoon.is-a.dev/demo-badge.js" defer></script><div class="rs-credit" dir="rtl" style="max-width:760px;margin:22px auto 26px;padding:14px 18px 0;border-top:1px solid rgba(128,128,128,.3);font-size:13.5px;line-height:1.9;text-align:center;color:inherit;opacity:.9;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif">إعداد ✨ <b dir="ltr">Remoon Esam</b> ✨</div><div class="rs-more" dir="rtl" style="max-width:760px;margin:-14px auto 26px;text-align:center;font-size:13.5px"><a href="https://remoon.is-a.dev/sites/" style="color:inherit;text-decoration:underline">شوف كل المواقع</a></div>
+<script>
+(function(){
+  var r=0,box=document.getElementById('rvw');if(!box)return;
+  var st=document.querySelectorAll('#rvw .st');
+  for(var i=0;i<st.length;i++){st[i].addEventListener('click',function(){
+    r=+this.getAttribute('data-v');
+    for(var j=0;j<st.length;j++){st[j].classList.toggle('on',+st[j].getAttribute('data-v')<=r)}
+  })}
+  function stars(n){var s='';for(var i=1;i<=5;i++){s+=i<=n?'★':'☆'}return s}
+  // one place to change when the Sheet endpoint goes live
+  function submit(data){
+    var t='رأي على الموقع: '+location.hostname+location.pathname+'\n'
+      +'الاسم: '+data.name+'\n'
+      +(data.business?'النشاط: '+data.business+'\n':'')
+      +'التقييم: '+stars(data.rating)+' ('+data.rating+'/5)\n'
+      +'الرأي: '+data.text;
+    window.open('https://wa.me/201223352462?text='+encodeURIComponent(t),'_blank');
+  }
+  document.getElementById('rvSend').addEventListener('click',function(){
+    var n=document.getElementById('rvName').value.trim();
+    var b=document.getElementById('rvBiz').value.trim();
+    var x=document.getElementById('rvText').value.trim();
+    if(!n){document.getElementById('rvName').focus();return}
+    if(!r){document.getElementById('rvStars').scrollIntoView({block:'center'});return}
+    if(x.length<8){document.getElementById('rvText').focus();return}
+    submit({name:n,business:b,rating:r,text:x});
+  });
+})();
+</script>
+<div style="position:fixed;inset-inline-start:10px;bottom:10px;z-index:9999;background:rgba(15,15,15,.9);color:#fff;padding:6px 11px;border-radius:10px;font:600 12px/1 system-ui,Tahoma,sans-serif;pointer-events:none">نموذج توضيحي</div>
+
+<style id="minfont-mobile">@media (max-width:600px){
+  .cart i{font-size:14px;line-height:1.45}
+  .hero .tag{font-size:14px;line-height:1.45}
+  .hero p{font-size:14px;line-height:1.45}
+  .cats span{font-size:14px;line-height:1.45}
+  .sec span{font-size:14px;line-height:1.45}
+  .flash .mut{font-size:14px;line-height:1.45}
+  .flash .timer i{font-size:14px;line-height:1.45}
+  .off-tag{font-size:14px;line-height:1.45}
+  .fav{font-size:14px;line-height:1.45}
+  .prod .cat{font-size:14px;line-height:1.45}
+  .prod b{font-size:14px;line-height:1.45}
+  .rate{font-size:14px;line-height:1.45}
+  .prod .pr s{font-size:14px;line-height:1.45}
+  .prod button.add{font-size:14px;line-height:1.45}
+  .empty{font-size:14px;line-height:1.45}
+  .banner p{font-size:14px;line-height:1.45}
+  .req p{font-size:14px;line-height:1.45}
+  .req textarea{font-size:14px;line-height:1.45}
+  .req button{font-size:14px;line-height:1.45}
+  .trust div{font-size:14px;line-height:1.45}
+  .foot{font-size:14px;line-height:1.45}
+  .ditem b{font-size:14px;line-height:1.45}
+  .ditem .p{font-size:14px;line-height:1.45}
+  .qty span{font-size:14px;line-height:1.45}
+  .dempty{font-size:14px;line-height:1.45}
+  .drow{font-size:14px;line-height:1.45}
+  .form label{font-size:14px;line-height:1.45}
+  .form input,.form textarea{font-size:14px;line-height:1.45}
+  .note{font-size:14px;line-height:1.45}
+  .toast{font-size:14px;line-height:1.45}
+  .brand{font-size:14px;line-height:1.45}
+  #rvw .sub{font-size:14px;line-height:1.45}
+  #rvw .hint{font-size:14px;line-height:1.45}
+  #rvList .biz{font-size:14px;line-height:1.45}
+  #rvList .tx{font-size:14px;line-height:1.45}
+  #rvList .str{font-size:14px;line-height:1.45}
+}
+</style>
+<style id="touch-mobile">@media (max-width:600px){
+button,.btn,.chip,.add,.st,.fav,.go,.dmb,input[type=search],input[type=submit],select{min-height:44px}
+button,.st,.fav,.add,.chip{min-width:44px}
+a.logo{min-height:44px;display:inline-flex;align-items:center}
+}
+</style>
+<div data-reviews></div>
+<script src="https://remoon.is-a.dev/reviews.js" data-site="demo-accessories" defer></script>
+<script src="https://remoon.is-a.dev/counter.js" data-site="demo-accessories" defer></script>
+<script src="https://remoon.is-a.dev/contact-cta.js" data-site="demo-accessories" defer></script>
+<div style="text-align:center;padding:14px 0 22px"><div class="rc-copy" dir="ltr" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate">© 2026 Remoon Esam. All rights reserved.</div></div></body></html>

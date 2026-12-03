@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; connect-src 'self' https://jwxgewsmiltfhysbtpvn.supabase.co https://studywithremoon.goatcounter.com https://gc.zgo.at ">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>لوحة التحكم | الأفق العقارية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1228;--navy2:#0f1c40;--blue:#2f6bff;--teal:#15c3b2;--gold:#f6b73c;--gold2:#e8a020;--ink:#152038;--mut:#5b6b85;--bg:#f3f5fa;--line:#e3e8f2}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);direction:rtl;min-height:100svh;display:flex;flex-direction:column}
+a{text-decoration:none;color:inherit}
+header{background:rgba(10,18,40,.95);padding:14px 22px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:18px;font-weight:900;color:#fff;display:flex;align-items:center;gap:8px}
+.logo .dot{width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,var(--gold),var(--gold2));transform:rotate(45deg)}
+header a.site{color:var(--gold);font-size:13.5px;font-weight:700;border:1px solid rgba(246,183,60,.45);padding:7px 16px;border-radius:22px;transition:background .2s}
+header a.site:hover{background:rgba(246,183,60,.12)}
+main{flex:1;width:100%;max-width:980px;margin:0 auto;padding:34px 20px}
+/* login */
+.login{max-width:380px;margin:8vh auto 0;background:#fff;border:1px solid var(--line);border-radius:22px;padding:38px 30px;text-align:center;box-shadow:0 24px 60px rgba(21,32,56,.1)}
+.login .ic{width:60px;height:60px;border-radius:18px;background:linear-gradient(135deg,var(--blue),#1e4fd0);margin:0 auto 18px;display:flex;align-items:center;justify-content:center}
+.login .ic svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.login h1{font-size:21px;font-weight:900;margin-bottom:6px}
+.login p{color:var(--mut);font-size:13.5px;margin-bottom:22px;line-height:1.9}
+.login input{width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:14px;font-family:inherit;font-size:17px;text-align:center;letter-spacing:6px;font-weight:800;margin-bottom:14px;outline:none;transition:border-color .2s}
+.login input:focus{border-color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#231600;font-weight:800;padding:13px 30px;border-radius:28px;font-size:15.5px;border:0;cursor:pointer;font-family:inherit;transition:transform .2s,box-shadow .2s;box-shadow:0 6px 20px rgba(246,183,60,.35)}
+.btn:hover{transform:translateY(-2px)}
+.btn.blue{background:linear-gradient(135deg,var(--blue),#1e4fd0);color:#fff;box-shadow:0 6px 20px rgba(47,107,255,.3)}
+.btn.ghost{background:#fff;color:var(--mut);border:1.5px solid var(--line);box-shadow:none}
+.btn.sm{padding:8px 18px;font-size:13.5px;border-radius:20px}
+.btn.danger{background:#fdeaea;color:#b42318;border:1.5px solid #f5c6c0;box-shadow:none}
+.btn.w{width:100%}
+.err{background:#fdeaea;color:#b42318;border:1px solid #f5c6c0;font-size:13px;font-weight:700;padding:9px 14px;border-radius:12px;margin-bottom:14px;display:none}
+/* panel */
+.phead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.phead h1{font-size:22px;font-weight:900}
+.phead p{color:var(--mut);font-size:13px}
+.rows{display:flex;flex-direction:column;gap:12px}
+.row{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:14px;transition:box-shadow .2s}
+.row:hover{box-shadow:0 10px 26px rgba(21,32,56,.09)}
+.row img{width:76px;height:56px;object-fit:cover;border-radius:10px;flex-shrink:0;background:#e8ecf4}
+.row .inf{flex:1;min-width:0}
+.row .inf b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .inf span{font-size:12.5px;color:var(--mut)}
+.row .tagb{font-size:11px;font-weight:800;color:#fff;padding:3px 10px;border-radius:12px;flex-shrink:0}
+.tagb.sale{background:var(--teal)}.tagb.rent{background:var(--blue)}
+.row .acts{display:flex;gap:8px;flex-shrink:0}
+.empty{text-align:center;color:var(--mut);padding:50px 0;font-size:14.5px}
+/* form */
+.form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;margin-bottom:24px;display:none}
+.form.open{display:block}
+.form h2{font-size:17px;font-weight:900;margin-bottom:18px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fgrid .full{grid-column:1/-1}
+label{display:block;font-size:13px;font-weight:700;color:#44536a;margin-bottom:6px}
+.form input[type=text],.form select,.form textarea{width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;font-family:inherit;font-size:14.5px;outline:none;transition:border-color .2s;background:#fff}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--blue)}
+.form textarea{resize:vertical;min-height:70px}
+.photos{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.photos img{width:110px;height:78px;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:none}
+.filebtn{display:inline-flex;align-items:center;gap:8px;background:#eef3ff;color:var(--blue);border:1.5px dashed #b9ccff;padding:10px 18px;border-radius:12px;font-size:13.5px;font-weight:700;cursor:pointer}
+.form .acts{display:flex;gap:10px;margin-top:20px}
+.msg{position:fixed;bottom:20px;right:50%;transform:translateX(50%);background:var(--navy);color:#fff;padding:12px 26px;border-radius:26px;font-size:14px;font-weight:700;box-shadow:0 12px 34px rgba(0,0,0,.3);display:none;z-index:99}
+footer{background:var(--navy);color:#8fa0c0;text-align:center;padding:20px;font-size:12.5px}
+footer b{color:var(--gold)}
+@media(max-width:640px){.fgrid{grid-template-columns:1fr}.phead h1{font-size:18px}.site{white-space:nowrap}.row{flex-wrap:wrap;gap:10px}.row img{width:64px;height:50px}.row .inf{flex:1 1 calc(100% - 84px)}.row .tagb{order:3}.row .acts{order:4;width:100%;justify-content:flex-end}}
+</style>
+<style>.vtab.on,.vstat.on{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:800}</style>
+<style>.skip{position:absolute;right:8px;top:-60px;z-index:999;background:#0f766e;color:#fff;padding:10px 16px;border-radius:0 0 12px 12px;text-decoration:none;font:600 14px/1.4 system-ui,sans-serif;transition:top .15s}.skip:focus{top:0}</style><meta property="og:site_name" content="Remoon Esam"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://remoon.is-a.dev/#website","url":"https://remoon.is-a.dev/","name":"Remoon Esam","alternateName":"ريمون عصام","inLanguage":"ar","publisher":{"@type":"Person","name":"Remoon Esam","alternateName":"ريمون عصام","url":"https://remoon.is-a.dev/"}}</script></head>
+<body>
+<header>
+  <div class="logo"><span class="dot"></span>لوحة التحكم — الأفق العقارية</div>
+  <a class="site" href="./">← الموقع</a>
+</header>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a><main id="main">
+  <div class="login" id="loginBox">
+    <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+    <h1>دخول المالك</h1>
+    <p>اكتب إيميلك، هنبعتلك لينك دخول عليه. بعد الدخول تقدر تضيف وتعدل وتمسح العقارات، والتعديل يظهر على الموقع في نفس اللحظة.</p>
+    <div class="err" id="loginErr">الإيميل ده مش إيميل المالك.</div>
+    <input type="email" id="email" placeholder="name@example.com" aria-label="الإيميل" style="letter-spacing:0;font-size:15px;text-align:left;direction:ltr">
+    <button class="btn w" id="loginBtn">ابعتلي لينك الدخول</button>
+    <div id="sentBox" style="display:none;margin-top:14px;color:#0f766e;font-weight:700;font-size:13.5px;line-height:1.8">اتبعت اللينك على إيميلك. افتحه من نفس الجهاز وهتدخل تلقائي.</div>
+  </div>
+  <div id="panel" style="display:none">
+    <div id="vswitch" style="display:flex;gap:10px;margin-bottom:18px">
+      <button class="btn ghost vtab on" data-v="props" type="button">العقارات</button>
+      <button class="btn ghost vtab" data-v="reviews" type="button">الآراء <span id="rvBadge"></span></button>
+    </div>
+    <div id="viewProps">
+    <div class="phead">
+      <div><h1>العقارات</h1><p id="cnt"></p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn blue" id="addBtn">+ أضف عقار</button><button class="btn ghost" id="outBtn" style="display:none">خروج</button></div>
+    </div>
+    <div class="form" id="form">
+      <h2 id="formTitle">عقار جديد</h2>
+      <div class="fgrid">
+        <div class="full"><label>العنوان</label><input type="text" id="fTitle" placeholder="مثال: شقة ١٢٠م بشارع عدنان"></div>
+        <div><label>النوع</label><select id="fCat"><option value="apt">شقة</option><option value="villa">فيلا</option><option value="shop">محل</option></select></div>
+        <div><label>الحالة</label><select id="fBadge"><option value="sale">للبيع</option><option value="rent">للإيجار</option></select></div>
+        <div><label>السعر (نص كما يظهر)</label><input type="text" id="fPrice" placeholder="١٬٦٥٠٬٠٠٠ ج أو ٩٬٥٠٠ ج / شهر"></div>
+        <div><label>المواصفات</label><input type="text" id="fSpecs" placeholder="١٢٠ م² • ٣ أوض • ٢ حمام"></div>
+        <div class="full"><label>الوصف</label><textarea id="fDescr" placeholder="٣ أوض و٢ حمام — الدور الرابع — تشطيب سوبر لوكس"></textarea></div>
+        <div class="full"><label>الصورة</label>
+          <div class="photos">
+            <img id="fPrev" alt="">
+            <label class="filebtn"> ارفع صورة<input type="file" id="fFile" accept="image/*" hidden></label>
+            <input type="text" id="fImg" placeholder="أو لينك صورة https://…" style="flex:1;min-width:200px">
+          </div>
+        </div>
+      </div>
+      <div class="acts"><button class="btn" id="saveBtn">حفظ</button><button class="btn ghost" id="cancelBtn">إلغاء</button></div>
+    </div>
+    <div class="rows" id="rows"></div>
+    </div>
+    <div id="viewReviews" style="display:none">
+      <div class="phead"><div><h1>الآراء</h1><p id="rvCnt"></p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn ghost vstat on" data-s="pending" type="button">بانتظار الموافقة</button>
+          <button class="btn ghost vstat" data-s="approved" type="button">منشور</button>
+          <button class="btn ghost vstat" data-s="rejected" type="button">مرفوض</button>
+        </div>
+      </div>
+      <div class="rows" id="rvRows"></div>
+    </div>
+  </div>
+</main>
+<div class="msg" id="msg"></div>
+<div data-reviews></div>
+<script src="/reviews.js" data-site="remoon.is-a.dev" defer></script>
+<footer>نموذج تجريبي — إعداد <b>Remoon Esam</b><div class="rc-copy" dir="ltr" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate">© 2026 Remoon Esam. All rights reserved.</div></footer>
+<script data-goatcounter="https://studywithremoon.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+const SB='https://jwxgewsmiltfhysbtpvn.supabase.co',KEY='sb_publishable_VvYkTE4e2-zXEDTmPqI8GA_aUSysAxz';
+const WA_GEN='https://wa.me/201223352462?text=%D8%A8%D8%AF%D9%88%D8%B1+%D8%B9%D9%84%D9%89+%D8%B9%D9%82%D8%A7%D8%B1';
+const SKEY='rs_panel_session';
+let EDIT_ID=null,ROWS=[];
+const $=id=>document.getElementById(id);
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(t){const m=$('msg');m.textContent=t;m.style.display='block';setTimeout(()=>m.style.display='none',2600)}
+function showErr(t){const e=$('loginErr');e.textContent=t;e.style.display='block'}
+const getS=()=>{try{return JSON.parse(localStorage.getItem(SKEY)||'null')}catch(e){return null}};
+const setS=s=>{if(s)localStorage.setItem(SKEY,JSON.stringify(s));else localStorage.removeItem(SKEY)};
+function storeFromHash(){
+  const h=location.hash.slice(1);
+  if(!h||h.indexOf('access_token')<0)return false;
+  const p=new URLSearchParams(h);
+  const at=p.get('access_token');
+  if(!at)return false;
+  setS({access_token:at,refresh_token:p.get('refresh_token'),expires_at:Date.now()+(parseInt(p.get('expires_in')||'3600')*1000)});
+  history.replaceState(null,'',location.pathname);
+  return true;
+}
+async function refresh(){
+  const s=getS(); if(!s||!s.refresh_token)return null;
+  const r=await fetch(SB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.refresh_token})});
+  if(!r.ok){setS(null);return null}
+  const d=await r.json();
+  setS({access_token:d.access_token,refresh_token:d.refresh_token,expires_at:Date.now()+(d.expires_in||3600)*1000});
+  return d.access_token;
+}
+async function api(path,opts,retry){
+  const s=getS(); if(!s)throw new Error('401 no session');
+  const o=opts||{};
+  const r=await fetch(SB+path,{method:o.method||'GET',body:o.body,headers:Object.assign({apikey:KEY,'Content-Type':'application/json',Authorization:'Bearer '+s.access_token},o.headers||{})});
+  if(r.status===401&&!retry){const t=await refresh();if(!t)throw new Error('401 expired');return api(path,opts,true)}
+  const txt=await r.text();
+  if(!r.ok)throw new Error(r.status+':'+txt.slice(0,160));
+  return txt?JSON.parse(txt):null;
+}
+const rpc=(fn,body)=>api('/rest/v1/rpc/'+fn,{method:'POST',body:JSON.stringify(body||{})});
+async function loadRows(){
+  ROWS=await api('/rest/v1/dm_properties?site=eq.realestate&select=*&order=sort,id');
+  $('cnt').textContent=ROWS.length+' عقار';
+  const w=$('rows');w.innerHTML='';
+  if(!ROWS.length){w.innerHTML='<div class="empty">مفيش عقارات لسه — دوس «أضف عقار»</div>';return}
+  ROWS.forEach(p=>{
+    const d=document.createElement('div');d.className='row';
+    d.innerHTML=(p.img?'<img src="'+esc(p.img)+'" alt="">':'<img alt="">')+
+      '<div class="inf"><b>'+esc(p.title)+'</b><span>'+esc(p.price)+' — '+esc(p.specs||'')+'</span></div>'+
+      '<span class="tagb '+(p.badge==='rent'?'rent':'sale')+'">'+(p.badge==='rent'?'إيجار':'بيع')+'</span>'+
+      '<div class="acts"><button class="btn sm ghost" data-e="'+p.id+'">تعديل</button><button class="btn sm danger" data-d="'+p.id+'">مسح</button></div>';
+    w.appendChild(d);
+  });
+}
+function showPanel(){$('loginBox').style.display='none';$('panel').style.display='block';$('outBtn').style.display='inline-flex'}
+function showLogin(){$('panel').style.display='none';$('loginBox').style.display='block'}
+function openForm(p){
+  EDIT_ID=p?p.id:null;
+  $('formTitle').textContent=p?'تعديل عقار':'عقار جديد';
+  $('fTitle').value=p?p.title:'';$('fCat').value=p?p.cat:'apt';$('fBadge').value=p?p.badge:'sale';
+  $('fPrice').value=p?p.price:'';$('fSpecs').value=p?(p.specs||''):'';$('fDescr').value=p?(p.descr||''):'';
+  $('fImg').value=p&&p.img&&!p.img.startsWith('data:')?p.img:'';
+  const pv=$('fPrev');if(p&&p.img){pv.src=p.img;pv.style.display='block'}else{pv.style.display='none';delete pv.dataset.dataurl}
+  $('fFile').value='';
+  $('form').classList.add('open');$('form').scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function sendLink(){
+  const em=$('email').value.trim();
+  if(!em){showErr('اكتب الإيميل الأول');return}
+  $('loginErr').style.display='none';$('sentBox').style.display='none';
+  $('loginBtn').disabled=true;$('loginBtn').textContent='بنبعت…';
+  try{
+    try{localStorage.setItem('auth_next',location.pathname)}catch(e){}
+    const ok=await fetch(SB+'/rest/v1/rpc/lm_can_request',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_email:em})}).then(r=>r.json());
+    if(ok!==true){showErr('الإيميل ده مش إيميل المالك.');return}
+    const r=await fetch(SB+'/auth/v1/otp',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({email:em,create_user:true,gotrue_meta_security:{},redirect_to:location.origin+location.pathname})});
+    if(!r.ok){showErr('مش قادر أبعت اللينك، جرّب تاني');return}
+    $('sentBox').style.display='block';
+  }catch(e){showErr('مشكلة اتصال، جرّب تاني')}
+  finally{$('loginBtn').disabled=false;$('loginBtn').textContent='ابعتلي لينك الدخول'}
+}
+async function boot(){
+  storeFromHash();
+  if(!getS()){showLogin();return}
+  try{
+    const owner=await rpc('lm_is_owner',{});
+    if(owner===true){showPanel();await loadRows();loadReviews();return}
+    setS(null);showLogin();showErr('الإيميل ده مش إيميل المالك.');
+  }catch(e){
+    if(String(e.message).indexOf('401')===0){setS(null);showLogin();return}
+    showLogin();showErr('مشكلة في التحقق، جرّب تحدّث الصفحة.');
+  }
+}
+$('loginBtn').onclick=sendLink;
+$('email').addEventListener('keydown',e=>{if(e.key==='Enter')sendLink()});
+$('outBtn').onclick=()=>{setS(null);location.reload()};
+$('addBtn').onclick=()=>openForm(null);
+$('cancelBtn').onclick=()=>{$('form').classList.remove('open');EDIT_ID=null};
+$('fFile').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const img=new Image();
+  img.onload=()=>{
+    const M=1000,s=Math.min(1,M/Math.max(img.width,img.height));
+    const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    const u=c.toDataURL('image/jpeg',.82);
+    const pv=$('fPrev');pv.src=u;pv.style.display='block';$('fImg').value='';pv.dataset.dataurl=u;
+    URL.revokeObjectURL(img.src);
+  };
+  img.src=URL.createObjectURL(f);
+});
+$('fImg').addEventListener('input',e=>{const u=e.target.value.trim();const pv=$('fPrev');if(u){pv.src=u;pv.style.display='block';delete pv.dataset.dataurl}});
+$('saveBtn').onclick=async()=>{
+  const t=$('fTitle').value.trim(),pr=$('fPrice').value.trim();
+  if(!t||!pr){toast('اكتب العنوان والسعر على الأقل');return}
+  const pv=$('fPrev');
+  const img=pv.dataset.dataurl||$('fImg').value.trim()||(EDIT_ID?(ROWS.find(r=>r.id===EDIT_ID)||{}).img:'')||'';
+  const row={site:'realestate',cat:$('fCat').value,badge:$('fBadge').value,title:t,price:pr,specs:$('fSpecs').value.trim(),descr:$('fDescr').value.trim(),img:img,wa:(EDIT_ID?(ROWS.find(r=>r.id===EDIT_ID)||{}).wa:'')||WA_GEN};
+  try{
+    if(EDIT_ID){
+      await api('/rest/v1/dm_properties?id=eq.'+EDIT_ID,{method:'PATCH',body:JSON.stringify(row),headers:{Prefer:'return=minimal'}});
+    }else{
+      await api('/rest/v1/dm_properties',{method:'POST',body:JSON.stringify(row),headers:{Prefer:'return=minimal'}});
+    }
+    $('form').classList.remove('open');EDIT_ID=null;
+    await loadRows();toast('اتحفظ ✓');
+  }catch(e){toast('حصلت مشكلة في الحفظ')}
+};
+$('rows').addEventListener('click',async e=>{
+  const eb=e.target.closest('[data-e]'),db=e.target.closest('[data-d]');
+  if(eb){openForm(ROWS.find(r=>r.id==eb.dataset.e))}
+  if(db){
+    const p=ROWS.find(r=>r.id==db.dataset.d);
+    if(!confirm('تمسح «'+(p?p.title:'')+'»؟'))return;
+    try{
+      await api('/rest/v1/dm_properties?id=eq.'+db.dataset.d,{method:'DELETE',headers:{Prefer:'return=minimal'}});
+      await loadRows();toast('اتمسح ✓');
+    }catch(x){toast('حصلت مشكلة في المسح')}
+  }
+});
+/* ---- الآراء ---- */
+var RV_TAB='pending';
+function rvStars(n){var s='';for(var i=1;i<=5;i++){s+=i<=n?'★':'☆'}return s}
+function fmtDay(iso){try{return new Date(iso).toLocaleDateString('ar-EG',{day:'numeric',month:'short'})}catch(e){return ''}}
+function showView(v){
+  document.querySelectorAll('#vswitch .vtab').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===v)});
+  $('viewProps').style.display=v==='props'?'block':'none';
+  $('viewReviews').style.display=v==='reviews'?'block':'none';
+  if(v==='reviews')loadReviews();
+}
+async function loadReviews(){
+  try{
+    var d=await rpc('rv_owner_list',{p_status:RV_TAB,p_site:null});
+    var items=(d&&d.items)||[];
+    $('rvBadge').textContent=(d&&d.pending)?'('+d.pending+')':'';
+    $('rvCnt').textContent='بانتظار الموافقة: '+(d?d.pending:0)+' · منشور: '+(d?d.approved:0)+' · مرفوض: '+(d?d.rejected:0);
+    var w=$('rvRows');w.innerHTML='';
+    if(!items.length){w.innerHTML='<div class="empty">مفيش حاجة هنا.</div>';return}
+    items.forEach(function(r){
+      var el=document.createElement('div');el.className='row';el.style.alignItems='flex-start';
+      el.innerHTML='<div class="inf" style="white-space:normal"><b>'+esc(r.name)+' <span style="color:#f6b73c">'+rvStars(r.rating||0)+'</span></b>'+
+        '<span>'+esc(r.site||'')+' · '+esc(fmtDay(r.created_at))+'</span>'+
+        '<p style="font-size:13.5px;color:#44536a;margin-top:6px;line-height:1.8">'+esc(r.body)+'</p></div>'+
+        '<div class="acts">'+
+        (r.status!=='approved'?'<button class="btn sm" data-a="approve" data-id="'+r.id+'">موافقة</button>':'')+
+        (r.status!=='rejected'?'<button class="btn sm ghost" data-a="reject" data-id="'+r.id+'">رفض</button>':'')+
+        '<button class="btn sm danger" data-a="delete" data-id="'+r.id+'">حذف</button></div>';
+      w.appendChild(el);
+    });
+  }catch(e){$('rvRows').innerHTML='<div class="empty">مش قادرين نجيب الآراء، جرّب تحدّث الصفحة.</div>'}
+}
+$('vswitch').addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(b)showView(b.getAttribute('data-v'))});
+document.querySelectorAll('.vstat').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.vstat').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+  RV_TAB=b.getAttribute('data-s');loadReviews();
+})});
+$('rvRows').addEventListener('click',async function(e){
+  var b=e.target.closest('[data-a]'); if(!b)return;
+  if(b.getAttribute('data-a')==='delete'&&!confirm('تحذف الرأي نهائي؟'))return;
+  b.disabled=true;
+  try{await rpc('rv_owner_act',{p_id:+b.getAttribute('data-id'),p_action:b.getAttribute('data-a')});await loadReviews();}
+  catch(x){b.disabled=false;toast('حصلت مشكلة')}
+});
+boot();
+</script>
+
+<script>
+(function(){
+  var r=0,box=document.getElementById('rvw');if(!box)return;
+  var st=document.querySelectorAll('#rvw .st');
+  for(var i=0;i<st.length;i++){st[i].addEventListener('click',function(){
+    r=+this.getAttribute('data-v');
+    for(var j=0;j<st.length;j++){st[j].classList.toggle('on',+st[j].getAttribute('data-v')<=r)}
+  })}
+  function stars(n){var s='';for(var i=1;i<=5;i++){s+=i<=n?'★':'☆'}return s}
+  // one place to change when the Sheet endpoint goes live
+  function submit(data){
+    var t='رأي على الموقع: '+location.hostname+location.pathname+'\n'
+      +'الاسم: '+data.name+'\n'
+      +(data.business?'النشاط: '+data.business+'\n':'')
+      +'التقييم: '+stars(data.rating)+' ('+data.rating+'/5)\n'
+      +'الرأي: '+data.text;
+    window.open('https://wa.me/20100000000?text='+encodeURIComponent(t),'_blank');
+  }
+  document.getElementById('rvSend').addEventListener('click',function(){
+    var n=document.getElementById('rvName').value.trim();
+    var b=document.getElementById('rvBiz').value.trim();
+    var x=document.getElementById('rvText').value.trim();
+    if(!n){document.getElementById('rvName').focus();return}
+    if(!r){document.getElementById('rvStars').scrollIntoView({block:'center'});return}
+    if(x.length<8){document.getElementById('rvText').focus();return}
+    submit({name:n,business:b,rating:r,text:x});
+  });
+})();
+</script>
+<style>#rvw .strow{justify-content:flex-start!important}#rvw .st{flex:0 0 auto!important}</style>
+<div style="position:fixed;inset-inline-start:10px;bottom:10px;z-index:9999;background:rgba(15,15,15,.9);color:#fff;padding:6px 11px;border-radius:10px;font:600 12px/1 system-ui,'Segoe UI',Tahoma,sans-serif;pointer-events:none">نموذج توضيحي</div>
+</body>
+</html>

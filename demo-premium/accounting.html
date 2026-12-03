@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; connect-src 'self' https://jwxgewsmiltfhysbtpvn.supabase.co">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+
+
+
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" href="cairo.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Cairo';font-style:normal;font-weight:400 800;font-display:swap;src:url(cairo.woff2) format('woff2')}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AccountingService","name":"مكتب الشرق للمحاسبة والمراجعة","address":{"@type":"PostalAddress","addressCountry":"EG"},"telephone":"+201223352462"}</script>
+<style>
+:root{--ivory:#f6f5f0;--paper:#fff;--green:#0f3b34;--green2:#0a2a25;--green3:#17594f;--gold:#b08d57;--gold2:#d8c39a;--ink:#1d2b28;--mut:#6b7a75;--line:#e4e1d8;--soft:#eef3f1}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',Tahoma,Arial,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.85;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase}
+h2{font-size:clamp(26px,4.4vw,38px);font-weight:800;line-height:1.35;color:var(--green);margin:10px 0 8px;letter-spacing:-.3px}
+p.sub{color:var(--mut);font-size:15px;max-width:560px}
+.reveal{opacity:0;transform:translateY(20px);transition:.7s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+/* top bar */
+.topbar{background:var(--green2);color:#cfe0da;font-size:12.5px}
+.topbar .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:7px 22px}
+.topbar b{color:#fff}
+header{position:sticky;top:0;z-index:50;background:rgba(246,245,240,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:74px;gap:14px}
+.logo{display:flex;align-items:center;gap:11px}
+.logo .mk{width:40px;height:40px;border:1.5px solid var(--gold);border-radius:10px;display:grid;place-items:center;color:var(--green);font-weight:800;font-size:16px;letter-spacing:-1px}
+.logo b{font-size:17px;color:var(--green);display:block;line-height:1.3}
+.logo span{font-size:11.5px;color:var(--mut);display:block;letter-spacing:1px}
+nav.m{display:flex;gap:26px}
+nav.m a{font-size:14.5px;font-weight:500;color:#3d4f4a;padding-bottom:4px;border-bottom:1.5px solid transparent}
+nav.m a:hover{color:var(--green);border-color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-weight:700;font-size:14.5px;padding:13px 26px;border-radius:6px;border:0;cursor:pointer;transition:.22s}
+.btn-g{background:var(--green);color:#fff}
+.btn-g:hover{background:var(--green3);transform:translateY(-1px)}
+.btn-o{border:1.5px solid var(--green);color:var(--green);background:transparent}
+.btn-o:hover{background:var(--green);color:#fff}
+@media(max-width:900px){nav.m{display:none}}
+/* hero */
+.hero{padding:64px 0 0;position:relative}
+.hero-in{display:grid;grid-template-columns:1.1fr .9fr;gap:54px;align-items:center}
+.hero h1{font-size:clamp(30px,5.2vw,50px);line-height:1.28;font-weight:800;color:var(--green);letter-spacing:-.8px;margin:14px 0 16px}
+.hero h1 em{font-style:normal;color:var(--gold);border-bottom:3px solid var(--gold2)}
+.hero p.lead{font-size:16.5px;color:#46564f;max-width:470px;margin-bottom:26px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;box-shadow:0 22px 50px rgba(15,59,52,.09);position:relative}
+.hero-card::before{content:"";position:absolute;top:0;right:0;width:64px;height:4px;background:var(--gold)}
+.hero-card h3{font-size:17px;color:var(--green);margin-bottom:4px}
+.hero-card p{font-size:13.5px;color:var(--mut);margin-bottom:16px}
+.hero-card .line{display:flex;justify-content:space-between;font-size:13.5px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.hero-card .line b{color:var(--green)}
+.hero-card .btn{width:100%;margin-top:16px}
+@media(max-width:900px){.hero-in{grid-template-columns:1fr;gap:30px}.hero{padding:38px 0 0}}
+/* trust */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);margin-top:56px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trust div{background:var(--ivory);padding:24px 18px;text-align:center}
+.trust b{display:block;font-size:30px;font-weight:800;color:var(--green);line-height:1.2}
+.trust span{font-size:12.5px;color:var(--mut)}
+@media(max-width:760px){.trust{grid-template-columns:1fr 1fr}}
+section{padding:70px 0}
+/* services */
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.sv{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:26px;transition:.25s;position:relative}
+.sv:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 16px 36px rgba(15,59,52,.07)}
+.sv .num{font-size:12px;font-weight:800;color:var(--gold2);letter-spacing:2px}
+.sv h3{font-size:17px;color:var(--green);margin:8px 0 6px}
+.sv p{font-size:13.5px;color:var(--mut);line-height:1.9}
+.sv ul{list-style:none;margin-top:12px;display:grid;gap:6px}
+.sv li{font-size:12.8px;color:#4d5d57;display:flex;gap:7px}
+.sv li::before{content:"—";color:var(--gold)}
+@media(max-width:900px){.sgrid{grid-template-columns:1fr}}
+/* calculator */
+.calc{background:var(--green);color:#eaf1ee;border-radius:18px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.calc h2{color:#fff;margin-top:8px}
+.calc p.sub{color:#a9c2bb}
+.calc .kicker{color:var(--gold2)}
+.cbox{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:24px}
+.cbox label{display:block;font-size:12.5px;color:#a9c2bb;margin-bottom:6px;font-weight:500}
+.cbox input{width:100%;font-family:inherit;font-size:17px;font-weight:700;padding:13px 15px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.2);color:#fff;outline:none;margin-bottom:14px}
+.cbox input:focus{border-color:var(--gold)}
+.seg{display:flex;gap:6px;margin-bottom:14px}
+.seg button{flex:1;font-family:inherit;font-size:12.5px;font-weight:700;padding:9px;border-radius:7px;border:1px solid rgba(255,255,255,.18);background:transparent;color:#cfe0da;cursor:pointer}
+.seg button.on{background:var(--gold);color:#1d1408;border-color:var(--gold)}
+.res{display:grid;gap:8px;margin-top:6px}
+.res .r{display:flex;justify-content:space-between;font-size:14px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.res .r.big{font-size:19px;font-weight:800;color:#fff;border-bottom:0}
+.res .r.big span:last-child{color:var(--gold2)}
+.hint{font-size:11.5px;color:#8fada5;margin-top:10px;line-height:1.7}
+@media(max-width:900px){.calc{grid-template-columns:1fr;padding:26px;gap:26px}}
+/* packages */
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.p{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:28px 24px;display:flex;flex-direction:column}
+.p.pop{border:1.5px solid var(--green);box-shadow:0 18px 40px rgba(15,59,52,.1)}
+.p .t{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:1.5px}
+.p h3{font-size:19px;color:var(--green);margin:6px 0 2px}
+.p .who{font-size:12.5px;color:var(--mut)}
+.p .pr{font-size:28px;font-weight:800;color:var(--green);margin:16px 0 4px}
+.p .pr small{font-size:12.5px;color:var(--mut);font-weight:400}
+.p ul{list-style:none;margin:14px 0 20px;display:grid;gap:8px}
+.p li{font-size:13.3px;color:#4d5d57;display:flex;gap:8px}
+.p li::before{content:"✓";color:var(--green3);font-weight:800}
+.p .btn{margin-top:auto;width:100%}
+@media(max-width:900px){.pk{grid-template-columns:1fr}}
+/* faq */
+.faq{margin-top:28px;border-top:1px solid var(--line)}
+.fq{border-bottom:1px solid var(--line)}
+.fq button{width:100%;text-align:right;background:none;border:0;font-family:inherit;font-size:15.5px;font-weight:700;color:var(--green);padding:20px 0;cursor:pointer;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.fq button i{font-style:normal;font-size:20px;color:var(--gold);transition:.3s}
+.fq.on button i{transform:rotate(45deg)}
+.fq .a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.fq .a p{font-size:14px;color:var(--mut);padding-bottom:20px;line-height:2}
+/* about */
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
+.about img{border-radius:14px;height:400px;width:100%;object-fit:cover;box-shadow:0 24px 50px rgba(15,59,52,.14)}
+.about ul{list-style:none;margin-top:18px;display:grid;gap:12px}
+.about li{font-size:14px;color:#46564f;display:flex;gap:10px;align-items:flex-start}
+.about li b{color:var(--green)}
+.about li::before{content:"◆";color:var(--gold);font-size:11px;margin-top:6px}
+@media(max-width:900px){.about{grid-template-columns:1fr}.about img{height:280px}}
+/* contact */
+.contact{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.cform{display:grid;gap:12px}
+label{font-size:12.5px;font-weight:700;color:#46564f;display:block;margin-bottom:5px}
+input,select,textarea{width:100%;font-family:inherit;font-size:14.5px;padding:12px 14px;border:1px solid var(--line);border-radius:7px;background:#fbfaf6;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--green3);background:#fff}
+textarea{resize:vertical;min-height:90px}
+.cl{display:grid;gap:14px;font-size:13.5px;color:#46564f;margin-top:18px}
+.cl div b{display:block;color:var(--green);font-size:12px;letter-spacing:.5px;margin-bottom:2px}
+@media(max-width:900px){.contact{grid-template-columns:1fr;padding:24px}}
+/* footer */
+footer{background:var(--green2);color:#b9cdc7;padding:44px 0;font-size:13px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:26px}
+footer h4{color:#fff;font-size:15px;margin-bottom:10px}
+footer a{display:block;margin-bottom:6px;color:#b9cdc7}
+footer .cr{border-top:1px solid rgba(255,255,255,.12);margin-top:28px;padding-top:16px;font-size:11.5px;color:#8ba69f}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+.fab{position:fixed;bottom:18px;left:18px;z-index:60;background:#25d366;color:#fff;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:24px;box-shadow:0 12px 28px rgba(37,211,102,.4)}
+</style>
+<meta name="copyright" content="© 2026 Remoon Esam. All rights reserved."><title>مكتب الشرق للمحاسبة والمراجعة</title><meta name="description" content="مكتب الشرق للمحاسبة والمراجعة — إقرارات ضريبية، تأسيس شركات، مراجعة حسابات، واستشارات. احسب ضريبة القيمة المضافة واحجز استشارة."><meta name="robots" content="index,follow"><link rel="canonical" href="https://remoon.is-a.dev/demo-premium/accounting.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Remoon Esam"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="مكتب الشرق للمحاسبة والمراجعة"><meta property="og:description" content="مكتب الشرق للمحاسبة والمراجعة — إقرارات ضريبية، تأسيس شركات، مراجعة حسابات، واستشارات. احسب ضريبة القيمة المضافة واحجز استشارة."><meta property="og:url" content="https://remoon.is-a.dev/demo-premium/accounting.html"><meta property="og:image" content="https://remoon.is-a.dev/og-demo.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="مكتب الشرق للمحاسبة والمراجعة"><meta name="twitter:description" content="مكتب الشرق للمحاسبة والمراجعة — إقرارات ضريبية، تأسيس شركات، مراجعة حسابات، واستشارات. احسب ضريبة القيمة المضافة واحجز استشارة."><meta name="twitter:image" content="https://remoon.is-a.dev/og-demo.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "name": "Remoon Esam", "alternateName": "ريمون عصام", "url": "https://remoon.is-a.dev/pf-q7m2x9k4/", "jobTitle": "Web designer and developer", "address": {"@type": "PostalAddress", "addressCountry": "EG"}, "sameAs": ["https://github.com/studywithremoon", "https://remoon.is-a.dev/", "https://remoon.is-a.dev/pf-q7m2x9k4/", "https://remoon.is-a.dev/cv/", "https://remoon.is-a.dev/sites/", "https://remoon.is-a.dev/codewithremoon/"]}, {"@type": "WebPage", "@id": "https://remoon.is-a.dev/demo-premium/accounting.html#webpage", "url": "https://remoon.is-a.dev/demo-premium/accounting.html", "name": "مكتب الشرق للمحاسبة والمراجعة", "description": "مكتب الشرق للمحاسبة والمراجعة — إقرارات ضريبية، تأسيس شركات، مراجعة حسابات، واستشارات. احسب ضريبة القيمة المضافة واحجز استشارة.", "inLanguage": "ar", "isPartOf": {"@type": "WebSite", "@id": "https://remoon.is-a.dev/demo-premium/#website", "url": "https://remoon.is-a.dev/demo-premium/", "name": "نماذج مواقع جاهزة", "publisher": {"@type": "Person", "name": "Remoon Esam", "alternateName": "ريمون عصام"}}, "author": {"@type": "Person", "name": "Remoon Esam", "alternateName": "ريمون عصام"}, "copyrightHolder": {"@type": "Person", "name": "Remoon Esam"}, "copyrightYear": 2026}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://remoon.is-a.dev/#website","url":"https://remoon.is-a.dev/","name":"Remoon Esam","alternateName":"ريمون عصام","inLanguage":"ar","publisher":{"@type":"Person","name":"Remoon Esam","alternateName":"ريمون عصام","url":"https://remoon.is-a.dev/"}}</script></head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <div>السبت — الخميس · ٩ ص — ٥ م</div>
+  <div>للتواصل: <b dir="ltr"><span dir="ltr" style="unicode-bidi:isolate">+20 122 335 2462</span></b></div>
+</div></div>
+
+<header><div class="wrap hd">
+  <a class="logo" href="#top"><div class="mk">SH</div><div><b>مكتب الشرق</b><span>محاسبة ومراجعة</span></div></a>
+  <nav class="m"><a href="#services">الخدمات</a><a href="#calc">حاسبة الضريبة</a><a href="#packages">الباقات</a><a href="#faq">أسئلة</a><a href="#contact">تواصل</a></nav>
+  <a class="btn btn-g" href="#contact">احجز استشارة</a>
+</div></header>
+
+<div id="top" class="hero"><div class="wrap">
+  <div class="hero-in">
+    <div>
+      <span class="kicker">Accounting · Tax · Audit</span>
+      <h1>حساباتك في إيد أمينة<br>و<em>ضريبتك مظبوطة</em></h1>
+      <p class="lead">بنمسك الملفات الضريبية والمحاسبية للمحلات والشركات الصغيرة، من أول التأسيس لحد الإقرار السنوي.</p>
+      <div class="cta">
+        <a class="btn btn-g" href="#contact">استشارة أولى مجانًا</a>
+        <a class="btn btn-o" href="#calc">احسب ضريبة القيمة المضافة</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>استشارة أولى مجانية</h3>
+      <p>٢٠ دقيقة نراجع فيها وضعك الضريبي ونقولك ناقصك إيه.</p>
+      <div class="line"><span>مراجعة أوراق ومستندات</span><b>مجانًا</b></div>
+      <div class="line"><span>تحديد نوع الملف الضريبي</span><b>مجانًا</b></div>
+      <div class="line"><span>عرض سعر مكتوب</span><b>بعد الاستشارة</b></div>
+      <a class="btn btn-g" href="#contact">احجز الميعاد</a>
+    </div>
+  </div>
+  <div class="trust">
+    
+    
+    
+    <div><b>٤٨ ساعة</b><span>تسليم الإقرار</span></div>
+  </div>
+</div></div>
+
+<section id="services">
+  <div class="wrap">
+    <span class="kicker">خدماتنا</span>
+    <h2>كل حاجة الملف بيحتاجها</h2>
+    <p class="sub">خدمات شهرية أو حسب الطلب، وكلها بعقد واضح وسعر مكتوب من الأول.</p>
+    <div class="sgrid">
+      <div class="sv reveal"><div class="num">01</div><h3>إقرارات ضريبية</h3><p>قيمة مضافة، خصم وإضافة، وضريبة كسب عمل — في مواعيدها من غير غرامات.</p><ul><li>تجهيز وتقديم الإقرار</li><li>متابعة مواعيد التقديم</li><li>تمثيل أمام المأمورية</li></ul></div>
+      <div class="sv reveal"><div class="num">02</div><h3>تأسيس شركات</h3><p>من السجل التجاري للبطاقة الضريبية، وتأسيس الشركات ذات المسؤولية المحدودة.</p><ul><li>حجز الاسم التجاري</li><li>السجل والغرفة التجارية</li><li>فتح ملف ضريبي</li></ul></div>
+      <div class="sv reveal"><div class="num">03</div><h3>مراجعة حسابات</h3><p>مراجعة دورية تكشف الفرق بين الخزنة والدفاتر قبل ما تكبر المشكلة.</p><ul><li>جرد ومطابقة أرصدة</li><li>تقرير مكتوب بالأخطاء</li><li>خطة تصحيح</li></ul></div>
+      <div class="sv reveal"><div class="num">04</div><h3>مسك دفاتر شهري</h3><p>تسجيل الفواتير والمصروفات شهريًا، وتقرير أرباح وخسائر بسيط.</p><ul><li>تسجيل يومي أو شهري</li><li>تقرير شهري PDF</li><li>متابعة العملاء والموردين</li></ul></div>
+      <div class="sv reveal"><div class="num">05</div><h3>تأمينات وموظفين</h3><p>تسجيل العاملين وتأميناتهم، وحساب الضريبة على المرتبات.</p><ul><li>تسجيل تأمينات</li><li>حساب كسب العمل</li><li>مخالصات نهاية الخدمة</li></ul></div>
+      <div class="sv reveal"><div class="num">06</div><h3>استشارات</h3><p>سؤال محدد ومحتاج إجابة سريعة؟ استشارة بالساعة من غير التزام شهري.</p><ul><li>استشارة هاتفية أو في المكتب</li><li>رأي مكتوب</li><li>مراجعة عقد</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="calc" style="padding-top:0">
+  <div class="wrap">
+    <div class="calc reveal">
+      <div>
+        <span class="kicker">حاسبة سريعة</span>
+        <h2>احسب ضريبة القيمة المضافة</h2>
+        <p class="sub">اكتب المبلغ واختار النسبة، والحاسبة تقولك الضريبة والإجمالي. النسب في مصر ١٤٪ أساسي، وبعض الخدمات ٥٪ أو معفاة.</p>
+        <p class="hint">الحساب للاسترشاد بس ومش بديل عن مراجعة محاسب معتمد أو نص القانون.</p>
+      </div>
+      <div class="cbox">
+        <label for="amt">المبلغ</label>
+        <input id="amt" type="number" inputmode="decimal" placeholder="10000" value="10000">
+        <div class="seg" id="seg">
+          <button class="on" data-r="14">١٤٪</button>
+          <button data-r="5">٥٪</button>
+          <button data-r="0">معفى</button>
+        </div>
+        <div class="seg" id="mode">
+          <button class="on" data-m="add">المبلغ قبل الضريبة</button>
+          <button data-m="inc">المبلغ شامل الضريبة</button>
+        </div>
+        <div class="res">
+          <div class="r"><span>المبلغ الأساسي</span><span id="rBase">0</span></div>
+          <div class="r"><span>الضريبة</span><span id="rVat">0</span></div>
+          <div class="r big"><span>الإجمالي</span><span id="rTot">0</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="packages" style="padding-top:0">
+  <div class="wrap">
+    <span class="kicker">الباقات</span>
+    <h2>سعر شهري ثابت</h2>
+    <p class="sub">السعر بيشمل المراجعة والمتابعة، من غير مفاجآت. الأسعار تقديرية حسب حجم الملف.</p>
+    <div class="pk">
+      <div class="p reveal"><div class="t">STARTER</div><h3>محل صغير</h3><div class="who">للمحلات والمشاريع الناشئة</div><div class="pr">٦٠٠ <small>جنيه / شهر</small></div><ul><li>مسك دفاتر شهري</li><li>إقرار القيمة المضافة</li><li>تقرير شهري مختصر</li><li>رد على الاستفسارات واتساب</li></ul><a class="btn btn-o" href="#contact">ابدأ</a></div>
+      <div class="p pop reveal"><div class="t">BUSINESS</div><h3>شركة صغيرة</h3><div class="who">الأكثر اختيارًا</div><div class="pr">١٢٠٠ <small>جنيه / شهر</small></div><ul><li>كل مميزات محل صغير</li><li>مرتبات وكسب عمل</li><li>مطابقة بنك وخزنة</li><li>تقرير أرباح وخسائر</li><li>زيارة للمكتب مرة شهريًا</li></ul><a class="btn btn-g" href="#contact">ابدأ</a></div>
+      <div class="p reveal"><div class="t">CORPORATE</div><h3>شركة كبيرة</h3><div class="who">ملفات متعددة الفروع</div><div class="pr">حسب الملف</div><ul><li>كل مميزات BUSINESS</li><li>مراجعة ربع سنوية</li><li>تمثيل أمام المأمورية</li><li>مستشار مخصص</li></ul><a class="btn btn-o" href="#contact">اطلب عرض</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <span class="kicker">أسئلة متكررة</span>
+    <h2>قبل ما تسأل</h2>
+    <div class="faq" id="faqBox">
+      <div class="fq"><button>أنا محل صغير، هل لازم ملف ضريبي؟<i>+</i></button><div class="a"><p>لو بتقدم خدمة أو بتبيع بضاعة ومعدي حد الإعفاء السنوي، أيوه لازم. الاستشارة الأولى مجانية وهنقولك موقفك بالظبط وما هي العقوبة لو اتأخرت.</p></div></div>
+      <div class="fq"><button>بتشتغلوا مع محلات بره المنطقة؟<i>+</i></button><div class="a"><p>أيوه، بنشتغل مع محلات في أي محافظة. المتابعة أونلاين والزيارات حسب الباقة.</p></div></div>
+      <div class="fq"><button>لو عليّا غرامات قديمة؟<i>+</i></button><div class="a"><p>بنراجع الملف الأول ونحدد سبب الغرامة، وبعدين بنقدم طلب تسوية أو تقسيط حسب حالتك. مش بنوعد بإلغاء الغرامة، بس بنقللها لأقل رقم ممكن.</p></div></div>
+      <div class="fq"><button>هل الأسعار اللي في الموقع نهائية؟<i>+</i></button><div class="a"><p>دي أسعار استرشادية للباقات. السعر النهائي بيتحدد بعد ما نشوف حجم الفواتير وعدد الموظفين، وبيتكتب في عقد قبل ما نبدأ.</p></div></div>
+      <div class="fq"><button>بتسلموا في مواعيد الضرايب إزاي؟<i>+</i></button><div class="a"><p>بنعمل تنبيه قبل كل موعد بأسبوع، والمستندات بتتبعت واتساب أو إيميل، والإقرار بيتقدم قبل آخر يوم بـ ٤٨ ساعة على الأقل.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="about">
+      <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=70" alt="مكتب محاسبة" loading="lazy">
+      <div>
+        <span class="kicker">مين إحنا</span>
+        <h2>مكتب محاسبة ومراجعة</h2>
+        <p class="sub">بنشتغل مع أصحاب المحلات والشركات الصغيرة اللي مش فاضيين يقعدوا في المأمورية. بنتكلم لغتك، من غير مصطلحات.</p>
+        <ul>
+          <li><b>محاسبون معتمدون</b> ومتابعة مستمرة للملف من شخص واحد مسؤول.</li>
+          <li><b>عقد مكتوب</b> فيه كل اللي هنعمله والسعر، من غير بنود مخفية.</li>
+          <li><b>سرية كاملة</b> لكل أوراقك، والملفات متحفظة بشكل منظم.</li>
+          <li><b>تنبيهات مواعيد</b> على واتساب قبل كل إقرار.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div>
+        <span class="kicker">تواصل</span>
+        <h2>احجز استشارتك</h2>
+        <p class="sub" style="margin-top:8px">اكتب بياناتك ونوع النشاط، وهنكلمك في نفس يوم العمل.</p>
+        <div class="cl">
+          <div><b>الموبايل / واتساب</b><span dir="ltr"><span dir="ltr" style="unicode-bidi:isolate">+20 122 335 2462</span></span></div>
+          <div><b>العنوان</b>شارع الجمهورية، أمام البنك</div>
+          <div><b>المواعيد</b>السبت — الخميس، ٩ ص — ٥ م</div>
+        </div>
+      </div>
+      <form class="cform" id="cf">
+        <div><label for="n">الاسم</label><input id="n" required placeholder="اسمك"></div>
+        <div><label for="ph">الموبايل</label><input id="ph" required inputmode="tel" placeholder="01xxxxxxxxx"></div>
+        <div><label for="s">نوع الخدمة</label><select id="s"><option>إقرارات ضريبية</option><option>تأسيس شركة</option><option>مراجعة حسابات</option><option>مسك دفاتر شهري</option><option>تأمينات ومرتبات</option><option>استشارة</option></select></div>
+        <div><label for="msg">تفاصيل مختصرة</label><textarea id="msg" placeholder="نوع النشاط وحجم الشغل"></textarea></div>
+        <button class="btn btn-g" type="submit">ابعت الطلب</button>
+        <p class="hint">الطلب بيتبعت على واتساب المكتب، ومفيش دفع على الموقع.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div data-reviews></div>
+<script src="/reviews.js" data-site="remoon.is-a.dev" defer></script>
+<footer><div class="wrap">
+  <div><h4>مكتب الشرق للمحاسبة والمراجعة</h4><p>خدمات محاسبية وضريبية للمحلات والشركات الصغيرة.</p></div>
+  <div><h4>روابط</h4><a href="#services">الخدمات</a><a href="#calc">حاسبة الضريبة</a><a href="#packages">الباقات</a><a href="#faq">أسئلة متكررة</a></div>
+  <div><h4>تواصل</h4><a href="tel:+201223352462" dir="ltr"><span dir="ltr" style="unicode-bidi:isolate">+20 122 335 2462</span></a><a href="#" id="waFoot">واتساب</a><a href="#contact">حجز استشارة</a></div>
+</div><div class="wrap cr">© <span id="yr"></span> مكتب الشرق. الحسابات والأسعار في هذا الموقع للاسترشاد فقط.</div><div class="rc-copy" dir="ltr" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate">© 2026 Remoon Esam. All rights reserved.</div></footer>
+
+<a class="fab" id="waFab" href="#" aria-label="واتساب"><svg viewBox="0 0 24 24" width="1.15em" height="1.15em" aria-hidden="true" style="vertical-align:-.2em;fill:currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2z"/></svg></a>
+
+<script>
+var WA='201223352462';
+function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
+document.getElementById('waFab').href=wa('عايز أحجز استشارة مع مكتب الشرق');
+document.getElementById('waFoot').href=wa('عايز أحجز استشارة مع مكتب الشرق');
+document.getElementById('yr').textContent=new Date().getFullYear();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(function(e){io.observe(e)});
+
+// FAQ
+document.querySelectorAll('.fq').forEach(function(f){
+  f.querySelector('button').addEventListener('click',function(){
+    var on=f.classList.contains('on');
+    document.querySelectorAll('.fq').forEach(function(x){x.classList.remove('on');x.querySelector('.a').style.maxHeight=null});
+    if(!on){f.classList.add('on');var a=f.querySelector('.a');a.style.maxHeight=a.scrollHeight+'px'}
+  });
+});
+
+// VAT calculator
+var rate=14,mode='add';
+function fmt(n){return n.toLocaleString('en-US',{maximumFractionDigits:2})}
+function calc(){
+  var v=parseFloat(document.getElementById('amt').value)||0;
+  var base,vat,tot;
+  if(mode==='add'){base=v;vat=v*rate/100;tot=v+vat}
+  else{base=v/(1+rate/100);vat=v-base;tot=v}
+  document.getElementById('rBase').textContent=fmt(base)+' جنيه';
+  document.getElementById('rVat').textContent=fmt(vat)+' جنيه';
+  document.getElementById('rTot').textContent=fmt(tot)+' جنيه';
+}
+document.querySelectorAll('#seg button').forEach(function(b){
+  b.addEventListener('click',function(){
+    rate=parseFloat(b.dataset.r);
+    document.querySelectorAll('#seg button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');calc();
+  });
+});
+document.querySelectorAll('#mode button').forEach(function(b){
+  b.addEventListener('click',function(){
+    mode=b.dataset.m;
+    document.querySelectorAll('#mode button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');calc();
+  });
+});
+document.getElementById('amt').addEventListener('input',calc);
+calc();
+
+// contact form
+document.getElementById('cf').addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=document.getElementById('n').value.trim(),p=document.getElementById('ph').value.trim(),s=document.getElementById('s').value,m=document.getElementById('msg').value.trim();
+  if(!n||p.length<8){alert('اكتب الاسم والموبايل');return}
+  window.open(wa('عايز أحجز استشارة مع مكتب الشرق.\nالاسم: '+n+'\nالموبايل: '+p+'\nالخدمة: '+s+(m?'\nالتفاصيل: '+m:'')),'_blank');
+});
+</script>
+<script src="https://remoon.is-a.dev/demo-badge.js" defer></script><div class="rs-credit" dir="rtl" style="max-width:760px;margin:22px auto 26px;padding:14px 18px 0;border-top:1px solid rgba(128,128,128,.3);font-size:13.5px;line-height:1.9;text-align:center;color:inherit;opacity:.9;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif">إعداد <svg class="spk" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.12em;fill:currentColor"><path d="M12 1.6l2.3 6.9 7.2 2.1-7.2 2.1L12 19.6l-2.3-6.9L2.5 10.6l7.2-2.1z"/></svg> <b dir="ltr">Remoon Esam</b> <svg class="spk" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.12em;fill:currentColor"><path d="M12 1.6l2.3 6.9 7.2 2.1-7.2 2.1L12 19.6l-2.3-6.9L2.5 10.6l7.2-2.1z"/></svg> · <a href="https://remoon.is-a.dev/sites/" style="color:inherit;text-decoration:underline">شوف كل المواقع</a></div>
+<script>
+(function(){
+  var r=0,box=document.getElementById('rvw');if(!box)return;
+  var st=document.querySelectorAll('#rvw .st');
+  for(var i=0;i<st.length;i++){st[i].addEventListener('click',function(){
+    r=+this.getAttribute('data-v');
+    for(var j=0;j<st.length;j++){st[j].classList.toggle('on',+st[j].getAttribute('data-v')<=r)}
+  })}
+  function stars(n){var s='';for(var i=1;i<=5;i++){s+=i<=n?'★':'☆'}return s}
+  // one place to change when the Sheet endpoint goes live
+  function submit(data){
+    var t='رأي على الموقع: '+location.hostname+location.pathname+'\n'
+      +'الاسم: '+data.name+'\n'
+      +(data.business?'النشاط: '+data.business+'\n':'')
+      +'التقييم: '+stars(data.rating)+' ('+data.rating+'/5)\n'
+      +'الرأي: '+data.text;
+    window.open('https://wa.me/201223352462?text='+encodeURIComponent(t),'_blank');
+  }
+  document.getElementById('rvSend').addEventListener('click',function(){
+    var n=document.getElementById('rvName').value.trim();
+    var b=document.getElementById('rvBiz').value.trim();
+    var x=document.getElementById('rvText').value.trim();
+    if(!n){document.getElementById('rvName').focus();return}
+    if(!r){document.getElementById('rvStars').scrollIntoView({block:'center'});return}
+    if(x.length<8){document.getElementById('rvText').focus();return}
+    submit({name:n,business:b,rating:r,text:x});
+  });
+})();
+</script>
+</body>
+</html>

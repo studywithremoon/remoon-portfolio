@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; connect-src 'self' https://jwxgewsmiltfhysbtpvn.supabase.co">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+
+
+
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" href="cairo.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Cairo';font-style:normal;font-weight:400 800;font-display:swap;src:url(cairo.woff2) format('woff2')}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"حلواني الدار","address":{"@type":"PostalAddress","addressCountry":"EG"},"telephone":"+201223352462"}</script>
+<style>
+:root{--cream:#fffaf2;--cocoa:#4a2c17;--cocoa2:#33200f;--caramel:#b96e2c;--caramel2:#8f5220;--pink:#f3c6c6;--mint:#e7f0e3;--ink:#3b2416;--mut:#8a7361;--line:#f0e2d2;--wa:#25d366}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',Tahoma,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.8;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.disp{font-family:'Lalezar',cursive;font-weight:400;letter-spacing:0}
+h2{font-family:'Lalezar',cursive;font-size:clamp(28px,5vw,44px);line-height:1.3;color:var(--cocoa)}
+p.sub{color:var(--mut);font-size:15px;max-width:540px}
+.pill{display:inline-block;background:var(--pink);color:var(--cocoa);font-size:12.5px;font-weight:700;padding:6px 16px;border-radius:30px;margin-bottom:12px}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,250,242,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:70px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Lalezar';font-size:24px;color:var(--cocoa)}
+.logo .m{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#e8b07a,#b96e2c);display:grid;place-items:center;font-size:19px}
+nav.m{display:flex;gap:24px}
+nav.m a{font-size:14.5px;font-weight:600;color:#6d5443}
+nav.m a:hover{color:var(--caramel)}
+.cartbtn{position:relative;display:flex;align-items:center;gap:8px;background:var(--cocoa);color:#fff;border:0;font-family:inherit;font-weight:700;font-size:14px;padding:11px 20px;border-radius:30px;cursor:pointer}
+.cartbtn .cnt{background:var(--pink);color:var(--cocoa);border-radius:20px;padding:0 8px;font-size:12px;font-weight:900;min-width:20px;text-align:center}
+@media(max-width:820px){nav.m{display:none}}
+/* hero */
+.hero{position:relative;background:linear-gradient(160deg,#fff5e6 0%,#fdeede 55%,#fbe3d2 100%);padding:56px 0 66px;overflow:hidden}
+.hero::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(243,198,198,.55),transparent 70%);top:-180px;left:-140px}
+.hero-in{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:40px;align-items:center}
+.hero h1{font-family:'Lalezar';font-size:clamp(34px,7vw,60px);line-height:1.2;color:var(--cocoa)}
+.hero h1 span{color:var(--caramel)}
+.hero p.lead{font-size:16px;color:#7a5f4c;max-width:440px;margin:14px 0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-weight:800;font-size:15px;padding:14px 30px;border-radius:30px;border:0;cursor:pointer;transition:.25s}
+.btn-c{background:var(--caramel);color:#fff;box-shadow:0 10px 24px rgba(185,110,44,.3)}
+.btn-c:hover{background:var(--caramel2);transform:translateY(-2px)}
+.btn-o{border:2px solid var(--cocoa);color:var(--cocoa);background:transparent}
+.btn-o:hover{background:var(--cocoa);color:#fff}
+.hero-img{position:relative}
+.hero-img .big{border-radius:30px;overflow:hidden;box-shadow:0 28px 60px rgba(120,80,40,.22)}
+.hero-img .big img{width:100%;height:420px;object-fit:cover}
+.chip{position:absolute;background:#fff;border-radius:18px;padding:12px 18px;box-shadow:0 14px 34px rgba(120,80,40,.16);font-size:13px;font-weight:700}
+.chip b{display:block;font-family:'Lalezar';font-size:18px;color:var(--caramel)}
+.chip.c1{top:-14px;right:-10px}
+.chip.c2{bottom:-16px;left:-10px;background:var(--cocoa);color:#fff}
+.chip.c2 b{color:var(--pink)}
+@media(max-width:880px){.hero-in{grid-template-columns:1fr;gap:34px}.hero-img .big img{height:300px}.chip.c1{right:0}.chip.c2{left:0}}
+/* features */
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:#fff;border-radius:22px;padding:22px;box-shadow:0 14px 40px rgba(120,80,40,.08);margin-top:-34px;position:relative;z-index:3}
+.ft{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#6d5443}
+.ft i{font-style:normal;font-size:20px}
+.ft b{display:block;font-size:14px;color:var(--cocoa)}
+@media(max-width:820px){.feats{grid-template-columns:1fr 1fr;margin-top:-20px}}
+section{padding:66px 0}
+/* products */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(120,80,40,.13)}
+.card .ph{position:relative;height:180px;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .ph img{transform:scale(1.07)}
+.card .badge{position:absolute;top:10px;right:10px;background:var(--pink);color:var(--cocoa);font-size:11px;font-weight:800;padding:4px 10px;border-radius:20px}
+.card .bd{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:15.5px;font-weight:800;color:var(--cocoa);line-height:1.5}
+.card .d{font-size:12.5px;color:var(--mut);margin:4px 0 10px}
+.card .row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;gap:8px}
+.card .pr{font-family:'Lalezar';font-size:20px;color:var(--caramel)}
+.card .pr small{font-family:'Cairo';font-size:11px;color:var(--mut)}
+.add{background:var(--cocoa);color:#fff;border:0;font-family:inherit;font-weight:800;font-size:12.5px;padding:9px 14px;border-radius:20px;cursor:pointer;transition:.2s}
+.add:hover{background:var(--caramel)}
+.add.on{background:#2e9e5b}
+@media(max-width:980px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:10px}.card .ph{height:130px}.card h3{font-size:13.5px}.card .bd{padding:10px 11px 12px}}
+/* boxes */
+.boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.bx{position:relative;border-radius:22px;overflow:hidden;height:250px;display:flex;align-items:flex-end;color:#fff}
+.bx img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bx::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(51,32,15,.88))}
+.bx .c{position:relative;z-index:2;padding:20px}
+.bx h3{font-family:'Lalezar';font-size:22px;line-height:1.3}
+.bx p{font-size:12.5px;color:#f0dcc8}
+.bx .p{display:inline-block;margin-top:8px;background:var(--pink);color:var(--cocoa);font-weight:900;font-size:13px;padding:5px 14px;border-radius:20px}
+@media(max-width:880px){.boxes{grid-template-columns:1fr}}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.st{background:#fff;border-radius:18px;padding:24px;border:1px dashed var(--line)}
+.st .n{width:38px;height:38px;border-radius:50%;background:var(--pink);color:var(--cocoa);display:grid;place-items:center;font-family:'Lalezar';font-size:19px;margin-bottom:12px}
+.st h3{font-size:16px;margin-bottom:4px;color:var(--cocoa)}
+.st p{font-size:13px;color:var(--mut)}
+@media(max-width:880px){.steps{grid-template-columns:1fr}}
+/* cart drawer */
+.overlay{position:fixed;inset:0;background:rgba(51,32,15,.45);z-index:70;opacity:0;pointer-events:none;transition:.3s}
+.overlay.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(420px,92vw);background:var(--cream);z-index:80;transform:translateX(-102%);transition:transform .35s cubic-bezier(.2,.7,.3,1);display:flex;flex-direction:column;box-shadow:0 0 60px rgba(0,0,0,.25)}
+.drawer.on{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dh h3{font-family:'Lalezar';font-size:22px;color:var(--cocoa)}
+.dh button{background:none;border:0;font-size:26px;cursor:pointer;color:var(--cocoa);line-height:1}
+.ditems{flex:1;overflow-y:auto;padding:14px 20px}
+.ci{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ci img{width:56px;height:56px;border-radius:12px;object-fit:cover}
+.ci .n{flex:1;font-size:13.5px;font-weight:700;color:var(--cocoa)}
+.ci .n span{display:block;font-size:12px;color:var(--caramel);font-weight:800}
+.qty{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:3px 8px}
+.qty button{background:none;border:0;font-size:16px;font-weight:900;color:var(--caramel);cursor:pointer;width:20px}
+.qty span{font-size:13px;font-weight:800;min-width:14px;text-align:center}
+.df{border-top:1px solid var(--line);padding:16px 20px 22px;background:#fff}
+.toggle{display:flex;background:#f7efe4;border-radius:14px;padding:4px;margin-bottom:12px}
+.toggle button{flex:1;border:0;background:transparent;font-family:inherit;font-weight:800;font-size:13px;padding:9px;border-radius:11px;cursor:pointer;color:#8a7361}
+.toggle button.on{background:var(--cocoa);color:#fff}
+.sum{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:6px;color:#6d5443}
+.sum.tot{font-size:17px;font-weight:900;color:var(--cocoa);border-top:1px dashed var(--line);padding-top:10px;margin-top:8px}
+.df .btn{width:100%;margin-top:12px}
+.df input{width:100%;font-family:inherit;font-size:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fdf8f1;outline:none}
+.df input:focus{border-color:var(--caramel)}
+.empty{text-align:center;color:var(--mut);font-size:14px;padding:40px 0}
+/* footer */
+footer{background:var(--cocoa2);color:#f2e2d1;padding:46px 0 90px;font-size:13.5px}
+footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px}
+footer h4{font-family:'Lalezar';font-size:18px;color:#fff;margin-bottom:10px}
+footer a{display:block;margin-bottom:6px;color:#dcc7b1}
+footer .cr{border-top:1px solid rgba(255,255,255,.12);margin-top:30px;padding-top:16px;font-size:12px;color:#b59f8a}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+.fab{position:fixed;bottom:16px;left:16px;z-index:60;background:var(--wa);color:#fff;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:26px;box-shadow:0 12px 28px rgba(37,211,102,.45)}
+</style>
+<meta name="copyright" content="© 2026 Remoon Esam. All rights reserved."><title>حلواني الدار | تورت وحلويات وطلبات المناسبات</title><meta name="description" content="حلواني الدار — تورت، حلويات شرقية، وبوكسات مناسبات. اطلب أونلاين وحدد التوصيل أو الاستلام."><meta name="robots" content="index,follow"><link rel="canonical" href="https://remoon.is-a.dev/demo-premium/sweets.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Remoon Esam"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="حلواني الدار | تورت وحلويات وطلبات المناسبات"><meta property="og:description" content="حلواني الدار — تورت، حلويات شرقية، وبوكسات مناسبات. اطلب أونلاين وحدد التوصيل أو الاستلام."><meta property="og:url" content="https://remoon.is-a.dev/demo-premium/sweets.html"><meta property="og:image" content="https://remoon.is-a.dev/og-demo.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="حلواني الدار | تورت وحلويات وطلبات المناسبات"><meta name="twitter:description" content="حلواني الدار — تورت، حلويات شرقية، وبوكسات مناسبات. اطلب أونلاين وحدد التوصيل أو الاستلام."><meta name="twitter:image" content="https://remoon.is-a.dev/og-demo.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "name": "Remoon Esam", "alternateName": "ريمون عصام", "url": "https://remoon.is-a.dev/pf-q7m2x9k4/", "jobTitle": "Web designer and developer", "address": {"@type": "PostalAddress", "addressCountry": "EG"}, "sameAs": ["https://github.com/studywithremoon", "https://remoon.is-a.dev/", "https://remoon.is-a.dev/pf-q7m2x9k4/", "https://remoon.is-a.dev/cv/", "https://remoon.is-a.dev/sites/", "https://remoon.is-a.dev/codewithremoon/"]}, {"@type": "WebPage", "@id": "https://remoon.is-a.dev/demo-premium/sweets.html#webpage", "url": "https://remoon.is-a.dev/demo-premium/sweets.html", "name": "حلواني الدار | تورت وحلويات وطلبات المناسبات", "description": "حلواني الدار — تورت، حلويات شرقية، وبوكسات مناسبات. اطلب أونلاين وحدد التوصيل أو الاستلام.", "inLanguage": "ar", "isPartOf": {"@type": "WebSite", "@id": "https://remoon.is-a.dev/demo-premium/#website", "url": "https://remoon.is-a.dev/demo-premium/", "name": "نماذج مواقع جاهزة", "publisher": {"@type": "Person", "name": "Remoon Esam", "alternateName": "ريمون عصام"}}, "author": {"@type": "Person", "name": "Remoon Esam", "alternateName": "ريمون عصام"}, "copyrightHolder": {"@type": "Person", "name": "Remoon Esam"}, "copyrightYear": 2026}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://remoon.is-a.dev/#website","url":"https://remoon.is-a.dev/","name":"Remoon Esam","alternateName":"ريمون عصام","inLanguage":"ar","publisher":{"@type":"Person","name":"Remoon Esam","alternateName":"ريمون عصام","url":"https://remoon.is-a.dev/"}}</script></head>
+<body>
+
+<header><div class="wrap hd">
+  <a class="logo" href="#top"><span class="m"><svg viewBox="0 0 24 24" aria-hidden="true" width="1em" height="1em" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M5.5 20v-6a2 2 0 012-2h9a2 2 0 012 2v6M9 12V9M12 12V8M15 12V9"/></svg></span> حلواني الدار</a>
+  <nav class="m"><a href="#menu">المنيو</a><a href="#boxes">بوكسات</a><a href="#how">الطلب</a><a href="#contact">تواصل</a></nav>
+  <button class="cartbtn" id="openCart"> السلة <span class="cnt" id="cnt">0</span></button>
+</div></header>
+
+<div id="top" class="hero"><div class="wrap hero-in">
+  <div>
+    <span class="pill">طازة كل يوم </span>
+    <h1>حلويات تفرّح<br><span>البيت كله</span></h1>
+    <p class="lead">تورت بالطلب، حلويات شرقية، وبوكسات مناسبات. اطلب من الموقع وهيوصلك لباب البيت أو تستلم من الفرع.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn btn-c" href="#menu">اطلب دلوقتي</a>
+      <a class="btn btn-o" href="#boxes">بوكسات المناسبات</a>
+    </div>
+  </div>
+  <div class="hero-img">
+    <div class="big"><img src="https://images.unsplash.com/photo-1583338917451-face2751d8d5?auto=format&fit=crop&w=900&q=70" alt="تورت وحلويات"></div>
+    <div class="chip c1"><b>تورت بالطلب</b>اكتب الاسم على التورت</div>
+    <div class="chip c2"><b>توصيل</b>داخل منطقتك في نفس اليوم</div>
+  </div>
+</div></div>
+
+<div class="wrap">
+  <div class="feats">
+    <div class="ft"><i><svg viewBox="0 0 24 24" aria-hidden="true" width="1em" height="1em" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V7h11v9M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.5"/><circle cx="17" cy="18" r="1.5"/></svg></i><div><b>توصيل سريع</b>طلبات لحد ٧ بالليل</div></div>
+    <div class="ft"><i><svg viewBox="0 0 24 24" aria-hidden="true" width="1em" height="1em" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M5.5 20v-6a2 2 0 012-2h9a2 2 0 012 2v6M9 12V9M12 12V8M15 12V9"/></svg></i><div><b>تورت بالطلب</b>اسم وصورة وشكل</div></div>
+    <div class="ft"><i><svg viewBox="0 0 24 24" aria-hidden="true" width="1em" height="1em" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V7h11v9M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.5"/><circle cx="17" cy="18" r="1.5"/></svg></i><div><b>دفع عند الاستلام</b>أو فودافون كاش</div></div>
+    <div class="ft"><i>⏰</i><div><b>مفتوح كل يوم</b>٩ ص — ١١ م</div></div>
+  </div>
+</div>
+
+<section id="menu">
+  <div class="wrap">
+    <span class="pill">المنيو</span>
+    <h2>اختار وحط في السلة</h2>
+    <p class="sub">كل حاجة بتتعمل بالطلب. الأسعار بالكيلو أو بالقطعة زي ما مكتوب.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="boxes" style="background:#fff5e8">
+  <div class="wrap">
+    <span class="pill">مناسبات</span>
+    <h2>بوكسات جاهزة للتبعت</h2>
+    <p class="sub" style="margin-bottom:6px">هدية مناسبة لسبوع، عيد ميلاد، أو خطوبة.</p>
+    <div class="boxes">
+      <div class="bx reveal"><img src="https://images.unsplash.com/photo-1572978577765-462b91a7f9e1?auto=format&fit=crop&w=700&q=70" alt="بوكس كب كيك" loading="lazy"><div class="c"><h3>بوكس الفرحة</h3><p>١٢ قطعة صغيرة + كارت هدية</p><span class="p">٣٥٠ جنيه</span></div></div>
+      <div class="bx reveal"><img src="https://images.unsplash.com/photo-1606983340126-99ab4feaa64a?auto=format&fit=crop&w=700&q=70" alt="تورت عيد ميلاد" loading="lazy"><div class="c"><h3>تورت عيد الميلاد</h3><p>تورت ١ كيلو + شمعات + اسم</p><span class="p">من ٤٥٠ جنيه</span></div></div>
+      <div class="bx reveal"><img src="https://images.unsplash.com/photo-1547398847-19d7560a6257?auto=format&fit=crop&w=700&q=70" alt="حلويات شرقية" loading="lazy"><div class="c"><h3>بوكس الضيافة</h3><p>بسكويت وبريتزل ومكسرات</p><span class="p">٢٨٠ جنيه</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <span class="pill">إزاي تطلب</span>
+    <h2>الطلب في ٣ خطوات</h2>
+    <div class="steps">
+      <div class="st reveal"><div class="n">١</div><h3>حط طلبك في السلة</h3><p>اختار من المنيو وحدد الكمية.</p></div>
+      <div class="st reveal"><div class="n">٢</div><h3>اختار توصيل أو استلام</h3><p>اكتب عنوانك لو عايز توصيل.</p></div>
+      <div class="st reveal"><div class="n">٣</div><h3>ابعت الطلب على واتساب</h3><p>هنأكد الطلب والميعاد والدفع.</p></div>
+    </div>
+  </div>
+</section>
+
+<div data-reviews></div>
+<script src="/reviews.js" data-site="remoon.is-a.dev" defer></script>
+<footer id="contact"><div class="wrap">
+  <div><h4>حلواني الدار</h4><p style="color:#dcc7b1">حلويات وتورت بالطلب<br>شارع أرض سلطان<br>كل يوم ٩ ص — ١١ م</p></div>
+  <div><h4>روابط</h4><a href="#menu">المنيو</a><a href="#boxes">بوكسات</a><a href="#how">طريقة الطلب</a></div>
+  <div><h4>تواصل</h4><a href="tel:+201223352462" dir="ltr"><span dir="ltr" style="unicode-bidi:isolate">+20 122 335 2462</span></a><a href="#" id="waFoot">واتساب</a></div>
+</div><div class="wrap cr">© <span id="yr"></span> حلواني الدار</div><div class="rc-copy" dir="ltr" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate">© 2026 Remoon Esam. All rights reserved.</div></footer>
+
+<a class="fab" id="waFab" href="#" aria-label="واتساب"><svg viewBox="0 0 24 24" width="1.15em" height="1.15em" aria-hidden="true" style="vertical-align:-.2em;fill:currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2z"/></svg></a>
+
+<div class="overlay" id="ov"></div>
+<aside class="drawer" id="dr">
+  <div class="dh"><h3>سلة الطلب</h3><button id="closeCart" aria-label="إغلاق">×</button></div>
+  <div class="ditems" id="ditems"></div>
+  <div class="df">
+    <div class="toggle"><button class="on" data-mode="delivery">توصيل</button><button data-mode="pickup">استلام من الفرع</button></div>
+    <input id="cname" placeholder="الاسم">
+    <input id="cphone" inputmode="tel" placeholder="رقم الموبايل">
+    <input id="caddr" placeholder="العنوان (لو توصيل)">
+    <div class="sum"><span>إجمالي المنتجات</span><span id="sSub">0 جنيه</span></div>
+    <div class="sum"><span id="sDelLbl">التوصيل</span><span id="sDel">25 جنيه</span></div>
+    <div class="sum tot"><span>الإجمالي</span><span id="sTot">0 جنيه</span></div>
+    <button class="btn btn-c" id="sendOrder">ابعت الطلب على واتساب</button>
+  </div>
+</aside>
+
+<script>
+var WA='201223352462';
+function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
+document.getElementById('waFoot').href=wa('عايز أستفسر عن طلب من حلواني الدار');
+document.getElementById('waFab').href=wa('عايز أستفسر عن طلب من حلواني الدار');
+document.getElementById('yr').textContent=new Date().getFullYear();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(function(e){io.observe(e)});
+
+var P=[
+ {id:'t1',n:'تورت شوكولاتة',d:'١ كيلو · طبقتين',p:450,img:'https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=600&q=70',b:'الأكثر طلبًا'},
+ {id:'t2',n:'تورت فراولة',d:'١ كيلو · كريمة طازة',p:480,img:'https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=600&q=70'},
+ {id:'t3',n:'تورت عيد ميلاد',d:'١ كيلو · اسم + شمعات',p:520,img:'https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=600&q=70',b:'بالطلب'},
+ {id:'t4',n:'تشيز كيك',d:'قطعة كبيرة',p:70,img:'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=600&q=70'},
+ {id:'s1',n:'بسكويت مشكل',d:'كيلو',p:180,img:'https://images.unsplash.com/photo-1537885895227-237e94a2012f?auto=format&fit=crop&w=600&q=70'},
+ {id:'s2',n:'كرواسون',d:'٦ قطع',p:90,img:'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=70'},
+ {id:'s3',n:'كب كيك',d:'٦ قطع',p:150,img:'https://images.unsplash.com/photo-1572978577765-462b91a7f9e1?auto=format&fit=crop&w=600&q=70'},
+ {id:'s4',n:'حلويات شرقية',d:'كيلو مشكل',p:260,img:'https://images.unsplash.com/photo-1711141326113-e6b607fd78ef?auto=format&fit=crop&w=600&q=70'}
+];
+var cart=JSON.parse(localStorage.getItem('dar_cart')||'{}');
+var mode='delivery',DEL=25;
+
+function renderMenu(){
+  var g=document.getElementById('grid');g.innerHTML='';
+  P.forEach(function(p){
+    var d=document.createElement('div');d.className='card';
+    d.innerHTML='<div class="ph">'+(p.b?'<span class="badge">'+p.b+'</span>':'')+'<img src="'+p.img+'" alt="'+p.n+'" loading="lazy"></div>'+
+      '<div class="bd"><h3>'+p.n+'</h3><div class="d">'+p.d+'</div><div class="row"><div class="pr">'+p.p+' <small>جنيه</small></div>'+
+      '<button class="add" data-id="'+p.id+'">أضف</button></div></div>';
+    g.appendChild(d);
+  });
+  g.querySelectorAll('.add').forEach(function(b){
+    b.addEventListener('click',function(){
+      var id=b.dataset.id;cart[id]=(cart[id]||0)+1;save();
+      b.textContent='✓ اتضاف';b.classList.add('on');
+      setTimeout(function(){b.textContent='أضف';b.classList.remove('on')},1200);
+    });
+  });
+}
+function save(){localStorage.setItem('dar_cart',JSON.stringify(cart));paint()}
+function count(){var c=0;for(var k in cart)c+=cart[k];return c}
+function sub(){var s=0;for(var k in cart){var it=P.filter(function(x){return x.id===k})[0];if(it)s+=it.p*cart[k]}return s}
+function paint(){
+  document.getElementById('cnt').textContent=count();
+  var box=document.getElementById('ditems');
+  if(!count()){box.innerHTML='<div class="empty">السلة فاضية<br>اختار حاجة من المنيو </div>';}
+  else{
+    box.innerHTML='';
+    for(var k in cart){
+      var it=P.filter(function(x){return x.id===k})[0];if(!it)continue;
+      var el=document.createElement('div');el.className='ci';
+      el.innerHTML='<img src="'+it.img+'" alt=""><div class="n">'+it.n+'<span>'+(it.p*cart[k])+' جنيه</span></div>'+
+        '<div class="qty"><button data-m="-1" data-id="'+k+'">−</button><span>'+cart[k]+'</span><button data-m="1" data-id="'+k+'">+</button></div>';
+      box.appendChild(el);
+    }
+    box.querySelectorAll('.qty button').forEach(function(b){
+      b.addEventListener('click',function(){
+        var id=b.dataset.id,m=parseInt(b.dataset.m,10);
+        cart[id]+=m;if(cart[id]<=0)delete cart[id];save();
+      });
+    });
+  }
+  var s=sub(),d=mode==='delivery'&&s>0?DEL:0;
+  document.getElementById('sSub').textContent=s+' جنيه';
+  document.getElementById('sDelLbl').textContent=mode==='delivery'?'التوصيل':'الاستلام';
+  document.getElementById('sDel').textContent=d?d+' جنيه':'مجانًا';
+  document.getElementById('sTot').textContent=(s+d)+' جنيه';
+}
+function openCart(){document.getElementById('ov').classList.add('on');document.getElementById('dr').classList.add('on')}
+function closeCart(){document.getElementById('ov').classList.remove('on');document.getElementById('dr').classList.remove('on')}
+document.getElementById('openCart').addEventListener('click',openCart);
+document.getElementById('closeCart').addEventListener('click',closeCart);
+document.getElementById('ov').addEventListener('click',closeCart);
+document.querySelectorAll('.toggle button').forEach(function(b){
+  b.addEventListener('click',function(){
+    mode=b.dataset.mode;
+    document.querySelectorAll('.toggle button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+    document.getElementById('caddr').style.display=mode==='delivery'?'block':'none';
+    paint();
+  });
+});
+document.getElementById('sendOrder').addEventListener('click',function(){
+  if(!count()){alert('السلة فاضية');return}
+  var nm=document.getElementById('cname').value.trim(),ph=document.getElementById('cphone').value.trim(),ad=document.getElementById('caddr').value.trim();
+  if(!nm||ph.length<8){alert('اكتب الاسم والموبايل');return}
+  if(mode==='delivery'&&!ad){alert('اكتب العنوان عشان نقدر نوصّل');return}
+  var lines=['عايز أطلب من حلواني الدار:',''];
+  for(var k in cart){var it=P.filter(function(x){return x.id===k})[0];lines.push('• '+it.n+' × '+cart[k]+' = '+(it.p*cart[k])+' جنيه')}
+  var s=sub(),d=mode==='delivery'?DEL:0;
+  lines.push('','الطريقة: '+(mode==='delivery'?'توصيل':'استلام من الفرع'));
+  if(mode==='delivery')lines.push('العنوان: '+ad);
+  lines.push('الإجمالي: '+(s+d)+' جنيه','','الاسم: '+nm,'الموبايل: '+ph);
+  window.open(wa(lines.join('\n')),'_blank');
+});
+renderMenu();paint();
+</script>
+<script src="https://remoon.is-a.dev/demo-badge.js" defer></script><div class="rs-credit" dir="rtl" style="max-width:760px;margin:22px auto 26px;padding:14px 18px 0;border-top:1px solid rgba(128,128,128,.3);font-size:13.5px;line-height:1.9;text-align:center;color:inherit;opacity:.9;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif">إعداد <svg class="spk" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.12em;fill:currentColor"><path d="M12 1.6l2.3 6.9 7.2 2.1-7.2 2.1L12 19.6l-2.3-6.9L2.5 10.6l7.2-2.1z"/></svg> <b dir="ltr">Remoon Esam</b> <svg class="spk" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.12em;fill:currentColor"><path d="M12 1.6l2.3 6.9 7.2 2.1-7.2 2.1L12 19.6l-2.3-6.9L2.5 10.6l7.2-2.1z"/></svg> · <a href="https://remoon.is-a.dev/sites/" style="color:inherit;text-decoration:underline">شوف كل المواقع</a></div>
+<script>
+(function(){
+  var r=0,box=document.getElementById('rvw');if(!box)return;
+  var st=document.querySelectorAll('#rvw .st');
+  for(var i=0;i<st.length;i++){st[i].addEventListener('click',function(){
+    r=+this.getAttribute('data-v');
+    for(var j=0;j<st.length;j++){st[j].classList.toggle('on',+st[j].getAttribute('data-v')<=r)}
+  })}
+  function stars(n){var s='';for(var i=1;i<=5;i++){s+=i<=n?'★':'☆'}return s}
+  // one place to change when the Sheet endpoint goes live
+  function submit(data){
+    var t='رأي على الموقع: '+location.hostname+location.pathname+'\n'
+      +'الاسم: '+data.name+'\n'
+      +(data.business?'النشاط: '+data.business+'\n':'')
+      +'التقييم: '+stars(data.rating)+' ('+data.rating+'/5)\n'
+      +'الرأي: '+data.text;
+    window.open('https://wa.me/201223352462?text='+encodeURIComponent(t),'_blank');
+  }
+  document.getElementById('rvSend').addEventListener('click',function(){
+    var n=document.getElementById('rvName').value.trim();
+    var b=document.getElementById('rvBiz').value.trim();
+    var x=document.getElementById('rvText').value.trim();
+    if(!n){document.getElementById('rvName').focus();return}
+    if(!r){document.getElementById('rvStars').scrollIntoView({block:'center'});return}
+    if(x.length<8){document.getElementById('rvText').focus();return}
+    submit({name:n,business:b,rating:r,text:x});
+  });
+})();
+</script>
+</body>
+</html>

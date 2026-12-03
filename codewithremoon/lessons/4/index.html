@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang='ar' dir='rtl'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover'>
+<title>كل دروس الكورس (٤) | CodeWithRemoon</title>
+<meta name='description' content='دروس كورس CodeWithRemoon بالعربي كاملة: ٩ درس في ٤ وحدة، مجانًا وبدون تسجيل. الوحدات ١٣-١٦ من ١٦.'>
+<link rel='canonical' href='https://remoon.is-a.dev/codewithremoon/lessons/4/'>
+<meta name='robots' content='index,follow'>
+<meta name='author' content='Remoon Esam'>
+<meta name='theme-color' content='#0b1220'>
+<meta property='og:type' content='article'>
+<meta property='og:title' content='كل دروس الكورس (٤) | CodeWithRemoon'>
+<meta property='og:description' content='٩ درس برمجة بالعربي، مجانًا.'>
+<meta property='og:url' content='https://remoon.is-a.dev/codewithremoon/lessons/4/'>
+<meta property='og:locale' content='ar_EG'>
+<meta property='og:site_name' content='Remoon Esam'>
+<link rel='icon' href='/icon.svg' type='image/svg+xml'>
+<link rel='apple-touch-icon' href='/apple-touch-icon.png'>
+<link rel='preconnect' href='https://fonts.googleapis.com'>
+<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
+<link href='https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap' rel='stylesheet'>
+<script type='application/ld+json'>{"@context": "https://schema.org", "@type": "Course", "name": "CodeWithRemoon — كورس برمجة كامل مجانًا بالعربي", "description": "كورس برمجة عربي مجاني: 16 وحدة و50 درس، بدون تسجيل وبدون فلوس.", "inLanguage": "ar", "isAccessibleForFree": true, "provider": {"@type": "Person", "name": "Remoon Esam", "url": "https://remoon.is-a.dev/"}, "hasPart": [{"@type": "LearningResource", "name": "إزاي النماذج بتشتغل وحدودها", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/4/#l-how-llms-work"}, {"@type": "LearningResource", "name": "الاستخدام الصح: Prompts وتحقق وأمان", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/4/#l-using-ai-well"}, {"@type": "LearningResource", "name": "أسئلة تقنية شائعة بإجابات نموذجية", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/4/#l-technical"}, {"@type": "LearningResource", "name": "الأسئلة السلوكية والسيرة والتفاوض", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/4/#l-behavioral"}, {"@type": "LearningResource", "name": "Git من الصفر", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/4/#l-git"}, {"@type": "LearningResource", "name": "GitHub + Pull Requests + بروفايلك", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/4/#l-github"}, {"@type": "LearningResource", "name": "LinkedIn وبناء الحضور المهني", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/4/#l-linkedin"}, {"@type": "LearningResource", "name": "نظرة على المسارات الأربعة", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/4/#l-overview"}, {"@type": "LearningResource", "name": "إزاي تختار وتتقدم", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/4/#l-choose"}]}</script>
+<style>
+:root{--bg:#0b1220;--ink:#e8eef8;--mut:#9db0c8;--acc:#7fe3ff;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.95}
+.wrap{max-width:820px;margin:0 auto;padding:28px 18px 60px}
+a{color:var(--acc);text-decoration:none}
+.toc a{border-bottom:0;padding:1px 3px;border-radius:6px;background:rgba(127,227,255,.10)}
+.toc a:hover{background:rgba(127,227,255,.18)}
+.back:hover{border-color:var(--acc)}
+.next a{font-weight:600}
+h1{font-size:clamp(26px,6vw,40px);line-height:1.3;margin:.2em 0 .3em;font-weight:800}
+.lead{color:var(--mut);font-size:15.5px;margin:0 0 18px}
+.back{display:inline-block;margin-bottom:18px;font-size:14.5px;text-decoration:none;border:1px solid var(--line);padding:7px 14px;border-radius:999px}
+.toc{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 30px}
+.toc h2{font-size:16px;margin:6px 0 10px;color:var(--mut);font-weight:600}
+.toc ol{margin:0;padding-inline-start:20px}
+.toc li{margin:5px 0;font-size:15px}
+.toc .c{color:var(--mut);font-size:12.5px}
+.mod{margin:34px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.mod h2{font-size:clamp(20px,4.6vw,26px);font-weight:800;display:flex;gap:10px;align-items:baseline;margin:0 0 4px}
+.mod h2 .n{color:var(--acc);font-size:14px;font-weight:600;min-width:26px}
+.sub{color:var(--mut);font-size:14.5px;margin:0 0 14px}
+.les{margin:18px 0 0}
+.les h3{font-size:17.5px;font-weight:700;margin:0 0 8px}
+.les h2{font-size:16.5px;font-weight:700;margin:14px 0 6px;color:var(--acc)}
+.les p,.les li{font-size:15.5px;color:#dbe6f5}
+.les pre{background:#07101c;border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow:auto;direction:ltr;text-align:left;font-size:13.5px}
+.les code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.next{margin:26px 0 0;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04)}
+.credit{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:13.5px;color:var(--mut)}
+.credit a{color:inherit}
+</style>
+</head>
+<body>
+<div class='wrap'>
+<a class='back' href='/codewithremoon/'>← رجوع للمنصة</a>
+<h1>كل دروس الكورس في صفحة واحدة</h1>
+<p class='lead'>٩ درس برمجة بالعربي في ٤ وحدة (الوحدات ١٣-١٦ من ١٦)، كلها مجانية وبدون تسجيل. المحتوى كامل هنا عشان تقراه أو تطبعه أو تلاقيه في البحث.</p>
+<div class='toc'><h2>الوحدات</h2><ol><li><a href="#m-ai-swe">الذكاء الاصطناعي لمهندسي البرمجيات</a> <span class="c">٢ دروس</span></li><li><a href="#m-interview">أسئلة المقابلات والتحضير</a> <span class="c">٢ دروس</span></li><li><a href="#m-github-linkedin">GitHub + LinkedIn</a> <span class="c">٣ دروس</span></li><li><a href="#m-tracks">مقدمة عن المسارات: ويب، موبايل، أمن سيبراني، ذكاء اصطناعي</a> <span class="c">٢ دروس</span></li></ol></div>
+<section class="mod" id="m-ai-swe"><h2><span class="n">١٣</span>الذكاء الاصطناعي لمهندسي البرمجيات</h2><p class="sub">استخدم الـAI كأداة قوية من غير ما يستعملك</p><article class="les" id="l-how-llms-work"><h3>إزاي النماذج بتشتغل وحدودها</h3><h2>فهم الأداة</h2>
+<p>النموذج اللغوي الكبير (LLM) متدرّب على كمية ضخمة من النصوص والكود، وبيولّد الرد كلمة (أو جزء كلمة) ورا التانية بالأكثر احتمالًا. ده معناه:</p>
+<ul>
+<li><strong>قوي</strong> في: كتابة كود نمطي، شرح مفاهيم، اقتراح أفكار، تحويل صيغة لصيغة، كتابة اختبارات مبدئية، شرح رسائل الخطأ.</li>
+<li><strong>ضعيف أو خطر</strong> في: الدقة المطلقة، المكتبات الجديدة جدًا أو النادرة، التفاصيل الأمنية، الحسابات الطويلة، وإنه &quot;يقول إنه متأكد&quot; وهو غلط.</li>
+</ul>
+<p>الأهم: النموذج <strong>ممكن يخترع</strong> دالة أو مكتبة أو رقم إصدار مش موجود (Hallucination). الشكل المقنع مش دليل على الصحة.</p>
+<p><aside class="callout warn"><div class="callout-title">القاعدة الذهبية</div><div class="callout-body"><p>أنت المسؤول عن الكود اللي بتسلّمه، حتى لو الـAI هو اللي كتبه. لو مش فاهمه، متدمجوش.</p>
+</div></aside></p>
+<h2>متى تستخدمه وانت بتتعلم؟</h2>
+<p>لو بتتعلم، الاستخدام الذكي بيفرق عن الغش على نفسك:</p>
+<ul>
+<li>✅ اطلب <strong>شرح</strong> مفهوم بأمثلة تانية، وبعدين اشرحه بكلامك.</li>
+<li>✅ اكتب حلك الأول، وبعدين اطلب <strong>مراجعة</strong> وملاحظات.</li>
+<li>✅ اطلب <strong>أسئلة تدريب</strong> عليك.</li>
+<li>❌ متنسخش الحل الجاهز في تمرين المفروض تفكر فيه: هتحس إنك فاهم وانت مش فاهم، وده بيبان في المقابلات.</li>
+</ul>
+</article><article class="les" id="l-using-ai-well"><h3>الاستخدام الصح: Prompts وتحقق وأمان</h3><h2>اكتب طلب (Prompt) واضح</h2>
+<p>الطلب الجيد فيه:</p>
+<ol>
+<li><strong>السياق:</strong> اللغة والإصدار (C++17)، والغرض.</li>
+<li><strong>المدخلات والمخرجات</strong> بأمثلة.</li>
+<li><strong>القيود:</strong> من غير مكتبات خارجية، تعقيد O(n log n)، إلخ.</li>
+<li><strong>الشكل المطلوب:</strong> كود فقط، أو مع شرح.</li>
+</ol>
+<p>مثال ضعيف: &quot;اكتب كود بحث&quot;. مثال أفضل: &quot;اكتب دالة C++17 binary search على vector<int> مرتب، بترجع index أو -1، وبدون مكتبات خارجية، وبعدها اكتب 5 حالات اختبار فيها حالات حدّية.&quot;</p>
+<h2>تحقق دايمًا: الـ workflow العملي</h2>
+<ol>
+<li><strong>افهم</strong> الكود سطر بسطر. لو في جزء مش فاهمه، اسأل أو اتعلّمه.</li>
+<li><strong>شغّله</strong> واكمبّله فعلًا. لو بيستخدم دالة مش عارفها، دوّر عليها في التوثيق الرسمي (زي cppreference).</li>
+<li><strong>اختبره</strong> بحالات حدّية (فاضي، عنصر واحد، قيم سالبة).</li>
+<li><strong>راجعه</strong> من ناحية الأمان والأداء.</li>
+<li><strong>لا تلصق</strong> أسرار (مفاتيح API، باسوردات، بيانات عملاء، كود سري للشركة) في أي أداة خارجية من غير ما تتأكد من سياسة الشركة والأداة.</li>
+</ol>
+<p><aside class="callout tip"><div class="callout-title">مثال: اختبار كود مولَّد</div><div class="callout-body"><p>خد الدالة اللي رجعت من الـAI، واكتب <code>assert</code> لعشر حالات من خيالك بنفسك قبل ما تقرأ شرحها. لو فشلت واحدة، ده درس مجاني.</p>
+</div></aside></p>
+<h2>الأمان: Prompt Injection وتسريب البيانات</h2>
+<p>لو بتستخدم أدوات AI بتقرأ ملفات أو صفحات ويب، ممكن النص جوه الملف يكون فيه تعليمات مدسوسة بتحاول توجّه الأداة. لذلك: متديش الأداة صلاحيات واسعة (تنفيذ أوامر، قراءة ملفات حساسة، إرسال بيانات) من غير مراجعة، وراجع أي أمر قبل تنفيذه.</p>
+<h2>الـAI والوظيفة</h2>
+<p>المهارات الأساسية (فهم المسائل، التصميم، الاختبار، قراءة الكود، التواصل) هي اللي بتخليك تستخدم الأداة صح وتكتشف غلطها. اللي بيفهم أساسيات هيستفيد من الـAI أكتر بكتير من اللي بيعتمد عليه كليًا.</p>
+</article></section><section class="mod" id="m-interview"><h2><span class="n">١٤</span>أسئلة المقابلات والتحضير</h2><p class="sub">أسئلة C++ و OOP وهياكل البيانات وطريقة الإجابة</p><article class="les" id="l-technical"><h3>أسئلة تقنية شائعة بإجابات نموذجية</h3><h2>إزاي تجاوب سؤال تقني</h2>
+<ol>
+<li><strong>كرر السؤال</strong> بكلامك وتأكد إنك فاهم.</li>
+<li>اسأل عن <strong>القيود</strong> (حجم المدخل، تكرار، ترتيب).</li>
+<li>قول <strong>حل بسيط</strong> الأول (حتى لو بطيء).</li>
+<li>حسّنه وقول <strong>التعقيد</strong>.</li>
+<li>اكتب الكود ومرّ عليه بمثال (<strong>Dry Run</strong>).</li>
+<li>اذكر <strong>الحالات الحدّية</strong>.</li>
+</ol>
+<h2>أسئلة C++ و OOP شائعة</h2>
+<p><strong>1. الفرق بين pointer و reference؟</strong>
+Reference لازم يتهيّأ وقت التعريف ومبيتغيّرش يشاور على حاجة تانية، ومفيش reference &quot;فاضي&quot;. Pointer ممكن يبقى <code>nullptr</code> ويتغيّر.</p>
+<p><strong>2. الفرق بين stack و heap؟</strong>
+Stack للمتغيرات المحلية، تخصيصه وتحريره تلقائي وسريع بنهاية النطاق. Heap للتخصيص الديناميكي، بتتحكم في عمره، ولازم يتحرر (أو بـsmart pointers).</p>
+<p><strong>3. إيه الـ virtual destructor ومتى لازم؟</strong>
+لما كلاس أساسي هيتحذف من خلال pointer للأساسي، لازم الـdestructor يبقى virtual، وإلا سلوك غير معرّف (Undefined Behavior) ومبيتنداش destructor الابن.</p>
+<p><strong>4. الفرق بين <code>vector</code> و <code>list</code>؟</strong>
+<code>vector</code> عناصره متتالية في الذاكرة، وصول بالindex O(1)، وإضافة في الآخر مُستهلكة O(1)، وإدراج في النص O(n). <code>list</code> ربط مزدوج، إدراج/حذف O(1) لو معاك الموضع، لكن مفيش وصول عشوائي وأداء cache أضعف عادة. عمليًا <code>vector</code> الاختيار الافتراضي.</p>
+<p><strong>5. Overloading و Overriding؟</strong>
+Overloading: نفس اسم الدالة بتوقيعات مختلفة وقت الـcompile. Overriding: الابن بيعيد تعريف دالة virtual من الأب وبيتحدد وقت التشغيل.</p>
+<p><strong>6. إيه الـ RAII؟</strong> الكلاس بيمسك المورد في الـconstructor ويحرره في الـdestructor، فمفيش تسريب حتى مع exceptions.</p>
+<p><strong>7. <code>const</code> معناها إيه في دالة عضو؟</strong> الدالة مش بتعدّل حالة الكائن.</p>
+<p><strong>8. إيه الـ Rule of Three/Five/Zero؟</strong> لو عرّفت destructor أو copy أو move خاص، غالبًا محتاج تعرّف الباقي. الأفضل Rule of Zero: خلّي الأعضاء RAII (vector, string, unique_ptr).</p>
+<h2>تدريب كود: أسئلة كلاسيكية</h2>
+<p>الكود التالي بيحل two-sum بـ hash map في O(n):</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;unordered_map&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">vector</span>&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-com">// بترجع مواضع رقمين مجموعهم target، أو {-1,-1}</span>
+pair&lt;<span class="tok-kw">int</span>, <span class="tok-kw">int</span>&gt; twoSum(<span class="tok-kw">const</span> <span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt;&amp; a, <span class="tok-kw">int</span> target) {
+    unordered_map&lt;<span class="tok-kw">int</span>, <span class="tok-kw">int</span>&gt; seen;  <span class="tok-com">// قيمة -&gt; موضع</span>
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">0</span>; i &lt; (<span class="tok-kw">int</span>)a.size(); ++i) {
+        <span class="tok-kw">auto</span> it = seen.find(target - a[i]);
+        <span class="tok-kw">if</span> (it != seen.<span class="tok-kw">end</span>()) <span class="tok-kw">return</span> {it-&gt;second, i};
+        seen[a[i]] = i;
+    }
+    <span class="tok-kw">return</span> {-<span class="tok-num">1</span>, -<span class="tok-num">1</span>};
+}
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt; v{<span class="tok-num">2</span>, <span class="tok-num">7</span>, <span class="tok-num">11</span>, <span class="tok-num">15</span>};
+    <span class="tok-kw">auto</span> r = twoSum(v, <span class="tok-num">9</span>);
+    <span class="tok-kw">cout</span> &lt;&lt; r.first &lt;&lt; <span class="tok-str">" "</span> &lt;&lt; r.second &lt;&lt; <span class="tok-kw">endl</span>;      <span class="tok-com">// 0 1</span>
+    r = twoSum(v, <span class="tok-num">100</span>);
+    <span class="tok-kw">cout</span> &lt;&lt; r.first &lt;&lt; <span class="tok-str">" "</span> &lt;&lt; r.second &lt;&lt; <span class="tok-kw">endl</span>;      <span class="tok-com">// -1 -1</span>
+}</code></pre></figure><p>والحل الأبسط O(n²) بحلقتين، وبتقول عنه الأول وبعدين بتحسّنه. وده بالظبط شكل التفكير المطلوب.</p>
+</article><article class="les" id="l-behavioral"><h3>الأسئلة السلوكية والسيرة والتفاوض</h3><h2>الأسئلة السلوكية</h2>
+<p>&quot;احكيلي عن مرة فشلت فيها&quot;، &quot;عن مرة اختلفت مع زميلك&quot;. استخدم <strong>STAR</strong>:</p>
+<ul>
+<li><strong>Situation:</strong> الموقف باختصار.</li>
+<li><strong>Task:</strong> دورك ومسؤوليتك.</li>
+<li><strong>Action:</strong> إيه اللي <strong>أنت</strong> عملته (مش &quot;إحنا&quot;).</li>
+<li><strong>Result:</strong> النتيجة، ويفضل برقم، وإيه اللي اتعلمته.</li>
+</ul>
+<p>جهّز 4-5 قصص حقيقية (مشروع تخرج، مشروع شخصي، تعاون، مشكلة صعبة حليتها، خطأ اتعلمت منه). متألّفش حاجة: المقابل بيسأل أسئلة متابعة.</p>
+<h2>نصايح عملية</h2>
+<ol>
+<li><strong>فكّر بصوت عالي.</strong> سكوتك بيخلي المقابل مش عارف إنت فين.</li>
+<li>لو علقت: قول إيه اللي جرّبته، واطلب تلميح. ده طبيعي ومش عيب.</li>
+<li><strong>اختبر كودك</strong> على مثال صغير بصوت عالي قبل ما تقول &quot;خلصت&quot;.</li>
+<li>اسأل المقابل أسئلة عن الفريق والتقنيات والتطوير. ده بيبيّن اهتمام.</li>
+<li>متكذبش في السيرة الذاتية. أي حاجة مكتوبة ممكن تتسأل عنها بالتفصيل.</li>
+</ol>
+<h2>التحضير على أسبوع</h2>
+<ul>
+<li><strong>كل يوم:</strong> مسألتين أو تلاتة بتقنية مختلفة (two pointers، hash، sort، recursion، tree).</li>
+<li><strong>مرتين في الأسبوع:</strong> مقابلة تجريبية مع صاحبك.</li>
+<li><strong>قبل المقابلة:</strong> راجع مشاريعك، وجهّز قصصك، وراجع أساسيات اللغة اللي في الوظيفة.</li>
+</ul>
+<p><aside class="callout warn"><div class="callout-title">عن المحتوى</div><div class="callout-body"><p>المسائل والإجابات هنا أمثلة تعليمية وللتدريب. كل شركة بتسأل بطريقتها، ومفيش ضمان إن سؤال معين هيجي.</p>
+</div></aside></p>
+</article></section><section class="mod" id="m-github-linkedin"><h2><span class="n">١٥</span>GitHub + LinkedIn</h2><p class="sub">Git من الصفر، وبروفايل بيعبّر عن شغلك</p><article class="les" id="l-git"><h3>Git من الصفر</h3><h2>الفكرة</h2>
+<p>Git بيحفظ <strong>تاريخ</strong> مشروعك. تقدر ترجع لأي نسخة قديمة، وتجرب من غير خوف، وتشتغل مع ناس. أي مبرمج لازم يعرفه.</p>
+<h2>الأوامر الأساسية</h2>
+<p>أول مرة بس على جهازك (الاسم والإيميل بيتكتبوا في كل commit):</p>
+<figure class="code"><figcaption><span class="code-lang">TEXT</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code>git config --global user.name <span class="tok-str">"اسمك"</span>
+git config --global user.email <span class="tok-str">"you@example.com"</span></code></pre></figure><p>بعدين في مجلد المشروع:</p>
+<figure class="code"><figcaption><span class="code-lang">TEXT</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code>git init                    # بيبدأ مستودع جديد
+git status                  # إيه اللي اتغيّر؟
+git add main.cpp            # جهّز الملف للـ commit (staging)
+git commit -m <span class="tok-str">"Add main"</span>    # سجّل لقطة برسالة
+git log --oneline           # تاريخ الـ commits
+git diff                    # التغييرات اللي لسه متضافتش</code></pre></figure><p>الـ commit رحلة من 3 مناطق: <strong>Working directory</strong> (ملفاتك) ← <code>git add</code> ← <strong>Staging</strong> ← <code>git commit</code> ← <strong>Repository</strong>.</p>
+<h2>الفروع (Branches)</h2>
+<figure class="code"><figcaption><span class="code-lang">TEXT</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code>git switch -c feature/login   # اعمل فرع جديد وانتقل له
+# ... اشتغل واعمل commits ...
+git switch main               # ارجع للأساسي
+git merge feature/login       # ادمج الفرع</code></pre></figure><p>لو حصل تعارض (Conflict) Git هيعلّم الملف بعلامات <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> و<code>=======</code> و<code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>. افتح الملف، اختار الكود الصح، امسح العلامات، <code>git add</code> وبعدين <code>git commit</code>.</p>
+<h2>رسائل commit جيدة</h2>
+<ul>
+<li>جملة قصيرة تبدأ بفعل: <code>Fix off-by-one in binary search</code>.</li>
+<li>commit واحد لتغيير منطقي واحد.</li>
+<li>متكتبش &quot;update&quot; و&quot;fix&quot; وبس.</li>
+</ul>
+<h2>ملف .gitignore</h2>
+<p>أمثلة لـ C++:</p>
+<figure class="code"><figcaption><span class="code-lang">TEXT</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code>*.o
+*.exe
+a.out
+build/
+.env</code></pre></figure><p><aside class="callout warn"><div class="callout-title">أسرار</div><div class="callout-body"><p>لو رفعت باسورد أو مفتاح API على GitHub حتى لثواني، اعتبره <strong>اتسرّب</strong>: غيّره فورًا من مصدره. مسحه في commit بعده مش كفاية لأن التاريخ لسه فيه. استخدم <code>.gitignore</code> و<code>.env</code> للأسرار.</p>
+</div></aside></p>
+</article><article class="les" id="l-github"><h3>GitHub + Pull Requests + بروفايلك</h3><h2>ربط مستودع محلي بـGitHub</h2>
+<ol>
+<li>اعمل مستودع جديد على GitHub (من غير ما تضيف README لو عندك مشروع جاهز).</li>
+<li>على جهازك بتربط المستودع البعيد باسم origin وبترفع (GitHub بيعرضلك الأوامر بالظبط بعد إنشاء المستودع، انسخها من هناك).</li>
+</ol>
+<p>بعد كده <code>git push</code> بيرفع و<code>git pull</code> بينزّل آخر التغييرات. <code>git clone URL</code> بينسخ مستودع موجود.</p>
+<p>التوثيق على GitHub بيحتاج token أو SSH key. متشاركش الـ token مع حد ومتحطوش في الكود.</p>
+<h2>Pull Request</h2>
+<p>الشغل في فريق: بتعمل فرع، <code>push</code> له، وبتفتح <strong>Pull Request</strong>. زميلك بيراجع الكود ويعلّق، وبعد الموافقة بيتدمج. ده بيحسّن الجودة وبيعلّم.</p>
+<h2>README محترم</h2>
+<p>README جيد فيه:</p>
+<ol>
+<li>اسم المشروع وجملة تقول بيعمل إيه.</li>
+<li><strong>إزاي تبنيه وتشغّله</strong> (أوامر حقيقية جرّبتها).</li>
+<li>مثال استخدام أو لقطة شاشة.</li>
+<li>التقنيات والمميزات.</li>
+<li>الترخيص (License) لو بتنشره.</li>
+</ol>
+<p>مشروع صغير بـREADME ممتاز أحسن من 10 مشاريع فاضية. ومتنسخش مشروع حد وتحطه باسمك: ده بيبان بسرعة في المقابلة.</p>
+<h2>بروفايل GitHub</h2>
+<ul>
+<li>صورة واسم واضح وbio قصيرة.</li>
+<li><strong>Pin</strong> لأحسن 3-6 مشاريع.</li>
+<li>commits منتظمة أحسن من commit كبير واحد.</li>
+</ul>
+</article><article class="les" id="l-linkedin"><h3>LinkedIn وبناء الحضور المهني</h3><h2>بروفايل LinkedIn</h2>
+<ul>
+<li><strong>الصورة والعنوان (Headline):</strong> مش بس &quot;طالب&quot;. اكتب اللي بتتقنه: &quot;Computer Science student | C++ &amp; Problem Solving | Learning Web Development&quot;.</li>
+<li><strong>About:</strong> 3-5 جمل: مين انت، بتتعلم إيه، إيه اللي مهتم بيه، إزاي تتواصل.</li>
+<li><strong>Projects:</strong> كل مشروع بجملة واحدة عن المشكلة اللي بيحلها ولينك GitHub.</li>
+<li><strong>Skills:</strong> اللي فعلًا تعرفه.</li>
+<li><strong>التعليم والكورسات:</strong> اكتب اللي خلّصته بدقة.</li>
+</ul>
+<p><aside class="callout warn"><div class="callout-title">الأمانة</div><div class="callout-body"><p>اكتب شهادتك على حقيقتها. شهادة إتمام CodeWithRemoon هي <strong>شهادة إتمام لمشروع تعليمي مجاني</strong>، مش شهادة معتمدة من جهة رسمية. لو حطيتها في LinkedIn، سمّيها &quot;Course completion&quot; ومتقولش إنها معتمدة.</p>
+</div></aside></p>
+<h2>بناء شبكة علاقات</h2>
+<ol>
+<li>اتواصل مع زملاء ومدرسين وناس في مجالك، وابعت <strong>رسالة قصيرة</strong> مع الطلب تشرح فيها ليه.</li>
+<li>شارك اللي بتتعلمه (مشروع صغير، درس اتعلمته). مش لازم تبقى خبير.</li>
+<li>تابع الشركات اللي بتحب تشتغل فيها، واقرأ وصف الوظائف عشان تعرف المطلوب.</li>
+<li>لما تطلب من حد مساعدة، كن محدد: &quot;ممكن تراجع سيرتي الذاتية؟&quot; أحسن من &quot;ممكن توظفني؟&quot;.</li>
+</ol>
+<h2>السيرة الذاتية (CV)</h2>
+<ul>
+<li>صفحة واحدة لمبتدئ.</li>
+<li>مشاريع بتقنيات ونتيجة: &quot;Built a library system in C++ (OOP, file handling)&quot;.</li>
+<li>اتأكد من الإملاء، وخلّي اللينكات شغالة.</li>
+<li>متحطش معلومات شخصية زيادة عن اللازم.</li>
+</ul>
+</article></section><section class="mod" id="m-tracks"><h2><span class="n">١٦</span>مقدمة عن المسارات: ويب، موبايل، أمن سيبراني، ذكاء اصطناعي</h2><p class="sub">تختار إيه بعد الأساسيات؟</p><article class="les" id="l-overview"><h3>نظرة على المسارات الأربعة</h3><h2>الأساسيات اللي اتعلمتها بتفيد في كل المسارات</h2>
+<p>حل المشكلات، هياكل البيانات، الخوارزميات، OOP، قواعد البيانات، Git. ده الأساس. دلوقتي بتختار تخصص. مفيش مسار &quot;أحسن&quot; على الإطلاق: الاختيار حسب اهتمامك وسوق الشغل اللي حواليك.</p>
+<h2>1) تطوير الويب</h2>
+<ul>
+<li><strong>Frontend:</strong> HTML وCSS وJavaScript (وبعدين TypeScript وframework زي React أو Vue).</li>
+<li><strong>Backend:</strong> لغة سيرفر (Python، JavaScript/Node.js، Java، C#، PHP، Go)، وAPIs وقواعد بيانات (اللي اتعلمت SQL فيها).</li>
+<li>بتبني حاجة وتشوفها شغالة بسرعة، فالتحفيز عالي.</li>
+<li>ابدأ بـ: موقع شخصي بـ HTML/CSS، بعدين JavaScript، بعدين API بسيط بقاعدة بيانات. ولما تبدأ تنشر مواقع، خد كورس <strong>أمان المواقع</strong> الموجود على نفس الموقع.</li>
+</ul>
+<h2>2) تطبيقات الموبايل</h2>
+<ul>
+<li><strong>أندرويد:</strong> Kotlin أو Java.</li>
+<li><strong>iOS:</strong> Swift (وبناء ونشر تطبيقات iOS بيحتاج جهاز Mac).</li>
+<li><strong>Cross-platform:</strong> Flutter (Dart) أو React Native (JavaScript) بكود واحد لأكتر من منصة.</li>
+<li>محتاج تفهم UI وتفاعل المستخدم وحالة التطبيق وAPIs.</li>
+</ul>
+<h2>3) الأمن السيبراني</h2>
+<p>مجال واسع: أمن التطبيقات، أمن الشبكات، الاستجابة للحوادث، التحليل الجنائي الرقمي، وغيره. الأساس:</p>
+<ul>
+<li>شبكات (TCP/IP, DNS, HTTP) ونظم تشغيل (Linux) وبرمجة.</li>
+<li>ابدأ <strong>دفاعي</strong>: إزاي الأنظمة بتتحمي.</li>
+<li>أي تجربة عملية تكون على <strong>بيئة بتاعتك أو مصرّح بيها كتابيًا</strong> فقط. الدخول على أنظمة ناس من غير إذن جريمة حتى لو &quot;للتعلم&quot;.</li>
+<li>في مصر، قانون مكافحة جرائم تقنية المعلومات (175 لسنة 2018) بيجرّم الدخول غير المشروع.</li>
+</ul>
+<h2>4) الذكاء الاصطناعي وتعلّم الآلة</h2>
+<ul>
+<li>محتاج رياضيات: جبر خطي، احتمالات وإحصاء، وتفاضل أساسي.</li>
+<li>لغة Python ومكتباتها (NumPy, pandas, scikit-learn) وبعدين أطر التعلّم العميق (PyTorch أو TensorFlow).</li>
+<li>جزء كبير من الشغل <strong>تنضيف البيانات وتقييم النماذج</strong> مش بس بناء نموذج.</li>
+<li>ابدأ بمشاريع صغيرة على بيانات مفتوحة، وتعلّم تقيس الأداء صح (train/test).</li>
+</ul>
+<p><aside class="callout tip"><div class="callout-title">الاختيار</div><div class="callout-body"><p>جرّب كل مسار أسبوع أو اتنين بمشروع صغير جدًا، واختار اللي استمتعت إنك تكمّل فيه وتتغلب على مشاكله. الاستمرار أهم من المسار نفسه.</p>
+</div></aside></p>
+</article><article class="les" id="l-choose"><h3>إزاي تختار وتتقدم</h3><h2>قرار الاختيار</h2>
+<p>اسأل نفسك:</p>
+<ol>
+<li><strong>إيه اللي بتستمتع بيه؟</strong> شكل (واجهات)؟ منطق (سيرفر)؟ أرقام (بيانات)؟ حماية؟</li>
+<li><strong>إيه المتاح حواليك؟</strong> شوف إعلانات الوظائف المحلية والعن بعد.</li>
+<li><strong>قد إيه الوقت؟</strong> بعض المجالات (ML) محتاجة خلفية رياضية أطول.</li>
+<li><strong>مش قرار نهائي:</strong> كتير بينتقلوا بين المسارات والأساسيات بتنتقل معاهم.</li>
+</ol>
+<h2>خطة 8 أسابيع نموذجية</h2>
+<ul>
+<li><strong>أسبوع 1-2:</strong> أساسيات المسار ومشروع صغير.</li>
+<li><strong>أسبوع 3-4:</strong> مشروع تاني أكبر شوية.</li>
+<li><strong>أسبوع 5-6:</strong> مشروع يجمع كل اللي اتعلمته.</li>
+<li><strong>أسبوع 7:</strong> نشره، README، وبروفايل GitHub.</li>
+<li><strong>أسبوع 8:</strong> مراجعة وتجهيز للمقابلات.</li>
+</ul>
+<h2>استمر</h2>
+<ul>
+<li>اتعلم <strong>بالمشاريع</strong> مش بالمشاهدة بس.</li>
+<li>اشترك في مجتمعات محلية، وشارك في مشاريع مفتوحة المصدر لما تبقى جاهز.</li>
+<li>راجع الأساسيات (هياكل بيانات وخوارزميات) بانتظام، لأنها بتظهر في المقابلات في كل المسارات.</li>
+</ul>
+</article></section>
+<div class='next'><a href='/codewithremoon/lessons/'>→ الصفحة الأولى: الوحدات ١-٤</a></div>
+<div class='credit'>إعداد ✨ <b dir='ltr'>Remoon Esam</b> ✨ · <a href='/sites/'>شوف كل المواقع</a></div>
+</div>
+<div style="text-align:center;padding:14px 0 22px"><div data-reviews></div>
+<script src="https://remoon.is-a.dev/reviews.js" data-site="codewithremoon" defer></script>
+<div class="rc-copy" dir="ltr" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate">© 2026 Remoon Esam. All rights reserved.</div></div></body>
+</html>

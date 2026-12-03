@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; connect-src 'self' https://jwxgewsmiltfhysbtpvn.supabase.co">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+
+
+
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" href="cairo.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Cairo';font-style:normal;font-weight:400 800;font-display:swap;src:url(cairo.woff2) format('woff2')}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TravelAgency","name":"سفريات النيل","address":{"@type":"PostalAddress","addressCountry":"EG"},"telephone":"+201223352462"}</script>
+<style>
+:root{--sky:#0e7490;--sky2:#0b5c73;--deep:#083344;--sand:#f7efe2;--sand2:#efe2cd;--sun:#f0a83c;--ink:#123240;--mut:#6b8894;--line:#e6e0d5;--paper:#fff}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',Tahoma,Arial,sans-serif;background:var(--sand);color:var(--ink);line-height:1.8;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:'El Messiri','Cairo',serif;letter-spacing:0}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:12.5px;font-weight:700;padding:6px 15px;border-radius:30px;backdrop-filter:blur(6px)}
+.reveal{opacity:0;transform:translateY(22px);transition:.75s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+/* header */
+header{position:fixed;top:0;right:0;left:0;z-index:50;padding:16px 0;transition:.3s}
+header.solid{background:rgba(8,51,68,.95);backdrop-filter:blur(12px);padding:9px 0;box-shadow:0 8px 30px rgba(0,0,0,.2)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-family:'El Messiri';font-size:23px;font-weight:600}
+.logo .o{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--sun),#e08b1f);display:grid;place-items:center;font-size:18px}
+nav.m{display:flex;gap:26px}
+nav.m a{color:#d9ebf0;font-size:14.5px;font-weight:600}
+nav.m a:hover{color:var(--sun)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-weight:800;font-size:14.5px;padding:13px 27px;border-radius:8px;border:0;cursor:pointer;transition:.22s}
+.btn-sun{background:var(--sun);color:#3a2400;box-shadow:0 10px 24px rgba(240,168,60,.35)}
+.btn-sun:hover{background:#e69a2c;transform:translateY(-2px)}
+.btn-line{border:1.5px solid rgba(255,255,255,.5);color:#fff;background:rgba(255,255,255,.06)}
+.btn-line:hover{background:#fff;color:var(--deep)}
+.btn-sky{background:var(--sky);color:#fff}
+.btn-sky:hover{background:var(--sky2)}
+@media(max-width:880px){nav.m{display:none}}
+/* hero */
+.hero{position:relative;min-height:96svh;display:flex;align-items:center;color:#fff;overflow:hidden;padding:120px 0 70px}
+.hero .bg{position:absolute;inset:0}
+.hero .bg img{width:100%;height:100%;object-fit:cover}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,51,68,.72) 0%,rgba(8,51,68,.55) 45%,rgba(8,51,68,.9) 100%)}
+.hero .in{position:relative;z-index:2;max-width:720px}
+.hero h1{font-size:clamp(34px,6.4vw,60px);line-height:1.22;font-weight:700;margin:16px 0 14px}
+.hero h1 span{color:var(--sun)}
+.hero p{font-size:16.5px;color:#d3e6ec;max-width:520px;margin-bottom:26px}
+.searchbar{display:flex;gap:8px;background:rgba(255,255,255,.96);border-radius:12px;padding:8px;max-width:560px;flex-wrap:wrap}
+.searchbar select{flex:1;min-width:150px;font-family:inherit;font-size:14.5px;font-weight:600;padding:11px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);outline:none}
+.searchbar .btn{flex:0 0 auto}
+.hero-strip{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;font-size:13.5px;color:#c3dae2}
+.hero-strip b{color:#fff;display:block;font-size:19px;font-family:'El Messiri'}
+@media(max-width:700px){.hero{min-height:auto;padding:104px 0 50px}.searchbar{flex-direction:column}.searchbar .btn{width:100%}}
+/* intro */
+section{padding:70px 0}
+.kick{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--sky);text-transform:uppercase}
+h2{font-size:clamp(26px,4.6vw,40px);line-height:1.3;font-weight:700;margin:10px 0 8px}
+p.sub{color:var(--mut);font-size:15px;max-width:560px}
+/* filters */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 24px}
+.chips button{font-family:inherit;font-size:13.5px;font-weight:700;padding:10px 20px;border-radius:30px;border:1px solid var(--line);background:#fff;color:#4d6b77;cursor:pointer;transition:.2s}
+.chips button.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+/* package cards */
+.pk{display:grid;gap:18px}
+.card{display:grid;grid-template-columns:340px 1fr;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 12px 34px rgba(12,60,80,.07);border:1px solid var(--line)}
+.card .ph{position:relative;min-height:260px}
+.card .ph img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.card .ph .lb{position:absolute;top:12px;right:12px;background:var(--sun);color:#3a2400;font-size:11.5px;font-weight:900;padding:5px 12px;border-radius:20px}
+.card .bd{padding:24px 26px;display:flex;flex-direction:column}
+.card .meta{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-bottom:8px}
+.card h3{font-size:22px;line-height:1.3}
+.card .desc{font-size:13.8px;color:#4d6b77;margin:8px 0 14px}
+.card .inc{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.card .inc span{font-size:12px;background:#eef6f8;color:var(--sky2);padding:5px 11px;border-radius:20px;font-weight:600}
+.card .foot{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:auto;flex-wrap:wrap}
+.card .price{font-family:'El Messiri';font-size:26px;color:var(--sky2);line-height:1.2}
+.card .price small{font-family:'Cairo';font-size:12px;color:var(--mut);display:block}
+.card .acts{display:flex;gap:8px;flex-wrap:wrap}
+.card .acts .btn{padding:11px 20px;font-size:13.5px}
+.card .more{background:none;border:1px solid var(--line);color:var(--sky2);border-radius:8px}
+.itin{grid-column:1/-1;border-top:1px solid var(--line);padding:0 26px;max-height:0;overflow:hidden;transition:max-height .4s ease;background:#fbfdfe}
+.itin .day{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.itin .day:last-child{border:0}
+.itin .day b{color:var(--sun);font-family:'El Messiri';font-size:15px}
+.itin .day p{font-size:13.5px;color:#4d6b77}
+@media(max-width:900px){.card{grid-template-columns:1fr}.card .ph{min-height:200px;height:200px}.card .ph img{position:static;height:200px}}
+/* why */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+.w{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+.w i{font-style:normal;font-size:24px;display:block;margin-bottom:10px}
+.w b{display:block;font-size:15.5px;font-family:'El Messiri'}
+.w p{font-size:13px;color:var(--mut)}
+@media(max-width:900px){.why{grid-template-columns:1fr 1fr}}
+/* booking */
+.book{background:var(--deep);color:#dff0f5;border-radius:22px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.book h2{color:#fff}
+.book p{color:#a8c6d1;font-size:14.5px}
+.book .form{display:grid;gap:12px}
+label{font-size:12.5px;font-weight:700;color:#a8c6d1;display:block;margin-bottom:5px}
+input,select{width:100%;font-family:inherit;font-size:15px;padding:13px 15px;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;outline:none}
+input::placeholder{color:#8fb0bd}
+input:focus,select:focus{border-color:var(--sun);background:rgba(255,255,255,.12)}
+select option{color:#123240}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.total{display:flex;justify-content:space-between;align-items:center;background:rgba(240,168,60,.14);border:1px solid rgba(240,168,60,.4);border-radius:10px;padding:13px 16px;font-size:14px}
+.total b{font-family:'El Messiri';font-size:22px;color:var(--sun)}
+.note{font-size:11.5px;color:#8fb0bd}
+@media(max-width:900px){.book{grid-template-columns:1fr;padding:26px;gap:26px}.row2{grid-template-columns:1fr}}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px;counter-reset:s}
+.st{position:relative;padding:26px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.st::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;right:22px;width:32px;height:32px;border-radius:50%;background:var(--sun);color:#3a2400;display:grid;place-items:center;font-weight:900;font-family:'El Messiri'}
+.st h3{font-size:16px;margin:8px 0 4px}
+.st p{font-size:13px;color:var(--mut)}
+@media(max-width:900px){.steps{grid-template-columns:1fr}}
+/* quotes */
+.qt{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.q{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+.q p{font-size:13.8px;color:#4d6b77}
+.q .who{display:flex;align-items:center;gap:10px;margin-top:14px}
+.q .av{width:36px;height:36px;border-radius:50%;background:#eef6f8;color:var(--sky);display:grid;place-items:center;font-weight:900}
+.q .who b{font-size:13px;display:block}
+.q .who span{font-size:11.5px;color:var(--mut)}
+@media(max-width:900px){.qt{grid-template-columns:1fr}}
+/* footer */
+footer{background:var(--deep);color:#a8c6d1;padding:44px 0 90px;font-size:13.5px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+footer h4{color:#fff;font-size:16px;font-family:'El Messiri';margin-bottom:10px}
+footer a{display:block;margin-bottom:6px;color:#a8c6d1}
+footer a:hover{color:#fff}
+footer .cr{border-top:1px solid rgba(255,255,255,.12);margin-top:28px;padding-top:16px;font-size:11.5px;color:#7d9dab}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+.mbar{position:fixed;bottom:0;right:0;left:0;z-index:60;display:none;gap:10px;padding:10px 14px;background:rgba(8,51,68,.97);border-top:1px solid rgba(255,255,255,.1)}
+.mbar a{flex:1;text-align:center;padding:13px;border-radius:9px;font-weight:800;font-size:14px;color:#fff}
+.mbar .w{background:#25d366}
+.mbar .b{background:var(--sun);color:#3a2400}
+@media(max-width:880px){.mbar{display:flex}footer{padding-bottom:100px}}
+</style>
+<meta name="copyright" content="© 2026 Remoon Esam. All rights reserved."><title>سفريات النيل | عمرة ورحلات داخل مصر</title><meta name="description" content="سفريات النيل — رحلات عمرة، شرم والغردقة، ورحلات يوم واحد. أسعار للفرد، برنامج كل رحلة، وحجز أونلاين."><meta name="robots" content="index,follow"><link rel="canonical" href="https://remoon.is-a.dev/demo-premium/travel.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Remoon Esam"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="سفريات النيل | عمرة ورحلات داخل مصر"><meta property="og:description" content="سفريات النيل — رحلات عمرة، شرم والغردقة، ورحلات يوم واحد. أسعار للفرد، برنامج كل رحلة، وحجز أونلاين."><meta property="og:url" content="https://remoon.is-a.dev/demo-premium/travel.html"><meta property="og:image" content="https://remoon.is-a.dev/og-demo.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="سفريات النيل | عمرة ورحلات داخل مصر"><meta name="twitter:description" content="سفريات النيل — رحلات عمرة، شرم والغردقة، ورحلات يوم واحد. أسعار للفرد، برنامج كل رحلة، وحجز أونلاين."><meta name="twitter:image" content="https://remoon.is-a.dev/og-demo.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "name": "Remoon Esam", "alternateName": "ريمون عصام", "url": "https://remoon.is-a.dev/pf-q7m2x9k4/", "jobTitle": "Web designer and developer", "address": {"@type": "PostalAddress", "addressCountry": "EG"}, "sameAs": ["https://github.com/studywithremoon", "https://remoon.is-a.dev/", "https://remoon.is-a.dev/pf-q7m2x9k4/", "https://remoon.is-a.dev/cv/", "https://remoon.is-a.dev/sites/", "https://remoon.is-a.dev/codewithremoon/"]}, {"@type": "WebPage", "@id": "https://remoon.is-a.dev/demo-premium/travel.html#webpage", "url": "https://remoon.is-a.dev/demo-premium/travel.html", "name": "سفريات النيل | عمرة ورحلات داخل مصر", "description": "سفريات النيل — رحلات عمرة، شرم والغردقة، ورحلات يوم واحد. أسعار للفرد، برنامج كل رحلة، وحجز أونلاين.", "inLanguage": "ar", "isPartOf": {"@type": "WebSite", "@id": "https://remoon.is-a.dev/demo-premium/#website", "url": "https://remoon.is-a.dev/demo-premium/", "name": "نماذج مواقع جاهزة", "publisher": {"@type": "Person", "name": "Remoon Esam", "alternateName": "ريمون عصام"}}, "author": {"@type": "Person", "name": "Remoon Esam", "alternateName": "ريمون عصام"}, "copyrightHolder": {"@type": "Person", "name": "Remoon Esam"}, "copyrightYear": 2026}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://remoon.is-a.dev/#website","url":"https://remoon.is-a.dev/","name":"Remoon Esam","alternateName":"ريمون عصام","inLanguage":"ar","publisher":{"@type":"Person","name":"Remoon Esam","alternateName":"ريمون عصام","url":"https://remoon.is-a.dev/"}}</script></head>
+<body>
+
+<header id="hdr"><div class="wrap hd">
+  <a class="logo" href="#top"><span class="o"><svg class="spk" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.12em;fill:currentColor"><path d="M12 1.6l2.3 6.9 7.2 2.1-7.2 2.1L12 19.6l-2.3-6.9L2.5 10.6l7.2-2.1z"/></svg></span> سفريات النيل</a>
+  <nav class="m"><a href="#trips">الرحلات</a><a href="#why">ليه معانا</a><a href="#book">احجز</a><a href="#how">إزاي تحجز</a></nav>
+  <a class="btn btn-sun" id="waTop" href="#">اسأل على رحلة</a>
+</div></header>
+
+<div id="top" class="hero">
+  <div class="bg"><img src="https://images.unsplash.com/photo-1665643956022-ee053e925743?auto=format&fit=crop&w=900&q=65" srcset="https://images.unsplash.com/photo-1665643956022-ee053e925743?auto=format&fit=crop&w=600&q=65 600w, https://images.unsplash.com/photo-1665643956022-ee053e925743?auto=format&fit=crop&w=900&q=65 900w, https://images.unsplash.com/photo-1665643956022-ee053e925743?auto=format&fit=crop&w=1400&q=70 1400w" sizes="100vw" alt="بحر"></div>
+  <div class="wrap in">
+    <span class="tag">رحلات · أسعار للفرد</span>
+    <h1>اسافر وارتاح،<br><span>وإحنا نظبط كل حاجة</span></h1>
+    <p>عمرة، شرم والغردقة، ورحلات يوم واحد. برنامج مكتوب لكل رحلة وسعر واضح للفرد من غير رسوم مخفية.</p>
+    <div class="searchbar">
+      <select id="qType">
+        <option value="all">كل الرحلات</option>
+        <option value="عمرة">عمرة</option>
+        <option value="بحر">بحر</option>
+        <option value="يوم واحد">يوم واحد</option>
+      </select>
+      <select id="qDur">
+        <option value="all">أي مدة</option>
+        <option value="short">٣ أيام أو أقل</option>
+        <option value="long">أكتر من ٣ أيام</option>
+      </select>
+      <button class="btn btn-sun" id="qGo">شوف الرحلات</button>
+    </div>
+    <div class="hero-strip">
+      <div><b>+٦٠٠</b>مسافر معانا</div>
+      <div><b>٩ سنين</b>في تنظيم الرحلات</div>
+      <div><b>٢٤/٧</b>متابعة أثناء الرحلة</div>
+    </div>
+  </div>
+</div>
+
+<section id="trips">
+  <div class="wrap">
+    <span class="kick">الرحلات المتاحة</span>
+    <h2>اختار رحلتك</h2>
+    <p class="sub">اضغط "البرنامج" تشوف كل يوم فيه إيه. الأسعار للفرد في الغرفة المزدوجة.</p>
+    <div class="chips" id="chips"></div>
+    <div class="pk" id="pk"></div>
+  </div>
+</section>
+
+<section id="why" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <span class="kick">ليه معانا</span>
+    <h2>رحلة من غير وجع دماغ</h2>
+    <div class="why">
+      <div class="w reveal"><i><svg viewBox="0 0 24 24" aria-hidden="true" width="1em" height="1em" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 10h16M7 17v3M17 17v3"/><circle cx="8" cy="14" r="1"/><circle cx="16" cy="14" r="1"/></svg></i><b>أتوبيس مريح</b><p>أتوبيسات مكيفة ومواعيد تحرك مظبوطة.</p></div>
+      <div class="w reveal"><i><svg viewBox="0 0 24 24" aria-hidden="true" width="1em" height="1em" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V6a1 1 0 011-1h12a1 1 0 011 1v15M9 9h2M13 9h2M9 13h2M13 13h2"/></svg></i><b>فنادق مختارة</b><p>بنوريك اسم الفندق قبل الحجز، مش "فندق ٤ نجوم" وخلاص.</p></div>
+      <div class="w reveal"><i><svg viewBox="0 0 24 24" aria-hidden="true" width="1em" height="1em" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></i><b>سعر واضح</b><p>السعر شامل اللي مكتوب في البرنامج، وأي إضافة بتتقال قبل الحجز.</p></div>
+      <div class="w reveal"><i><svg viewBox="0 0 24 24" aria-hidden="true" width="1em" height="1em" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h3l2 5-2 1a12 12 0 006 6l1-2 5 2v3a2 2 0 01-2 2A16 16 0 014 5a2 2 0 012-2z"/></svg></i><b>مسؤول معاك</b><p>رقم مسؤول الرحلة شغال معاك طول الرحلة.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <div class="book reveal">
+      <div>
+        <span class="kick" style="color:var(--sun)">الحجز</span>
+        <h2>احجز مكانك</h2>
+        <p style="margin-top:10px">اختار الرحلة وعدد الأفراد، والموقع يحسب الإجمالي، وبعدها بنأكد المقاعد على واتساب.</p>
+        <p class="note" style="margin-top:14px">الحجز بيتم بتأكيد من المكتب. مفيش دفع أونلاين على الموقع.</p>
+      </div>
+      <form class="form" id="bf">
+        <div><label for="trip">الرحلة</label><select id="trip"></select></div>
+        <div class="row2">
+          <div><label for="pax">عدد الأفراد</label><input id="pax" type="number" min="1" max="20" value="2"></div>
+          <div><label for="date">تاريخ السفر التقريبي</label><input id="date" type="date"></div>
+        </div>
+        <div class="row2">
+          <div><label for="nm">الاسم</label><input id="nm" required placeholder="اسمك"></div>
+          <div><label for="ph">الموبايل</label><input id="ph" required inputmode="tel" placeholder="01xxxxxxxxx"></div>
+        </div>
+        <div class="total"><span>الإجمالي التقديري</span><b id="tot">—</b></div>
+        <button class="btn btn-sun" type="submit">ابعت طلب الحجز</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <span class="kick">إزاي تحجز</span>
+    <h2>٣ خطوات وبس</h2>
+    <div class="steps">
+      <div class="st reveal"><h3>اختار الرحلة</h3><p>شوف البرنامج والسعر، ولو عندك سؤال اسأل على واتساب.</p></div>
+      <div class="st reveal"><h3>أكد المقاعد</h3><p>بنأكد المقعد بدفع مقدم، والباقي قبل السفر بأسبوع.</p></div>
+      <div class="st reveal"><h3>استلم التفاصيل</h3><p>بنبعتلك ميعاد التحرك ومكان التجمع واسم الفندق.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff;border-top:1px solid var(--line)">
+  <div class="wrap">
+    <span class="kick">كلام المسافرين</span>
+    <h2>ناس سافرت معانا</h2>
+    <div class="qt">
+      <div class="q reveal"><p>"رحلة الغردقة كانت منظمة جدًا، والأتوبيس وصل في ميعاده بالظبط."</p><div class="who"><div class="av">م</div><div><b>مينا ف.</b><span>رحلة الغردقة</span></div></div></div>
+      <div class="q reveal"><p>"أول مرة أعمل عمرة، والمكتب وقف معانا في كل خطوة."</p><div class="who"><div class="av">أ</div><div><b>أم بيشوي</b><span>رحلة عمرة</span></div></div></div>
+      <div class="q reveal"><p>"رحلات اليوم الواحد حلوة للعيلة، رجعنا نفس اليوم مش تعبانين."</p><div class="who"><div class="av">س</div><div><b>سارة ن.</b><span>رحلة يوم واحد</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<div data-reviews></div>
+<script src="/reviews.js" data-site="remoon.is-a.dev" defer></script>
+<footer><div class="wrap">
+  <div><h4>سفريات النيل</h4><p>تنظيم رحلات داخل مصر وخارجها.<br>ترخيص سياحي رقم ٤٢/٢٠١٧</p></div>
+  <div><h4>روابط</h4><a href="#trips">الرحلات</a><a href="#book">حجز</a><a href="#how">طريقة الحجز</a><a href="#why">ليه معانا</a></div>
+  <div><h4>تواصل</h4><a href="tel:+201223352462" dir="ltr"><span dir="ltr" style="unicode-bidi:isolate">+20 122 335 2462</span></a><a href="#" id="waFoot">واتساب</a><span>كل يوم ١٠ ص — ٨ م</span></div>
+</div><div class="wrap cr">© <span id="yr"></span> سفريات النيل. البرامج والأسعار قابلة للتغيير حسب توافر الفنادق.</div><div class="rc-copy" dir="ltr" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate">© 2026 Remoon Esam. All rights reserved.</div></footer>
+
+<div class="mbar"><a class="w" id="waBar" href="#">واتساب</a><a class="b" href="#book">احجز</a></div>
+
+<script>
+var WA='201223352462';
+function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
+document.getElementById('waTop').href=wa('عايز أعرف تفاصيل الرحلات المتاحة');
+document.getElementById('waBar').href=wa('عايز أعرف تفاصيل الرحلات المتاحة');
+document.getElementById('waFoot').href=wa('عايز أعرف تفاصيل الرحلات المتاحة');
+document.getElementById('yr').textContent=new Date().getFullYear();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(function(e){io.observe(e)});
+window.addEventListener('scroll',function(){document.getElementById('hdr').classList.toggle('solid',window.scrollY>50)});
+
+var T=[
+ {id:'omra',cat:'عمرة',n:'عمرة ٧ أيام',d:'٧ أيام / ٦ ليالي — مكة والمدينة',p:14500,days:7,lb:'الأكثر حجزًا',
+  img:'https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=800&q=70',
+  inc:['طيران ذهاب وعودة','فندق قريب من الحرم','تأشيرة','تنقلات داخلية','مرشد'],
+  it:[['اليوم ١','التحرك للمطار والسفر لمكة. الوصول والسكن.'],
+      ['اليوم ٢','عمرة وطواف. راحة بعدها في الفندق.'],
+      ['اليوم ٣','زيارة المشاعر والتنقل للمدينة بالليل.'],
+      ['اليوم ٤','المدينة: الصلاة في المسجد النبوي وزيارة.'],
+      ['اليوم ٥','يوم حر في المدينة.'],
+      ['اليوم ٦','تسوق وراحة، والتحرك للمطار بالليل.'],
+      ['اليوم ٧','الوصول.']]},
+ {id:'hurghada',cat:'بحر',n:'الغردقة ٤ أيام',d:'٤ أيام / ٣ ليالي — فندق ٤ نجوم شامل الإفطار',p:5200,days:4,lb:'عرض الشهر',
+  img:'https://images.unsplash.com/photo-1665643956022-ee053e925743?auto=format&fit=crop&w=600&q=65',
+  inc:['أتوبيس','فندق ٤ نجوم','إفطار وعشاء','رحلة سفاري','شاطئ خاص'],
+  it:[['اليوم ١','تحرك ٧ الصبح، الوصول بعد الظهر واستلام الغرف.'],
+      ['اليوم ٢','يوم شاطئ ورحلة سفاري بالعربيات بالليل.'],
+      ['اليوم ٣','رحلة جزيرة بالمركب (اختياري) أو يوم حر.'],
+      ['اليوم ٤','إفطار والتحرك للرجوع.']]},
+ {id:'sharm',cat:'بحر',n:'شرم الشيخ ٥ أيام',d:'٥ أيام / ٤ ليالي — فندق شامل الإفطار',p:7400,days:5,lb:'',
+  img:'https://images.unsplash.com/photo-1755545414327-36524febb5b6?auto=format&fit=crop&w=800&q=70',
+  inc:['طيران داخلي','فندق قريب من نعمة باي','إفطار','تنقلات المطار','رحلة راس محمد'],
+  it:[['اليوم ١','طيران للشرم والوصول للفندق.'],
+      ['اليوم ٢','نعمة باي ورحلة راس محمد.'],
+      ['اليوم ٣','يوم شاطئ حر.'],
+      ['اليوم ٤','سوق شرم القديم بالليل.'],
+      ['اليوم ٥','الرجوع.']]},
+ {id:'cairo',cat:'يوم واحد',n:'القاهرة يوم واحد',d:'يوم كامل — متحف وأهرامات',p:850,days:1,lb:'مناسب للعيلة',
+  img:'https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=800&q=70',
+  inc:['أتوبيس','تذاكر الدخول','غدا','مرشد'],
+  it:[['٥ الصبح','التحرك.'],
+      ['٩ الصبح','المتحف المصري.'],
+      ['١ الظهر','غدا وأهرامات الجيزة.'],
+      ['٦ المغرب','التحرك رجوع.']]},
+ {id:'aswan',cat:'بحر',n:'أسوان وأبوسمبل',d:'٤ أيام / ٣ ليالي',p:6100,days:4,lb:'',
+  img:'https://images.unsplash.com/photo-1566288592686-d91a0b04e0e0?auto=format&fit=crop&w=800&q=70',
+  inc:['قطار مكيف','فندق','إفطار','أبوسمبل','فلوكة'],
+  it:[['اليوم ١','قطار — أسوان والوصول.'],
+      ['اليوم ٢','أبوسمبل الصبح، وراحة بعد الظهر.'],
+      ['اليوم ٣','فلوكة وجزيرة النباتات.'],
+      ['اليوم ٤','الرجوع بالقطار.']]},
+ {id:'alex',cat:'يوم واحد',n:'الإسكندرية يوم واحد',d:'يوم كامل — مكتبة وقلاعة',p:950,days:1,lb:'',
+  img:'https://images.unsplash.com/photo-1676626041705-506ca271ecef?auto=format&fit=crop&w=800&q=70',
+  inc:['أتوبيس','تذاكر المكتبة','غدا','وقت حر على الكورنيش'],
+  it:[['٥ الصبح','التحرك.'],
+      ['١٠ الصبح','مكتبة الإسكندرية.'],
+      ['١ الظهر','غدا وقلعة قايتباي.'],
+      ['٧ بالليل','التحرك رجوع.']]}
+];
+
+var cat='all',dur='all';
+var CH=['all','عمرة','بحر','يوم واحد'];
+var chips=document.getElementById('chips');
+CH.forEach(function(c){
+  var b=document.createElement('button');b.textContent=c==='all'?'كل الرحلات':c;if(c===cat)b.className='on';
+  b.addEventListener('click',function(){cat=c;document.querySelectorAll('#chips button').forEach(function(x){x.className=''});b.className='on';draw()});
+  chips.appendChild(b);
+});
+function draw(){
+  var box=document.getElementById('pk');box.innerHTML='';
+  var list=T.filter(function(t){
+    if(cat!=='all'&&t.cat!==cat)return false;
+    if(dur==='short'&&t.days>3)return false;
+    if(dur==='long'&&t.days<=3)return false;
+    return true;
+  });
+  if(!list.length){box.innerHTML='<p style="color:#6b8894">مفيش رحلات بالمواصفات دي دلوقتي. جرّب فلتر تاني أو اسألنا على واتساب.</p>';return}
+  list.forEach(function(t,i){
+    var c=document.createElement('div');c.className='card reveal';
+    var inc=t.inc.map(function(x){return '<span>'+x+'</span>'}).join('');
+    c.innerHTML='<div class="ph"><img src="'+t.img+'" alt="'+t.n+'" loading="lazy">'+(t.lb?'<span class="lb">'+t.lb+'</span>':'')+'</div>'+
+      '<div class="bd"><div class="meta"><span> من عندنا</span><span> '+t.d+'</span><span> '+t.cat+'</span></div>'+
+      '<h3>'+t.n+'</h3><p class="desc">'+t.d+'</p><div class="inc">'+inc+'</div>'+
+      '<div class="foot"><div class="price">'+t.p.toLocaleString('en-US')+' <small>جنيه / للفرد</small></div>'+
+      '<div class="acts"><button class="btn more" data-i="'+i+'">البرنامج</button><button class="btn btn-sky pick" data-id="'+t.id+'">احجز</button></div></div></div>'+
+      '<div class="itin">'+t.it.map(function(d){return '<div class="day"><b>'+d[0]+'</b><p>'+d[1]+'</p></div>'}).join('')+'</div>';
+    box.appendChild(c);
+  });
+  box.querySelectorAll('.more').forEach(function(b){
+    b.addEventListener('click',function(){
+      var itin=b.closest('.card').querySelector('.itin');
+      var open=itin.style.maxHeight&&itin.style.maxHeight!=='0px';
+      box.querySelectorAll('.itin').forEach(function(x){x.style.maxHeight='0px'});
+      if(!open){itin.style.maxHeight=itin.scrollHeight+'px';b.textContent='إخفاء';}
+      else b.textContent='البرنامج';
+    });
+  });
+  box.querySelectorAll('.pick').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.getElementById('trip').value=b.dataset.id;calcTotal();
+      document.getElementById('book').scrollIntoView({behavior:'smooth'});
+    });
+  });
+  box.querySelectorAll('.reveal').forEach(function(e){io.observe(e)});
+}
+// trip select
+var sel=document.getElementById('trip');
+T.forEach(function(t){var o=document.createElement('option');o.value=t.id;o.textContent=t.n+' — '+t.p.toLocaleString('en-US')+' جنيه/فرد';sel.appendChild(o)});
+function calcTotal(){
+  var t=T.filter(function(x){return x.id===sel.value})[0];
+  var pax=parseInt(document.getElementById('pax').value||1,10);if(!pax||pax<1)pax=1;
+  document.getElementById('tot').textContent=(t.p*pax)?(t.p*pax).toLocaleString('en-US')+' جنيه':'—';
+}
+sel.addEventListener('change',calcTotal);
+document.getElementById('pax').addEventListener('input',calcTotal);
+document.getElementById('qGo').addEventListener('click',function(){
+  cat=document.getElementById('qType').value;
+  dur=document.getElementById('qDur').value;
+  document.querySelectorAll('#chips button').forEach(function(x){x.className=x.textContent===(cat==='all'?'كل الرحلات':cat)?'on':''});
+  draw();document.getElementById('trips').scrollIntoView({behavior:'smooth'});
+});
+
+document.getElementById('bf').addEventListener('submit',function(e){
+  e.preventDefault();
+  var t=T.filter(function(x){return x.id===sel.value})[0];
+  var nm=document.getElementById('nm').value.trim(),ph=document.getElementById('ph').value.trim();
+  var pax=parseInt(document.getElementById('pax').value||1,10),dt=document.getElementById('date').value;
+  if(!nm||ph.length<8){alert('اكتب الاسم والموبايل');return}
+  var msg='عايز أحجز رحلة مع سفريات النيل.\nالرحلة: '+t.n+'\nعدد الأفراد: '+pax+'\nالإجمالي التقديري: '+(t.p*pax).toLocaleString('en-US')+' جنيه'+(dt?'\nتاريخ السفر: '+dt:'')+'\n\nالاسم: '+nm+'\nالموبايل: '+ph;
+  window.open(wa(msg),'_blank');
+});
+draw();calcTotal();
+</script>
+<script src="https://remoon.is-a.dev/demo-badge.js" defer></script><div class="rs-credit" dir="rtl" style="max-width:760px;margin:22px auto 26px;padding:14px 18px 0;border-top:1px solid rgba(128,128,128,.3);font-size:13.5px;line-height:1.9;text-align:center;color:inherit;opacity:.9;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif">إعداد <svg class="spk" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.12em;fill:currentColor"><path d="M12 1.6l2.3 6.9 7.2 2.1-7.2 2.1L12 19.6l-2.3-6.9L2.5 10.6l7.2-2.1z"/></svg> <b dir="ltr">Remoon Esam</b> <svg class="spk" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.12em;fill:currentColor"><path d="M12 1.6l2.3 6.9 7.2 2.1-7.2 2.1L12 19.6l-2.3-6.9L2.5 10.6l7.2-2.1z"/></svg> · <a href="https://remoon.is-a.dev/sites/" style="color:inherit;text-decoration:underline">شوف كل المواقع</a></div>
+<script>
+(function(){
+  var r=0,box=document.getElementById('rvw');if(!box)return;
+  var st=document.querySelectorAll('#rvw .st');
+  for(var i=0;i<st.length;i++){st[i].addEventListener('click',function(){
+    r=+this.getAttribute('data-v');
+    for(var j=0;j<st.length;j++){st[j].classList.toggle('on',+st[j].getAttribute('data-v')<=r)}
+  })}
+  function stars(n){var s='';for(var i=1;i<=5;i++){s+=i<=n?'★':'☆'}return s}
+  // one place to change when the Sheet endpoint goes live
+  function submit(data){
+    var t='رأي على الموقع: '+location.hostname+location.pathname+'\n'
+      +'الاسم: '+data.name+'\n'
+      +(data.business?'النشاط: '+data.business+'\n':'')
+      +'التقييم: '+stars(data.rating)+' ('+data.rating+'/5)\n'
+      +'الرأي: '+data.text;
+    window.open('https://wa.me/201223352462?text='+encodeURIComponent(t),'_blank');
+  }
+  document.getElementById('rvSend').addEventListener('click',function(){
+    var n=document.getElementById('rvName').value.trim();
+    var b=document.getElementById('rvBiz').value.trim();
+    var x=document.getElementById('rvText').value.trim();
+    if(!n){document.getElementById('rvName').focus();return}
+    if(!r){document.getElementById('rvStars').scrollIntoView({block:'center'});return}
+    if(x.length<8){document.getElementById('rvText').focus();return}
+    submit({name:n,business:b,rating:r,text:x});
+  });
+})();
+</script>
+</body>
+</html>

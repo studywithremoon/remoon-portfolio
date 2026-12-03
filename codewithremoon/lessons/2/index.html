@@ -1,0 +1,1068 @@
+<!doctype html>
+<html lang='ar' dir='rtl'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover'>
+<title>كل دروس الكورس (٢) | CodeWithRemoon</title>
+<meta name='description' content='دروس كورس CodeWithRemoon بالعربي كاملة: ١٢ درس في ٤ وحدة، مجانًا وبدون تسجيل. الوحدات ٥-٨ من ١٦.'>
+<link rel='canonical' href='https://remoon.is-a.dev/codewithremoon/lessons/2/'>
+<meta name='robots' content='index,follow'>
+<meta name='author' content='Remoon Esam'>
+<meta name='theme-color' content='#0b1220'>
+<meta property='og:type' content='article'>
+<meta property='og:title' content='كل دروس الكورس (٢) | CodeWithRemoon'>
+<meta property='og:description' content='١٢ درس برمجة بالعربي، مجانًا.'>
+<meta property='og:url' content='https://remoon.is-a.dev/codewithremoon/lessons/2/'>
+<meta property='og:locale' content='ar_EG'>
+<meta property='og:site_name' content='Remoon Esam'>
+<link rel='icon' href='/icon.svg' type='image/svg+xml'>
+<link rel='apple-touch-icon' href='/apple-touch-icon.png'>
+<link rel='preconnect' href='https://fonts.googleapis.com'>
+<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
+<link href='https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap' rel='stylesheet'>
+<script type='application/ld+json'>{"@context": "https://schema.org", "@type": "Course", "name": "CodeWithRemoon — كورس برمجة كامل مجانًا بالعربي", "description": "كورس برمجة عربي مجاني: 16 وحدة و50 درس، بدون تسجيل وبدون فلوس.", "inLanguage": "ar", "isAccessibleForFree": true, "provider": {"@type": "Person", "name": "Remoon Esam", "url": "https://remoon.is-a.dev/"}, "hasPart": [{"@type": "LearningResource", "name": "الكلاس والكائن و Encapsulation", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/2/#l-classes"}, {"@type": "LearningResource", "name": "الوراثة", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/2/#l-inheritance"}, {"@type": "LearningResource", "name": "تعدد الأشكال والكلاسات المجردة", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/2/#l-polymorphism"}, {"@type": "LearningResource", "name": "Rule of Zero/Three/Five + operator overloading", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/2/#l-operators-special"}, {"@type": "LearningResource", "name": "SRP + OCP", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/2/#l-srp-ocp"}, {"@type": "LearningResource", "name": "LSP + ISP + DIP", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/2/#l-lsp-isp-dip"}, {"@type": "LearningResource", "name": "تحليل التعقيد Big-O", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/2/#l-big-o"}, {"@type": "LearningResource", "name": "البحث والترتيب", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/2/#l-searching-sorting"}, {"@type": "LearningResource", "name": "التكرار الذاتي وأساليب التصميم", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/2/#l-recursion-paradigms"}, {"@type": "LearningResource", "name": "الـ Linked List", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/2/#l-linked-list"}, {"@type": "LearningResource", "name": "Stack + Queue + Hash Table", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/2/#l-stack-queue-hash"}, {"@type": "LearningResource", "name": "الأشجار والـ Heap والـ Graph", "learningResourceType": "درس", "url": "https://remoon.is-a.dev/codewithremoon/lessons/2/#l-trees-graphs"}]}</script>
+<style>
+:root{--bg:#0b1220;--ink:#e8eef8;--mut:#9db0c8;--acc:#7fe3ff;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.95}
+.wrap{max-width:820px;margin:0 auto;padding:28px 18px 60px}
+a{color:var(--acc);text-decoration:none}
+.toc a{border-bottom:0;padding:1px 3px;border-radius:6px;background:rgba(127,227,255,.10)}
+.toc a:hover{background:rgba(127,227,255,.18)}
+.back:hover{border-color:var(--acc)}
+.next a{font-weight:600}
+h1{font-size:clamp(26px,6vw,40px);line-height:1.3;margin:.2em 0 .3em;font-weight:800}
+.lead{color:var(--mut);font-size:15.5px;margin:0 0 18px}
+.back{display:inline-block;margin-bottom:18px;font-size:14.5px;text-decoration:none;border:1px solid var(--line);padding:7px 14px;border-radius:999px}
+.toc{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 30px}
+.toc h2{font-size:16px;margin:6px 0 10px;color:var(--mut);font-weight:600}
+.toc ol{margin:0;padding-inline-start:20px}
+.toc li{margin:5px 0;font-size:15px}
+.toc .c{color:var(--mut);font-size:12.5px}
+.mod{margin:34px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.mod h2{font-size:clamp(20px,4.6vw,26px);font-weight:800;display:flex;gap:10px;align-items:baseline;margin:0 0 4px}
+.mod h2 .n{color:var(--acc);font-size:14px;font-weight:600;min-width:26px}
+.sub{color:var(--mut);font-size:14.5px;margin:0 0 14px}
+.les{margin:18px 0 0}
+.les h3{font-size:17.5px;font-weight:700;margin:0 0 8px}
+.les h2{font-size:16.5px;font-weight:700;margin:14px 0 6px;color:var(--acc)}
+.les p,.les li{font-size:15.5px;color:#dbe6f5}
+.les pre{background:#07101c;border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow:auto;direction:ltr;text-align:left;font-size:13.5px}
+.les code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.next{margin:26px 0 0;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04)}
+.credit{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:13.5px;color:var(--mut)}
+.credit a{color:inherit}
+</style>
+</head>
+<body>
+<div class='wrap'>
+<a class='back' href='/codewithremoon/'>← رجوع للمنصة</a>
+<h1>كل دروس الكورس في صفحة واحدة</h1>
+<p class='lead'>١٢ درس برمجة بالعربي في ٤ وحدة (الوحدات ٥-٨ من ١٦)، كلها مجانية وبدون تسجيل. المحتوى كامل هنا عشان تقراه أو تطبعه أو تلاقيه في البحث.</p>
+<div class='toc'><h2>الوحدات</h2><ol><li><a href="#m-oop">البرمجة كائنية التوجّه (OOP)</a> <span class="c">٤ دروس</span></li><li><a href="#m-solid">مبادئ SOLID</a> <span class="c">٢ دروس</span></li><li><a href="#m-algorithms">تحليل وتصميم الخوارزميات</a> <span class="c">٣ دروس</span></li><li><a href="#m-data-structures">هياكل البيانات</a> <span class="c">٣ دروس</span></li></ol></div>
+<section class="mod" id="m-oop"><h2><span class="n">٥</span>البرمجة كائنية التوجّه (OOP)</h2><p class="sub">Class, Encapsulation, Inheritance, Polymorphism في C++</p><article class="les" id="l-classes"><h3>الكلاس والكائن و Encapsulation</h3><h2>ليه OOP؟</h2>
+<p>لما البرنامج يكبر، الدوال المتفرقة والبيانات المكشوفة بتتحول لفوضى. الـ OOP بيجمّع <strong>البيانات</strong> و<strong>الدوال اللي بتشتغل عليها</strong> في وحدة واحدة (الكلاس)، وبيخبّي التفاصيل الداخلية. الفايدة: كود أسهل في الفهم والتعديل والاختبار.</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">string</span>&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">class</span> <span class="tok-type">BankAccount</span> {
+<span class="tok-kw">private</span>:
+    <span class="tok-kw">string</span> owner_;
+    <span class="tok-kw">double</span> balance_;
+
+<span class="tok-kw">public</span>:
+    <span class="tok-type">BankAccount</span>(<span class="tok-kw">const</span> <span class="tok-kw">string</span>&amp; owner, <span class="tok-kw">double</span> initial)
+        : owner_(owner), balance_(initial) {}
+
+    <span class="tok-kw">void</span> deposit(<span class="tok-kw">double</span> amount) {
+        <span class="tok-kw">if</span> (amount &lt;= <span class="tok-num">0</span>) <span class="tok-kw">return</span>;          <span class="tok-com">// نحمي الحالة الداخلية</span>
+        balance_ += amount;
+    }
+
+    <span class="tok-kw">bool</span> withdraw(<span class="tok-kw">double</span> amount) {
+        <span class="tok-kw">if</span> (amount &lt;= <span class="tok-num">0</span> || amount &gt; balance_) <span class="tok-kw">return</span> <span class="tok-kw">false</span>;
+        balance_ -= amount;
+        <span class="tok-kw">return</span> <span class="tok-kw">true</span>;
+    }
+
+    <span class="tok-kw">double</span> balance() <span class="tok-kw">const</span> { <span class="tok-kw">return</span> balance_; }
+    <span class="tok-kw">const</span> <span class="tok-kw">string</span>&amp; owner() <span class="tok-kw">const</span> { <span class="tok-kw">return</span> owner_; }
+};
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-type">BankAccount</span> a(<span class="tok-str">"Mona"</span>, <span class="tok-num">1000</span>);
+    a.deposit(<span class="tok-num">500</span>);
+    <span class="tok-kw">cout</span> &lt;&lt; a.withdraw(<span class="tok-num">2000</span>) &lt;&lt; <span class="tok-kw">endl</span>;     <span class="tok-com">// 0: فشل</span>
+    <span class="tok-kw">cout</span> &lt;&lt; a.withdraw(<span class="tok-num">300</span>) &lt;&lt; <span class="tok-kw">endl</span>;      <span class="tok-com">// 1: نجح</span>
+    <span class="tok-kw">cout</span> &lt;&lt; a.balance() &lt;&lt; <span class="tok-kw">endl</span>;          <span class="tok-com">// 1200</span>
+    <span class="tok-com">// a.balance_ = 1000000;              // خطأ ترجمة: private</span>
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><h2>Encapsulation: أهم فكرة</h2>
+<p>الـ <code>balance_</code> <strong>private</strong>، يعني محدش من برا يقدر يكتب <code>a.balance_ = 1000000</code>. التعديل بيمر عبر <code>deposit</code> و <code>withdraw</code> اللي بيفرضوا القواعد (مفيش رصيد سالب بالسحب). لو سمحت بالوصول المباشر، أي كود في أي مكان ممكن يكسر القاعدة.</p>
+<p><aside class="callout note"><div class="callout-title">ملاحظة</div><div class="callout-body"><p><code>const</code> في آخر <code>balance() const</code> بتقول للمترجم: الدالة دي مش بتعدّل الكائن، فينفع تتنادى على كائن <code>const</code>. استخدمها لكل دالة قراءة.</p>
+</div></aside></p>
+<h2>Constructor و Destructor</h2>
+<ul>
+<li>الـ constructor بيحوّل الكائن لحالة صالحة من أول لحظة. اسمه نفس اسم الكلاس.</li>
+<li><strong>قائمة التهيئة</strong> (<code>: owner_(owner), balance_(initial)</code>) أفضل من الإسناد داخل الجسم، وضرورية للأعضاء <code>const</code> والمراجع.</li>
+<li>الـ destructor (<code>~BankAccount()</code>) بيتنادى تلقائي لما الكائن يخرج من نطاقه. استخدمه لتحرير الموارد (ملفات، اتصالات).</li>
+</ul>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">class</span> <span class="tok-type">Tracer</span> {
+    <span class="tok-kw">const</span> <span class="tok-kw">char</span>* name_;
+<span class="tok-kw">public</span>:
+    <span class="tok-kw">explicit</span> <span class="tok-type">Tracer</span>(<span class="tok-kw">const</span> <span class="tok-kw">char</span>* n) : name_(n) { <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"بناء "</span> &lt;&lt; name_ &lt;&lt; <span class="tok-kw">endl</span>; }
+    ~<span class="tok-type">Tracer</span>() { <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"هدم "</span> &lt;&lt; name_ &lt;&lt; <span class="tok-kw">endl</span>; }
+};
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-type">Tracer</span> a(<span class="tok-str">"A"</span>);
+    {
+        <span class="tok-type">Tracer</span> b(<span class="tok-str">"B"</span>);
+    }                       <span class="tok-com">// B بيتهدم هنا</span>
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"آخر main"</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;               <span class="tok-com">// A بيتهدم هنا</span>
+}</code></pre></figure><p>الترتيب: بناء A، بناء B، هدم B، آخر main، هدم A. الكائنات المحلية بتتهدم بعكس ترتيب إنشائها.</p>
+<p><aside class="callout task"><div class="callout-title">جرّب بنفسك</div><div class="callout-body"><ol>
+<li>اكتب Class اسمه <code>Rectangle</code> بعرض وطول (private)، constructor يرفض القيم السالبة (خلّيها 0)، ودوال <code>area()</code> و <code>perimeter()</code> كـ const.</li>
+<li>اكتب Class <code>Counter</code> فيه <code>increment()</code> و <code>value()</code>، ومفيش طريقة تنقّص أو تصفّر القيمة من برا.</li>
+<li>اكتب Class <code>Stopwatch</code> الـ constructor بيسجّل الوقت (<code>&lt;chrono&gt;</code>) والـ destructor بيطبع المدة. استخدمه تقيس دالة.</li>
+</ol>
+</div></aside></p>
+</article><article class="les" id="l-inheritance"><h3>الوراثة</h3><h2>الوراثة: علاقة &quot;is-a&quot;</h2>
+<p>الكلاس الابن بيرث بيانات وسلوك الأب ويضيف أو يعدّل.</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">string</span>&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">class</span> <span class="tok-type">Animal</span> {
+<span class="tok-kw">protected</span>:
+    <span class="tok-kw">string</span> name_;
+<span class="tok-kw">public</span>:
+    <span class="tok-kw">explicit</span> <span class="tok-type">Animal</span>(<span class="tok-kw">const</span> <span class="tok-kw">string</span>&amp; n) : name_(n) {}
+    <span class="tok-kw">virtual</span> ~<span class="tok-type">Animal</span>() = <span class="tok-kw">default</span>;                 <span class="tok-com">// مهم! destructor افتراضي virtual</span>
+    <span class="tok-kw">virtual</span> <span class="tok-kw">string</span> sound() <span class="tok-kw">const</span> { <span class="tok-kw">return</span> <span class="tok-str">"..."</span>; }
+    <span class="tok-kw">void</span> introduce() <span class="tok-kw">const</span> {
+        <span class="tok-kw">cout</span> &lt;&lt; name_ &lt;&lt; <span class="tok-str">" بيقول "</span> &lt;&lt; sound() &lt;&lt; <span class="tok-kw">endl</span>;
+    }
+};
+
+<span class="tok-kw">class</span> <span class="tok-type">Dog</span> : <span class="tok-kw">public</span> <span class="tok-type">Animal</span> {
+<span class="tok-kw">public</span>:
+    <span class="tok-kw">explicit</span> <span class="tok-type">Dog</span>(<span class="tok-kw">const</span> <span class="tok-kw">string</span>&amp; n) : <span class="tok-type">Animal</span>(n) {}
+    <span class="tok-kw">string</span> sound() <span class="tok-kw">const</span> <span class="tok-kw">override</span> { <span class="tok-kw">return</span> <span class="tok-str">"هاو هاو"</span>; }
+};
+
+<span class="tok-kw">class</span> <span class="tok-type">Cat</span> : <span class="tok-kw">public</span> <span class="tok-type">Animal</span> {
+<span class="tok-kw">public</span>:
+    <span class="tok-kw">explicit</span> <span class="tok-type">Cat</span>(<span class="tok-kw">const</span> <span class="tok-kw">string</span>&amp; n) : <span class="tok-type">Animal</span>(n) {}
+    <span class="tok-kw">string</span> sound() <span class="tok-kw">const</span> <span class="tok-kw">override</span> { <span class="tok-kw">return</span> <span class="tok-str">"مياو"</span>; }
+};
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-type">Dog</span> d(<span class="tok-str">"ريكس"</span>);
+    <span class="tok-type">Cat</span> c(<span class="tok-str">"لولو"</span>);
+    d.introduce();
+    c.introduce();
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><ul>
+<li><code>public</code> inheritance هي المعتادة: الابن هو نوع من الأب.</li>
+<li><code>protected</code>: الأعضاء مرئية للأبناء لكن مش للعالم.</li>
+<li><code>override</code>: المترجم يتأكد إنك فعلاً بتعدّل virtual موجودة. لو غلطت في التوقيع بيطلّع خطأ.</li>
+</ul>
+<p><aside class="callout warn"><div class="callout-title">الوراثة مش للتوفير فقط</div><div class="callout-body"><p>اسأل نفسك: &quot;الابن <strong>هو</strong> نوع من الأب؟&quot; لو لأ، استخدم Composition (الكلاس <strong>يحتوي</strong> على كائن). مثلاً <code>Car</code> فيه <code>Engine</code> (has-a)، مش <code>Car : Engine</code>. الوراثة العميقة بتعمل كود متشابك.</p>
+</div></aside></p>
+<h2>Composition</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">string</span>&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">class</span> <span class="tok-type">Engine</span> {
+<span class="tok-kw">public</span>:
+    <span class="tok-kw">void</span> start() <span class="tok-kw">const</span> { <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"المحرك اشتغل"</span> &lt;&lt; <span class="tok-kw">endl</span>; }
+};
+
+<span class="tok-kw">class</span> <span class="tok-type">Car</span> {
+    <span class="tok-type">Engine</span> engine_;           <span class="tok-com">// has-a</span>
+    <span class="tok-kw">string</span> model_;
+<span class="tok-kw">public</span>:
+    <span class="tok-kw">explicit</span> <span class="tok-type">Car</span>(<span class="tok-kw">const</span> <span class="tok-kw">string</span>&amp; m) : model_(m) {}
+    <span class="tok-kw">void</span> drive() <span class="tok-kw">const</span> { engine_.start(); <span class="tok-kw">cout</span> &lt;&lt; model_ &lt;&lt; <span class="tok-str">" ماشية"</span> &lt;&lt; <span class="tok-kw">endl</span>; }
+};
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-type">Car</span> c(<span class="tok-str">"Corolla"</span>);
+    c.drive();
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><aside class="callout task"><div class="callout-title">جرّب بنفسك</div><div class="callout-body"><ol>
+<li>اعمل هرم <code>Shape</code> (الأب) و <code>Circle</code> و <code>Rectangle</code> (ابن): كلهم عندهم <code>area()</code>. اطبع مساحات vector من الأشكال (انتظر درس الـ polymorphism).</li>
+<li>اعمل <code>Employee</code> و <code>Manager : Employee</code> بيضيف <code>teamSize</code>. </li>
+<li>اشرح بكلامك ليه <code>Stack</code> الأفضل يكون فيه <code>vector</code> (composition) بدل ما يرث من <code>vector</code>.</li>
+</ol>
+</div></aside></p>
+</article><article class="les" id="l-polymorphism"><h3>تعدد الأشكال والكلاسات المجردة</h3><h2>Polymorphism</h2>
+<p>القوة الحقيقية: تتعامل مع مجموعة كائنات مختلفة النوع من خلال <strong>واجهة واحدة</strong>.</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;memory&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">vector</span>&gt;
+#<span class="tok-kw">include</span> &lt;cmath&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">class</span> <span class="tok-type">Shape</span> {
+<span class="tok-kw">public</span>:
+    <span class="tok-kw">virtual</span> ~<span class="tok-type">Shape</span>() = <span class="tok-kw">default</span>;
+    <span class="tok-kw">virtual</span> <span class="tok-kw">double</span> area() <span class="tok-kw">const</span> = <span class="tok-num">0</span>;            <span class="tok-com">// pure virtual: Shape مجرد</span>
+    <span class="tok-kw">virtual</span> <span class="tok-kw">const</span> <span class="tok-kw">char</span>* name() <span class="tok-kw">const</span> = <span class="tok-num">0</span>;
+};
+
+<span class="tok-kw">class</span> <span class="tok-type">Circle</span> : <span class="tok-kw">public</span> <span class="tok-type">Shape</span> {
+    <span class="tok-kw">double</span> r_;
+<span class="tok-kw">public</span>:
+    <span class="tok-kw">explicit</span> <span class="tok-type">Circle</span>(<span class="tok-kw">double</span> r) : r_(r) {}
+    <span class="tok-kw">double</span> area() <span class="tok-kw">const</span> <span class="tok-kw">override</span> { <span class="tok-kw">return</span> <span class="tok-type">M_PI</span> * r_ * r_; }
+    <span class="tok-kw">const</span> <span class="tok-kw">char</span>* name() <span class="tok-kw">const</span> <span class="tok-kw">override</span> { <span class="tok-kw">return</span> <span class="tok-str">"Circle"</span>; }
+};
+
+<span class="tok-kw">class</span> <span class="tok-type">Rect</span> : <span class="tok-kw">public</span> <span class="tok-type">Shape</span> {
+    <span class="tok-kw">double</span> w_, h_;
+<span class="tok-kw">public</span>:
+    <span class="tok-type">Rect</span>(<span class="tok-kw">double</span> w, <span class="tok-kw">double</span> h) : w_(w), h_(h) {}
+    <span class="tok-kw">double</span> area() <span class="tok-kw">const</span> <span class="tok-kw">override</span> { <span class="tok-kw">return</span> w_ * h_; }
+    <span class="tok-kw">const</span> <span class="tok-kw">char</span>* name() <span class="tok-kw">const</span> <span class="tok-kw">override</span> { <span class="tok-kw">return</span> <span class="tok-str">"Rect"</span>; }
+};
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">vector</span>&lt;<span class="tok-kw">unique_ptr</span>&lt;<span class="tok-type">Shape</span>&gt;&gt; shapes;
+    shapes.<span class="tok-kw">push_back</span>(<span class="tok-kw">make_unique</span>&lt;<span class="tok-type">Circle</span>&gt;(<span class="tok-num">1.0</span>));
+    shapes.<span class="tok-kw">push_back</span>(<span class="tok-kw">make_unique</span>&lt;<span class="tok-type">Rect</span>&gt;(<span class="tok-num">2.0</span>, <span class="tok-num">3.0</span>));
+
+    <span class="tok-kw">for</span> (<span class="tok-kw">const</span> <span class="tok-kw">auto</span>&amp; s : shapes)
+        <span class="tok-kw">cout</span> &lt;&lt; s-&gt;name() &lt;&lt; <span class="tok-str">": "</span> &lt;&lt; s-&gt;area() &lt;&lt; <span class="tok-kw">endl</span>;   <span class="tok-com">// اختيار الدالة وقت التشغيل</span>
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><ul>
+<li><code>= 0</code> معناها pure virtual. أي كلاس فيه واحدة مش ممكن تعمل منه كائن مباشرة: هو <strong>واجهة (interface)</strong>.</li>
+<li>بنخزّن <code>unique_ptr&lt;Shape&gt;</code> علشان الكائنات بأحجام مختلفة. لو خزّنت <code>Shape</code> بالقيمة هيحصل <strong>Slicing</strong> (القطع) ويضيع الجزء الخاص بالابن.</li>
+<li>الاستدعاء <code>s-&gt;area()</code> بيتحدد وقت التشغيل عبر جدول الدوال الافتراضية (vtable). تكلفته بسيطة لكن مش صفر.</li>
+</ul>
+<p><aside class="callout tip"><div class="callout-title">لو عايز تضيف شكل جديد</div><div class="callout-body"><p>هتضيف كلاس جديد بس. الكود اللي بيمر على <code>shapes</code> ميتغيرش. ده بالظبط مبدأ Open/Closed اللي هنشوفه في SOLID.</p>
+</div></aside></p>
+<h2>Overloading مقابل Overriding</h2>
+<ul>
+<li><strong>Overloading</strong>: نفس اسم الدالة بنفس الكلاس بس بارامترات مختلفة (يتحدد وقت الترجمة).</li>
+<li><strong>Overriding</strong>: الابن بيعيد تعريف virtual من الأب (يتحدد وقت التشغيل).</li>
+</ul>
+<p><aside class="callout warn"><div class="callout-title">عن M_PI</div><div class="callout-body"><p><code>M_PI</code> مش جزء من معيار C++ نفسه لكنه متاح في g++/Linux/Mac. لو ترجمت على Windows مع MSVC معرّف <code>#define _USE_MATH_DEFINES</code> قبل <code>&lt;cmath&gt;</code>، أو عرّف ثابت بنفسك: <code>constexpr double PI = 3.14159265358979323846;</code>.</p>
+</div></aside></p>
+<p><aside class="callout task"><div class="callout-title">مشروع الموديول</div><div class="callout-body"><p>نفّذ &quot;نظام حسابات بنك&quot; (في وصف الموديول): <code>Account</code> مجرد بدالة <code>monthlyUpdate()</code>، و <code>Savings</code> بتضيف فايدة، و <code>Checking</code> بتخصم رسوم. حط 3 حسابات في <code>vector&lt;unique_ptr&lt;Account&gt;&gt;</code> واستدعي <code>monthlyUpdate()</code> على الكل.</p>
+</div></aside></p>
+</article><article class="les" id="l-operators-special"><h3>Rule of Zero/Three/Five + operator overloading</h3><h2>نسخ الكائنات</h2>
+<p>لما بتعمل <code>B b = a;</code> C++ بتنسخ الأعضاء واحد واحد. ده كويس لو الأعضاء <code>vector</code> و <code>string</code>. لكن لو الكلاس بيمتلك <strong>مؤشر خام</strong> لذاكرة <code>new</code>، النسخ بيعمل مؤشرين على نفس الذاكرة (shallow copy) وبعدين الاتنين يعملوا delete: <strong>double free</strong>.</p>
+<p><strong>Rule of Three:</strong> لو كتبت destructor أو copy constructor أو copy assignment، غالباً محتاج الثلاثة. (ومع C++11 ظهر move فبقت Rule of Five.)</p>
+<p><strong>Rule of Zero (الأفضل):</strong> خلّي الكلاس مايكتبش أي منهم، واستخدم <code>vector</code> و <code>string</code> و <code>unique_ptr</code> كأعضاء.</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">string</span>&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">vector</span>&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">class</span> <span class="tok-type">Playlist</span> {                 <span class="tok-com">// Rule of Zero: مفيش destructor ولا copy يدوي</span>
+    <span class="tok-kw">string</span> name_;
+    <span class="tok-kw">vector</span>&lt;<span class="tok-kw">string</span>&gt; songs_;
+<span class="tok-kw">public</span>:
+    <span class="tok-kw">explicit</span> <span class="tok-type">Playlist</span>(<span class="tok-kw">string</span> n) : name_(move(n)) {}
+    <span class="tok-kw">void</span> add(<span class="tok-kw">const</span> <span class="tok-kw">string</span>&amp; s) { songs_.<span class="tok-kw">push_back</span>(s); }
+    <span class="tok-kw">size_t</span> size() <span class="tok-kw">const</span> { <span class="tok-kw">return</span> songs_.size(); }
+};
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-type">Playlist</span> a(<span class="tok-str">"مفضلة"</span>);
+    a.add(<span class="tok-str">"Song1"</span>);
+    <span class="tok-type">Playlist</span> b = a;              <span class="tok-com">// نسخة كاملة تلقائياً وآمنة</span>
+    b.add(<span class="tok-str">"Song2"</span>);
+    <span class="tok-kw">cout</span> &lt;&lt; a.size() &lt;&lt; <span class="tok-str">" "</span> &lt;&lt; b.size() &lt;&lt; <span class="tok-kw">endl</span>;   <span class="tok-com">// 1 2</span>
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><h2>Operator Overloading</h2>
+<p>تقدر تعرّف سلوك المعاملات لنوعك، لكن استخدمها بس لما المعنى بديهي.</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">struct</span> <span class="tok-type">Vec2</span> {
+    <span class="tok-kw">double</span> x, y;
+    <span class="tok-type">Vec2</span> <span class="tok-kw">operator</span>+(<span class="tok-kw">const</span> <span class="tok-type">Vec2</span>&amp; o) <span class="tok-kw">const</span> { <span class="tok-kw">return</span> {x + o.x, y + o.y}; }
+    <span class="tok-kw">bool</span> <span class="tok-kw">operator</span>==(<span class="tok-kw">const</span> <span class="tok-type">Vec2</span>&amp; o) <span class="tok-kw">const</span> { <span class="tok-kw">return</span> x == o.x &amp;&amp; y == o.y; }
+};
+
+ostream&amp; <span class="tok-kw">operator</span>&lt;&lt;(ostream&amp; os, <span class="tok-kw">const</span> <span class="tok-type">Vec2</span>&amp; v) {
+    <span class="tok-kw">return</span> os &lt;&lt; <span class="tok-str">"("</span> &lt;&lt; v.x &lt;&lt; <span class="tok-str">", "</span> &lt;&lt; v.y &lt;&lt; <span class="tok-str">")"</span>;
+}
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-type">Vec2</span> a{<span class="tok-num">1</span>, <span class="tok-num">2</span>}, b{<span class="tok-num">3</span>, <span class="tok-num">4</span>};
+    <span class="tok-kw">cout</span> &lt;&lt; a + b &lt;&lt; <span class="tok-kw">endl</span>;           <span class="tok-com">// (4, 6)</span>
+    <span class="tok-kw">cout</span> &lt;&lt; (a == b) &lt;&lt; <span class="tok-kw">endl</span>;        <span class="tok-com">// 0</span>
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><aside class="callout tip"><div class="callout-title">نصيحة</div><div class="callout-body"><p>ما تعملش overload لمعامل معناه مش واضح (مثلاً <code>+</code> لدمج مستخدمين). الاستخدام الشائع: المعاملات الحسابية لأنواع رياضية، <code>==</code> للمقارنة، و <code>&lt;&lt;</code> للطباعة.</p>
+</div></aside></p>
+<p><aside class="callout task"><div class="callout-title">جرّب بنفسك</div><div class="callout-body"><ol>
+<li>اعمل Class <code>Fraction</code> (بسط ومقام) بـ <code>+</code> و <code>*</code> و <code>&lt;&lt;</code> وبيبسّط الكسر بعد كل عملية (gcd).</li>
+<li>اكتب Class بيمتلك <code>int*</code> بـ new[] وطبّق Rule of Three، وبعدين عدّله لـ <code>vector&lt;int&gt;</code> (Rule of Zero) وقارن حجم الكود.</li>
+</ol>
+</div></aside></p>
+</article></section><section class="mod" id="m-solid"><h2><span class="n">٦</span>مبادئ SOLID</h2><p class="sub">خمس قواعد لتصميم كود سهل التعديل</p><article class="les" id="l-srp-ocp"><h3>SRP + OCP</h3><h2>SOLID في جملة</h2>
+<p>خمس مبادئ وضعها Robert C. Martin وغيره، هدفها كود <strong>سهل التغيير</strong>. مش قوانين مقدسة: هي إرشادات، وبتطبّقها لما الألم (صعوبة التغيير) يظهر، مش من الأول بشكل مبالغ.</p>
+<h2>S: Single Responsibility</h2>
+<blockquote>
+<p>الكلاس يكون له سبب واحد بس للتغيير.</p>
+</blockquote>
+<p><strong>قبل:</strong> كلاس واحد بيحسب الفاتورة وبيطبعها وبيحفظها.</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">string</span>&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">vector</span>&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">struct</span> <span class="tok-type">Item</span> { <span class="tok-kw">string</span> name; <span class="tok-kw">double</span> price; <span class="tok-kw">int</span> qty; };
+
+<span class="tok-com">// ❌ بيعمل 3 حاجات: حساب + طباعة + تخزين</span>
+<span class="tok-kw">class</span> <span class="tok-type">InvoiceBad</span> {
+    <span class="tok-kw">vector</span>&lt;<span class="tok-type">Item</span>&gt; items_;
+<span class="tok-kw">public</span>:
+    <span class="tok-kw">void</span> add(<span class="tok-type">Item</span> i) { items_.<span class="tok-kw">push_back</span>(i); }
+    <span class="tok-kw">double</span> total() <span class="tok-kw">const</span> { <span class="tok-kw">double</span> t = <span class="tok-num">0</span>; <span class="tok-kw">for</span> (<span class="tok-kw">auto</span>&amp; i : items_) t += i.price * i.qty; <span class="tok-kw">return</span> t; }
+    <span class="tok-kw">void</span> print() <span class="tok-kw">const</span> { <span class="tok-kw">for</span> (<span class="tok-kw">auto</span>&amp; i : items_) <span class="tok-kw">cout</span> &lt;&lt; i.name &lt;&lt; <span class="tok-str">" x"</span> &lt;&lt; i.qty &lt;&lt; <span class="tok-kw">endl</span>; <span class="tok-kw">cout</span> &lt;&lt; total() &lt;&lt; <span class="tok-kw">endl</span>; }
+    <span class="tok-kw">void</span> saveToFile() <span class="tok-kw">const</span> { <span class="tok-com">/* ... كود ملفات ... */</span> }
+};
+
+<span class="tok-com">// ✅ كل مسؤولية في مكانها</span>
+<span class="tok-kw">class</span> <span class="tok-type">Invoice</span> {
+    <span class="tok-kw">vector</span>&lt;<span class="tok-type">Item</span>&gt; items_;
+<span class="tok-kw">public</span>:
+    <span class="tok-kw">void</span> add(<span class="tok-type">Item</span> i) { items_.<span class="tok-kw">push_back</span>(i); }
+    <span class="tok-kw">const</span> <span class="tok-kw">vector</span>&lt;<span class="tok-type">Item</span>&gt;&amp; items() <span class="tok-kw">const</span> { <span class="tok-kw">return</span> items_; }
+    <span class="tok-kw">double</span> total() <span class="tok-kw">const</span> { <span class="tok-kw">double</span> t = <span class="tok-num">0</span>; <span class="tok-kw">for</span> (<span class="tok-kw">auto</span>&amp; i : items_) t += i.price * i.qty; <span class="tok-kw">return</span> t; }
+};
+
+<span class="tok-kw">class</span> <span class="tok-type">InvoicePrinter</span> {
+<span class="tok-kw">public</span>:
+    <span class="tok-kw">void</span> print(<span class="tok-kw">const</span> <span class="tok-type">Invoice</span>&amp; inv) <span class="tok-kw">const</span> {
+        <span class="tok-kw">for</span> (<span class="tok-kw">auto</span>&amp; i : inv.items()) <span class="tok-kw">cout</span> &lt;&lt; i.name &lt;&lt; <span class="tok-str">" x"</span> &lt;&lt; i.qty &lt;&lt; <span class="tok-kw">endl</span>;
+        <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"الإجمالي: "</span> &lt;&lt; inv.total() &lt;&lt; <span class="tok-kw">endl</span>;
+    }
+};
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-type">Invoice</span> inv;
+    inv.add({<span class="tok-str">"Book"</span>, <span class="tok-num">100</span>, <span class="tok-num">2</span>});
+    inv.add({<span class="tok-str">"Pen"</span>, <span class="tok-num">10</span>, <span class="tok-num">5</span>});
+    <span class="tok-type">InvoicePrinter</span>().print(inv);
+    <span class="tok-type">InvoiceBad</span> bad;
+    (<span class="tok-kw">void</span>)bad;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p>لو شكل الطباعة اتغير، بتعدّل <code>InvoicePrinter</code> بس. حساب الإجمالي ميتأثرش.</p>
+<h2>O: Open/Closed</h2>
+<blockquote>
+<p>مفتوح للتوسعة، مقفول للتعديل.</p>
+</blockquote>
+<p>مثال: خصومات. الحل السيئ: <code>if (type == &quot;student&quot;) ... else if (type == &quot;vip&quot;) ...</code> وكل خصم جديد بتعدّل الدالة وتخاطر تكسر القديم. الحل: واجهة.</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;memory&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">vector</span>&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">class</span> <span class="tok-type">Discount</span> {
+<span class="tok-kw">public</span>:
+    <span class="tok-kw">virtual</span> ~<span class="tok-type">Discount</span>() = <span class="tok-kw">default</span>;
+    <span class="tok-kw">virtual</span> <span class="tok-kw">double</span> apply(<span class="tok-kw">double</span> price) <span class="tok-kw">const</span> = <span class="tok-num">0</span>;
+};
+
+<span class="tok-kw">class</span> <span class="tok-type">NoDiscount</span> : <span class="tok-kw">public</span> <span class="tok-type">Discount</span> {
+<span class="tok-kw">public</span>:
+    <span class="tok-kw">double</span> apply(<span class="tok-kw">double</span> p) <span class="tok-kw">const</span> <span class="tok-kw">override</span> { <span class="tok-kw">return</span> p; }
+};
+<span class="tok-kw">class</span> <span class="tok-type">Percent</span> : <span class="tok-kw">public</span> <span class="tok-type">Discount</span> {
+    <span class="tok-kw">double</span> pct_;
+<span class="tok-kw">public</span>:
+    <span class="tok-kw">explicit</span> <span class="tok-type">Percent</span>(<span class="tok-kw">double</span> pct) : pct_(pct) {}
+    <span class="tok-kw">double</span> apply(<span class="tok-kw">double</span> p) <span class="tok-kw">const</span> <span class="tok-kw">override</span> { <span class="tok-kw">return</span> p * (<span class="tok-num">1.0</span> - pct_ / <span class="tok-num">100.0</span>); }
+};
+<span class="tok-kw">class</span> <span class="tok-type">FixedOff</span> : <span class="tok-kw">public</span> <span class="tok-type">Discount</span> {
+    <span class="tok-kw">double</span> off_;
+<span class="tok-kw">public</span>:
+    <span class="tok-kw">explicit</span> <span class="tok-type">FixedOff</span>(<span class="tok-kw">double</span> off) : off_(off) {}
+    <span class="tok-kw">double</span> apply(<span class="tok-kw">double</span> p) <span class="tok-kw">const</span> <span class="tok-kw">override</span> { <span class="tok-kw">return</span> p &gt; off_ ? p - off_ : <span class="tok-num">0.0</span>; }
+};
+
+<span class="tok-kw">double</span> checkout(<span class="tok-kw">double</span> price, <span class="tok-kw">const</span> <span class="tok-type">Discount</span>&amp; d) { <span class="tok-kw">return</span> d.apply(price); }
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">cout</span> &lt;&lt; checkout(<span class="tok-num">200</span>, <span class="tok-type">NoDiscount</span>()) &lt;&lt; <span class="tok-kw">endl</span>;   <span class="tok-com">// 200</span>
+    <span class="tok-kw">cout</span> &lt;&lt; checkout(<span class="tok-num">200</span>, <span class="tok-type">Percent</span>(<span class="tok-num">10</span>)) &lt;&lt; <span class="tok-kw">endl</span>;    <span class="tok-com">// 180</span>
+    <span class="tok-kw">cout</span> &lt;&lt; checkout(<span class="tok-num">200</span>, <span class="tok-type">FixedOff</span>(<span class="tok-num">50</span>)) &lt;&lt; <span class="tok-kw">endl</span>;   <span class="tok-com">// 150</span>
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p>خصم جديد؟ كلاس جديد. <code>checkout</code> ما اتغيرتش.</p>
+<p><aside class="callout task"><div class="callout-title">جرّب بنفسك</div><div class="callout-body"><p>خد برنامج &quot;حاسبة الراتب&quot; عندك <code>if</code> متعددة حسب نوع الموظف (دوام كامل، جزئي، متعاقد) وحوّله لتصميم OCP بحيث إضافة نوع جديد = كلاس جديد من غير تعديل دالة الحساب.</p>
+</div></aside></p>
+</article><article class="les" id="l-lsp-isp-dip"><h3>LSP + ISP + DIP</h3><h2>L: Liskov Substitution</h2>
+<blockquote>
+<p>لو S ابن لـ T، فأي مكان بيستخدم T لازم يشتغل صح مع S.</p>
+</blockquote>
+<p>المثال الكلاسيكي: <code>Square</code> يرث من <code>Rectangle</code>. رياضياً المربع مستطيل، لكن برمجياً لو <code>Rectangle</code> فيه <code>setWidth</code> و <code>setHeight</code> مستقلين، <code>Square</code> لازم يغيّر الاتنين مع بعض، فكود بيتوقع إن تغيير العرض بس مش هيغيّر الطول هيطلّع نتيجة غلط.</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">class</span> <span class="tok-type">Rectangle</span> {
+<span class="tok-kw">protected</span>:
+    <span class="tok-kw">int</span> w_ = <span class="tok-num">0</span>, h_ = <span class="tok-num">0</span>;
+<span class="tok-kw">public</span>:
+    <span class="tok-kw">virtual</span> ~<span class="tok-type">Rectangle</span>() = <span class="tok-kw">default</span>;
+    <span class="tok-kw">virtual</span> <span class="tok-kw">void</span> setWidth(<span class="tok-kw">int</span> w) { w_ = w; }
+    <span class="tok-kw">virtual</span> <span class="tok-kw">void</span> setHeight(<span class="tok-kw">int</span> h) { h_ = h; }
+    <span class="tok-kw">int</span> area() <span class="tok-kw">const</span> { <span class="tok-kw">return</span> w_ * h_; }
+};
+
+<span class="tok-kw">class</span> <span class="tok-type">Square</span> : <span class="tok-kw">public</span> <span class="tok-type">Rectangle</span> {          <span class="tok-com">// ❌ ينتهك LSP</span>
+<span class="tok-kw">public</span>:
+    <span class="tok-kw">void</span> setWidth(<span class="tok-kw">int</span> w) <span class="tok-kw">override</span> { w_ = h_ = w; }
+    <span class="tok-kw">void</span> setHeight(<span class="tok-kw">int</span> h) <span class="tok-kw">override</span> { w_ = h_ = h; }
+};
+
+<span class="tok-kw">void</span> test(<span class="tok-type">Rectangle</span>&amp; r) {
+    r.setWidth(<span class="tok-num">5</span>);
+    r.setHeight(<span class="tok-num">4</span>);
+    <span class="tok-kw">cout</span> &lt;&lt; r.area() &lt;&lt; <span class="tok-kw">endl</span>;   <span class="tok-com">// المتوقع 20</span>
+}
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-type">Rectangle</span> r; test(r);   <span class="tok-com">// 20</span>
+    <span class="tok-type">Square</span> s;    test(s);   <span class="tok-com">// 16 !!</span>
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p>الحل: متخليش Square يرث من Rectangle. اعملهم أشكال منفصلة بواجهة <code>Shape::area()</code>. <strong>علامة الانتهاك:</strong> الابن بيرمي استثناء &quot;مش مدعوم&quot; لدالة في الأب، أو بيغيّر معنى الدالة.</p>
+<h2>I: Interface Segregation</h2>
+<p>واجهة ضخمة بتجبر الكلاسات تنفّذ دوال متحتاجهاش.</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-com">// ✅ واجهات صغيرة</span>
+<span class="tok-kw">class</span> <span class="tok-type">Printer</span> { <span class="tok-kw">public</span>: <span class="tok-kw">virtual</span> ~<span class="tok-type">Printer</span>() = <span class="tok-kw">default</span>; <span class="tok-kw">virtual</span> <span class="tok-kw">void</span> print() = <span class="tok-num">0</span>; };
+<span class="tok-kw">class</span> <span class="tok-type">Scanner</span> { <span class="tok-kw">public</span>: <span class="tok-kw">virtual</span> ~<span class="tok-type">Scanner</span>() = <span class="tok-kw">default</span>; <span class="tok-kw">virtual</span> <span class="tok-kw">void</span> scan() = <span class="tok-num">0</span>; };
+
+<span class="tok-kw">class</span> <span class="tok-type">SimplePrinter</span> : <span class="tok-kw">public</span> <span class="tok-type">Printer</span> {
+<span class="tok-kw">public</span>:
+    <span class="tok-kw">void</span> print() <span class="tok-kw">override</span> { <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"طباعة"</span> &lt;&lt; <span class="tok-kw">endl</span>; }
+};
+<span class="tok-kw">class</span> <span class="tok-type">AllInOne</span> : <span class="tok-kw">public</span> <span class="tok-type">Printer</span>, <span class="tok-kw">public</span> <span class="tok-type">Scanner</span> {
+<span class="tok-kw">public</span>:
+    <span class="tok-kw">void</span> print() <span class="tok-kw">override</span> { <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"طباعة"</span> &lt;&lt; <span class="tok-kw">endl</span>; }
+    <span class="tok-kw">void</span> scan() <span class="tok-kw">override</span> { <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"مسح"</span> &lt;&lt; <span class="tok-kw">endl</span>; }
+};
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-type">SimplePrinter</span> p; p.print();
+    <span class="tok-type">AllInOne</span> a; a.print(); a.scan();
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p>لو كانت واجهة واحدة <code>Machine</code> فيها print و scan و fax، <code>SimplePrinter</code> كان هيضطر ينفّذ scan و fax بلا معنى.</p>
+<h2>D: Dependency Inversion</h2>
+<blockquote>
+<p>الكود عالي المستوى (منطق العمل) مايعتمدش على تفاصيل (قاعدة بيانات، ملف، شبكة)، الاتنين يعتمدوا على واجهة.</p>
+</blockquote>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">string</span>&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">class</span> <span class="tok-type">Notifier</span> {                      <span class="tok-com">// الواجهة</span>
+<span class="tok-kw">public</span>:
+    <span class="tok-kw">virtual</span> ~<span class="tok-type">Notifier</span>() = <span class="tok-kw">default</span>;
+    <span class="tok-kw">virtual</span> <span class="tok-kw">void</span> send(<span class="tok-kw">const</span> <span class="tok-kw">string</span>&amp; msg) = <span class="tok-num">0</span>;
+};
+<span class="tok-kw">class</span> <span class="tok-type">EmailNotifier</span> : <span class="tok-kw">public</span> <span class="tok-type">Notifier</span> {
+<span class="tok-kw">public</span>:
+    <span class="tok-kw">void</span> send(<span class="tok-kw">const</span> <span class="tok-kw">string</span>&amp; m) <span class="tok-kw">override</span> { <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"[email] "</span> &lt;&lt; m &lt;&lt; <span class="tok-kw">endl</span>; }
+};
+<span class="tok-kw">class</span> <span class="tok-type">SmsNotifier</span> : <span class="tok-kw">public</span> <span class="tok-type">Notifier</span> {
+<span class="tok-kw">public</span>:
+    <span class="tok-kw">void</span> send(<span class="tok-kw">const</span> <span class="tok-kw">string</span>&amp; m) <span class="tok-kw">override</span> { <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"[sms] "</span> &lt;&lt; m &lt;&lt; <span class="tok-kw">endl</span>; }
+};
+
+<span class="tok-kw">class</span> <span class="tok-type">OrderService</span> {                  <span class="tok-com">// منطق العمل</span>
+    <span class="tok-type">Notifier</span>&amp; notifier_;              <span class="tok-com">// Dependency Injection عبر الـ constructor</span>
+<span class="tok-kw">public</span>:
+    <span class="tok-kw">explicit</span> <span class="tok-type">OrderService</span>(<span class="tok-type">Notifier</span>&amp; n) : notifier_(n) {}
+    <span class="tok-kw">void</span> placeOrder(<span class="tok-kw">int</span> id) { notifier_.send(<span class="tok-str">"تم تأكيد الطلب "</span> + to_string(id)); }
+};
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-type">EmailNotifier</span> e; <span class="tok-type">SmsNotifier</span> s;
+    <span class="tok-type">OrderService</span>(e).placeOrder(<span class="tok-num">1</span>);
+    <span class="tok-type">OrderService</span>(s).placeOrder(<span class="tok-num">2</span>);
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><code>OrderService</code> ميعرفش بيبعت إزاي، وده بيخلّي <strong>الاختبار سهل</strong>: ممكن تمرّر <code>FakeNotifier</code> في الاختبار بدل ما تبعت رسائل حقيقية.</p>
+<p><aside class="callout warn"><div class="callout-title">متبالغش</div><div class="callout-body"><p>SOLID مش معناه تعمل واجهة لكل كلاس من أول يوم. ده بيعمل كود معقّد بلا داعي. طبّق المبدأ لما تلاقي الألم: تغيير بيكسر حاجات بعيدة، صعوبة اختبار، أو <code>if/else</code> بتكبر.</p>
+</div></aside></p>
+<p><aside class="callout task"><div class="callout-title">مشروع الموديول</div><div class="callout-body"><p>خد النسخة &quot;الوحش&quot; من OrderProcessor (في وصف الموديول) وطبّق الخمس مبادئ. اكتب في ملف README جملة لكل مبدأ: إيه اللي اتغيّر وإيه الفايدة.</p>
+</div></aside></p>
+</article></section><section class="mod" id="m-algorithms"><h2><span class="n">٧</span>تحليل وتصميم الخوارزميات</h2><p class="sub">Big-O، البحث، الترتيب، الاستدعاء الذاتي، وأساليب الحل</p><article class="les" id="l-big-o"><h3>تحليل التعقيد Big-O</h3><h2>ليه نحلل الخوارزميات؟</h2>
+<p>في مدخل صغير أي حل بيشتغل. لما n تبقى مليون، الفرق بين O(n) و O(n²) هو الفرق بين ثانية ويوم. <strong>Big-O</strong> بيوصف <strong>معدل النمو</strong>، مش الزمن بالثواني.</p>
+<h2>قواعد حساب Big-O</h2>
+<ol>
+<li>اعدّ العمليات كدالة في n.</li>
+<li><strong>تجاهل الثوابت:</strong> 5n و n كلهم O(n).</li>
+<li><strong>احتفظ بأكبر حد:</strong> n² + n + 100 هي O(n²).</li>
+<li>حلقات متتالية بتتجمع، المتداخلة بتتضرب.</li>
+</ol>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">vector</span>&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> firstElement(<span class="tok-kw">const</span> <span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt;&amp; a) { <span class="tok-kw">return</span> a[<span class="tok-num">0</span>]; }            <span class="tok-com">// O(1)</span>
+
+<span class="tok-kw">long</span> <span class="tok-kw">long</span> sum(<span class="tok-kw">const</span> <span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt;&amp; a) {                              <span class="tok-com">// O(n)</span>
+    <span class="tok-kw">long</span> <span class="tok-kw">long</span> s = <span class="tok-num">0</span>;
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> x : a) s += x;
+    <span class="tok-kw">return</span> s;
+}
+
+<span class="tok-kw">int</span> countPairsWithSum(<span class="tok-kw">const</span> <span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt;&amp; a, <span class="tok-kw">int</span> target) {          <span class="tok-com">// O(n^2)</span>
+    <span class="tok-kw">int</span> count = <span class="tok-num">0</span>;
+    <span class="tok-kw">for</span> (<span class="tok-kw">size_t</span> i = <span class="tok-num">0</span>; i &lt; a.size(); i++)
+        <span class="tok-kw">for</span> (<span class="tok-kw">size_t</span> j = i + <span class="tok-num">1</span>; j &lt; a.size(); j++)
+            <span class="tok-kw">if</span> (a[i] + a[j] == target) count++;
+    <span class="tok-kw">return</span> count;
+}
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt; a = {<span class="tok-num">1</span>, <span class="tok-num">2</span>, <span class="tok-num">3</span>, <span class="tok-num">4</span>, <span class="tok-num">5</span>};
+    <span class="tok-kw">cout</span> &lt;&lt; firstElement(a) &lt;&lt; <span class="tok-str">" "</span> &lt;&lt; sum(a) &lt;&lt; <span class="tok-str">" "</span> &lt;&lt; countPairsWithSum(a, <span class="tok-num">6</span>) &lt;&lt; <span class="tok-kw">endl</span>;   <span class="tok-com">// 1 15 2</span>
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><h2>الأنماط المشهورة</h2>
+<table>
+<thead>
+<tr>
+<th>Big-O</th>
+<th>مثال</th>
+<th>n = 1,000,000 تقريباً</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>O(1)</td>
+<td>arr[i]</td>
+<td>1</td>
+</tr>
+<tr>
+<td>O(log n)</td>
+<td>Binary Search</td>
+<td>~20</td>
+</tr>
+<tr>
+<td>O(n)</td>
+<td>مرور واحد</td>
+<td>1,000,000</td>
+</tr>
+<tr>
+<td>O(n log n)</td>
+<td>Merge Sort</td>
+<td>~20,000,000</td>
+</tr>
+<tr>
+<td>O(n²)</td>
+<td>حلقتين متداخلتين</td>
+<td>1,000,000,000,000</td>
+</tr>
+<tr>
+<td>O(2ⁿ)</td>
+<td>كل المجموعات الفرعية</td>
+<td>مستحيل عملياً</td>
+</tr>
+</tbody></table>
+<p><aside class="callout note"><div class="callout-title">أسوأ حالة وحالة متوسطة</div><div class="callout-body"><p>Big-O غالباً بنتكلم بيه عن <strong>أسوأ حالة</strong>. بعض الخوارزميات حالتها المتوسطة أفضل بكتير (Quick Sort متوسطه O(n log n) وأسوأ حالة O(n²)). لازم تحدد أنهي حالة بتتكلم عنها.</p>
+</div></aside></p>
+<h2>التعقيد المكاني</h2>
+<p>بعض الحلول بتشتري سرعة بذاكرة: مثلاً تخزين كل العناصر في hash set علشان تكتشف التكرار في O(n) بدل O(n²)، بتكلفة O(n) ذاكرة إضافية.</p>
+<p><aside class="callout task"><div class="callout-title">جرّب بنفسك</div><div class="callout-body"><p>حدد Big-O لكل جزء من الكود في الخيال:</p>
+<ol>
+<li>حلقة <code>for (i=1; i&lt;n; i*=2)</code>.</li>
+<li>حلقة for داخل حلقة for الداخلية بتبدأ من i.</li>
+<li>دالة بتنادي نفسها مرتين بـ n-1.
+وبعدين اكتب كود حقيقي وعدّ عدد التكرارات لـ n = 10، 100، 1000 وشوف النمط بنفسك.</li>
+</ol>
+</div></aside></p>
+</article><article class="les" id="l-searching-sorting"><h3>البحث والترتيب</h3><h2>البحث الخطي والثنائي</h2>
+<p><strong>Linear Search</strong> بيمر على العناصر واحد واحد: O(n). <strong>Binary Search</strong> بيشتغل على مصفوفة <strong>مرتبة</strong> فقط، وبيقسمها للنص كل مرة: O(log n).</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">vector</span>&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> binarySearch(<span class="tok-kw">const</span> <span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt;&amp; a, <span class="tok-kw">int</span> target) {
+    <span class="tok-kw">int</span> lo = <span class="tok-num">0</span>, hi = (<span class="tok-kw">int</span>)a.size() - <span class="tok-num">1</span>;
+    <span class="tok-kw">while</span> (lo &lt;= hi) {
+        <span class="tok-kw">int</span> mid = lo + (hi - lo) / <span class="tok-num">2</span>;      <span class="tok-com">// مش (lo+hi)/2 علشان تتجنب overflow</span>
+        <span class="tok-kw">if</span> (a[mid] == target) <span class="tok-kw">return</span> mid;
+        <span class="tok-kw">if</span> (a[mid] &lt; target) lo = mid + <span class="tok-num">1</span>;
+        <span class="tok-kw">else</span> hi = mid - <span class="tok-num">1</span>;
+    }
+    <span class="tok-kw">return</span> -<span class="tok-num">1</span>;
+}
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt; a = {<span class="tok-num">2</span>, <span class="tok-num">5</span>, <span class="tok-num">8</span>, <span class="tok-num">12</span>, <span class="tok-num">16</span>, <span class="tok-num">23</span>, <span class="tok-num">38</span>, <span class="tok-num">56</span>, <span class="tok-num">72</span>, <span class="tok-num">91</span>};
+    <span class="tok-kw">cout</span> &lt;&lt; binarySearch(a, <span class="tok-num">23</span>) &lt;&lt; <span class="tok-kw">endl</span>;   <span class="tok-com">// 5</span>
+    <span class="tok-kw">cout</span> &lt;&lt; binarySearch(a, <span class="tok-num">7</span>) &lt;&lt; <span class="tok-kw">endl</span>;    <span class="tok-com">// -1</span>
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><aside class="callout warn"><div class="callout-title">خطأ شهير</div><div class="callout-body"><p><code>(lo + hi) / 2</code> ممكن يعمل integer overflow لو lo و hi كبار جداً. الأسلم <code>lo + (hi - lo) / 2</code>. الخطأ ده فضل في مكتبات مشهورة سنين.</p>
+</div></aside></p>
+<h2>خوارزميات الترتيب</h2>
+<p><strong>Selection / Insertion / Bubble: O(n²).</strong> بسيطة ومفيدة للتعلم ولمدخلات صغيرة.</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">vector</span>&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">void</span> insertionSort(<span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt;&amp; a) {
+    <span class="tok-kw">for</span> (<span class="tok-kw">size_t</span> i = <span class="tok-num">1</span>; i &lt; a.size(); i++) {
+        <span class="tok-kw">int</span> key = a[i];
+        <span class="tok-kw">int</span> j = (<span class="tok-kw">int</span>)i - <span class="tok-num">1</span>;
+        <span class="tok-kw">while</span> (j &gt;= <span class="tok-num">0</span> &amp;&amp; a[j] &gt; key) {
+            a[j + <span class="tok-num">1</span>] = a[j];
+            j--;
+        }
+        a[j + <span class="tok-num">1</span>] = key;
+    }
+}
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt; a = {<span class="tok-num">5</span>, <span class="tok-num">2</span>, <span class="tok-num">9</span>, <span class="tok-num">1</span>, <span class="tok-num">5</span>, <span class="tok-num">6</span>};
+    insertionSort(a);
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> x : a) <span class="tok-kw">cout</span> &lt;&lt; x &lt;&lt; <span class="tok-str">" "</span>;
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-kw">endl</span>;                          <span class="tok-com">// 1 2 5 5 6 9</span>
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><strong>Merge Sort: O(n log n)</strong> دايماً، ومستقر (stable)، لكنه بيحتاج O(n) ذاكرة إضافية.</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">vector</span>&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">void</span> merge(<span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt;&amp; a, <span class="tok-kw">int</span> l, <span class="tok-kw">int</span> m, <span class="tok-kw">int</span> r) {
+    <span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt; left(a.<span class="tok-kw">begin</span>() + l, a.<span class="tok-kw">begin</span>() + m + <span class="tok-num">1</span>);
+    <span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt; right(a.<span class="tok-kw">begin</span>() + m + <span class="tok-num">1</span>, a.<span class="tok-kw">begin</span>() + r + <span class="tok-num">1</span>);
+    <span class="tok-kw">size_t</span> i = <span class="tok-num">0</span>, j = <span class="tok-num">0</span>;
+    <span class="tok-kw">int</span> k = l;
+    <span class="tok-kw">while</span> (i &lt; left.size() &amp;&amp; j &lt; right.size())
+        a[k++] = (left[i] &lt;= right[j]) ? left[i++] : right[j++];
+    <span class="tok-kw">while</span> (i &lt; left.size()) a[k++] = left[i++];
+    <span class="tok-kw">while</span> (j &lt; right.size()) a[k++] = right[j++];
+}
+
+<span class="tok-kw">void</span> mergeSort(<span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt;&amp; a, <span class="tok-kw">int</span> l, <span class="tok-kw">int</span> r) {
+    <span class="tok-kw">if</span> (l &gt;= r) <span class="tok-kw">return</span>;                    <span class="tok-com">// Base case</span>
+    <span class="tok-kw">int</span> m = l + (r - l) / <span class="tok-num">2</span>;
+    mergeSort(a, l, m);
+    mergeSort(a, m + <span class="tok-num">1</span>, r);
+    merge(a, l, m, r);
+}
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt; a = {<span class="tok-num">38</span>, <span class="tok-num">27</span>, <span class="tok-num">43</span>, <span class="tok-num">3</span>, <span class="tok-num">9</span>, <span class="tok-num">82</span>, <span class="tok-num">10</span>};
+    mergeSort(a, <span class="tok-num">0</span>, (<span class="tok-kw">int</span>)a.size() - <span class="tok-num">1</span>);
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> x : a) <span class="tok-kw">cout</span> &lt;&lt; x &lt;&lt; <span class="tok-str">" "</span>;
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-kw">endl</span>;                          <span class="tok-com">// 3 9 10 27 38 43 82</span>
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><strong>Quick Sort:</strong> بيختار pivot ويقسم حواليه. متوسطه O(n log n) وأسوأ حالة O(n²) (لو الـ pivot سيئ دايماً). مش stable.</p>
+<p><aside class="callout tip"><div class="callout-title">في الواقع</div><div class="callout-body"><p>في كود حقيقي مش بتكتب ترتيب بإيدك. استخدم <code>std::sort</code> (O(n log n) في أسوأ حالة في C++11 وأحدث) أو <code>std::stable_sort</code> لو محتاج الاستقرار. كتابتها بإيدك للتعلم وللمقابلات.</p>
+</div></aside></p>
+<p><aside class="callout task"><div class="callout-title">جرّب بنفسك</div><div class="callout-body"><ol>
+<li>اكتب Selection Sort و Bubble Sort وقارن عدد المقارنات على نفس المدخل.</li>
+<li>اكتب binary search بشكل <strong>recursive</strong> وبعدين استخدم <code>lower_bound</code> من <code>&lt;algorithm&gt;</code> وقارن النتيجة.</li>
+<li>نفّذ مشروع الموديول (القياس بـ chrono) ودوّن النتائج.</li>
+<li>اعمل binary search على &quot;الإجابة&quot;: أصغر قيمة x بحيث <code>x*x &gt;= n</code> (جذر تربيعي صحيح).</li>
+</ol>
+</div></aside></p>
+</article><article class="les" id="l-recursion-paradigms"><h3>التكرار الذاتي وأساليب التصميم</h3><h2>الـ Recursion</h2>
+<p>دالة بتنادي نفسها. لازم عنصرين:</p>
+<ol>
+<li><strong>Base case</strong>: حالة بتوقف التكرار.</li>
+<li><strong>Recursive step</strong>: خطوة بتقرّب من الـ base case.</li>
+</ol>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">long</span> <span class="tok-kw">long</span> factorial(<span class="tok-kw">int</span> n) {
+    <span class="tok-kw">if</span> (n &lt;= <span class="tok-num">1</span>) <span class="tok-kw">return</span> <span class="tok-num">1</span>;              <span class="tok-com">// base</span>
+    <span class="tok-kw">return</span> n * factorial(n - <span class="tok-num">1</span>);       <span class="tok-com">// خطوة</span>
+}
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">cout</span> &lt;&lt; factorial(<span class="tok-num">5</span>) &lt;&lt; <span class="tok-kw">endl</span>;      <span class="tok-com">// 120</span>
+    <span class="tok-kw">cout</span> &lt;&lt; factorial(<span class="tok-num">20</span>) &lt;&lt; <span class="tok-kw">endl</span>;     <span class="tok-com">// 2432902008176640000</span>
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><aside class="callout warn"><div class="callout-title">حدود</div><div class="callout-body"><p>كل نداء بياخد مساحة في الـ stack. recursion عميقة جداً (مثلاً 1 مليون نداء) بتعمل Stack Overflow. وفي <code>factorial(21)</code> الناتج بيتخطى حدود <code>long long</code>.</p>
+</div></aside></p>
+<h2>المشكلة: فيبوناتشي البطيء</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">vector</span>&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">long</span> <span class="tok-kw">long</span> fibSlow(<span class="tok-kw">int</span> n) { <span class="tok-kw">return</span> n &lt; <span class="tok-num">2</span> ? n : fibSlow(n - <span class="tok-num">1</span>) + fibSlow(n - <span class="tok-num">2</span>); }   <span class="tok-com">// O(2^n)</span>
+
+<span class="tok-kw">long</span> <span class="tok-kw">long</span> fibMemo(<span class="tok-kw">int</span> n, <span class="tok-kw">vector</span>&lt;<span class="tok-kw">long</span> <span class="tok-kw">long</span>&gt;&amp; memo) {
+    <span class="tok-kw">if</span> (n &lt; <span class="tok-num">2</span>) <span class="tok-kw">return</span> n;
+    <span class="tok-kw">if</span> (memo[n] != -<span class="tok-num">1</span>) <span class="tok-kw">return</span> memo[n];
+    <span class="tok-kw">return</span> memo[n] = fibMemo(n - <span class="tok-num">1</span>, memo) + fibMemo(n - <span class="tok-num">2</span>, memo);                  <span class="tok-com">// O(n)</span>
+}
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">cout</span> &lt;&lt; fibSlow(<span class="tok-num">30</span>) &lt;&lt; <span class="tok-kw">endl</span>;                  <span class="tok-com">// 832040 (بطيء نسبياً)</span>
+    <span class="tok-kw">vector</span>&lt;<span class="tok-kw">long</span> <span class="tok-kw">long</span>&gt; memo(<span class="tok-num">91</span>, -<span class="tok-num">1</span>);
+    <span class="tok-kw">cout</span> &lt;&lt; fibMemo(<span class="tok-num">90</span>, memo) &lt;&lt; <span class="tok-kw">endl</span>;            <span class="tok-com">// 2880067194370816120</span>
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><code>fibSlow</code> بيحسب نفس القيم آلاف المرات. <strong>Memoization</strong> بيخزّن النتيجة أول مرة. ده بالظبط جوهر <strong>Dynamic Programming</strong>: لو المسألة فيها <strong>مسائل فرعية متكررة</strong> و<strong>هيكل أمثل</strong>، خزّن النتائج.</p>
+<h2>أساليب التصميم</h2>
+<table>
+<thead>
+<tr>
+<th>الأسلوب</th>
+<th>الفكرة</th>
+<th>مثال</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Brute Force</td>
+<td>جرّب كل الاحتمالات</td>
+<td>كلمة سر 4 أرقام</td>
+</tr>
+<tr>
+<td>Divide &amp; Conquer</td>
+<td>قسّم وحل وادمج</td>
+<td>Merge Sort، Binary Search</td>
+</tr>
+<tr>
+<td>Greedy</td>
+<td>أفضل اختيار محلي كل خطوة</td>
+<td>أقل عدد عملات (في أنظمة عملات معينة)</td>
+</tr>
+<tr>
+<td>Dynamic Programming</td>
+<td>خزّن الحلول الفرعية</td>
+<td>فيبوناتشي، Knapsack، أطول subsequence مشتركة</td>
+</tr>
+<tr>
+<td>Backtracking</td>
+<td>جرّب، ولو فشل ارجع</td>
+<td>حل Sudoku، N-Queens</td>
+</tr>
+</tbody></table>
+<p>مثال على Greedy: إرجاع الباقي بعملات 1، 5، 10، 25 بأقل عدد عملات. الـ Greedy (ابدأ بأكبر عملة) بيشتغل صح هنا، لكن مع عملات {1, 3, 4} والمبلغ 6، الـ Greedy بيدّي 4+1+1 (3 عملات) والأمثل 3+3 (عملتين). <strong>الـ Greedy مش بيضمن الحل الأمثل دايماً</strong>، لازم تثبت إنه ينفع للمسألة.</p>
+<p><aside class="callout task"><div class="callout-title">جرّب بنفسك</div><div class="callout-body"><ol>
+<li>اكتب دالة recursive بتحسب <code>power(base, exp)</code> بـ O(log exp) (قسّم الأُس للنص).</li>
+<li>اكتب <code>hanoi(n, from, to, via)</code> واطبع الحركات لـ n = 3 وعدّ الحركات: هتلاقيها 2ⁿ - 1.</li>
+<li>اعمل DP لمسألة &quot;عدد طرق الصعود لسلم n درجة بخطوة أو خطوتين&quot;.</li>
+<li>اكتب حل العملات {1, 3, 4} بـ DP وقارنه بالـ Greedy للمبلغ 6.</li>
+</ol>
+</div></aside></p>
+</article></section><section class="mod" id="m-data-structures"><h2><span class="n">٨</span>هياكل البيانات</h2><p class="sub">Linked List, Stack, Queue, Hash Table, Tree, Heap, Graph</p><article class="les" id="l-linked-list"><h3>الـ Linked List</h3><h2>الفكرة</h2>
+<p>المصفوفة محتاجة ذاكرة متجاورة، والإدخال في وسطها بيزحزح كل اللي بعده (O(n)). الـ <strong>Linked List</strong> كل عقدة فيها قيمة ومؤشر لاللي بعدها، فالإدخال والحذف بيبقوا مجرد تغيير مؤشرات.</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">struct</span> <span class="tok-type">Node</span> {
+    <span class="tok-kw">int</span> value;
+    <span class="tok-type">Node</span>* next;
+    <span class="tok-kw">explicit</span> <span class="tok-type">Node</span>(<span class="tok-kw">int</span> v) : value(v), next(<span class="tok-kw">nullptr</span>) {}
+};
+
+<span class="tok-kw">class</span> <span class="tok-type">LinkedList</span> {
+    <span class="tok-type">Node</span>* head_ = <span class="tok-kw">nullptr</span>;
+<span class="tok-kw">public</span>:
+    ~<span class="tok-type">LinkedList</span>() {
+        <span class="tok-kw">while</span> (head_) { <span class="tok-type">Node</span>* t = head_; head_ = head_-&gt;next; <span class="tok-kw">delete</span> t; }
+    }
+    <span class="tok-type">LinkedList</span>() = <span class="tok-kw">default</span>;
+    <span class="tok-type">LinkedList</span>(<span class="tok-kw">const</span> <span class="tok-type">LinkedList</span>&amp;) = <span class="tok-kw">delete</span>;              <span class="tok-com">// مفيش نسخ (Rule of Three/Five)</span>
+    <span class="tok-type">LinkedList</span>&amp; <span class="tok-kw">operator</span>=(<span class="tok-kw">const</span> <span class="tok-type">LinkedList</span>&amp;) = <span class="tok-kw">delete</span>;
+
+    <span class="tok-kw">void</span> pushFront(<span class="tok-kw">int</span> v) {                               <span class="tok-com">// O(1)</span>
+        <span class="tok-type">Node</span>* n = <span class="tok-kw">new</span> <span class="tok-type">Node</span>(v);
+        n-&gt;next = head_;
+        head_ = n;
+    }
+    <span class="tok-kw">bool</span> remove(<span class="tok-kw">int</span> v) {                                  <span class="tok-com">// O(n)</span>
+        <span class="tok-type">Node</span>** cur = &amp;head_;
+        <span class="tok-kw">while</span> (*cur) {
+            <span class="tok-kw">if</span> ((*cur)-&gt;value == v) {
+                <span class="tok-type">Node</span>* t = *cur;
+                *cur = t-&gt;next;
+                <span class="tok-kw">delete</span> t;
+                <span class="tok-kw">return</span> <span class="tok-kw">true</span>;
+            }
+            cur = &amp;(*cur)-&gt;next;
+        }
+        <span class="tok-kw">return</span> <span class="tok-kw">false</span>;
+    }
+    <span class="tok-kw">bool</span> contains(<span class="tok-kw">int</span> v) <span class="tok-kw">const</span> {                          <span class="tok-com">// O(n)</span>
+        <span class="tok-kw">for</span> (<span class="tok-type">Node</span>* n = head_; n; n = n-&gt;next) <span class="tok-kw">if</span> (n-&gt;value == v) <span class="tok-kw">return</span> <span class="tok-kw">true</span>;
+        <span class="tok-kw">return</span> <span class="tok-kw">false</span>;
+    }
+    <span class="tok-kw">void</span> reverse() {                                      <span class="tok-com">// O(n)</span>
+        <span class="tok-type">Node</span>* prev = <span class="tok-kw">nullptr</span>;
+        <span class="tok-type">Node</span>* cur = head_;
+        <span class="tok-kw">while</span> (cur) {
+            <span class="tok-type">Node</span>* next = cur-&gt;next;
+            cur-&gt;next = prev;
+            prev = cur;
+            cur = next;
+        }
+        head_ = prev;
+    }
+    <span class="tok-kw">void</span> print() <span class="tok-kw">const</span> {
+        <span class="tok-kw">for</span> (<span class="tok-type">Node</span>* n = head_; n; n = n-&gt;next) <span class="tok-kw">cout</span> &lt;&lt; n-&gt;value &lt;&lt; <span class="tok-str">" -&gt; "</span>;
+        <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"null"</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    }
+};
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-type">LinkedList</span> l;
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">1</span>; i &lt;= <span class="tok-num">4</span>; i++) l.pushFront(i);
+    l.print();                    <span class="tok-com">// 4 -&gt; 3 -&gt; 2 -&gt; 1 -&gt; null</span>
+    l.remove(<span class="tok-num">3</span>);
+    l.print();                    <span class="tok-com">// 4 -&gt; 2 -&gt; 1 -&gt; null</span>
+    l.reverse();
+    l.print();                    <span class="tok-com">// 1 -&gt; 2 -&gt; 4 -&gt; null</span>
+    <span class="tok-kw">cout</span> &lt;&lt; l.contains(<span class="tok-num">2</span>) &lt;&lt; l.contains(<span class="tok-num">9</span>) &lt;&lt; <span class="tok-kw">endl</span>;   <span class="tok-com">// 10</span>
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><aside class="callout note"><div class="callout-title">مقارنة سريعة</div><div class="callout-body"><table>
+<thead>
+<tr>
+<th>العملية</th>
+<th>Array/vector</th>
+<th>Linked List</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>وصول بـ index</td>
+<td>O(1)</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>إضافة في الآخر</td>
+<td>O(1) متوسط</td>
+<td>O(n) (أو O(1) لو معاك tail)</td>
+</tr>
+<tr>
+<td>إضافة في الأول</td>
+<td>O(n)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>إضافة/حذف في مكان معروف</td>
+<td>O(n)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>الأداء الفعلي</td>
+<td>ممتاز (cache friendly)</td>
+<td>غالباً أبطأ بسبب تشتت الذاكرة</td>
+</tr>
+</tbody></table>
+<p>عملياً الـ <code>vector</code> بيكسب في أغلب الحالات حتى لو الـ Big-O يقول غير كده، لأن الذاكرة المتجاورة سريعة جداً على المعالج. استخدم list لما تحتاج فعلاً إدخال/حذف كتير في أماكن معروفة.</p>
+</div></aside></p>
+<p><aside class="callout task"><div class="callout-title">جرّب بنفسك</div><div class="callout-body"><ol>
+<li>أضف <code>pushBack</code> (لو مفيش tail فهي O(n)، أضف tail عشان تبقى O(1)).</li>
+<li>اكتب دالة بتلاقي <strong>العنصر الأوسط</strong> بمؤشرين (بطيء وسريع) من غير عدّ الطول.</li>
+<li>اكتب دالة بتكتشف وجود <strong>دورة (cycle)</strong> في list (خوارزمية Floyd).</li>
+<li>اكتب <code>mergeSorted(a, b)</code> بتدمج list مرتبتين.</li>
+</ol>
+</div></aside></p>
+</article><article class="les" id="l-stack-queue-hash"><h3>Stack + Queue + Hash Table</h3><h2>Stack: آخر داخل أول خارج</h2>
+<p>زي كوم أطباق. عمليات: <code>push</code> و <code>pop</code> و <code>top</code>. كلها O(1).</p>
+<p>استخداماته: زر Back في المتصفح، Undo، تقييم التعابير، تتبع نداءات الدوال، فحص الأقواس.</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;stack&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">string</span>&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">bool</span> balanced(<span class="tok-kw">const</span> <span class="tok-kw">string</span>&amp; s) {
+    stack&lt;<span class="tok-kw">char</span>&gt; st;
+    <span class="tok-kw">for</span> (<span class="tok-kw">char</span> c : s) {
+        <span class="tok-kw">if</span> (c == <span class="tok-str">'('</span> || c == <span class="tok-str">'['</span> || c == <span class="tok-str">'{'</span>) st.push(c);
+        <span class="tok-kw">else</span> <span class="tok-kw">if</span> (c == <span class="tok-str">')'</span> || c == <span class="tok-str">']'</span> || c == <span class="tok-str">'}'</span>) {
+            <span class="tok-kw">if</span> (st.empty()) <span class="tok-kw">return</span> <span class="tok-kw">false</span>;
+            <span class="tok-kw">char</span> o = st.top(); st.pop();
+            <span class="tok-kw">if</span> ((c == <span class="tok-str">')'</span> &amp;&amp; o != <span class="tok-str">'('</span>) || (c == <span class="tok-str">']'</span> &amp;&amp; o != <span class="tok-str">'['</span>) || (c == <span class="tok-str">'}'</span> &amp;&amp; o != <span class="tok-str">'{'</span>))
+                <span class="tok-kw">return</span> <span class="tok-kw">false</span>;
+        }
+    }
+    <span class="tok-kw">return</span> st.empty();
+}
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">cout</span> &lt;&lt; balanced(<span class="tok-str">"{[()]}"</span>) &lt;&lt; balanced(<span class="tok-str">"([)]"</span>) &lt;&lt; balanced(<span class="tok-str">"(("</span>) &lt;&lt; <span class="tok-kw">endl</span>;   <span class="tok-com">// 100</span>
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><h2>Queue: أول داخل أول خارج</h2>
+<p>زي طابور. <code>push</code> من الخلف و <code>pop</code> من الأمام. استخداماته: طوابير المهام، الطباعة، BFS.</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;queue&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    queue&lt;<span class="tok-kw">int</span>&gt; q;
+    q.push(<span class="tok-num">1</span>); q.push(<span class="tok-num">2</span>); q.push(<span class="tok-num">3</span>);
+    <span class="tok-kw">while</span> (!q.empty()) {
+        <span class="tok-kw">cout</span> &lt;&lt; q.front() &lt;&lt; <span class="tok-str">" "</span>;
+        q.pop();
+    }
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-kw">endl</span>;                                  <span class="tok-com">// 1 2 3</span>
+
+    priority_queue&lt;<span class="tok-kw">int</span>&gt; pq;                        <span class="tok-com">// أكبر عنصر الأول (max-heap)</span>
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> x : {<span class="tok-num">5</span>, <span class="tok-num">1</span>, <span class="tok-num">8</span>, <span class="tok-num">3</span>}) pq.push(x);
+    <span class="tok-kw">cout</span> &lt;&lt; pq.top() &lt;&lt; <span class="tok-kw">endl</span>;                      <span class="tok-com">// 8</span>
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><h2>Hash Table: بحث في O(1) متوسط</h2>
+<p>الفكرة: دالة hash بتحوّل المفتاح لرقم خانة. <code>unordered_map</code> في C++ بتعمل ده.</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">string</span>&gt;
+#<span class="tok-kw">include</span> &lt;unordered_map&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    unordered_map&lt;<span class="tok-kw">string</span>, <span class="tok-kw">int</span>&gt; age;
+    age[<span class="tok-str">"Mona"</span>] = <span class="tok-num">19</span>;
+    age[<span class="tok-str">"Omar"</span>] = <span class="tok-num">22</span>;
+    age.insert({<span class="tok-str">"Salma"</span>, <span class="tok-num">18</span>});
+
+    <span class="tok-kw">if</span> (age.count(<span class="tok-str">"Omar"</span>)) <span class="tok-kw">cout</span> &lt;&lt; age[<span class="tok-str">"Omar"</span>] &lt;&lt; <span class="tok-kw">endl</span>;      <span class="tok-com">// 22</span>
+    <span class="tok-kw">auto</span> it = age.find(<span class="tok-str">"Zed"</span>);
+    <span class="tok-kw">cout</span> &lt;&lt; (it == age.<span class="tok-kw">end</span>() ? <span class="tok-str">"مش موجود"</span> : <span class="tok-str">"موجود"</span>) &lt;&lt; <span class="tok-kw">endl</span>;
+
+    <span class="tok-com">// عدّ تكرار الكلمات: الاستخدام الكلاسيكي</span>
+    unordered_map&lt;<span class="tok-kw">string</span>, <span class="tok-kw">int</span>&gt; freq;
+    <span class="tok-kw">for</span> (<span class="tok-kw">string</span> w : {<span class="tok-str">"a"</span>, <span class="tok-str">"b"</span>, <span class="tok-str">"a"</span>, <span class="tok-str">"c"</span>, <span class="tok-str">"a"</span>}) freq[w]++;
+    <span class="tok-kw">cout</span> &lt;&lt; freq[<span class="tok-str">"a"</span>] &lt;&lt; <span class="tok-kw">endl</span>;                               <span class="tok-com">// 3</span>
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><ul>
+<li><strong>Collision</strong>: مفتاحين لنفس الخانة. بتتحل بالـ chaining (list في كل خانة) أو open addressing.</li>
+<li>المتوسط O(1)، لكن أسوأ حالة (collisions كتيرة) O(n).</li>
+<li><code>operator[]</code> <strong>بيضيف</strong> المفتاح لو مش موجود. استخدم <code>find</code> أو <code>count</code> لو مش عايز ده.</li>
+<li><code>unordered_map</code> مش مرتبة. لو عايز ترتيب استخدم <code>map</code> (شجرة، O(log n)).</li>
+</ul>
+<p><aside class="callout tip"><div class="callout-title">حل سحري للتكرارات</div><div class="callout-body"><p>مسألة &quot;هل فيه عنصر مكرر في المصفوفة؟&quot;: بدل حلقتين O(n²)، حط العناصر في <code>unordered_set</code> وافحص في O(n).</p>
+</div></aside></p>
+<p><aside class="callout task"><div class="callout-title">جرّب بنفسك</div><div class="callout-body"><ol>
+<li>نفّذ Stack بمصفوفة ديناميكية (من غير <code>&lt;stack&gt;</code>).</li>
+<li>اكتب مقيّم تعبير postfix: <code>&quot;3 4 + 2 *&quot;</code> يساوي 14.</li>
+<li>اعمل Queue بـ Linked List وبالـ tail.</li>
+<li>حل مسألة Two Sum: أعطيت مصفوفة وهدف، رجّع مؤشري عنصرين مجموعهم الهدف في O(n) بـ unordered_map.</li>
+</ol>
+</div></aside></p>
+</article><article class="les" id="l-trees-graphs"><h3>الأشجار والـ Heap والـ Graph</h3><h2>الشجرة الثنائية و BST</h2>
+<p>عقدة فيها قيمة وابن يسار وابن يمين. في <strong>BST</strong>: كل قيمة في الشمال أصغر من العقدة وكل قيمة في اليمين أكبر.</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;memory&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">struct</span> <span class="tok-type">TreeNode</span> {
+    <span class="tok-kw">int</span> key;
+    <span class="tok-kw">unique_ptr</span>&lt;<span class="tok-type">TreeNode</span>&gt; left, right;
+    <span class="tok-kw">explicit</span> <span class="tok-type">TreeNode</span>(<span class="tok-kw">int</span> k) : key(k) {}
+};
+
+<span class="tok-kw">class</span> <span class="tok-type">BST</span> {
+    <span class="tok-kw">unique_ptr</span>&lt;<span class="tok-type">TreeNode</span>&gt; root_;
+
+    <span class="tok-kw">static</span> <span class="tok-kw">void</span> insert(<span class="tok-kw">unique_ptr</span>&lt;<span class="tok-type">TreeNode</span>&gt;&amp; node, <span class="tok-kw">int</span> k) {
+        <span class="tok-kw">if</span> (!node) { node = <span class="tok-kw">make_unique</span>&lt;<span class="tok-type">TreeNode</span>&gt;(k); <span class="tok-kw">return</span>; }
+        <span class="tok-kw">if</span> (k &lt; node-&gt;key) insert(node-&gt;left, k);
+        <span class="tok-kw">else</span> <span class="tok-kw">if</span> (k &gt; node-&gt;key) insert(node-&gt;right, k);   <span class="tok-com">// نتجاهل المكرر</span>
+    }
+    <span class="tok-kw">static</span> <span class="tok-kw">bool</span> contains(<span class="tok-kw">const</span> <span class="tok-type">TreeNode</span>* n, <span class="tok-kw">int</span> k) {
+        <span class="tok-kw">if</span> (!n) <span class="tok-kw">return</span> <span class="tok-kw">false</span>;
+        <span class="tok-kw">if</span> (k == n-&gt;key) <span class="tok-kw">return</span> <span class="tok-kw">true</span>;
+        <span class="tok-kw">return</span> k &lt; n-&gt;key ? contains(n-&gt;left.get(), k) : contains(n-&gt;right.get(), k);
+    }
+    <span class="tok-kw">static</span> <span class="tok-kw">void</span> inorder(<span class="tok-kw">const</span> <span class="tok-type">TreeNode</span>* n) {
+        <span class="tok-kw">if</span> (!n) <span class="tok-kw">return</span>;
+        inorder(n-&gt;left.get());
+        <span class="tok-kw">cout</span> &lt;&lt; n-&gt;key &lt;&lt; <span class="tok-str">" "</span>;
+        inorder(n-&gt;right.get());
+    }
+    <span class="tok-kw">static</span> <span class="tok-kw">int</span> height(<span class="tok-kw">const</span> <span class="tok-type">TreeNode</span>* n) {
+        <span class="tok-kw">return</span> n ? <span class="tok-num">1</span> + max(height(n-&gt;left.get()), height(n-&gt;right.get())) : <span class="tok-num">0</span>;
+    }
+<span class="tok-kw">public</span>:
+    <span class="tok-kw">void</span> insert(<span class="tok-kw">int</span> k) { insert(root_, k); }
+    <span class="tok-kw">bool</span> contains(<span class="tok-kw">int</span> k) <span class="tok-kw">const</span> { <span class="tok-kw">return</span> contains(root_.get(), k); }
+    <span class="tok-kw">void</span> printSorted() <span class="tok-kw">const</span> { inorder(root_.get()); <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-kw">endl</span>; }
+    <span class="tok-kw">int</span> height() <span class="tok-kw">const</span> { <span class="tok-kw">return</span> height(root_.get()); }
+};
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-type">BST</span> t;
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> k : {<span class="tok-num">50</span>, <span class="tok-num">30</span>, <span class="tok-num">70</span>, <span class="tok-num">20</span>, <span class="tok-num">40</span>, <span class="tok-num">60</span>, <span class="tok-num">80</span>}) t.insert(k);
+    t.printSorted();                                <span class="tok-com">// 20 30 40 50 60 70 80</span>
+    <span class="tok-kw">cout</span> &lt;&lt; t.contains(<span class="tok-num">60</span>) &lt;&lt; t.contains(<span class="tok-num">65</span>) &lt;&lt; <span class="tok-kw">endl</span>;   <span class="tok-com">// 10</span>
+    <span class="tok-kw">cout</span> &lt;&lt; t.height() &lt;&lt; <span class="tok-kw">endl</span>;                     <span class="tok-com">// 3</span>
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><ul>
+<li><strong>Inorder traversal</strong> على BST بيطبع القيم <strong>مرتبة</strong>.</li>
+<li>البحث والإضافة O(h). لو الشجرة متوازنة h = log n، لكن لو دخّلت أرقام مرتبة (1,2,3,...) الشجرة بتبقى سلسلة وh = n. علشان كده بنستخدم أشجار ذاتية التوازن (AVL / Red-Black). <code>std::map</code> و <code>std::set</code> بتستخدم Red-Black Tree.</li>
+</ul>
+<h2>Heap و Priority Queue</h2>
+<p>شجرة كاملة بخاصية: الأب أكبر من أبنائه (max-heap). أكبر عنصر دايماً في الجذر. إضافة وحذف الجذر O(log n). في C++: <code>priority_queue</code>. استخداماته: جدولة مهام بالأولوية، أقصر مسار (Dijkstra)، &quot;أكبر K عناصر&quot;.</p>
+<h2>Graph</h2>
+<p>عقد وروابط. بنمثله بـ <strong>قايمة جيران (adjacency list)</strong>: <code>vector&lt;vector&lt;int&gt;&gt;</code>.</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="نسخ الكود">نسخ</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;queue&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">vector</span>&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt; bfsDistances(<span class="tok-kw">const</span> <span class="tok-kw">vector</span>&lt;<span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt;&gt;&amp; g, <span class="tok-kw">int</span> start) {
+    <span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt; dist(g.size(), -<span class="tok-num">1</span>);
+    queue&lt;<span class="tok-kw">int</span>&gt; q;
+    dist[start] = <span class="tok-num">0</span>;
+    q.push(start);
+    <span class="tok-kw">while</span> (!q.empty()) {
+        <span class="tok-kw">int</span> u = q.front(); q.pop();
+        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> v : g[u]) {
+            <span class="tok-kw">if</span> (dist[v] == -<span class="tok-num">1</span>) {
+                dist[v] = dist[u] + <span class="tok-num">1</span>;
+                q.push(v);
+            }
+        }
+    }
+    <span class="tok-kw">return</span> dist;
+}
+
+<span class="tok-kw">void</span> dfs(<span class="tok-kw">const</span> <span class="tok-kw">vector</span>&lt;<span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt;&gt;&amp; g, <span class="tok-kw">int</span> u, <span class="tok-kw">vector</span>&lt;<span class="tok-kw">bool</span>&gt;&amp; seen) {
+    seen[u] = <span class="tok-kw">true</span>;
+    <span class="tok-kw">cout</span> &lt;&lt; u &lt;&lt; <span class="tok-str">" "</span>;
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> v : g[u]) <span class="tok-kw">if</span> (!seen[v]) dfs(g, v, seen);
+}
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-com">// 0 - 1 - 3</span>
+    <span class="tok-com">// |   </span>
+    <span class="tok-com">// 2 --+   4 (معزولة)</span>
+    <span class="tok-kw">vector</span>&lt;<span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt;&gt; g(<span class="tok-num">5</span>);
+    <span class="tok-kw">auto</span> edge = [&amp;](<span class="tok-kw">int</span> a, <span class="tok-kw">int</span> b) { g[a].<span class="tok-kw">push_back</span>(b); g[b].<span class="tok-kw">push_back</span>(a); };
+    edge(<span class="tok-num">0</span>, <span class="tok-num">1</span>); edge(<span class="tok-num">0</span>, <span class="tok-num">2</span>); edge(<span class="tok-num">1</span>, <span class="tok-num">2</span>); edge(<span class="tok-num">1</span>, <span class="tok-num">3</span>);
+
+    <span class="tok-kw">auto</span> d = bfsDistances(g, <span class="tok-num">0</span>);
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> x : d) <span class="tok-kw">cout</span> &lt;&lt; x &lt;&lt; <span class="tok-str">" "</span>;               <span class="tok-com">// 0 1 1 2 -1</span>
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-kw">endl</span>;
+
+    <span class="tok-kw">vector</span>&lt;<span class="tok-kw">bool</span>&gt; seen(<span class="tok-num">5</span>, <span class="tok-kw">false</span>);
+    dfs(g, <span class="tok-num">0</span>, seen);                                <span class="tok-com">// 0 1 2 3</span>
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><ul>
+<li><strong>BFS</strong> بيلاقي أقصر مسار (بعدد الحواف) في رسم غير موزون.</li>
+<li><strong>DFS</strong> مناسب لاكتشاف الدورات، المكونات المتصلة، والترتيب الطوبولوجي.</li>
+<li>الاتنين O(V + E) باستخدام adjacency list.</li>
+</ul>
+<p><aside class="callout task"><div class="callout-title">مشروع الموديول</div><div class="callout-body"><p>نفّذ linked list + stack (في وصف الموديول)، وبعدين تحدّى نفسك: خريطة متاهة كمصفوفة 2D فيها حيطان <code>#</code> وفراغات <code>.</code>، واستخدم BFS تطلّع أقصر مسار من S لـ E.</p>
+</div></aside></p>
+</article></section>
+<div class='next'><a href='/codewithremoon/lessons/3/'>الصفحة التالتة: الوحدات ٩-١٢ ←</a></div>
+<div class='credit'>إعداد ✨ <b dir='ltr'>Remoon Esam</b> ✨ · <a href='/sites/'>شوف كل المواقع</a></div>
+</div>
+<div style="text-align:center;padding:14px 0 22px"><div data-reviews></div>
+<script src="https://remoon.is-a.dev/reviews.js" data-site="codewithremoon" defer></script>
+<div class="rc-copy" dir="ltr" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate">© 2026 Remoon Esam. All rights reserved.</div></div></body>
+                                                                  </html>
