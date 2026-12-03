@@ -31,6 +31,11 @@ h1{font-size:20px;font-weight:800;margin-bottom:2px}
 .gate{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center;margin-top:40px}
 .err{color:#f0a3a3;font-size:12px}
 a{color:var(--teal)}
+.ptb{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}
+.ptb th,.ptb td{padding:6px;border-bottom:1px solid var(--line);text-align:right}
+.ptb th{color:var(--mut);font-weight:600;font-size:11px}
+.ptb td{font-variant-numeric:tabular-nums}
+.ptb .pth{direction:ltr;text-align:left;word-break:break-all;font-size:11.5px;color:var(--mut)}
 </style><meta property="og:site_name" content="لوحة الزوار"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://remoon.is-a.dev/#website","url":"https://remoon.is-a.dev/","name":"Remoon Esam","alternateName":"ريمون عصام","inLanguage":"ar","publisher":{"@type":"Person","name":"Remoon Esam","alternateName":"ريمون عصام","url":"https://remoon.is-a.dev/"}}</script></head><body><div class="w" id="app"></div>
 <script>
 (function(){
@@ -42,16 +47,30 @@ if(!own()){
  app.innerHTML='<div class="gate"><h1>لوحة الزوار</h1><p class="sub">مساحة خاصة بصاحب الموقع.</p><p>افتح اللينك الخاص من رسالة ريمون، أو أضف <b style="direction:ltr;display:inline-block">?owner=1</b> لآخر العنوان مرة واحدة.</p></div>';
  return;
 }
-app.innerHTML='<h1>لوحة الزوار</h1><p class="sub">أرقام كل المواقع — بتتحدث لما تفتح الصفحة</p><div class="tot" id="tot"><span>إجمالي الزيارات في كل المواقع</span><b>…</b></div><div id="list"></div><div class="act"><button id="rf">تحديث الأرقام</button></div><div class="note">الزيارة = كل مرة حد يفتح صفحة. «النهارده» = عدد الزيارات النهارده. «آخر 7 أيام» = مجموع آخر 7 أيام. الأرقام بتتجمّع على السيرفر من غير كوكيز ولا IP ولا أي بيانات شخصية.</div>';
+app.innerHTML='<h1>لوحة الزوار</h1><p class="sub">قديم + جديد لكل موقع — بتتحدث لما تفتح الصفحة</p><div class="tot" id="tot"><span>إجمالي الزيارات في كل المواقع (قديم + جديد)</span><b>…</b></div><div id="list"></div><div class="act"><button id="rf">تحديث الأرقام</button></div><div class="note">«قديم» = أرقام العدّاد القديم اللي اتنقلت. «جديد» = اللي العدّاد الجديد سجّله من ساعة التشغيل. «الإجمالي» = القديم + الجديد. «النهارده» و«آخر 7 أيام» من العدّاد الجديد بس. مفيش كوكيز ولا IP ولا أي بيانات شخصية.</div>';
 function fmt(n){return (n||0).toLocaleString('en-US')}
-function card(s){
+function pathsTable(site,box){
+ fetch(API+'/paths?s='+encodeURIComponent(site),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+  var rows=(j.paths||[]).slice(0,20);
+  if(!rows.length){box.innerHTML='';return}
+  var h='<table class="ptb"><thead><tr><th>الصفحة</th><th>قديم</th><th>جديد</th><th>الإجمالي</th></tr></thead><tbody>';
+  rows.forEach(function(r){h+='<tr><td class="pth">'+r.path+'</td><td>'+fmt(r.base)+'</td><td>'+fmt(r.live)+'</td><td>'+fmt(r.total)+'</td></tr>'});
+  if(j.unattributed>0)h+='<tr><td class="pth" style="opacity:.7">صفحات قديمة مش معروفة</td><td>'+fmt(j.unattributed)+'</td><td>0</td><td>'+fmt(j.unattributed)+'</td></tr>';
+  h+='</tbody></table>';
+  box.innerHTML=h;
+ }).catch(function(){});
+}
+function card(s,i){
  var d=document.createElement('div'); d.className='card';
  d.innerHTML='<h2>'+(LABEL[s.site]||s.site)+'</h2><div class="u">'+s.site+'</div>'
-  +'<div style="font-size:11.5px;color:var(--mut);margin:-4px 0 9px">قديم: '+fmt(s.base)+' · جديد: '+fmt(s.live)+'</div>'
   +'<div class="row">'
-  +'<div><b>'+fmt(s.total)+'</b><small>إجمالي الزيارات</small></div>'
+  +'<div><b>'+fmt(s.total)+'</b><small>إجمالي (قديم+جديد)</small></div>'
   +'<div><b>'+fmt(s.today)+'</b><small>النهارده</small></div>'
-  +'<div><b>'+fmt(s.week)+'</b><small>آخر 7 أيام</small></div></div>';
+  +'<div><b>'+fmt(s.week)+'</b><small>آخر 7 أيام</small></div></div>'
+  +'<div style="font-size:11.5px;color:var(--mut);margin-top:9px">قديم: '+fmt(s.base)+' · جديد: '+fmt(s.live)+'</div>'
+  +'<div id="pt-'+i+'"></div>';
+ var box=d.querySelector('#pt-'+i);
+ setTimeout(function(){pathsTable(s.site,box)},0);
  return d;
 }
 function load(){
@@ -59,7 +78,7 @@ function load(){
  var tot=document.querySelector('#tot b'); tot.textContent='…';
  fetch(API+'/all?cb='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
    var sites=(j&&j.sites)||[]; var T=0;
-   sites.forEach(function(s){T+=(s.total||0); list.appendChild(card(s));});
+   sites.forEach(function(s,i){T+=(s.total||0); list.appendChild(card(s,i));});
    tot.textContent=sites.length?fmt(T):'—';
    if(!sites.length){list.innerHTML='<div class="card"><div class="u">لسه مفيش زيارات مسجّلة</div></div>';}
  }).catch(function(){tot.textContent='—';});
