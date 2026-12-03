@@ -2,7 +2,7 @@
    Usage: <script src="https://remoon.is-a.dev/share.js" defer></script>
           <script src="https://remoon.is-a.dev/share.js" data-nums="1" data-site="pf" defer></script>
    Adds a small share button (WhatsApp first + copy link). With data-nums="1" it also
-   shows a small live visitor block using the public GoatCounter counter.
+   the visitor numbers box is disabled; counting is first-party now.
    Never blocks the page, never throws, no third-party libraries. */
 (function () {
   try {
@@ -166,19 +166,7 @@
       function reveal() { try { box.style.display = ''; } catch (e) { } }
       var anchor = document.querySelector('footer') || document.body;
       try { anchor.parentNode.insertBefore(box, anchor.nextSibling); } catch (e) { document.body.appendChild(box); }
-      var failed = 0; if (1) return; /* numbers box disabled: no third-party counter */
-      function drop() { try { if (box && box.parentNode) box.parentNode.removeChild(box); } catch (e) { } }
-      num('https://studywithremoon.goatcounter.com', 'TOTAL', function (v) {
-        if (v === null) { failed++; if (failed > 1) drop(); return; }
-        var t = document.getElementById('rsn-t');
-        if (t) { t.textContent = v; reveal(); }
-      });
-      num('https://studywithremoon.goatcounter.com', '/' + s + '/d/' + today, function (v) {
-        if (v === null) { failed++; if (failed > 1) drop(); return; }
-        var t = document.getElementById('rsn-d');
-        if (!v) { if (t && t.parentNode) t.parentNode.style.display = 'none'; return; }
-        if (t) { t.textContent = v; reveal(); }
-      });
+      /* numbers box disabled: counting is first-party (remoon-counter) */
     }
 
     if (document.readyState === 'complete' || document.readyState === 'interactive') { mount(); }

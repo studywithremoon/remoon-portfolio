@@ -46,15 +46,14 @@ function route(){var p=location.hash.replace(/^#\/?/,'').split('/');overall();wi
 window.addEventListener('hashchange',route);route();
 })();
 
-/* real visitor counter (GoatCounter) */
+/* real visitor counter (first-party) */
 (function(){
-var GC='https://skilllab-k7f3.goatcounter.com';
-function hit(){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:location.pathname+location.hash.replace(/^#/,'')||'/'})}catch(e){}}
-var tries=0;(function w(){if(window.goatcounter&&window.goatcounter.count){hit()}else if(tries++<40)setTimeout(w,250)})();
-window.addEventListener('hashchange',hit);
-function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
-function show(){fetch(GC+'/counter/%2Fra-k7f3q9.json').then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.count)return;var n=String(j.count_unique||j.count).replace(/[^0-9]/g,'');if(!n||!Number(n))return;document.getElementById('vcn').textContent=ar(Number(n).toLocaleString('en-US'));document.getElementById('vc').hidden=false}).catch(function(){})}
-setTimeout(show,1500);setInterval(show,60000);
+var API='https://remoon-counter.pages.dev';
+function ar2(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+fetch(API+'/stats?s='+encodeURIComponent(location.hostname),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+  if(!j||!j.total)return;var el=document.getElementById('vcn');if(!el)return;
+  el.textContent=ar2(j.total.toLocaleString('en-US'));var v=document.getElementById('vc');if(v)v.hidden=false;
+}).catch(function(){});
 })();
 
 /* learner features: flip cards, course quiz, notes, search, streak, certificate, videos */
@@ -257,23 +256,11 @@ window.addEventListener('hashchange',function(){setTimeout(hs,100)});setTimeout(
 ;(function(){function fl(){if(document.getElementById('follow'))return;var f=document.querySelector('footer');if(!f)return;var d=document.createElement('div');d.id='follow';d.className='follow';d.innerHTML='<span>تابعنا</span><a href="https://www.youtube.com/@MaharaBasita" target="_blank" rel="noopener">▶ يوتيوب</a><a href="https://web.facebook.com/profile.php?id=61597200654591" target="_blank" rel="noopener">f فيسبوك</a>';f.insertBefore(d,f.firstChild)}fl();window.addEventListener('DOMContentLoaded',fl)})();
 
 ;(function(){
-var GC='https://skilllab-k7f3.goatcounter.com',B='/ra-k7f3q9';
-try{if(/[?&]owner=1/.test(location.search)){localStorage.setItem('skl-owner','1');localStorage.setItem('skipgc','t');history.replaceState(null,'',location.pathname+location.hash)}
-if(/[?&]owner=0/.test(location.search)){localStorage.removeItem('skl-owner');localStorage.removeItem('skipgc');history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}
+try{if(/[?&]owner=1/.test(location.search)){localStorage.setItem('skl-owner','1');history.replaceState(null,'',location.pathname+location.hash)}
+if(/[?&]owner=0/.test(location.search)){localStorage.removeItem('skl-owner');history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}
 function own(){try{return localStorage.getItem('skl-owner')==='1'}catch(e){return false}}
-function cnt(p){return fetch(GC+'/counter/'+encodeURIComponent(B+p)+'.json').then(function(r){return r.ok?r.json():{count:'0',count_unique:'0'}}).then(function(j){return {c:+String(j.count).replace(/[^0-9]/g,'')||0,u:+String(j.count_unique).replace(/[^0-9]/g,'')||0}}).catch(function(){return {c:0,u:0}})}
-function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function nm(n){return Number(n).toLocaleString('ar-EG')}
 function panel(){var a=document.getElementById('app');if(!a)return;
- a.innerHTML='<div class="crumb"><a href="#/">الرئيسية</a> › الإحصائيات</div><div class="res own"><h2>📊 إحصائيات المنصة</h2><p class="vnote">أرقام حقيقية من العدّاد المجاني. بتتحدّث تقريباً كل دقايق. (لوحة GoatCounter الكاملة خاصة وبتتفتح بالحساب بس.)</p><div id="ow">⏳ بنحمّل الأرقام…</div></div>';
- var ks=(window.ORDER||[]).filter(function(k){return COURSES[k]&&COURSES[k].lessons.length});
- var reqs=[cnt(''),cnt('/')].concat(ks.map(function(k){return cnt('//course/'+k)})).concat(ks.map(function(k){return cnt('//exam/'+k)})).concat(ks.map(function(k){return cnt('//cert/'+k)})).concat([cnt('//verify')]);
- Promise.all(reqs).then(function(r){var n=ks.length,home=r[0],rows=[],tc=0,te=0,tf=0;
-  ks.forEach(function(k,i){var c=r[2+i].c,e=r[2+n+i].c,f=r[2+2*n+i].c;tc+=c;te+=e;tf+=f;rows.push({k:k,c:c,e:e,f:f})});
-  rows.sort(function(x,y){return y.c-x.c});
-  var h='<div class="ownk"><div><b>'+nm(home.u)+'</b><small>زوّار الصفحة الرئيسية</small></div><div><b>'+nm(home.c)+'</b><small>مرّات فتح الرئيسية</small></div><div><b>'+nm(tc)+'</b><small>فتحوا صفحات كورسات</small></div><div><b>'+nm(te)+'</b><small>دخلوا امتحانات</small></div><div><b>'+nm(tf)+'</b><small>فتحوا شهادات</small></div></div><h3>الكورسات حسب الاهتمام</h3><table class="ex"><tr><th>الكورس</th><th>فتحوا الكورس</th><th>امتحان</th><th>شهادة</th></tr>';
-  rows.forEach(function(x){h+='<tr><td>'+esc(COURSES[x.k].title)+'</td><td>'+nm(x.c)+'</td><td>'+nm(x.e)+'</td><td>'+nm(x.f)+'</td></tr>'});
-  document.getElementById('ow').innerHTML=h+'</table><p class="vnote">الأرقام دي مبنية على فتح الصفحات. زياراتك انت مش بتتحسب لأن وضع المالك شغّال على جهازك.</p>'})}
+ a.innerHTML='<div class="crumb"><a href="#/">الرئيسية</a> › الإحصائيات</div><div class="res own"><h2>📊 الإحصائيات</h2><p class="vnote">أرقام الزيارات كلها بقت في لوحة واحدة على الموقع الأساسي.</p><p><a href="https://remoon.is-a.dev/own-to0w6ckn7e/?owner=1" target="_blank" rel="noopener">افتح لوحة الأرقام</a></p></div>'}
 function route(){var p=location.hash.replace(/^#\/?/,'').split('/');if(p[0]==='owner'&&own())setTimeout(panel,80)}
 function link(){if(!own()||document.getElementById('owl'))return;var h=document.querySelector('header.top');if(!h)return;var a=document.createElement('a');a.id='owl';a.className='owl';a.href='#/owner';a.textContent='📊 الإحصائيات';h.appendChild(a)}
 window.addEventListener('hashchange',route);link();route();window.addEventListener('DOMContentLoaded',function(){link();route()});
