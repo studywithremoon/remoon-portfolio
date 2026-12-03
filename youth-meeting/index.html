@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at https://remoon.is-a.dev ; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://studywithremoon.goatcounter.com; connect-src 'self' https://iteczyffjacaxernesqf.supabase.co https://studywithremoon.goatcounter.com https://jwxgewsmiltfhysbtpvn.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://remoon.is-a.dev ; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://iteczyffjacaxernesqf.supabase.co https://jwxgewsmiltfhysbtpvn.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -179,7 +179,7 @@ async function home(){
     const box=document.createElement('div');box.innerHTML='<label>كود الاجتماع (اللي معروض في القاعة)</label><input id="mt" inputmode="numeric" maxlength="6" autocomplete="off"><label>إيه اللي خدته من اجتماع النهاردة؟ (اختياري، سطر أو اتنين)</label><textarea maxlength="500"></textarea><button class="b">تسجيل الحضور</button>';
     b.replaceWith(box);box.querySelector('button').onclick=async e=>{e.target.disabled=true;
       const geo=b.dataset.geo==='true'; let pos={};
-      try{ if(geo) pos=await new Promise((ok,no)=>navigator.geolocation.getCurrentPosition(p=>ok({p_lat:p.coords.latitude,p_lon:p.coords.longitude}),()=>no(new Error('need_location')),{timeout:10000,maximumAge:60000}));
+      try{ if(geo) pos=await new Promise((ok,no)=>(function(_ok,_no){_no&&_no(new Error("geo_off"))})(p=>ok({p_lat:p.coords.latitude,p_lon:p.coords.longitude}),()=>no(new Error('need_location')),{timeout:10000,maximumAge:60000}));
         await rpc('mark_attendance',{p_name:me.name,p_code:me.code,p_sermon:+b.dataset.att,p_note:box.querySelector('textarea').value,p_meeting:box.querySelector('#mt').value,...pos});home();}
       catch(er){e.target.disabled=false;alert(msg(er));}};});
 }
@@ -275,7 +275,7 @@ async function scanAttend(id,code){
   try{ await attempt({}); }
   catch(e){
     if(['need_location','too_far'].includes(e.message)){
-      try{ const pos=await new Promise((ok,no)=>navigator.geolocation.getCurrentPosition(p=>ok({p_lat:p.coords.latitude,p_lon:p.coords.longitude}),()=>no(e),{timeout:10000,maximumAge:60000})); await attempt(pos); }
+      try{ const pos=await new Promise((ok,no)=>(function(_ok,_no){_no&&_no(new Error("geo_off"))})(p=>ok({p_lat:p.coords.latitude,p_lon:p.coords.longitude}),()=>no(e),{timeout:10000,maximumAge:60000})); await attempt(pos); }
       catch(e2){ app.innerHTML=`<div class="err">${msg(e2)}</div><a href="#"><button class="b sec">الرئيسية</button></a>`; return; }
     } else { app.innerHTML=`<div class="err">${msg(e)}</div><a href="#"><button class="b sec">الرئيسية</button></a>`; return; }
   }
@@ -415,7 +415,7 @@ async function adminMeeting(id){
     $('#mcs').onclick=async()=>{try{await A('admin_set_meeting_code',{p_sermon:id,p_code:$('#mcv').value});draw();}catch(e){note($('#e2'),msg(e));}};
     if($('#mca')) $('#mca').onclick=async()=>{await A('admin_set_meeting_code',{p_sermon:id,p_code:''});draw();};
     $('#mmsv').onclick=async()=>{try{await A('admin_set_methods',{p_sermon:id,p_code_on:$('#mm1').checked,p_qr_on:$('#mm2').checked,p_from:$('#mmf').value,p_to:$('#mmt').value});draw();}catch(e){note($('#e3'),msg(e));}};
-    $('#gl').onclick=()=>navigator.geolocation.getCurrentPosition(async p=>{await A('admin_set_geo',{p_sermon:id,p_need:d.geo,p_lat:p.coords.latitude,p_lon:p.coords.longitude});note($('#e'),'اتحفظ مكان الكنيسة.','msg');},()=>note($('#e'),'مقدرتش أجيب الموقع.'));
+    $('#gl').onclick=()=>(function(_ok,_no){_no&&_no(new Error("geo_off"))})(async p=>{await A('admin_set_geo',{p_sermon:id,p_need:d.geo,p_lat:p.coords.latitude,p_lon:p.coords.longitude});note($('#e'),'اتحفظ مكان الكنيسة.','msg');},()=>note($('#e'),'مقدرتش أجيب الموقع.'));
     $('#gt').onclick=async()=>{if(!d.geo&&!d.has_loc){note($('#e'),'احفظ مكان الكنيسة الأول.');return;}await A('admin_set_geo',{p_sermon:id,p_need:!d.geo});draw();};
   };
   await draw(); mcTimer=setInterval(draw,20000);
@@ -472,7 +472,7 @@ tt.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 </script>
 <div data-reviews></div>
 <script src="https://remoon.is-a.dev/reviews.js" data-site="youth-meeting" defer></script>
-<footer style="margin:34px auto 0;max-width:760px;padding:18px 16px 30px;text-align:center;color:var(--mut);font-size:14px;line-height:1.9"> · <a href="https://remoon.is-a.dev/" style="color:var(--pri)">الموقع الرئيسي</a><div class="rc-copy" dir="ltr" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate">© 2026 Remoon Esam. All rights reserved.</div></footer>
+<footer style="margin:34px auto 0;max-width:760px;padding:18px 16px 30px;text-align:center;color:var(--mut);font-size:14px;line-height:1.9"> · <a href="https://remoon.is-a.dev/" style="color:var(--pri)">الموقع الرئيسي</a><div class="rc-copy" dir="ltr" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate">© 2026 Remoon Esam. All rights reserved.</div><div style="font-size:12.5px;opacity:.72;margin-top:8px">مفيش تتبّع، ومفيش بيانات بتتبعت لشركة تالتة.</div></footer>
 <style id="touch-mobile">@media (max-width:600px){
 button,.btn,.chip,.add,.st,.fav,.go,.dmb,input[type=search],input[type=submit],select{min-height:44px}
 button,.st,.fav,.add,.chip{min-width:44px}
@@ -492,8 +492,6 @@ a.logo{min-height:44px;display:inline-flex;align-items:center}
   #rvList .str{font-size:14px;line-height:1.45}
 }
 </style>
-<script src="https://remoon.is-a.dev/counter.js" data-site="youth-meeting" defer></script>
 <script src="https://remoon.is-a.dev/contact-cta.js" data-site="youth-meeting" defer></script>
 </body></html>
 
-<script data-goatcounter="https://studywithremoon.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
