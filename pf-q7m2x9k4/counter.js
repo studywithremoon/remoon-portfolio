@@ -11,7 +11,7 @@
         (document.head || document.documentElement).appendChild(s);
       } catch (e) {}
     }
-    var base = 'https://studywithremoon.github.io/';
+    var base = 'https://remoon.is-a.dev/';
     add(base + 'counter.js', { 'data-site': 'pf' });
     add(base + 'share.js', { 'data-nums': '1', 'data-site': 'pf' });
   } catch (e) {}

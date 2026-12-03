@@ -1,5 +1,5 @@
 /* Remoon Esam - WhatsApp edit button (one component for every site).
-   Usage: <script src="https://studywithremoon.github.io/contact-cta.js" data-site="اسم الموقع" defer></script>
+   Usage: <script src="https://remoon.is-a.dev/contact-cta.js" data-site="اسم الموقع" defer></script>
    Change the number or the wording in the CONFIG line below, once, and every site follows. */
 (function () {
   var CONFIG = {
