@@ -1,163 +1,330 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://studywithremoon.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>عينات تصميم لوجوهات | Remoon Esam</title>
-<link rel="preload" href="/fonts/ibmplexsansa-400-ar.normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/ibmplexsansa-600-ar.normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/reemkufi-ar.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/arefruqaa-ar.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/rakkas-ar.woff2" as="font" type="font/woff2" crossorigin>
+<title>هويات بصرية — ثلاث علامات بحرف عربي</title>
+<meta name="description" content="ثلاث علامات تجريبية مبنية على الحرف العربي: رِواق، مَذاق، نَدى. كل علامة بلوحة هوية كاملة.">
+<link rel="icon" href="/favicon.ico">
 <style>
 @font-face{font-family:'PlexAr';src:url('/fonts/ibmplexsansa-400-ar.normal.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'PlexAr';src:url('/fonts/ibmplexsansa-600-ar.normal.woff2') format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:'ReemKufi';src:url('/fonts/reemkufi-ar.woff2') format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:'ArefRuqaa';src:url('/fonts/arefruqaa-ar.woff2') format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:'Rakkas';src:url('/fonts/rakkas-ar.woff2') format('woff2');font-weight:400;font-display:swap}
+
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'PlexAr',Tahoma,sans-serif;background:#0a0a0e;color:#e8e6e1;min-height:100vh;padding:44px 18px 64px}
-.wrap{max-width:1080px;margin:0 auto}
-header{text-align:center;margin-bottom:40px}
-h1{font-size:clamp(26px,5vw,38px);font-weight:600;color:#d4af37;letter-spacing:.2px}
-.sub{color:#9a97a3;margin-top:12px;font-size:15px;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.85}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-@media(max-width:820px){.grid{grid-template-columns:1fr}}
-.card{background:#101016;border:1px solid #232330;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.stage{aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px}
-.sym{width:auto;height:120px;max-width:82%}
-@media(max-width:820px){.sym{height:70px}.stage{padding:12px}}
-.mark{line-height:1.05;text-align:center;padding-top:4px}
-.rule{height:3px;width:22px;border-radius:3px;opacity:.85;margin-top:8px}
-.info{padding:16px 18px 18px;border-top:1px solid #1e1e29}
-.head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.nm{font-weight:600;font-size:17px;color:#f0ede6}
-.tp{font-size:13px;color:#d4af37;opacity:.85}
-.idea{margin-top:8px;font-size:13.5px;line-height:1.85;color:#a8a5b2}
-.foot{text-align:center;color:#6d6b78;font-size:13px;margin-top:38px;line-height:1.9}
-.foot a{color:#d4af37;text-decoration:none}
+:root{
+  --paper:#f7f4ed;
+  --ink:#16120d;
+  --muted:#7c7264;
+  --hair:#e2d9c8;
+  --gold:#a8843c;
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:'PlexAr',Tahoma,sans-serif;
+  background:var(--paper);color:var(--ink);
+  padding:88px 24px 120px;
+  line-height:1.7;
+}
+.wrap{max-width:1160px;margin:0 auto}
+
+/* ---------- head ---------- */
+header{margin-bottom:104px;max-width:660px}
+.eyebrow{
+  display:inline-block;font-size:12.5px;letter-spacing:.22em;
+  color:var(--gold);margin-bottom:22px;
+}
+h1{font-size:clamp(30px,4.4vw,52px);font-weight:600;line-height:1.25;letter-spacing:-.01em;margin-bottom:18px}
+.lede{font-size:clamp(15px,1.5vw,18px);color:var(--muted);line-height:1.9;max-width:52ch}
+
+/* ---------- brand block ---------- */
+.brand{margin-bottom:132px}
+.bhead{
+  display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;
+  border-top:1px solid var(--hair);padding-top:20px;margin-bottom:30px;
+}
+.idx{font-size:12.5px;color:var(--gold);letter-spacing:.1em}
+.bhead h2{font-size:clamp(22px,2.6vw,30px);font-weight:600;letter-spacing:0}
+.cat{font-size:14px;color:var(--muted)}
+.spec{margin-inline-start:auto;font-size:12.5px;color:var(--muted);display:flex;gap:14px;align-items:center}
+.chips{display:inline-flex;gap:7px;align-items:center}
+.chip{width:11px;height:11px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.08)}
+
+/* ---------- board ---------- */
+.board{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.p{
+  position:relative;aspect-ratio:16/10;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.plabel{
+  position:absolute;top:14px;inset-inline-start:18px;
+  font-size:11.5px;letter-spacing:.14em;opacity:.5;
+}
+
+/* ---------- logo lockups ---------- */
+.lg{display:flex;align-items:center;justify-content:center;color:currentColor}
+.lg .mk{flex:none;display:block}
+.lg .wd{line-height:1;white-space:nowrap;padding-bottom:.06em}
+
+.lg.v{flex-direction:column;gap:.22em}
+.lg.h{flex-direction:row;gap:.28em}
+
+/* per-font tracking */
+.f-kufi .wd{font-family:'ReemKufi';font-weight:600;letter-spacing:-.015em}
+.f-ruqaa .wd{font-family:'ArefRuqaa';font-weight:700;letter-spacing:-.012em}
+.f-rakkas .wd{font-family:'Rakkas';font-weight:400;letter-spacing:-.028em}
+
+/* sizes inside the boards */
+.p .lg.v .wd{font-size:calc(clamp(84px,13.4vw,172px)*var(--ws,1))}
+.p .lg.v .mk{width:calc(clamp(46px,6vw,78px)*var(--ws,1));height:auto}
+.p .lg.h .wd{font-size:calc(clamp(44px,5.2vw,68px)*var(--ws,1))}
+.p .lg.h .mk{width:calc(clamp(26px,3.2vw,42px)*var(--ws,1));height:auto}
+
+/* lockup panel */
+.lockpanel{flex-direction:column;gap:0;padding:18px}
+.lockpanel .divider{width:46%;height:1px;background:currentColor;opacity:.18;margin:20px 0}
+.lockpanel .lg.v .wd{font-size:calc(clamp(42px,4.8vw,62px)*var(--ws,1))}
+.lockpanel .lg.v .mk{width:calc(clamp(26px,3vw,40px)*var(--ws,1))}
+
+/* mono */
+.mono{color:#141414;--a:#141414}
+.mono .mk{color:#141414}
+
+footer{
+  border-top:1px solid var(--hair);padding-top:24px;margin-top:40px;
+  font-size:13px;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;
+}
+
+@media(max-width:820px){
+  body{padding:56px 18px 80px}
+  header{margin-bottom:64px}
+  .brand{margin-bottom:88px}
+  .board{grid-template-columns:1fr;gap:10px}
+  .p{aspect-ratio:16/11;border-radius:13px}
+  .spec{margin-inline-start:0;width:100%}
+  .p .lg.v .wd{font-size:calc(clamp(68px,24vw,104px)*var(--ws,1))}
+  .p .lg.v .mk{width:calc(clamp(38px,11vw,56px)*var(--ws,1))}
+  .p .lg.h .wd{font-size:calc(clamp(34px,10vw,50px)*var(--ws,1))}
+  .p .lg.h .mk{width:calc(clamp(20px,6vw,30px)*var(--ws,1))}
+  .lockpanel .divider{margin:16px 0}
+  .lockpanel .lg.v .wd{font-size:calc(clamp(32px,9vw,46px)*var(--ws,1))}
+  .lockpanel .lg.v .mk{width:calc(clamp(18px,5.4vw,26px)*var(--ws,1))}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
+
 <header>
-<h1>عينات تصميم لوجوهات</h1>
-<p class="sub">ستّ علامات تجريبية بأسماء وهمية — كل لوجو فكرة مختلفة، والخط العربي جزء من التكوين نفسه مش عنوان جانبه</p>
+  <span class="eyebrow">هويات بصرية</span>
+  <h1>ثلاث علامات، والكلمة هي اللوجو</h1>
+  <p class="lede">كل علامة مبنية على كلمة واحدة بخط عربي ديسپلاي، بمسافات مضبوطة وحجم الكلمة بالنسبة للعلامة. لون أساسي، لون محايد، ولمسة تأكيد واحدة صغيرة. اللوحة بتعرض العلامة على غامق، على فاتح، أبيض وأسود، والـlockup الأفقي والعمودي.</p>
 </header>
-<div class="grid">
 
-<div class="card">
-<div class="stage" style="background:#06231f">
-<svg class="sym" viewBox="0 0 300 120" role="img" aria-label="رمز بحر">
-<path d="M100 60 C110 30 146 16 184 16 C230 16 262 34 264 60 C266 86 230 104 184 104 C146 104 110 90 100 60 Z" fill="none" stroke="#9ff0d4" stroke-width="5" stroke-linejoin="round"/>
-<path d="M102 60 L74 35 C67 30 58 33 58 42 L58 78 C58 87 67 90 74 85 L102 60 Z" fill="#f0b95c"/>
-<circle cx="236" cy="50" r="7" fill="#f0b95c"/>
-</svg>
-<div class="mark" style="font-family:ReemKufi;font-size:clamp(134px,15.9vw,204px);color:#9ff0d4">بحر</div>
-<div class="rule" style="background:#f0b95c"></div>
-</div>
-<div class="info">
-<div class="head"><span class="nm">بَحْر</span><span class="tp">مطعم سمك</span></div>
-<p class="idea">السمكة علامة لوحدها بخط واحد، والكلمة تحتها بخط كوفي كبير. النقطة الذهبية عين والذيل ذهبي — التكوين كله على محور واحد.</p>
-</div>
-</div>
+<!-- 01 رِواق -->
+<section class="brand f-kufi" style="--p:#17352c;--n:#efe7d8;--a:#b3873f">
+  <div class="bhead">
+    <span class="idx">٠١</span>
+    <h2>رِواق</h2>
+    <span class="cat">عقارات</span>
+    <span class="spec">
+      <span>Reem Kufi 600</span><span>تباعد <bdi dir="ltr">−1.5%</bdi></span>
+      <span class="chips"><span class="chip" style="background:#17352c"></span>
+      <span class="chip" style="background:#efe7d8"></span>
+      <span class="chip" style="background:#b3873f"></span></span>
+    </span>
+  </div>
+  <div class="board">
 
-<div class="card">
-<div class="stage" style="background:#131a2b">
-<svg class="sym" viewBox="0 0 300 120" role="img" aria-label="رمز مداد">
-<g transform="translate(150,62) rotate(-45)">
-<rect x="-78" y="-12" width="118" height="24" rx="3" fill="#f4efe2"/>
-<rect x="-78" y="-12" width="16" height="24" rx="3" fill="#b98b3e"/>
-<path d="M40 -12 L78 0 L40 12 Z" fill="#f4efe2"/>
-<path d="M62 -4 L78 0 L62 4 Z" fill="#b98b3e"/>
-<path d="M-52 -12 V12" stroke="#131a2b" stroke-width="2" opacity=".25"/>
-</g>
-<circle cx="228" cy="100" r="5.5" fill="#b98b3e"/>
-</svg>
-<div class="mark" style="font-family:ArefRuqaa;font-size:clamp(110px,12.9vw,165px);color:#f4efe2">مداد</div>
-<div class="rule" style="background:#b98b3e"></div>
-</div>
-<div class="info">
-<div class="head"><span class="nm">مِداد</span><span class="tp">مكتبة وأدوات كتابة</span></div>
-<p class="idea">قلم رصاص بزاوية ٤٥ درجة، بسن مثلث ونقطة حبر — والكلمة تحته بخط الرقعة الحرّ بحجم كبير عشان تبقى هي البطل.</p>
-</div>
-</div>
+    <div class="p" style="background:var(--p);color:var(--n)">
+      <span class="plabel">على غامق</span>
+      <div class="lg v">
+        <svg class="mk" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M4 46V30a20 20 0 0 1 40 0v16" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle cx="24" cy="5" r="2.3" fill="var(--a)"/>
+        </svg>
+        <span class="wd">رواق</span>
+      </div>
+    </div>
 
-<div class="card">
-<div class="stage" style="background:#2b1030">
-<svg class="sym" viewBox="0 0 300 120" role="img" aria-label="رمز نجمة">
-<path d="M150.0 8.0 L160.5 34.6 L186.8 23.2 L175.4 49.5 L202.0 60.0 L175.4 70.5 L186.8 96.8 L160.5 85.4 L150.0 112.0 L139.5 85.4 L113.2 96.8 L124.6 70.5 L98.0 60.0 L124.6 49.5 L113.2 23.2 L139.5 34.6 Z" fill="none" stroke="#f7d7a8" stroke-width="6" stroke-linejoin="miter" stroke-miterlimit="10"/>
-</svg>
-<div class="mark" style="font-family:Rakkas;font-size:clamp(118px,12.8vw,164px);color:#f7d7a8">نجمة</div>
-<div class="rule" style="background:#ef7f9c"></div>
-</div>
-<div class="info">
-<div class="head"><span class="nm">نَجمة</span><span class="tp">حلواني شرقي</span></div>
-<p class="idea">نجمة ثمانية هندسية برؤوس متساوية وخط واحد، والكلمة تحتها بخط رقّاس العريض بعرض الكارت تقريبًا. الوردي هو اللون الثاني — يبان في التفاصيل الصغيرة زي الكريمة.</p>
-</div>
-</div>
+    <div class="p" style="background:var(--n);color:var(--p)">
+      <span class="plabel">على فاتح</span>
+      <div class="lg v">
+        <svg class="mk" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M4 46V30a20 20 0 0 1 40 0v16" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle cx="24" cy="5" r="2.3" fill="var(--a)"/>
+        </svg>
+        <span class="wd">رواق</span>
+      </div>
+    </div>
 
-<div class="card">
-<div class="stage" style="background:#24170f">
-<svg class="sym" viewBox="0 0 300 120" role="img" aria-label="رمز قهوة">
-<circle cx="130" cy="16" r="5" fill="#c07b45"/>
-<circle cx="158" cy="8" r="5" fill="#c07b45"/>
-<path d="M108 34 H196 L186 82 C184 92 176 98 166 98 H138 C128 98 120 92 118 82 Z" fill="none" stroke="#efdcc2" stroke-width="5" stroke-linejoin="round"/>
-<path d="M118 48 C140 54 164 54 186 48" stroke="#c07b45" stroke-width="4" stroke-linecap="round" fill="none"/>
-<path d="M196 46 C214 46 222 56 222 68 C222 80 212 88 196 88" fill="none" stroke="#efdcc2" stroke-width="5" stroke-linecap="round"/>
-<path d="M100 110 H206" stroke="#c07b45" stroke-width="5" stroke-linecap="round"/>
-</svg>
-<div class="mark" style="font-family:ReemKufi;font-size:clamp(84px,9.8vw,125px);color:#efdcc2">قهوة</div>
-<div class="rule" style="background:#c07b45"></div>
-</div>
-<div class="info">
-<div class="head"><span class="nm">قَهوة</span><span class="tp">كافيه مختص</span></div>
-<p class="idea">الفنجان مرسوم بخط واحد، ونقطتي القاف بقتا بخار فوقه. الكلمة جوّه الفنجان، والصينية خط نحاسي تحته.</p>
-</div>
-</div>
+    <div class="p mono" style="background:#fff">
+      <span class="plabel">أبيض وأسود</span>
+      <div class="lg v">
+        <svg class="mk" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M4 46V30a20 20 0 0 1 40 0v16" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle cx="24" cy="5" r="2.3" fill="currentColor"/>
+        </svg>
+        <span class="wd">رواق</span>
+      </div>
+    </div>
 
-<div class="card">
-<div class="stage" style="background:#15171c">
-<svg class="sym" viewBox="0 0 300 120" role="img" aria-label="رمز مقص">
-<circle cx="126" cy="76" r="18" fill="none" stroke="#dfe4ee" stroke-width="5"/>
-<circle cx="174" cy="76" r="18" fill="none" stroke="#dfe4ee" stroke-width="5"/>
-<path d="M136 61 L152 42 L176 14" stroke="#dfe4ee" stroke-width="3" stroke-linecap="round"/>
-<path d="M164 61 L148 42 L124 14" stroke="#dfe4ee" stroke-width="3" stroke-linecap="round"/>
-<path d="M136 61 L174 14" stroke="#dfe4ee" stroke-width="6" stroke-linecap="round"/>
-<path d="M164 61 L126 14" stroke="#dfe4ee" stroke-width="6" stroke-linecap="round"/>
-<circle cx="150" cy="57" r="5.5" fill="#e04a4a"/>
-</svg>
-<div class="mark" style="font-family:ArefRuqaa;font-size:clamp(88px,10.2vw,131px);color:#dfe4ee">مقص</div>
-<div class="rule" style="background:#e04a4a"></div>
-</div>
-<div class="info">
-<div class="head"><span class="nm">مِقصّ</span><span class="tp">صالون حلاقة</span></div>
-<p class="idea">المقص مبني من نفس سماكة الخط، والمسمار نقطة حمرا — الحمرة دي الوحيدة في اللوجو عشان تلفت النظر للتفصيلة.</p>
-</div>
-</div>
+    <div class="p lockpanel" style="background:var(--n);color:var(--p)">
+      <span class="plabel">الـlockup</span>
+      <div class="lg h">
+        <svg class="mk" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M4 46V30a20 20 0 0 1 40 0v16" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle cx="24" cy="5" r="2.3" fill="var(--a)"/>
+        </svg>
+        <span class="wd">رواق</span>
+      </div>
+      <div class="divider"></div>
+      <div class="lg v">
+        <svg class="mk" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M4 46V30a20 20 0 0 1 40 0v16" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle cx="24" cy="5" r="2.3" fill="var(--a)"/>
+        </svg>
+        <span class="wd">رواق</span>
+      </div>
+    </div>
 
-<div class="card">
-<div class="stage" style="background:#efe7d8">
-<svg class="sym" viewBox="0 0 300 120" role="img" aria-label="رمز دار">
-<path d="M86 56 L150 8 L214 56" fill="none" stroke="#1d2a24" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M102 52 V112 H198 V52" fill="none" stroke="#1d2a24" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M138 112 V82 H162 V112" fill="none" stroke="#a8763e" stroke-width="5" stroke-linejoin="round"/>
-<circle cx="226" cy="22" r="5.5" fill="#a8763e"/>
-</svg>
-<div class="mark" style="font-family:Rakkas;font-size:clamp(139px,16.3vw,208px);color:#1d2a24">دار</div>
-<div class="rule" style="background:#a8763e"></div>
-</div>
-<div class="info">
-<div class="head"><span class="nm">دار</span><span class="tp">عقارات</span></div>
-<p class="idea">سقف البيت بيتحوّل لامتداد حرف الدال، والكلمة قاعدة جوّه البيت نفسه. الكارت فاتح عشان يبان إن الهوية بتشتغل على الخلفيتين.</p>
-</div>
-</div>
+  </div>
+</section>
+
+<!-- 02 مَذاق -->
+<section class="brand f-rakkas" style="--p:#7a2f22;--n:#f4e7d6;--a:#c8873a">
+  <div class="bhead">
+    <span class="idx">٠٢</span>
+    <h2>مَذاق</h2>
+    <span class="cat">مطعم</span>
+    <span class="spec">
+      <span>Rakkas 400</span><span>تباعد <bdi dir="ltr">−2.8%</bdi></span>
+      <span class="chips"><span class="chip" style="background:#7a2f22"></span>
+      <span class="chip" style="background:#f4e7d6"></span>
+      <span class="chip" style="background:#c8873a"></span></span>
+    </span>
+  </div>
+  <div class="board">
+
+    <div class="p" style="background:var(--p);color:var(--n)">
+      <span class="plabel">على غامق</span>
+      <div class="lg v">
+        <svg class="mk" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M4 20h40c0 12.6-9 21-20 21S4 32.6 4 20Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round" fill="none"/><circle cx="24" cy="12.6" r="2.4" fill="var(--a)"/>
+        </svg>
+        <span class="wd">مذاق</span>
+      </div>
+    </div>
+
+    <div class="p" style="background:var(--n);color:var(--p)">
+      <span class="plabel">على فاتح</span>
+      <div class="lg v">
+        <svg class="mk" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M4 20h40c0 12.6-9 21-20 21S4 32.6 4 20Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round" fill="none"/><circle cx="24" cy="12.6" r="2.4" fill="var(--a)"/>
+        </svg>
+        <span class="wd">مذاق</span>
+      </div>
+    </div>
+
+    <div class="p mono" style="background:#fff">
+      <span class="plabel">أبيض وأسود</span>
+      <div class="lg v">
+        <svg class="mk" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M4 20h40c0 12.6-9 21-20 21S4 32.6 4 20Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round" fill="none"/><circle cx="24" cy="12.6" r="2.4" fill="currentColor"/>
+        </svg>
+        <span class="wd">مذاق</span>
+      </div>
+    </div>
+
+    <div class="p lockpanel" style="background:var(--n);color:var(--p)">
+      <span class="plabel">الـlockup</span>
+      <div class="lg h">
+        <svg class="mk" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M4 20h40c0 12.6-9 21-20 21S4 32.6 4 20Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round" fill="none"/><circle cx="24" cy="12.6" r="2.4" fill="var(--a)"/>
+        </svg>
+        <span class="wd">مذاق</span>
+      </div>
+      <div class="divider"></div>
+      <div class="lg v">
+        <svg class="mk" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M4 20h40c0 12.6-9 21-20 21S4 32.6 4 20Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round" fill="none"/><circle cx="24" cy="12.6" r="2.4" fill="var(--a)"/>
+        </svg>
+        <span class="wd">مذاق</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 03 نَدى -->
+<section class="brand f-ruqaa" style="--p:#3a1c36;--n:#f7edf0;--a:#c07f92;--ws:1.16">
+  <div class="bhead">
+    <span class="idx">٠٣</span>
+    <h2>نَدى</h2>
+    <span class="cat">عطور</span>
+    <span class="spec">
+      <span>Aref Ruqaa 700</span><span>تباعد <bdi dir="ltr">−1.2%</bdi></span>
+      <span class="chips"><span class="chip" style="background:#3a1c36"></span>
+      <span class="chip" style="background:#f7edf0"></span>
+      <span class="chip" style="background:#c07f92"></span></span>
+    </span>
+  </div>
+  <div class="board">
+
+    <div class="p" style="background:var(--p);color:var(--n)">
+      <span class="plabel">على غامق</span>
+      <div class="lg v">
+        <svg class="mk" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 3c8.6 12.2 14.2 19 14.2 25.8A14.2 14.2 0 0 1 24 42.2 14.2 14.2 0 0 1 9.8 28.8C9.8 22 15.4 15.2 24 3Z" transform="translate(24 25.6) scale(.82) translate(-24 -24)" stroke="currentColor" stroke-width="4" stroke-linejoin="round" fill="none"/><circle cx="24" cy="3.4" r="2.2" fill="var(--a)"/>
+        </svg>
+        <span class="wd">ندى</span>
+      </div>
+    </div>
+
+    <div class="p" style="background:var(--n);color:var(--p)">
+      <span class="plabel">على فاتح</span>
+      <div class="lg v">
+        <svg class="mk" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 3c8.6 12.2 14.2 19 14.2 25.8A14.2 14.2 0 0 1 24 42.2 14.2 14.2 0 0 1 9.8 28.8C9.8 22 15.4 15.2 24 3Z" transform="translate(24 25.6) scale(.82) translate(-24 -24)" stroke="currentColor" stroke-width="4" stroke-linejoin="round" fill="none"/><circle cx="24" cy="3.4" r="2.2" fill="var(--a)"/>
+        </svg>
+        <span class="wd">ندى</span>
+      </div>
+    </div>
+
+    <div class="p mono" style="background:#fff">
+      <span class="plabel">أبيض وأسود</span>
+      <div class="lg v">
+        <svg class="mk" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 3c8.6 12.2 14.2 19 14.2 25.8A14.2 14.2 0 0 1 24 42.2 14.2 14.2 0 0 1 9.8 28.8C9.8 22 15.4 15.2 24 3Z" transform="translate(24 25.6) scale(.82) translate(-24 -24)" stroke="currentColor" stroke-width="4" stroke-linejoin="round" fill="none"/><circle cx="24" cy="3.4" r="2.2" fill="currentColor"/>
+        </svg>
+        <span class="wd">ندى</span>
+      </div>
+    </div>
+
+    <div class="p lockpanel" style="background:var(--n);color:var(--p)">
+      <span class="plabel">الـlockup</span>
+      <div class="lg h">
+        <svg class="mk" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 3c8.6 12.2 14.2 19 14.2 25.8A14.2 14.2 0 0 1 24 42.2 14.2 14.2 0 0 1 9.8 28.8C9.8 22 15.4 15.2 24 3Z" transform="translate(24 25.6) scale(.82) translate(-24 -24)" stroke="currentColor" stroke-width="4" stroke-linejoin="round" fill="none"/><circle cx="24" cy="3.4" r="2.2" fill="var(--a)"/>
+        </svg>
+        <span class="wd">ندى</span>
+      </div>
+      <div class="divider"></div>
+      <div class="lg v">
+        <svg class="mk" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 3c8.6 12.2 14.2 19 14.2 25.8A14.2 14.2 0 0 1 24 42.2 14.2 14.2 0 0 1 9.8 28.8C9.8 22 15.4 15.2 24 3Z" transform="translate(24 25.6) scale(.82) translate(-24 -24)" stroke="currentColor" stroke-width="4" stroke-linejoin="round" fill="none"/><circle cx="24" cy="3.4" r="2.2" fill="var(--a)"/>
+        </svg>
+        <span class="wd">ندى</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <span>تصميم وتنفيذ ريمون عصام</span>
+  <span>ثلاث علامات من ستة — الباقي بعد المراجعة</span>
+</footer>
 
 </div>
-<p class="foot">تصميم وتنفيذ <a href="/">ريمون عصام</a> · كل علامة تُصمم خصيصًا — بلا قوالب جاهزة</p>
-</div>
-<script data-goatcounter="https://studywithremoon.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
