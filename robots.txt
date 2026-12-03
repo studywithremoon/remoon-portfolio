@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://studywithremoon.github.io/remoon-portfolio/sitemap.xml
+Sitemap: https://remoon.is-a.dev/sitemap.xml

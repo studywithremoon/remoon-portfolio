@@ -2,7 +2,7 @@
 
 A one-page portfolio: who I am, the work, and how to reach me.
 
-**Live:** https://studywithremoon.github.io/remoon-portfolio/
+**Live:** https://remoon.is-a.dev/  ·  English: https://remoon.is-a.dev/en/
 
 ## What is on it
 
