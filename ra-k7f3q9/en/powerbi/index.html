@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Power BI from Zero to a Working Dashboard: free 20-lesson course | Today Skill</title>
+<meta name="description" content="A free 20-lesson Power BI course: load and clean data in Power Query, build a star model with a Dates table, write DAX measures with CALCULATE, compare months and years, rank with RANKX, lay out a one-page dashboard, and finish with a capstone project and a 21-day plan.">
+<link rel="canonical" href="https://remoon.is-a.dev/ra-k7f3q9/en/powerbi/">
+<link rel="alternate" hreflang="ar" href="https://remoon.is-a.dev/ra-k7f3q9/#/course/powerbi">
+<link rel="alternate" hreflang="en" href="https://remoon.is-a.dev/ra-k7f3q9/en/powerbi/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Today Skill">
+<meta property="og:title" content="Power BI from Zero to a Working Dashboard: free 20-lesson course">
+<meta property="og:description" content="Learn Power BI step by step: model the data, write measures that hold up, and build a dashboard that reads in three seconds. Free, no sign-up.">
+<meta property="og:url" content="https://remoon.is-a.dev/ra-k7f3q9/en/powerbi/">
+<meta property="og:image" content="https://remoon.is-a.dev/ra-k7f3q9/og-cover.png">
+<meta name="theme-color" content="#0a0f1f">
+
+<style>
+:root{--bg:#0a0f1f;--card:#101a2e;--ink:#e8eefc;--mut:#9aa8c4;--acc:#5eead4;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--acc)}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);padding:14px 0}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px;color:var(--ink);text-decoration:none}
+.brand span{color:var(--acc)}
+header.top nav a{color:var(--mut);text-decoration:none;font-size:14px;margin-inline-start:14px}
+h1{font-size:34px;line-height:1.25;margin:34px 0 10px}
+.lede{font-size:18px;color:var(--mut);margin:0 0 22px}
+h2{font-size:24px;margin:38px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:22px 0 8px}
+ul,ol{padding-inline-start:22px}
+li{margin:6px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+th{background:rgba(94,234,212,.08)}
+code{background:rgba(255,255,255,.07);padding:1px 5px;border-radius:5px;font-size:.93em}
+pre{background:#0d1729;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow:auto;font-size:14px}
+.box{border:1px solid var(--line);border-left:3px solid var(--acc);background:var(--card);border-radius:10px;padding:12px 14px;margin:14px 0}
+.box.warn{border-left-color:#fbbf24}
+.box.task{border-left-color:#a78bfa}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--acc);font-weight:600}
+.lesson{border-top:1px solid var(--line);padding-top:6px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin:34px 0 10px;flex-wrap:wrap}
+.pager a{border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 40px;color:var(--mut);font-size:13px}
+footer a{color:var(--mut)}
+.toc{columns:2;column-gap:26px}
+@media(max-width:620px){.toc{columns:1}h1{font-size:27px}}
+</style>
+</head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Power BI from Zero to a Working Dashboard", "description": "A free 20-lesson Power BI course: load and clean data in Power Query, build a star model with a Dates table, write DAX measures with CALCULATE, compare months and years, rank with RANKX, lay out a one-page dashboard, and finish with a capstone project and a 21-day plan.", "url": "https://remoon.is-a.dev/ra-k7f3q9/en/powerbi/", "inLanguage": "en", "isAccessibleForFree": true, "provider": {"@type": "Person", "name": "Remoon Esam"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT10H"}, "teaches": ["Power Query cleaning", "Star schema modelling", "Relationships and cardinality", "DAX measures and CALCULATE", "Time intelligence", "Ranking", "Dashboard layout"]}</script>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../">Today <span>Skill</span></a><nav><a href="./">Power BI course</a><a href="https://remoon.is-a.dev/ra-k7f3q9/#/course/powerbi" hreflang="ar" lang="ar">العربية</a></nav></div></header>
+<main class="wrap">
+<h1>Power BI from Zero to a Working Dashboard</h1>
+<p class="lede">A free 20-lesson course. You start with a spreadsheet export and finish with one page that answers a real question, proves its own totals, and can be refreshed by someone else. Every lesson has an exercise with a solution you can open. No sign-up, no email, nothing to pay.</p>
+<div class="box"><b>What you need:</b> Power BI Desktop, which is a free download for Windows, and the sample tables printed in lesson 3, or your own export. Everything here is done in Desktop. Publishing and scheduled refresh need a service licence, and lesson 18 says exactly what to check before promising that to anyone. The whole course takes about 10 hours, or 21 days at 30 minutes a day.</div>
+<h2>What you will be able to do at the end</h2>
+<ul>
+<li>Load a messy Excel or CSV file and clean it with steps that run again next month.</li>
+<li>Say what one row means in any table, and build a star model around that answer.</li>
+<li>Write DAX measures that respond to slicers instead of breaking when the filter changes.</li>
+<li>Compare this month with last month and this year with last year without writing date maths.</li>
+<li>Prove a total against the raw rows, and find the seven usual reasons it is wrong.</li>
+<li>Lay out one page that gives the answer in three seconds and the detail behind it.</li>
+<li>Hand the file over with a note someone else can follow.</li>
+</ul>
+<h2>The path</h2>
+<table><tr><th>Stage</th><th>Lessons</th><th>You come out able to</th></tr>
+<tr><td>1. Foundations</td><td>1-4</td><td>Say what the report is for, get data in, and clean it so it repeats</td></tr>
+<tr><td>2. The model</td><td>5-8</td><td>Relate tables, build the star, and understand filter context</td></tr>
+<tr><td>3. Measures</td><td>9-12</td><td>Totals, ratios, time comparisons, ranking, and a checklist that catches wrong numbers</td></tr>
+<tr><td>4. Visuals</td><td>13-16</td><td>Pick the right chart, build matrices, control interactions, lay out one page</td></tr>
+<tr><td>5. A full build</td><td>17</td><td>A sales dashboard assembled end to end and checked against hand totals</td></tr>
+<tr><td>6. Real work</td><td>18-20</td><td>Refresh and handover, the seven wrong-number bugs, and a capstone project</td></tr>
+</table>
+<h2>Contents</h2>
+<div class="toc"><ol>
+<li><a href="#l1">What a report is for, and the one question it must answer</a></li>
+<li><a href="#l2">Getting data in: Excel, CSV, and the shape of a good source</a></li>
+<li><a href="#l3">What one row means: facts and lookups</a></li>
+<li><a href="#l4">Cleaning in Power Query: types, steps, and reshaping</a></li>
+<li><a href="#l5">Relationships: one side, many side, and what a filter travels through</a></li>
+<li><a href="#l6">The star: one fact in the middle, lookups around it</a></li>
+<li><a href="#l7">Measures and calculated columns: which one, and why it matters</a></li>
+<li><a href="#l8">Filter context and CALCULATE: the one idea that unlocks DAX</a></li>
+<li><a href="#l9">Totals and ratios: SUM, COUNTROWS, and DIVIDE</a></li>
+<li><a href="#l10">Time intelligence: this month, last month, and year to date</a></li>
+<li><a href="#l11">Ranking and top N with RANKX and TOPN</a></li>
+<li><a href="#l12">The measure checklist: seven things to check before you publish</a></li>
+<li><a href="#l13">Choosing the chart: match the question, not the mood</a></li>
+<li><a href="#l14">Tables and matrices: precision when the number matters</a></li>
+<li><a href="#l15">Slicers, cross-filtering, and the interactions you should control</a></li>
+<li><a href="#l16">A page that reads in three seconds</a></li>
+<li><a href="#l17">A sales dashboard, end to end</a></li>
+<li><a href="#l18">Refresh, publish, and sharing without pretending about licences</a></li>
+<li><a href="#l19">Wrong numbers: the seven bugs, and how to prove a total</a></li>
+<li><a href="#l20">Capstone: a full report, and a 21-day plan</a></li>
+</ol></div>
+<section class="lesson" id="l1">
+<h2>Lesson 1: What a report is for, and the one question it must answer</h2>
+
+<p>Business intelligence is not charts. It is the habit of turning a pile of rows into one answer someone can act on today: which region fell, which product carried the month, how many orders are still open. Power BI is the tool that keeps that answer alive: it re-reads your data on a schedule, recalculates the numbers, and shows them in the same layout you built once.</p>
+<p>So the work starts with a sentence, not with a chart. Before you open the app, finish this line: "This report exists so that ___ can decide ___." If you cannot fill both blanks, you will build something pretty that nobody opens.</p>
+<h3>What a report has to survive</h3>
+<ul>
+<li><b>The number has to be right.</b> Not roughly right. If a total on the page disagrees with the source file, the report is finished as a tool, whatever else it does.</li>
+<li><b>The number has to be checkable.</b> Someone else must be able to ask "where does 4,850 come from?" and get an answer in under a minute.</li>
+<li><b>It has to show the answer before the detail.</b> One line at the top, then the breakdowns that explain it.</li>
+<li><b>It has to refresh without you.</b> A report that needs a manual rebuild every Monday is a spreadsheet with extra steps.</li>
+</ul>
+<h3>The four layers you will build, in order</h3>
+<table><tr><th>Layer</th><th>What it is</th><th>Where it lives in Power BI</th></tr>
+<tr><td>1. Get data</td><td>Connect to the file or database and land the tables</td><td>Get data, then Power Query</td></tr>
+<tr><td>2. Clean</td><td>Fix types, headers, junk rows, duplicate keys</td><td>Power Query steps</td></tr>
+<tr><td>3. Model</td><td>Say how the tables relate, and write the measures</td><td>Model view and DAX</td></tr>
+<tr><td>4. Present</td><td>Visuals, slicers, one page that reads in three seconds</td><td>Report view</td></tr>
+</table>
+<p>Most broken reports skip layer 3. Someone drops three tables on a page, lets the tool guess the relationships, and the visuals quietly disagree with each other. This course spends the most time on layers 2 and 3 for that reason.</p>
+<h3>What we are building</h3>
+<p>Through the course you will work with a small sales dataset: a table of sales lines, a table of products, and a table of stores.</p>
+<table><tr><th>sale_id</th><th>date</th><th>product_id</th><th>store</th><th>channel</th><th>qty</th><th>unit_price</th><th>discount</th></tr>
+<tr><td>5001</td><td>2026-01-04</td><td>P01</td><td>Cairo-1</td><td>web</td><td>2</td><td>450</td><td>0</td></tr>
+<tr><td>5002</td><td>2026-01-05</td><td>P02</td><td>Giza-1</td><td>web</td><td>5</td><td>120</td><td>0</td></tr>
+<tr><td>5003</td><td>2026-01-09</td><td>P03</td><td>Cairo-1</td><td>store</td><td>1</td><td>3200</td><td>200</td></tr>
+<tr><td>5004</td><td>2026-02-02</td><td>P02</td><td>Alex-1</td><td>store</td><td>3</td><td>120</td><td>0</td></tr>
+<tr><td>5005</td><td>2026-02-11</td><td>P01</td><td>Giza-1</td><td>web</td><td>1</td><td>450</td><td>50</td></tr>
+<tr><td>5006</td><td>2026-02-18</td><td>P03</td><td>Cairo-1</td><td>web</td><td>2</td><td>3200</td><td>0</td></tr>
+<tr><td>5007</td><td>2026-03-03</td><td>P04</td><td>Alex-1</td><td>store</td><td>4</td><td>90</td><td>0</td></tr>
+<tr><td>5008</td><td>2026-03-14</td><td>P01</td><td>Cairo-1</td><td>web</td><td>3</td><td>450</td><td>0</td></tr></table>
+<p>Eight rows is enough to be wrong in interesting ways, and small enough that you can check every number by hand. That is the point: you should always be able to verify your report against the raw rows.</p>
+<div class="box warn"><b>Do not learn on a dashboard you care about.</b> Build on a copy, on sample data, until your measures are checked. A wrong number that reaches a manager costs more trust than a slow number ever will.</div>
+<div class="box task"><b>Exercise.</b> Write your report sentence for this dataset, filling both blanks. Then answer: if the report is for a store manager, what is the one number at the top? If it is for a buyer, is it the same number?
+<details><summary>Show the answer</summary><p>A workable sentence: "This report exists so that the sales lead can decide where to push stock next month." For a store manager the top number is usually revenue for their store this month with last month beside it. For a buyer it is units sold by product, not revenue, because they order units. Same data, different first number. If your sentence names a person and a decision, the choice of top number usually decides itself.</p></details></div>
+<div class="box"><b>Check yourself:</b> can you say who opens your report, on which day, and what they do differently after reading it?</div>
+
+</section>
+<section class="lesson" id="l2">
+<h2>Lesson 2: Getting data in: Excel, CSV, and the shape of a good source</h2>
+
+<p>Power BI Desktop reads from a file, a folder, a database or a web page. For most people the first source is an Excel workbook or a CSV export, and both have the same failure modes. Learning to spot them now saves hours later.</p>
+<h3>Connect, do not paste</h3>
+<p>Use <b>Get data</b>, choose Excel workbook or Text/CSV, then pick the table or sheet. The result is a query: a recipe that says "read this file, from this sheet, and do these steps". Pasting values into a table breaks that recipe, because next month the numbers are stale and nothing tells you.</p>
+<h3>The four things that make a source easy or painful</h3>
+<table><tr><th>What to look for</th><th>Good</th><th>Painful</th></tr>
+<tr><td>Headers</td><td>One header row at the top, one name per column</td><td>Title rows above the header, merged cells</td></tr>
+<tr><td>Rows</td><td>One row per event, no subtotal rows inside the data</td><td>"Total" rows mixed into the table</td></tr>
+<tr><td>Columns</td><td>One idea per column: a date column, an amount column</td><td>A column per month, or "Cairo / Giza" in one cell</td></tr>
+<tr><td>Types</td><td>Dates are dates, numbers are numbers</td><td>Numbers stored as text, dates stored as text like "04/01/2026"</td></tr>
+</table>
+<p>The third row of that table is the one people fight with most. A file with a column for January, one for February, and one for March is a report, not data. You cannot filter it by month, you cannot chart a trend, and every new month needs a rebuild. Reshaping it is lesson 4.</p>
+<h3>CSV specifics</h3>
+<p>A CSV has no types at all. Everything is text until you say otherwise, and the delimiter might be a comma, a semicolon, or a tab depending on where it was exported. In the CSV dialog, set the delimiter and the file origin before you load, and check the first rows in the preview. If a column of numbers arrives left-aligned, it is text.</p>
+<div class="box warn"><b>Never fix data in the source file and nowhere else.</b> If you edit the Excel file by hand every month, that edit is invisible to anyone who inherits the report. Every fix belongs in a Power Query step, where it is written down and repeats.</div>
+<div class="box task"><b>Exercise.</b> You receive a workbook with a title in row 1, headers in row 3, data from row 4, and a "Grand total" row at the bottom. List the steps you would take, in order, to turn it into a clean table.
+<details><summary>Show the answer</summary><p>(1) Connect to the sheet with Get data. (2) In Power Query, use Remove top rows to drop rows 1 and 2 so the header sits at the top, then Promote headers. (3) Filter the "Grand total" row out, for example by removing rows where the date column is null or the product column equals that label. (4) Set the column types explicitly: date, whole number, decimal, text. (5) Rename the query and the columns. Order matters: promote headers before typing, and remove the total row before you calculate anything from the table.</p></details></div>
+<div class="box"><b>Check yourself:</b> if next month's file arrives with an extra column in the middle, does your query still work?</div>
+
+</section>
+<section class="lesson" id="l3">
+<h2>Lesson 3: What one row means: facts and lookups</h2>
+
+<p>Every modelling decision starts with one question: what is one row? Get it wrong and every total downstream is wrong in a way that looks plausible.</p>
+<p>Our sample has three tables. Look at what one row means in each.</p>
+<table><tr><th>sale_id</th><th>date</th><th>product_id</th><th>store</th><th>channel</th><th>qty</th><th>unit_price</th><th>discount</th></tr>
+<tr><td>5001</td><td>2026-01-04</td><td>P01</td><td>Cairo-1</td><td>web</td><td>2</td><td>450</td><td>0</td></tr>
+<tr><td>5002</td><td>2026-01-05</td><td>P02</td><td>Giza-1</td><td>web</td><td>5</td><td>120</td><td>0</td></tr>
+<tr><td>5003</td><td>2026-01-09</td><td>P03</td><td>Cairo-1</td><td>store</td><td>1</td><td>3200</td><td>200</td></tr>
+<tr><td>5004</td><td>2026-02-02</td><td>P02</td><td>Alex-1</td><td>store</td><td>3</td><td>120</td><td>0</td></tr>
+<tr><td>5005</td><td>2026-02-11</td><td>P01</td><td>Giza-1</td><td>web</td><td>1</td><td>450</td><td>50</td></tr>
+<tr><td>5006</td><td>2026-02-18</td><td>P03</td><td>Cairo-1</td><td>web</td><td>2</td><td>3200</td><td>0</td></tr>
+<tr><td>5007</td><td>2026-03-03</td><td>P04</td><td>Alex-1</td><td>store</td><td>4</td><td>90</td><td>0</td></tr>
+<tr><td>5008</td><td>2026-03-14</td><td>P01</td><td>Cairo-1</td><td>web</td><td>3</td><td>450</td><td>0</td></tr></table>
+<p>One row of <code>Sales</code> is one sale line: a product sold, in a quantity, at a price, on a date, in a store. It has numbers you add up (qty, unit_price, discount) and codes that point at other tables (product_id, store).</p>
+<table><tr><th>product_id</th><th>product</th><th>category</th></tr>
+<tr><td>P01</td><td>Keyboard</td><td>Accessories</td></tr>
+<tr><td>P02</td><td>Mouse</td><td>Accessories</td></tr>
+<tr><td>P03</td><td>Monitor</td><td>Displays</td></tr>
+<tr><td>P04</td><td>USB hub</td><td>Accessories</td></tr></table>
+<p>One row of <code>Products</code> is one product that exists. It has no quantity and no price, because those belong to a sale, not to a product.</p>
+<table><tr><th>store</th><th>city</th><th>region</th></tr>
+<tr><td>Cairo-1</td><td>Cairo</td><td>Greater Cairo</td></tr>
+<tr><td>Giza-1</td><td>Giza</td><td>Greater Cairo</td></tr>
+<tr><td>Alex-1</td><td>Alexandria</td><td>North</td></tr></table>
+<p>One row of <code>Stores</code> is one store. It has a city and a region, which are properties of the store, not of the sale.</p>
+<h3>The split that matters</h3>
+<p>Tables fall into two jobs. A <b>fact</b> table records events and grows every day. A <b>lookup</b> (also called dimension) table describes the things the events refer to, and it is small and slow-changing. Sales is a fact. Products and Stores are lookups.</p>
+<p>You can tell them apart with one test: does it have a number you would sum? Sales does. Products does not. If you find yourself summing a price inside Products, you are summing a description, and the answer means nothing.</p>
+<h3>Why mixing them hurts</h3>
+<p>Imagine a single wide table where each sale row also carries the product name, category, city and region, typed in by hand at entry. It works until someone fixes a typo in a product name in the lookup: now half the rows say "Keybord" and the other half "Keyboard", and the report splits one product into two. Or a store moves region, and last year's numbers silently move with it.</p>
+<p>Keep the description in one place, point at it with a key, and both problems disappear. That is the whole idea behind the model in lesson 6.</p>
+<div class="box warn"><b>A key must be unique in the lookup.</b> If <code>product_id</code> P01 appears twice in Products, every sale of P01 can match either row, and Power BI will double your numbers or refuse the relationship. Check for duplicates before you build anything: group by the key and look for a count above one.</div>
+<div class="box task"><b>Exercise.</b> Using the three tables above: (1) which table is the fact table, (2) what is one row of the fact table, (3) which columns are keys, and (4) if you wanted to know revenue by region, which tables do you need and how do they connect?
+<details><summary>Show the answer</summary><p>(1) Sales. (2) One sale line: one product, one quantity, one price, one date, one store. (3) <code>sale_id</code> is the key of Sales. <code>product_id</code> is the key of Products and a foreign key in Sales. <code>store</code> is the key of Stores and a foreign key in Sales. (4) All three: revenue lives in Sales (qty times unit_price, minus discount), region lives in Stores, and they connect on <code>store</code>. Products is not needed for a region total.</p></details></div>
+<div class="box"><b>Check yourself:</b> for each table you load this week, write one line: "one row here is one ___".</div>
+
+</section>
+<section class="lesson" id="l4">
+<h2>Lesson 4: Cleaning in Power Query: types, steps, and reshaping</h2>
+
+<p>Power Query is the cleaning room. Everything you do there is recorded as a numbered list of steps, and those steps run again every time the data refreshes. That is the difference between a fix and a habit.</p>
+<h3>The step list is the real work</h3>
+<p>Open Power Query (Transform data) and look at Applied Steps on the right. Each click adds a step with a name like "Changed Type" or "Filtered Rows". You can rename steps, reorder most of them, and delete them. Read the list as a sentence: source, promote headers, remove columns, filter, change type. If you cannot read your own list, nobody else can either.</p>
+<h3>The five fixes that cover most files</h3>
+<table><tr><th>Problem</th><th>Fix</th><th>Where</th></tr>
+<tr><td>Title rows above the header</td><td>Remove top rows, then Use first row as headers</td><td>Home tab</td></tr>
+<tr><td>Numbers or dates arriving as text</td><td>Change the column type explicitly</td><td>Right-click the column header</td></tr>
+<tr><td>Columns you will never use</td><td>Remove columns (do not just hide them)</td><td>Right-click, Remove columns</td></tr>
+<tr><td>Junk rows: totals, blanks, notes</td><td>Filter them out on a column that is always filled for real rows</td><td>Column dropdown</td></tr>
+<tr><td>One column per month</td><td>Unpivot the month columns into a date column and a value column</td><td>Select columns, then Unpivot</td></tr>
+</table>
+<h3>The unpivot, on our sample</h3>
+<p>Suppose the sales file arrived like this instead:</p>
+<pre>product_id | Jan    | Feb    | Mar
+P01        | 900    | 400    | 1350
+P02        | 600    | 360    | 0</pre>
+<p>Select <code>product_id</code>, then Unpivot the other columns. You get one row per product per month, with a column of month names and a column of values. Now it is data: you can filter to one month, chart a trend, and next month's file needs no new steps.</p>
+<h3>Types are not cosmetic</h3>
+<p>If a date column is text, sorting puts "10/01/2026" before "9/01/2026" and time intelligence measures return blanks. If an amount is text, summing gives zero or an error. Set types at the end of the step list, after the filters, and check the column icons afterwards: a small calendar for dates, 123 for numbers, ABC for text.</p>
+<div class="box warn"><b>Do not use Replace Values to clean categories.</b> "Keybord" to "Keyboard" is fine for a one-off, but a better fix is to correct the lookup table so the code matches. Replace Values silently rewrites data and hides the real problem.</div>
+<div class="box task"><b>Exercise.</b> A monthly file has a header row, one row per store, a column per month, and a totals row at the bottom. Write the step list you would build, in order, and say which step you would check first when the numbers look wrong.
+<details><summary>Show the answer</summary><p>(1) Connect to the sheet. (2) Remove top rows until the header is first, then Use first row as headers. (3) Filter out the totals row, for example where the store column is null or equals "Total". (4) Select the store column, Unpivot the other columns, and rename the result columns to Month and Amount. (5) Change types: store as text, Month as date (or keep text and map it later), Amount as decimal. (6) Rename the query. Check the Applied Steps list first when a number looks wrong: a filter that removed too much, or a type that turned a date into text, is almost always visible there.</p></details></div>
+<div class="box"><b>Check yourself:</b> could a colleague read your Applied Steps and explain the table you produced? If not, rename the steps.</div>
+
+</section>
+<section class="lesson" id="l5">
+<h2>Lesson 5: Relationships: one side, many side, and what a filter travels through</h2>
+
+<p>A relationship is a rule that says which rows in one table belong to a row in another. Power BI needs it to answer "revenue for Giza": it has to find the Giza row in Stores, then the sales rows whose store is Giza-1.</p>
+<p>Every relationship has two ends. One end is <b>unique</b>: each key appears once. The other end is <b>many</b>: the same key repeats. Products to Sales on <code>product_id</code> is one to many, because P01 appears once in Products and four times in Sales.</p>
+<h3>Cardinality in plain words</h3>
+<table><tr><th>Cardinality</th><th>Means</th><th>Example</th></tr>
+<tr><td>One to many (1:*)</td><td>The normal case: a lookup, then its events</td><td>Products 1 to * Sales</td></tr>
+<tr><td>Many to one (*:1)</td><td>The same thing seen from the fact side</td><td>Sales * to 1 Stores</td></tr>
+<tr><td>One to one (1:1)</td><td>Rare, usually a sign the tables should be merged</td><td>Two versions of the same customer list</td></tr>
+<tr><td>Many to many (*:*)</td><td>Neither side unique. Needs care, and often a bridge table</td><td>Sales to Sales, or a list of tags</td></tr>
+</table>
+<p>The unique side is where filters start. A slicer on <code>region</code> sits in Stores, which is the one side of Stores to Sales, so the filter flows into Sales and changes the measure. Direction matters, which is the next point.</p>
+<h3>Direction: single is the default for a reason</h3>
+<p>Single direction means filters travel from the one side to the many side. That is what you want almost every time. Bidirectional means filters also travel back from the fact table into the lookup, and it is the most common cause of numbers that grow without explanation, because a filter can loop through two relationships and come back.</p>
+<p>Use bidirectional only when you can explain in one sentence why the report is wrong without it. If you cannot, you probably need a different model, not a different arrow.</p>
+<h3>What an inactive relationship is</h3>
+<p>If two tables have more than one date column between them, for example an order date and a delivery date, Power BI allows one active relationship and leaves the other inactive. A measure can switch which one it uses with <code>USERELATIONSHIP</code>:</p>
+<pre>Delivered revenue =
+CALCULATE ( [Revenue], USERELATIONSHIP ( Sales[delivery_date], Dates[Date] ) )</pre>
+<p>That measure uses the delivery date while the rest of the page keeps using the order date. One relationship active at a time, no duplicated tables.</p>
+<div class="box warn"><b>Auto-detected relationships are a guess.</b> When you load two tables, Power BI may create relationships on columns with matching names. Check every one in Model view: right column, right table, right cardinality, single direction. Delete the ones you did not intend.</div>
+<div class="box task"><b>Exercise.</b> You have Sales (many rows), Products (one row per product), Stores (one row per store), and a Dates table (one row per day). Describe the four relationships you would create, with cardinality and direction. Then say what breaks if you make Products to Sales bidirectional.
+<details><summary>Show the answer</summary><p>Dates[Date] to Sales[date], one to many, single. Products[product_id] to Sales[product_id], one to many, single. Stores[store] to Sales[store], one to many, single. (The Dates table is the fourth table and the one that carries year, month and day.) If Products to Sales is bidirectional, a filter that starts on a product can travel into Sales and from there into every other lookup that Sales connects to, so a product slicer can start changing store or date totals in ways the page does not show. It also slows refresh and evaluation. Keep it single.</p></details></div>
+<div class="box"><b>Check yourself:</b> for each relationship, can you name the unique column out loud?</div>
+
+</section>
+<section class="lesson" id="l6">
+<h2>Lesson 6: The star: one fact in the middle, lookups around it</h2>
+
+<p>The model that survives contact with real questions is a star: one fact table in the middle, lookup tables around it, each connected on a single key. Ours looks like this.</p>
+<pre>        Products
+            |
+Dates --  Sales  -- Stores
+</pre>
+<p>Sales holds the events and the numbers. Products, Stores and Dates hold descriptions. Nothing connects lookups to each other directly, and that is the point: there is exactly one path from any description to any number.</p>
+<h3>Why not one flat table?</h3>
+<p>A flat table with every column joined together works for a quick chart and fails at scale, for three reasons:</p>
+<ul>
+<li><b>Size.</b> Repeating the product name, category, city and region on every one of a million rows multiplies the file for no new information.</li>
+<li><b>Consistency.</b> One typo in a name splits a category in two. With a lookup, there is one row to fix.</li>
+<li><b>Reuse.</b> A separate Dates table gives you time intelligence for free. A separate Products table lets one product slicer filter every visual on the page.</li>
+</ul>
+<h3>The Dates table, done properly</h3>
+<p>Do not use the date column in the fact table for time analysis. Build a Dates table with one row per day and these columns: Date, Year, Quarter, Month number, Month name, Month short, Year-month, Day of week. Then mark it as a date table (Table tools, Mark as date table) and relate Dates[Date] to Sales[date].</p>
+<p>Two rules keep it working: the range must cover every date in the fact table with no gaps, and the Date column must be unique and typed as date. A missing day breaks <code>TOTALYTD</code> and month-over-month comparisons in ways that are hard to see.</p>
+<h3>Naming and hiding</h3>
+<p>Give the fact table a plural business name (Sales, Orders, Payments), give lookups their noun (Products, Stores, Dates), and hide the key columns from the report view so nobody drags a raw id onto a chart. A hidden column still works in relationships and DAX; it just stops appearing in the field list.</p>
+<div class="box warn"><b>Do not build a snowflake by accident.</b> If Products points at a Categories table, and Categories points at a Division table, every visual crosses three hops. Flatten those descriptions into the Products lookup unless the category list is genuinely reused elsewhere.</div>
+<div class="box task"><b>Exercise.</b> Your flat sales export has these columns: date, product, category, city, region, qty, unit_price, discount. Sketch the star: which columns stay in the fact table, which move to lookups, and what the keys are.
+<details><summary>Show the answer</summary><p>Fact (Sales): date, product_id, store, qty, unit_price, discount. Lookup Products: product_id, product, category. Lookup Stores: store, city, region. Lookup Dates: one row per day, with year, quarter, month, day of week. The fact table keeps the keys and the numbers; the descriptions leave. The keys are product_id in Products, store in Stores, and Date in Dates.</p></details></div>
+<div class="box"><b>Check yourself:</b> does every number you will report live in exactly one table?</div>
+
+</section>
+<section class="lesson" id="l7">
+<h2>Lesson 7: Measures and calculated columns: which one, and why it matters</h2>
+
+<p>Power BI gives you two ways to compute something new, and beginners pick the wrong one constantly. The difference is when the calculation happens.</p>
+<table><tr><th></th><th>Calculated column</th><th>Measure</th></tr>
+<tr><td>When it runs</td><td>At refresh, row by row</td><td>When a visual asks for it</td></tr>
+<tr><td>Stored in the file</td><td>Yes, it takes memory</td><td>No</td></tr>
+<tr><td>Responds to slicers</td><td>Only through the model</td><td>Yes, it recalculates in the current filter</td></tr>
+<tr><td>Good for</td><td>Row-level values you filter or group by</td><td>Totals, ratios, comparisons</td></tr>
+</table>
+<p>The rule of thumb: if the value is a property of one row, use a column. If the value is a summary of many rows, use a measure.</p>
+<h3>A column you actually need</h3>
+<p>Line revenue is a property of one sale line, and you may want to filter on it, so a column is reasonable:</p>
+<pre>line_total = Sales[qty] * Sales[unit_price] - Sales[discount]</pre>
+<p>That runs once per row at refresh. A million rows means a million stored values.</p>
+<h3>The same thing as a measure, which is usually better</h3>
+<pre>Revenue =
+SUMX ( Sales, Sales[qty] * Sales[unit_price] - Sales[discount] )</pre>
+<p><code>SUMX</code> walks the rows in the current filter and adds them up. Nothing is stored, and the total changes when a slicer changes. On our eight rows both give the same number; on a big model the measure is smaller and more flexible.</p>
+<h3>Formatting is part of the definition</h3>
+<p>Set the format on the measure itself: currency with the right symbol, or a percentage with one decimal. Do not leave a ratio showing 0.333333. And name measures as a business person would say them: Revenue, Orders, Average order value, not M1, M2, M3.</p>
+<div class="box warn"><b>Do not write a measure that hardcodes a filter.</b> <code>CALCULATE([Revenue], Sales[channel] = "web")</code> is fine as a named, clearly labelled measure (Web revenue), and a trap when it hides inside a general one. Keep each measure's scope visible in its name.</div>
+<div class="box task"><b>Exercise.</b> Decide column or measure for each, and say why: (1) line total, (2) total revenue, (3) the price band of a product (low, mid, high), (4) revenue per store, (5) the month name of a date.
+<details><summary>Show the answer</summary><p>(1) Column, it is a property of one row and you may filter on it. (2) Measure, it is a sum over many rows. (3) Column, each product row has one band, and you will slice by it. (4) Measure, it is a sum that changes with the slicer. (5) Column in the Dates table, because you group by it. Anything you put on an axis is a column; anything you put in values is usually a measure.</p></details></div>
+<div class="box"><b>Check yourself:</b> could this value be computed from what is already in the model? Then it should be a measure.</div>
+
+</section>
+<section class="lesson" id="l8">
+<h2>Lesson 8: Filter context and CALCULATE: the one idea that unlocks DAX</h2>
+
+<p>Every measure is evaluated inside a set of filters: the slicers, the row and column headers of a matrix, the page filter. That set is the <b>filter context</b>. <code>CALCULATE</code> is the only function that changes it, which is why almost every non-trivial measure uses it.</p>
+<pre>Revenue = SUMX ( Sales, Sales[qty] * Sales[unit_price] - Sales[discount] )
+
+Web revenue = CALCULATE ( [Revenue], Sales[channel] = "web" )</pre>
+<p>Read the second line as: take the current filter context, add "channel is web", and evaluate Revenue inside it. In a matrix with a store on each row, Web revenue is still web only, and it still respects the store row. Both filters apply.</p>
+<h3>Replace, do not just add</h3>
+<p>Sometimes you need to ignore an existing filter. <code>ALL</code> removes one:</p>
+<pre>Share of all revenue =
+DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALL ( Products ) ) )</pre>
+<p>The top line respects the product row. The bottom line removes the product filter, so the denominator is the total across every product. That is how you get a share of total in one measure instead of a separate unfiltered visual.</p>
+<h3>The three CALCULATE moves you will use most</h3>
+<table><tr><th>Move</th><th>Write</th><th>Use it for</th></tr>
+<tr><td>Add a filter</td><td><code>CALCULATE ( [Revenue], Sales[channel] = "web" )</code></td><td>One named slice, like web or returns</td></tr>
+<tr><td>Remove a filter</td><td><code>CALCULATE ( [Revenue], ALL ( Products ) )</code></td><td>Shares, percentages of total</td></tr>
+<tr><td>Shift the date</td><td><code>CALCULATE ( [Revenue], DATEADD ( Dates[Date], -1, MONTH ) )</code></td><td>Last month, same period</td></tr>
+</table>
+<h3>The check that catches most mistakes</h3>
+<p>Put the base measure and the CALCULATE version side by side in a matrix, then add a slicer and move it. If the two move together when they should, and one stays fixed when it should, the context is right. If a measure returns the same value on every row, its filter context is being overridden somewhere.</p>
+<div class="box warn"><b>A measure that ignores a slicer is a bug, not a feature.</b> If a store slicer does not change a visual, look for an ALL or a hardcoded filter inside the measure before you blame the relationship.</div>
+<div class="box task"><b>Exercise.</b> Write a measure for revenue from the store channel only, and a measure for each store's share of total revenue. Then explain in one sentence what happens to the second measure if you remove the store from the matrix.
+<details><summary>Show the answer</summary><pre>Store revenue = CALCULATE ( [Revenue], Sales[channel] = "store" )
+
+Share of total =
+DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALL ( Stores ) ) )</pre><p>With no store on the matrix, there is no store filter to divide by, so the share becomes 100 percent for the single total row. That is correct behaviour and a good way to prove the measure is built on the row context rather than on a fixed number.</p></details></div>
+<div class="box"><b>Check yourself:</b> for each measure, can you say which filters are active when it runs?</div>
+
+</section>
+<section class="lesson" id="l9">
+<h2>Lesson 9: Totals and ratios: SUM, COUNTROWS, and DIVIDE</h2>
+
+<p>Most report numbers are one of two things: a total, or a ratio of two totals. Getting the ratio wrong is the most common silent error in business dashboards, and it has a specific cause.</p>
+<h3>Totals</h3>
+<pre>Revenue   = SUMX ( Sales, Sales[qty] * Sales[unit_price] - Sales[discount] )
+Orders    = COUNTROWS ( Sales )
+Units     = SUM ( Sales[qty] )</pre>
+<p><code>SUM</code> adds one column. <code>SUMX</code> walks rows and evaluates an expression per row, which is what you need when the value is a calculation. <code>COUNTROWS</code> counts rows and never goes blank, unlike <code>COUNT</code> on a column with empty cells.</p>
+<h3>Ratios: divide totals, never average averages</h3>
+<p>Average order value is revenue divided by orders. The wrong way is to average the per-row value:</p>
+<pre>Wrong:  AVERAGE ( Sales[line_total] )
+Right:  DIVIDE ( [Revenue], [Orders] )</pre>
+<p>They differ as soon as orders have different sizes. The average of averages weights a 50-pound order the same as a 5,000-pound one. Dividing two totals weights each order by what it actually was, and it stays correct when a slicer changes the set.</p>
+<p><code>DIVIDE</code> also handles zero. <code>[Revenue] / [Orders]</code> throws an error when there are no orders; <code>DIVIDE</code> returns blank instead, which lets a visual show an empty cell rather than an error. Give it a third argument when you want a specific fallback:</p>
+<pre>Conversion = DIVIDE ( [Orders], [Visits], 0 )</pre>
+<h3>Percentages need a denominator you can name</h3>
+<table><tr><th>Question</th><th>Denominator</th><th>Measure</th></tr>
+<tr><td>Share of all revenue</td><td>Revenue with product filters removed</td><td><code>DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALL ( Products ) ) )</code></td></tr>
+<tr><td>Share within category</td><td>Revenue with only the product filter removed</td><td><code>DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALLEXCEPT ( Products, Products[category] ) ) )</code></td></tr>
+<tr><td>Growth on last month</td><td>Last month's revenue</td><td><code>DIVIDE ( [Revenue] - [Revenue LM], [Revenue LM] )</code></td></tr>
+</table>
+<div class="box warn"><b>Check a total by hand once.</b> Take the eight sample rows, add the line totals yourself, and compare with the card. A dashboard nobody has ever checked by hand is a dashboard nobody should trust.</div>
+<div class="box task"><b>Exercise.</b> Using the sample sales table, compute by hand: total revenue, number of sale lines, and average revenue per line. Then write the three measures and confirm they match.
+<details><summary>Show the answer</summary><p>Line totals: 900, 600, 3000, 360, 400, 6400, 360, 1350. Sum is 13,370. Eight lines, so average revenue per line is 13,370 / 8 = 1,671.25. Measures: <code>Revenue = SUMX ( Sales, Sales[qty] * Sales[unit_price] - Sales[discount] )</code>, <code>Lines = COUNTROWS ( Sales )</code>, <code>Avg line = DIVIDE ( [Revenue], [Lines] )</code>. Note that 1,671.25 is not the average of the eight line totals computed as AVERAGE over a column with blanks, which is exactly the trap this lesson warns about.</p></details></div>
+<div class="box"><b>Check yourself:</b> for every ratio on your page, can you say what the denominator is in words?</div>
+
+</section>
+<section class="lesson" id="l10">
+<h2>Lesson 10: Time intelligence: this month, last month, and year to date</h2>
+
+<p>Time comparisons are the reason a Dates table exists. Once Dates[Date] is related to the fact table and marked as a date table, these measures are short.</p>
+<pre>Revenue = SUMX ( Sales, Sales[qty] * Sales[unit_price] - Sales[discount] )
+
+Revenue LM = CALCULATE ( [Revenue], DATEADD ( Dates[Date], -1, MONTH ) )
+
+Revenue YTD = TOTALYTD ( [Revenue], Dates[Date] )
+
+Growth % = DIVIDE ( [Revenue] - [Revenue LM], [Revenue LM] )</pre>
+<p>Each one works by moving the date filter: DATEADD shifts the current period back one month, TOTALYTD widens it to the start of the year. You do not write any date arithmetic yourself, and you do not need to know which month the page is showing.</p>
+<h3>Same period last year, done right</h3>
+<pre>Revenue SPLY = CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( Dates[Date] ) )</pre>
+<p>For a full month, this compares March with March. For a partial month, it compares the same number of days, which is what you want on the 12th of the month. Comparing a partial month with a full month is the classic way to produce a fake collapse in sales.</p>
+<h3>When time intelligence returns blank</h3>
+<table><tr><th>Symptom</th><th>Usual cause</th></tr>
+<tr><td>Every time measure is blank</td><td>Dates table not marked as a date table, or no relationship</td></tr>
+<tr><td>Only some months are blank</td><td>Gaps in the Dates table, or dates outside its range</td></tr>
+<tr><td>Year to date resets in the wrong month</td><td>Fiscal year not set on the date table</td></tr>
+<tr><td>Same period last year is empty for January</td><td>The Dates table starts in January of the current year, so there is no prior January</td></tr>
+</table>
+<p>The last row catches almost everyone. Build the Dates table to cover at least one full year before your first fact date, and one year after the last, so comparisons have somewhere to land.</p>
+<div class="box task"><b>Exercise.</b> Write a measure for year to date revenue, one for the same period last year, and one for the year-to-date growth percentage. Then say what the growth measure should show in the first month of the data.
+<details><summary>Show the answer</summary><pre>Revenue YTD = TOTALYTD ( [Revenue], Dates[Date] )
+Revenue SPLY = CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( Dates[Date] ) )
+YTD growth = DIVIDE ( [Revenue YTD] - [Revenue SPLY], [Revenue SPLY] )</pre><p>In the first month there is no prior period, so the denominator is blank and DIVIDE returns blank. That is the honest answer, better than showing 100 percent or an error. If you want a visible label, wrap it: <code>IF ( ISBLANK ( [Revenue SPLY] ), "no prior year", [YTD growth] )</code>, but keep the numeric measure clean and let the visual show the blank.</p></details></div>
+<div class="box"><b>Check yourself:</b> does your Dates table start early enough for last year's comparison?</div>
+
+</section>
+<section class="lesson" id="l11">
+<h2>Lesson 11: Ranking and top N with RANKX and TOPN</h2>
+
+<p>"Which products are in the top five this month?" is a different question from "what is each product's revenue", because the answer depends on the filter. RANKX handles it.</p>
+<pre>Product rank =
+RANKX ( ALLSELECTED ( Products[product] ), [Revenue], , DESC, DENSE )</pre>
+<p>Read it as: rank each product name against all product names currently visible on the page, by revenue, highest first, with no gaps in the numbering. <code>ALLSELECTED</code> is the key part: it respects the slicers the user chose, and ignores the row the measure is sitting on. With <code>ALL</code> instead, the ranking would ignore the user's slicers too and contradict the page.</p>
+<h3>Showing only the top five</h3>
+<p>Two ways, and they behave differently:</p>
+<ul>
+<li><b>Visual level filter.</b> Add Product to the axis, then filter the visual to Top N 5 by Revenue. Fast, no DAX, and the total in the visual is the total of the five shown.</li>
+<li><b>A measure.</b> <code>TOPN</code> inside a calculation returns a table, which is useful when you need the list for something else, such as a label or a follow-up measure.</li>
+</ul>
+<p>For a report page, the visual filter is usually the right tool. Use DAX when the ranking has to feed another number, for example "revenue from the top five products as a share of total".</p>
+<pre>Top 5 revenue =
+SUMX ( TOPN ( 5, ALLSELECTED ( Products[product] ), [Revenue], DESC ), [Revenue] )</pre>
+<h3>Ranking inside a group</h3>
+<p>Ranking products inside their category needs the category kept in scope:</p>
+<pre>Rank in category =
+RANKX ( ALLSELECTED ( Products[product] ), [Revenue], , DESC, DENSE )</pre>
+<p>In a matrix with category on rows and product on the inner level, this ranks within the category, because the category filter is still active while the product filter is replaced by ALLSELECTED. That is the same replace-and-keep idea from lesson 8, applied to a list of names instead of a single filter.</p>
+<div class="box warn"><b>Ranking is not stable across pages.</b> If the rank changes when you change a slicer, that is the measure working as designed. If you need a fixed rank regardless of filters, use ALL instead of ALLSELECTED and say so in the measure name.</div>
+<div class="box task"><b>Exercise.</b> On the sample data, rank products by revenue for the whole table and check the order by hand. Then explain what changes if you filter the page to channel = web.
+<details><summary>Show the answer</summary><p>Revenue by product: P03 Monitor 3,000 + 6,400 = 9,400; P01 Keyboard 900 + 400 + 1,350 = 2,650; P02 Mouse 600 + 360 = 960; P04 USB hub 360. So the rank is P03, P01, P02, P04. With channel = web, only rows 5001, 5002, 5005, 5006 and 5008 count: P03 is 6,400 (only row 5006, because 5003 was a store sale); P01 is 900 + 400 + 1,350 = 2,650; P02 is 600; P04 has no web row, so it drops out. The total falls from 13,370 to 9,650 and the order stays P03, P01, P02. The rank follows the filter, which is the point.</p></details></div>
+<div class="box"><b>Check yourself:</b> does your ranking measure use the same scope as the visuals around it?</div>
+
+</section>
+<section class="lesson" id="l12">
+<h2>Lesson 12: The measure checklist: seven things to check before you publish</h2>
+
+<p>Most wrong dashboards are wrong in the same seven ways. Run this list on every measure before the report goes to anyone.</p>
+<table><tr><th>Check</th><th>Why</th><th>Fix</th></tr>
+<tr><td>1. Total matches a hand count</td><td>Proves the row grain and the join</td><td>Pick one period, add the rows yourself, compare</td></tr>
+<tr><td>2. Reacts to a slicer</td><td>Proves it uses filter context</td><td>Remove hardcoded filters or stray ALL</td></tr>
+<tr><td>3. Handles blank and zero</td><td>Prevents errors on empty months</td><td><code>DIVIDE</code>, <code>IF ( ISBLANK ( ... ) )</code></td></tr>
+<tr><td>4. Formatted</td><td>A ratio shown as 0.3333 reads as a bug</td><td>Set the format string on the measure</td></tr>
+<tr><td>5. Named like business language</td><td>Others have to find it in a list</td><td>Revenue, Orders, Avg order value</td></tr>
+<tr><td>6. Described</td><td>Someone will ask what it includes</td><td>One line in the measure description: filters, grain, exclusions</td></tr>
+<tr><td>7. Placed in a display folder</td><td>Fifty loose measures is a haystack</td><td>Folders: Totals, Time, Ratios, Ranking</td></tr>
+</table>
+<h3>The description is not optional</h3>
+<p>Write what the measure means in one line: "Revenue: qty times unit price minus discount, all channels, excludes cancelled sales." Six months later that line is the difference between a confident change and a guess. It also settles arguments: if two people disagree about a number, the description says which one is defined the way they think.</p>
+<h3>One measure, one meaning</h3>
+<p>Do not reuse a measure name for a different calculation on a second page. If a page needs net revenue, build <code>Net revenue</code>. The moment <code>Revenue</code> means two things, every comparison across pages is suspect and nobody can tell which number they are reading.</p>
+<div class="box warn"><b>Do not leave test measures in the model.</b> Rename them with a T_ prefix while you work, and delete them before publishing. A stray measure that somebody drags onto a page is a wrong number with your name on it.</div>
+<div class="box task"><b>Exercise.</b> Take the <code>Avg line</code> measure from lesson 9 and run all seven checks on it. Write the description line you would attach.
+<details><summary>Show the answer</summary><p>(1) Total: 13,370 divided by 8 equals 1,671.25, checked by hand. (2) Slicer: filter to channel = web and the measure becomes 9,650 / 5 = 1,930, so it responds. (3) Blank: with no rows it returns blank through DIVIDE, not an error. (4) Formatted as a currency with two decimals. (5) Named Avg line, which is short but clear in a folder called Ratios. (6) Description: "Average revenue per sale line: total revenue divided by the number of lines, current filters." (7) Placed in the Ratios folder. A cleaner name is Average line value, which reads better on a card.</p></details></div>
+<div class="box"><b>Check yourself:</b> if a colleague opened your model tomorrow, could they use it without calling you?</div>
+
+</section>
+<section class="lesson" id="l13">
+<h2>Lesson 13: Choosing the chart: match the question, not the mood</h2>
+
+<p>A visual is an argument. Each chart type makes one comparison easy and everything else hard. Pick by the question you are answering, then stop.</p>
+<table><tr><th>Question</th><th>Chart</th><th>Why</th></tr>
+<tr><td>How big is it?</td><td>Card</td><td>One number, no decoration</td></tr>
+<tr><td>How has it moved over time?</td><td>Line chart</td><td>Change reads left to right</td></tr>
+<tr><td>Which categories are biggest?</td><td>Horizontal bar</td><td>Labels are readable and order is obvious</td></tr>
+<tr><td>How is the total split?</td><td>Stacked bar or column</td><td>Parts of a whole, but only a few parts</td></tr>
+<tr><td>Two numbers against each other per item</td><td>Table or matrix</td><td>Precision matters more than shape</td></tr>
+<tr><td>Is there a relationship between two measures?</td><td>Scatter</td><td>Shows spread and outliers</td></tr>
+</table>
+<h3>Things that make a chart worse</h3>
+<ul>
+<li><b>Pie with more than three slices.</b> Nobody can compare angles. Use a bar chart and sort it.</li>
+<li><b>Two different units on one axis.</b> Revenue in thousands and order count on the same scale makes both wrong. Use two charts or label the second axis clearly.</li>
+<li><b>Truncated axis on bars.</b> Bars must start at zero. A bar chart starting at 1,000 exaggerates small differences into dramatic ones.</li>
+<li><b>Rainbow colours with no meaning.</b> Colour should carry one idea: one colour for one category, or a gradient for one measure.</li>
+<li><b>Legends for two series.</b> Label the lines directly instead; it saves the eye a trip.</li>
+</ul>
+<h3>One chart, one question</h3>
+<p>Write the title as the answer, not the topic. "Revenue by region" is a topic. "North is 38 percent of revenue and flat since January" is an answer, and the chart under it should support that sentence. If the title states a claim the chart cannot support, fix one of them.</p>
+<div class="box warn"><b>Do not use a visual to hide a missing measure.</b> If you cannot say what the number is in one sentence, you are not ready to draw it. Go back to the model.</div>
+<div class="box task"><b>Exercise.</b> For each question, pick a visual and say why in one line: (1) revenue per month for the last 12 months, (2) the five stores by revenue, (3) revenue and units for each product, (4) total revenue this month.
+<details><summary>Show the answer</summary><p>(1) Line chart, because the question is about movement over time. (2) Horizontal bar chart sorted descending, because the question is a ranking and the store names need to be readable. (3) A matrix or table with revenue and units as two value columns, because precision and two units side by side beat any shape here. (4) A card, because it is a single number and anything more is decoration.</p></details></div>
+<div class="box"><b>Check yourself:</b> can you say what decision your chart supports?</div>
+
+</section>
+<section class="lesson" id="l14">
+<h2>Lesson 14: Tables and matrices: precision when the number matters</h2>
+
+<p>Charts are for shape. Tables are for exact numbers, many columns, and the moment someone says "show me the detail". A matrix is a table that pivots: rows, columns, and values that recalculate at every intersection.</p>
+<h3>What a matrix gives you that a table does not</h3>
+<ul>
+<li><b>Row hierarchies.</b> Category, then product inside it, with expand and collapse.</li>
+<li><b>Column headers from a field.</b> Put Month on columns and you get one column per month, computed by the measure.</li>
+<li><b>Subtotals at each level.</b> Row subtotals, column subtotals, and a grand total, each calculated in its own filter context.</li>
+</ul>
+<p>On the sample data: rows = category then product, columns = month, values = Revenue. Each cell is the revenue for that product in that month, and the subtotal row is the category for the month. Every one of those numbers comes from the same measure, which is why the model work in lessons 5 to 8 pays off here.</p>
+<h3>Making a table readable</h3>
+<table><tr><th>Problem</th><th>Fix</th></tr>
+<tr><td>Numbers jump in width</td><td>Set a fixed format: thousands separator, no decimals for currency, one for ratios</td></tr>
+<tr><td>Long product names</td><td>Wrap text or shorten the label column</td></tr>
+<tr><td>Rows in a strange order</td><td>Sort by the measure, not the name</td></tr>
+<tr><td>Blank cells everywhere</td><td>Usually a relationship problem or a measure that returns blank; investigate, do not fill with zero</td></tr>
+<tr><td>Totals do not equal the visible rows</td><td>Check for a filter applied to the visual only, or a measure with its own ALL</td></tr>
+</table>
+<h3>Conditional formatting, used sparingly</h3>
+<p>Data bars on a column of revenue make size visible without another chart. A background colour scale on a matrix of monthly values shows the shape of the year. Both are useful. Both become noise when applied to every column, so pick one per table and keep the numbers readable on top of it.</p>
+<div class="box task"><b>Exercise.</b> Build a matrix on the sample data: rows = product, columns = month, values = Revenue. By hand, work out the cell for Monitor in February and the row total for Keyboard, then say what the grand total should be.
+<details><summary>Show the answer</summary><p>Monitor in February is row 5006: 2 × 3,200 = 6,400. Keyboard row total is 900 + 400 + 1,350 = 2,650. The grand total across the eight rows is 13,370, the same figure as the revenue card, which is the check that matters: a matrix grand total must agree with the card, or one of them is filtering something the other is not.</p></details></div>
+<div class="box"><b>Check yourself:</b> does every total in your table agree with the equivalent card on the page?</div>
+
+</section>
+<section class="lesson" id="l15">
+<h2>Lesson 15: Slicers, cross-filtering, and the interactions you should control</h2>
+
+<p>A slicer is a filter the reader controls. Cross-filtering is what happens when they click a bar. Both are powerful and both can make a page lie if you leave the defaults alone.</p>
+<h3>Slicers worth putting on a page</h3>
+<ul>
+<li><b>Date range.</b> A between slicer or a relative date slicer set to "last 3 months", which keeps working as time passes.</li>
+<li><b>One or two categories</b> the reader genuinely chooses between: region, channel, product category.</li>
+<li><b>Nothing else.</b> Every slicer you add is another way for the reader to produce a number nobody else can reproduce.</li>
+</ul>
+<p>Set the slicer to single select when the page's story assumes one choice. Leave multi-select on when the reader legitimately compares, and remember that multi-select means the totals are a sum of the chosen items, not a comparison between them.</p>
+<h3>Cross-filtering, and how to prove it is right</h3>
+<p>Click a bar for Cairo and every other visual on the page filters to Cairo. That is the default and usually what you want. Two problems appear on real pages:</p>
+<table><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr>
+<tr><td>Clicking a chart wipes out another chart</td><td>The two visuals share no rows in the current selection</td><td>Check the model, or set the interaction to None for that pair</td></tr>
+<tr><td>A card does not change when a bar is clicked</td><td>The measure overrides the filter, or the card is on a different table</td><td>Read the measure, then decide which behaviour you actually want</td></tr>
+<tr><td>Totals disagree after a click</td><td>One visual is filtered by the click, another is not</td><td>Edit interactions deliberately, do not leave it to chance</td></tr>
+</table>
+<p>Edit interactions lives in the Format ribbon when a visual is selected: for each other visual you can choose Filter, Highlight, or None. Use Highlight when you want the context kept (the selected bar stays dark, the rest fade) and Filter when you want the page to narrow.</p>
+<h3>The test before you publish</h3>
+<p>Click every bar, move every slicer, and check that the top-line number never contradicts the chart under it. If a page has two cards showing different totals after one click, the reader will believe the wrong one and you will hear about it.</p>
+<div class="box warn"><b>Do not add a slicer to fix a measure.</b> If a number is wrong without a filter, adding a filter hides the bug for one reader and exposes it for the next.</div>
+<div class="box task"><b>Exercise.</b> A page has a revenue card, a bar chart by region, and a table by product. The reader clicks North and the card changes but the product table does not. List the three things you would check, in order.
+<details><summary>Show the answer</summary><p>(1) The interaction setting between the bar chart and the table: it may be set to None. (2) The measures in the table: one of them may use ALL or a hardcoded filter that removes the region filter. (3) The model: the table may be built on a table that has no relationship path to region, for example a lookup with no join back to Sales. Fix in that order because the first is a setting, the second is a formula, and the third is a rebuild.</p></details></div>
+<div class="box"><b>Check yourself:</b> after one click, do all the numbers on your page still agree?</div>
+
+</section>
+<section class="lesson" id="l16">
+<h2>Lesson 16: A page that reads in three seconds</h2>
+
+<p>Layout is not decoration. It decides whether the reader gets the answer before they get bored. Three seconds is the test: open the page cold and see what you understand before you think.</p>
+<h3>The top-left rule</h3>
+<p>Put the single most important number at the top left, because that is where the eye lands first in every language that reads left to right and top to bottom. Beside it, put the comparison that gives it meaning: last month, target, or last year. Then the breakdowns, then the detail.</p>
+<pre>[ Big number + change ]  [ second card ]  [ third card ]
+
+[ trend over time, full width or two thirds ]
+
+[ breakdown by region ]  [ breakdown by product ]
+
+[ detail table, collapsible or on a second page ]</pre>
+<h3>Six rules that do most of the work</h3>
+<ul>
+<li><b>One page, one audience.</b> A page for the store manager and a page for the buyer are two pages.</li>
+<li><b>Titles that say the answer.</b> "Revenue is 4 percent above last month", not "Revenue".</li>
+<li><b>Consistent colour meaning.</b> If blue means web on one chart, it means web on all of them.</li>
+<li><b>Alignment.</b> Edges line up. A page with ragged edges reads as careless even when the numbers are right.</li>
+<li><b>Whitespace.</b> Space between visuals is what makes grouping visible.</li>
+<li><b>No scroll for the answer.</b> If the key number is below the fold, it is not on the page for the reader who is in a hurry.</li>
+</ul>
+<h3>What to cut</h3>
+<p>Logos, gradients, 3D anything, gauges, and any visual whose value nobody acts on. If a visual has never changed a decision, delete it and use the space for the number that does. A dashboard with five visuals that are read beats one with fifteen that are scrolled past.</p>
+<div class="box warn"><b>Test it on someone who was not there when you built it.</b> Show the page for three seconds, hide it, and ask what the main number was and whether it went up or down. If they cannot answer, the layout is the problem, not the reader.</div>
+<div class="box task"><b>Exercise.</b> Sketch a one-page layout for the sales lead: monthly revenue with change, revenue by region, top five products, and units sold. Say what goes top left, what goes full width, and what you would cut if the page had to fit one screen.
+<details><summary>Show the answer</summary><p>Top left: revenue this month as a card, with the change on last month beside it, because that is the number the lead acts on. Top right: two small cards, orders and average line value. Full width under them: the revenue trend by month, twelve points. Bottom left: revenue by region as a sorted bar chart. Bottom right: top five products, horizontal bars. Cut first: units sold as a separate chart, since units belong in the product table as a second column; cut second: any legend, replaced by direct labels.</p></details></div>
+<div class="box"><b>Check yourself:</b> in three seconds, what does your page say?</div>
+
+</section>
+<section class="lesson" id="l17">
+<h2>Lesson 17: A sales dashboard, end to end</h2>
+
+<p>This lesson assembles everything into one build, in the order you would actually do it. Follow it once on the sample data and you can repeat it on any dataset.</p>
+<h3>Step 1: get the three tables</h3>
+<p>Sales, Products, Stores. In Power Query: promote headers, set types (date as date, qty as whole number, unit_price and discount as decimal, keys as text), remove the columns you will not use, rename the queries. Load.</p>
+<h3>Step 2: build and mark the Dates table</h3>
+<p>Create a Dates table covering the whole range plus a year either side, with Year, Quarter, Month number, Month name, and Month short. Mark it as a date table. Relate Dates[Date] to Sales[date].</p>
+<h3>Step 3: relationships</h3>
+<p>Products[product_id] to Sales[product_id], one to many, single. Stores[store] to Sales[store], one to many, single. Hide the key columns.</p>
+<h3>Step 4: the measures, in this order</h3>
+<pre>Revenue      = SUMX ( Sales, Sales[qty] * Sales[unit_price] - Sales[discount] )
+Units        = SUM ( Sales[qty] )
+Lines        = COUNTROWS ( Sales )
+Avg line     = DIVIDE ( [Revenue], [Lines] )
+Revenue LM   = CALCULATE ( [Revenue], DATEADD ( Dates[Date], -1, MONTH ) )
+Growth %     = DIVIDE ( [Revenue] - [Revenue LM], [Revenue LM] )
+Share of all = DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALL ( Products ) ) )
+Product rank = RANKX ( ALLSELECTED ( Products[product] ), [Revenue], , DESC, DENSE )</pre>
+<h3>Step 5: the page</h3>
+<p>Cards at the top: Revenue, Growth %, Avg line. Trend by month below. Bar chart of revenue by region. Top five products. A matrix of category by month for anyone who wants the detail. One slicer: date range. One more: region, single select.</p>
+<h3>Step 6: verify before you show anyone</h3>
+<table><tr><th>Check</th><th>Expected on the sample</th></tr>
+<tr><td>Revenue card</td><td>13,370</td></tr>
+<tr><td>Lines</td><td>8</td></tr>
+<tr><td>Revenue by region: Greater Cairo</td><td>Rows 5001, 5002, 5003, 5005, 5006, 5008 = 12,650</td></tr>
+<tr><td>Revenue by region: North</td><td>Rows 5004 and 5007 = 720</td></tr>
+<tr><td>Sum of regions</td><td>Equals the card, 13,370</td></tr>
+<tr><td>Filter to web</td><td>9,650, and every visual agrees</td></tr>
+</table>
+<div class="box task"><b>Exercise.</b> Build the page, then break it on purpose: change the relationship between Products and Sales to bidirectional, refresh, and describe what changed in the numbers or the behaviour. Then set it back.
+<details><summary>Show the answer</summary><p>On this small model the numbers usually stay the same, which is the trap: a bidirectional filter only shows its damage when a filter travels the wrong way, for example when the page is filtered by a product and a store measure starts to narrow unexpectedly. The lesson is that a wrong arrow can look harmless on sample data and break on a real model with more relationships. Set it back to single and keep it there unless you can name the reason.</p></details></div>
+<div class="box"><b>Check yourself:</b> can you rebuild this page from an empty file in under an hour?</div>
+
+</section>
+<section class="lesson" id="l18">
+<h2>Lesson 18: Refresh, publish, and sharing without pretending about licences</h2>
+
+<p>A report becomes useful when it updates without you. That is a plumbing problem, and the plumbing has a cost model you should understand before you promise anyone a dashboard.</p>
+<h3>Refresh in Desktop versus refresh in the service</h3>
+<table><tr><th></th><th>Power BI Desktop</th><th>Power BI service</th></tr>
+<tr><td>Cost</td><td>Free download</td><td>Depends on licence and capacity</td></tr>
+<tr><td>Refresh</td><td>Manual: reopen and click Refresh</td><td>Scheduled, unattended</td></tr>
+<tr><td>Sharing</td><td>Send the .pbix file</td><td>Workspace, app, or link</td></tr>
+<tr><td>Best for</td><td>Building, and personal analysis</td><td>Anything another person opens on a schedule</td></tr>
+</table>
+<p>Desktop is where you build and where you can learn everything in this course for nothing. The service is where scheduled refresh and sharing live, and that part is governed by Microsoft's licensing terms, which change. Before you promise a manager a live dashboard, read Microsoft's current pricing and licensing page and check what the specific sharing route you plan needs. Do not take a number from a blog, including this lesson.</p>
+<h3>The refresh chain, and where it breaks</h3>
+<ol>
+<li><b>The source moves.</b> A file renamed, a folder restructured, a sheet renamed. The query keeps the old path and fails.</li>
+<li><b>Credentials expire.</b> A password changes and the scheduled refresh starts failing silently.</li>
+<li><b>A column changes type.</b> Someone types "n/a" into a number column and the whole refresh errors.</li>
+<li><b>The gateway is offline.</b> On-premises sources need a machine that is awake.</li>
+<li><b>Nobody is watching.</b> The refresh has failed for three weeks and the page still shows old numbers with no warning.</li>
+</ol>
+<p>The fifth is the one that damages trust. Set a refresh failure notification to an address someone actually reads, and put the last refresh date on the page so the reader can see how fresh the number is.</p>
+<h3>What to hand over</h3>
+<ul>
+<li>The .pbix file, with queries renamed and measures described.</li>
+<li>One page of notes: sources, refresh time, who owns each table, and what to do when it fails.</li>
+<li>A copy of the last checked totals, so the next person can prove the rebuild matches.</li>
+</ul>
+<div class="box warn"><b>Never claim a report is automatic when it is not.</b> "Updates itself every morning" is a promise. If a human has to open Desktop and click refresh, say so, and say who.</div>
+<div class="box task"><b>Exercise.</b> Write the handover note for the sales dashboard you built in lesson 17: sources, refresh method, owner, and the three checks someone should run after any change.
+<details><summary>Show the answer</summary><p>Sources: Sales, Products and Stores from the sample workbook, loaded through Power Query with the steps recorded. Refresh: manual in Desktop for now; scheduled refresh needs a service licence, to be confirmed before promising it. Owner: whoever holds the file, named. Three checks after any change: revenue card equals 13,370 on the unfiltered sample; the sum of region bars equals the card; filtering to web gives 9,650 and every visual agrees. If any of the three fails, stop and fix before sharing.</p></details></div>
+<div class="box"><b>Check yourself:</b> if you disappeared tomorrow, could someone refresh and trust this report?</div>
+
+</section>
+<section class="lesson" id="l19">
+<h2>Lesson 19: Wrong numbers: the seven bugs, and how to prove a total</h2>
+
+<p>Every experienced analyst has a short list of ways a dashboard lies. Learn the list and you will find most of them before anyone else does.</p>
+<table><tr><th>Bug</th><th>What you see</th><th>How to prove it</th></tr>
+<tr><td>Fan-out join</td><td>Totals are larger than the source</td><td>Compare the sum in the fact table with the sum after the join; count rows before and after</td></tr>
+<tr><td>Wrong grain</td><td>Counts look too high or too low</td><td>Say what one row is, then count rows in the source file for one day</td></tr>
+<tr><td>Duplicated lookup key</td><td>Some categories are double counted</td><td>Group the lookup by its key and look for counts above one</td></tr>
+<tr><td>Filter on the fact table only</td><td>A slicer changes some visuals and not others</td><td>Check where each field in the slicer lives, and the measure's ALL usage</td></tr>
+<tr><td>Average of averages</td><td>Average order value is too high or too low</td><td>Recompute as total revenue divided by total orders</td></tr>
+<tr><td>Partial period compared with full</td><td>A collapse at the start of every month</td><td>Compare like with like, or use same period last year</td></tr>
+<tr><td>Stale refresh</td><td>Numbers match last week, not today</td><td>Put the refresh timestamp on the page and look at it</td></tr>
+</table>
+<h3>Proving a total in four steps</h3>
+<ol>
+<li><b>Filter to one day and one category.</b> Small enough to count by hand.</li>
+<li><b>Count the rows in the source</b> for that slice, with a filter or a pivot.</li>
+<li><b>Compare with the visual.</b> Row count first, then the sum.</li>
+<li><b>Write down the three numbers</b> and keep them: source rows, source sum, visual sum. That note is the proof, and it is what you show when someone asks.</li>
+</ol>
+<p>If the row counts match but the sums differ, the problem is in the measure. If the row counts differ, the problem is in the model or the query. That single split saves hours.</p>
+<div class="box warn"><b>A number that cannot be reproduced is not a number.</b> If only you can get 13,370 because of a filter you applied last Tuesday and forgot, the report is broken for everyone else.</div>
+<div class="box task"><b>Exercise.</b> Your revenue card says 26,740, exactly double the expected 13,370, and the row count says 16 instead of 8. Name the most likely cause, the second most likely, and the check that separates them.
+<details><summary>Show the answer</summary><p>Most likely: a fan-out join, where a relationship or a merge matched each sale row to two rows in a lookup because the lookup key is duplicated. Second: the fact table was loaded twice, for example the same query appended to itself or the folder connector reading the file twice. The separating check is the row count in the fact table before any relationship: if the fact table itself has 16 rows, the duplication is in the load; if it has 8 and the visual shows 16, the duplication is in the join.</p></details></div>
+<div class="box"><b>Check yourself:</b> do you have a written proof for the top number on your page?</div>
+
+</section>
+<section class="lesson" id="l20">
+<h2>Lesson 20: Capstone: a full report, and a 21-day plan</h2>
+
+<p>This is the project that turns the course into a skill. Pick one dataset you actually care about, or use the sample with more months added, and build the whole thing once without following a tutorial.</p>
+<h3>The brief</h3>
+<p>You are the analyst for a small retail chain. The manager wants one page that answers, in this order:</p>
+<ol>
+<li>How much did we sell this month, and is that better or worse than last month?</li>
+<li>Which region is carrying us, and which is falling?</li>
+<li>Which products matter, and which are dead weight?</li>
+<li>What should we do next month?</li>
+</ol>
+<p>The last question is the one that separates a report from a chart collection. Your answer must be one sentence backed by one number on the page.</p>
+<h3>What to hand in</h3>
+<table><tr><th>Deliverable</th><th>Standard</th></tr>
+<tr><td>Model</td><td>One fact, three lookups, a marked Dates table, single-direction relationships</td></tr>
+<tr><td>Measures</td><td>Named, formatted, described, in folders, all checked against hand totals</td></tr>
+<tr><td>Page</td><td>Answer at top left, trend, two breakdowns, one slicer, reads in three seconds</td></tr>
+<tr><td>Proof</td><td>One page of checks: source rows, source sum, visual sum, and the date checked</td></tr>
+<tr><td>Note</td><td>Sources, refresh method, owner, known gaps</td></tr>
+</table>
+<h3>The 21-day plan, 30 minutes a day</h3>
+<table><tr><th>Days</th><th>What you do</th></tr>
+<tr><td>1 to 4</td><td>Lessons 1 to 4 on your own file: get it in, clean it, write down what one row is</td></tr>
+<tr><td>5 to 8</td><td>Lessons 5 to 8: relationships, star model, measures, CALCULATE</td></tr>
+<tr><td>9 to 12</td><td>Lessons 9 to 12: totals, ratios, time intelligence, ranking, then the checklist on every measure</td></tr>
+<tr><td>13 to 16</td><td>Lessons 13 to 16: visuals, matrix, slicers, layout. Build the page, then cut a third of it</td></tr>
+<tr><td>17 to 19</td><td>Lesson 17 build, twice: once following it, once from an empty file without looking</td></tr>
+<tr><td>20</td><td>Lesson 19: break your own report three ways and fix it</td></tr>
+<tr><td>21</td><td>Handover note, then show it to one real person and watch them use it</td></tr>
+</table>
+<h3>How you know you are done</h3>
+<ul>
+<li>You can explain every number on the page, including why it is not a different number.</li>
+<li>A stranger can read the main answer in three seconds and find the detail in under a minute.</li>
+<li>You can rebuild the model from the raw file in an hour.</li>
+<li>You know what the report does not cover, and you say it out loud when you hand it over.</li>
+</ul>
+<div class="box task"><b>Exercise.</b> Write the one-sentence answer for the sample data as if the manager asked what to do next month, and name the number on the page that supports it.
+<details><summary>Show the answer</summary><p>One workable answer: "Monitor is 70 percent of revenue and carried March, so keep stock in Cairo-1 and Giza-1 and test one more display product." The number behind it is Monitor revenue of 9,400 out of 13,370, and the region split of 12,650 in Greater Cairo against 720 in the North. A weaker answer is "sales are growing", because the page cannot prove it from eight rows, and a report must never claim more than its data supports.</p></details></div>
+<div class="box"><b>Check yourself:</b> would you put your name on this page in front of the person who owns the numbers?</div>
+
+</section>
+</main>
+<div data-reviews></div>
+<script src="https://remoon.is-a.dev/reviews.js" data-site="ra-k7f3q9" defer></script>
+<footer><div class="wrap">Free and complete, no account needed. Content and design by <b dir="ltr">Remoon Esam</b> · <a href="https://wa.me/201223352462" rel="noopener">WhatsApp</a> · <a href="https://remoon.is-a.dev/ra-k7f3q9/">Arabic platform</a></div><div class="rc-copy" dir="ltr" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate">© 2026 Remoon Esam. All rights reserved.</div></footer>
+</body>
+  </html>

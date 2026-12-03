@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Excel from Zero to Real Work | Today Skill</title>
+<meta name="description" content="A free 20-lesson Excel course for beginners: formulas, core functions, IF, sorting, XLOOKUP, tables, Pivot Tables, charts, dashboards and two full projects.">
+<link rel="canonical" href="https://remoon.is-a.dev/ra-k7f3q9/en/excel/">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="ar" href="https://remoon.is-a.dev/ra-k7f3q9/#/course/excel">
+<link rel="alternate" hreflang="en" href="https://remoon.is-a.dev/ra-k7f3q9/en/excel/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Today Skill">
+<meta property="og:title" content="Excel from Zero to Real Work — free 20-lesson course">
+<meta property="og:description" content="Learn Excel step by step: formulas, functions, lookup, cleaning, Pivot Tables, dashboards, Power Query, two projects and a 30-day plan. Free, no sign-up.">
+<meta property="og:url" content="https://remoon.is-a.dev/ra-k7f3q9/en/excel/">
+<meta property="og:image" content="https://remoon.is-a.dev/ra-k7f3q9/og-cover.jpg">
+<meta name="theme-color" content="#0a0f1f">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Course","name":"Excel from Zero to Real Work","description":"A free 20-lesson Excel course for beginners, ending with two full projects.","inLanguage":"en","url":"https://remoon.is-a.dev/ra-k7f3q9/en/excel/","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"Today Skill","url":"https://remoon.is-a.dev/ra-k7f3q9/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"PT10H"}}
+</script>
+<style>
+:root{--bg:#0a0f1f;--card:#101a2e;--ink:#e8eefc;--mut:#9aa8c4;--acc:#5eead4;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--acc)}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);padding:14px 0}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px;color:var(--ink);text-decoration:none}
+.brand span{color:var(--acc)}
+header.top nav a{color:var(--mut);text-decoration:none;font-size:14px;margin-inline-start:14px}
+h1{font-size:34px;line-height:1.25;margin:34px 0 10px}
+.lede{font-size:18px;color:var(--mut);margin:0 0 22px}
+h2{font-size:24px;margin:38px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:22px 0 8px}
+ul,ol{padding-inline-start:22px}
+li{margin:6px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+th{background:rgba(94,234,212,.08)}
+code{background:rgba(255,255,255,.07);padding:1px 5px;border-radius:5px;font-size:.93em}
+pre{background:#0d1729;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow:auto;font-size:14px}
+.box{border:1px solid var(--line);border-left:3px solid var(--acc);background:var(--card);border-radius:10px;padding:12px 14px;margin:14px 0}
+.box.warn{border-left-color:#fbbf24}
+.box.task{border-left-color:#a78bfa}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--acc);font-weight:600}
+.lesson{border-top:1px solid var(--line);padding-top:6px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin:34px 0 10px;flex-wrap:wrap}
+.pager a{border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 40px;color:var(--mut);font-size:13px}
+footer a{color:var(--mut)}
+.toc{columns:2;column-gap:26px}
+@media(max-width:620px){.toc{columns:1}h1{font-size:27px}}
+</style>
+<style>pre{max-width:100%;overflow-x:auto}table{display:block;max-width:100%;overflow-x:auto}table tr{display:table-row}@media(min-width:760px){table{display:table}}</style><style>p code,li code,td code{white-space:pre-wrap;overflow-wrap:anywhere}</style></head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../">Today <span>Skill</span></a><nav><a href="./">Excel course</a><a href="https://remoon.is-a.dev/ra-k7f3q9/#/course/excel" hreflang="ar" lang="ar">العربية</a></nav></div></header>
+<main class="wrap">
+<h1>Excel from Zero to Real Work</h1>
+<p class="lede">A free 20-lesson course. You start at the cell and finish with a sales report and a budget dashboard you built yourself, with exercises and answers at every step. No sign-up, no email, nothing to pay.</p>
+<div class="box"><b>How to use this page:</b> read one lesson, then do the exercise in Excel or Google Sheets before moving on. Every exercise has a solution you can open. The whole course takes about 10 hours of focused work, or 30 days at 20 minutes a day.</div>
+<h2>What you will be able to do at the end</h2>
+<ul>
+<li>Enter clean data and stop the classic errors that make totals wrong.</li>
+<li>Write formulas and functions that keep working when the numbers change.</li>
+<li>Join two tables with XLOOKUP and report totals by any condition.</li>
+<li>Clean messy real-world data instead of analysing it as it arrives.</li>
+<li>Build Pivot Tables, charts and a one-page dashboard with a working filter.</li>
+<li>Automate monthly cleaning with Power Query so the report refreshes in one click.</li>
+<li>Deliver a report the way work expects it: data, analysis, and a written recommendation.</li>
+</ul>
+<h2>The path</h2>
+<table><tr><th>Stage</th><th>Lessons</th><th>You come out able to</th></tr>
+<tr><td>1. Foundations</td><td>1-4</td><td>Enter data, write formulas, use the five core functions, fill down a thousand rows</td></tr>
+<tr><td>2. Decisions and lookup</td><td>5-8</td><td>Make the sheet decide with IF, sort and filter, join two tables</td></tr>
+<tr><td>3. Real data</td><td>9-12</td><td>Work on growing tables, clean bad data, total by condition</td></tr>
+<tr><td>4. Reporting</td><td>13-15</td><td>Pivot Tables, charts that read in three seconds, a one-page dashboard</td></tr>
+<tr><td>5. Automation and projects</td><td>16-20</td><td>Power Query refresh, a full sales report, a budget project, work scenarios, a 30-day plan</td></tr>
+</table>
+<h2>Contents</h2>
+<div class="toc">
+<ol>
+<li><a href="#l1">What Excel is and where work uses it</a></li>
+<li><a href="#l2">Entering and formatting data</a></li>
+<li><a href="#l3">Formulas: let Excel calculate</a></li>
+<li><a href="#l4">Core functions: SUM, AVERAGE, MIN, MAX, COUNT</a></li>
+<li><a href="#l5">Filling formulas and the $ sign</a></li>
+<li><a href="#l6">IF: let the sheet decide</a></li>
+<li><a href="#l7">Sort and filter</a></li>
+<li><a href="#l8">XLOOKUP: join two tables</a></li>
+<li><a href="#l9">Smart tables and conditional formatting</a></li>
+<li><a href="#l10">Cleaning data</a></li>
+<li><a href="#l11">Text and date functions</a></li>
+<li><a href="#l12">SUMIF, COUNTIF and their multi-condition versions</a></li>
+<li><a href="#l13">Pivot Tables</a></li>
+<li><a href="#l14">Charts: pick the right one</a></li>
+<li><a href="#l15">The one-page dashboard</a></li>
+<li><a href="#l16">Power Query: record once, repeat forever</a></li>
+<li><a href="#l17">Capstone: a full sales report</a></li>
+<li><a href="#l18">Project 2: a monthly budget</a></li>
+<li><a href="#l19">Five real work situations</a></li>
+<li><a href="#l20">A 30-day plan and a portfolio</a></li>
+</ol>
+</div>
+<section class="lesson" id="l1">
+<h2>Lesson 1 — What Excel is and where work uses it</h2>
+<p>Excel is a grid of boxes called cells. Each cell holds one thing: a name, a number, or a date. Columns have letters, rows have numbers, and a cell's address is the letter then the number, so the cell in column B and row 3 is <code>B3</code>. A file (a workbook) holds one or more sheets.</p>
+<p>The reason work runs on it is simple: the same five tasks show up everywhere.</p>
+<table><tr><th>Task</th><th>What it looks like</th><th>What you are asked for</th></tr>
+<tr><td>Sales report</td><td>One row per sale</td><td>Totals by month and by product, top 10 customers</td></tr>
+<tr><td>Stock tracking</td><td>Item code, quantity, reorder level</td><td>Which items need reordering</td></tr>
+<tr><td>Attendance sheet</td><td>Name, clock in, clock out</td><td>Hours worked and lateness</td></tr>
+<tr><td>Budget</td><td>Category, amount, date</td><td>Actual versus planned, and the difference</td></tr>
+<tr><td>Customer balance</td><td>Invoice, amount paid</td><td>What each customer still owes</td></tr></table>
+<p>Every one of those is the same motion: tidy data, calculations on top, and a result a human can read. That is the whole course.</p>
+<h3>Four things on screen worth knowing now</h3>
+<ul>
+<li><b>Name Box</b> (top left): shows the active cell; type <code>B3</code> in it and press Enter to jump there.</li>
+<li><b>Formula bar</b>: shows what the cell really contains, the value or the formula.</li>
+<li><b>Sheet tabs</b> (bottom): one sheet for data, one for the report, one for scratch calculations is normal.</li>
+<li><b>Status bar</b> (bottom right): select a column of numbers and it shows the sum, average and count with no formula at all.</li>
+</ul>
+<div class="box warn"><b>Excel does not save itself</b> until the first save. Press <code>Ctrl + S</code> often and name files so you can find them later: type of report, then the month.</div>
+<div class="box task"><b>Exercise.</b> Open a blank workbook and build the header row for an expense tracker: Date, Category, Amount, Payment method, Notes. Say the address of each header out loud.
+<details><summary>Show the answer</summary><p>Date in <code>A1</code>, Category in <code>B1</code>, Amount in <code>C1</code>, Payment method in <code>D1</code>, Notes in <code>E1</code>. Headers live in row 1 and data starts in row 2. That layout is what makes sorting, filtering and Pivot Tables work later.</p></details></div>
+</section>
+<section class="lesson" id="l2">
+<h2>Lesson 2 — Entering and formatting data</h2>
+<p>Excel treats numbers and text differently. Numbers sit on the right and can be added; text sits on the left and cannot. A number stored as text is the most common reason a total comes out wrong.</p>
+<table><tr><th>You type</th><th>Excel reads it as</th><th>Consequence</th></tr>
+<tr><td><code>1500</code></td><td>number</td><td>Can be summed, averaged, charted</td></tr>
+<tr><td><code>1500 EGP</code></td><td>text</td><td>Ignored by every calculation</td></tr>
+<tr><td><code>2026-12-02</code></td><td>date</td><td>Can be sorted and grouped by month</td></tr>
+<tr><td><code>01234567890</code></td><td>number, losing the leading zero</td><td>Store phone numbers as text on purpose</td></tr></table>
+<p>A small green triangle in the corner of a cell means a number is stored as text. Click the warning and choose <b>Convert to Number</b>, or wrap the value in <code>VALUE()</code>.</p>
+<h3>Fast entry</h3>
+<ul>
+<li><b>Enter</b> moves down, <b>Tab</b> moves right. Fill a row with Tab, then press Enter to return to the start of the next row.</li>
+<li><b>Fill handle</b>: the small square at the bottom right of the selection. Drag it to repeat or continue a series (1, 2, 3 or days of the week).</li>
+<li><b>Double-click the fill handle</b>: copies down to the last row of data on the left, which beats dragging through a thousand rows.</li>
+<li><b>Flash Fill</b> (<code>Ctrl + E</code>): type the first split of a full name and Excel finishes the pattern for the column. Check the last rows by eye, it misreads unusual names.</li>
+</ul>
+<h3>Formatting that matters</h3>
+<table><tr><th>Problem</th><th>Fix</th></tr>
+<tr><td>Column too narrow, text cut off</td><td>Double-click the border between two column letters</td></tr>
+<tr><td>Headers scroll out of sight</td><td>View, Freeze Panes, Freeze Top Row</td></tr>
+<tr><td>Numbers look inconsistent</td><td>Home, Number Format: decimals, thousands separator, percent, currency</td></tr>
+<tr><td>Dates flip day and month</td><td>Pick the date format explicitly, or type the date in your region's order</td></tr></table>
+<p>Formatting changes how a value <i>looks</i>, never what it is. 1500 shown as 1,500.00 is still 1500 in every calculation.</p>
+<div class="box task"><b>Exercise.</b> Type ten prices into a column, select them and read the status bar. If you see a count but no sum, at least one price is text. Find it and convert it.
+<details><summary>Show the answer</summary><p>Select the column, look at the status bar at the bottom right. A sum with a count means all values are numbers. A count with no sum means at least one is text: look for the green triangle, or select the column and check that the values sit on the right.</p></details></div>
+</section>
+<section class="lesson" id="l3">
+<h2>Lesson 3 — Formulas: let Excel calculate</h2>
+<p>Every formula starts with <code>=</code>. Without it, Excel stores what you typed as text and calculates nothing. And write cell addresses, not fixed numbers, so the result updates when the inputs change.</p>
+<table><tr><th>Weak</th><th>Correct</th><th>Why</th></tr>
+<tr><td><code>=150*20</code></td><td><code>=A2*B2</code></td><td>Change the quantity or the price and the result follows</td></tr>
+<tr><td><code>=1000-150</code></td><td><code>=C2-D2</code></td><td>Same reason: numbers change, addresses stay right</td></tr></table>
+<h3>Order of operations</h3>
+<p>Brackets first, then exponents, then multiplication and division, then addition and subtraction. <code>=2+3*4</code> is 14. <code>=(2+3)*4</code> is 20. When in doubt, add brackets: they also make the formula readable.</p>
+<h3>Worked example: an invoice line</h3>
+<table><tr><th>Item</th><th>Qty</th><th>Unit price</th><th>Line total</th><th>After 10% discount</th></tr>
+<tr><td>Monitor</td><td>3</td><td>4500</td><td><code>=B2*C2</code> = 13500</td><td><code>=D2*(1-0.1)</code> = 12150</td></tr>
+<tr><td>Keyboard</td><td>5</td><td>600</td><td><code>=B3*C3</code> = 3000</td><td><code>=D3*(1-0.1)</code> = 2700</td></tr></table>
+<p>Percentages are fractions: 10% is <code>0.1</code>. Typing <code>10</code> where a rate is expected subtracts ten times the amount, which is the kind of error that survives a whole report.</p>
+<table><tr><th>Goal</th><th>Formula</th></tr>
+<tr><td>Discount value</td><td><code>=D2*0.1</code></td></tr>
+<tr><td>Price after discount</td><td><code>=D2*(1-0.1)</code></td></tr>
+<tr><td>Add 14% tax</td><td><code>=D2*(1+0.14)</code></td></tr>
+<tr><td>Share of a total</td><td><code>=D2/$D$10</code> (the dollar sign arrives in lesson 5)</td></tr></table>
+<h3>Error messages worth recognising</h3>
+<table><tr><th>Error</th><th>Meaning</th><th>Fix</th></tr>
+<tr><td><code>#####</code></td><td>Column too narrow, not a calculation error</td><td>Widen the column</td></tr>
+<tr><td><code>#VALUE!</code></td><td>Multiplying a number by text</td><td>Check the cell type, often a stray space</td></tr>
+<tr><td><code>#DIV/0!</code></td><td>Division by zero or by an empty cell</td><td>Wrap it: <code>=IFERROR(A2/B2,0)</code></td></tr>
+<tr><td><code>#REF!</code></td><td>The referenced cell was deleted</td><td>Re-enter the reference</td></tr></table>
+<div class="box task"><b>Exercise.</b> A total of 8000 gets a 15% discount, then 14% tax on the discounted price. Write it as one formula.
+<details><summary>Show the answer</summary><p><code>=8000*(1-0.15)*(1+0.14)</code> gives 7752: 8000 becomes 6800, then 6800 becomes 7752. Tax before discount would give a different number, so always ask which base the tax applies to.</p></details></div>
+</section>
+<section class="lesson" id="l4">
+<h2>Lesson 4 — Core functions: SUM, AVERAGE, MIN, MAX, COUNT</h2>
+<p>A function is a ready-made recipe. Instead of <code>=A2+A3+A4+A5+A6</code> you write <code>=SUM(A2:A6)</code>. The colon means "from, to", so <code>A2:A6</code> is every cell between them.</p>
+<table><tr><th>Function</th><th>Does</th><th>Result on 120, 340, 250</th></tr>
+<tr><td><code>SUM</code></td><td>Adds the range</td><td>710</td></tr>
+<tr><td><code>AVERAGE</code></td><td>Arithmetic mean</td><td>236.67</td></tr>
+<tr><td><code>MIN</code> / <code>MAX</code></td><td>Smallest / largest value</td><td>120 / 340</td></tr>
+<tr><td><code>COUNT</code></td><td>Counts cells containing numbers</td><td>3</td></tr>
+<tr><td><code>COUNTA</code></td><td>Counts any non-empty cell</td><td>3</td></tr></table>
+<p><code>COUNT</code> on a column of names returns zero, because names are text. That surprises people in their first report: use <code>COUNTA</code> for names, <code>COUNT</code> for amounts.</p>
+<h3>Worked example: a small attendance sheet</h3>
+<table><tr><th>Name</th><th>Hours</th><th>Late days</th></tr>
+<tr><td>Ahmed</td><td>8</td><td>0</td></tr><tr><td>Mona</td><td>9</td><td>1</td></tr><tr><td>Sami</td><td>7.5</td><td>2</td></tr><tr><td>Nour</td><td>8.5</td><td>0</td></tr><tr><td>Karim</td><td>8</td><td>3</td></tr></table>
+<table><tr><th>Question</th><th>Formula</th><th>Answer</th></tr>
+<tr><td>Total hours</td><td><code>=SUM(B2:B6)</code></td><td>41</td></tr>
+<tr><td>Average hours</td><td><code>=AVERAGE(B2:B6)</code></td><td>8.2</td></tr>
+<tr><td>Shortest day</td><td><code>=MIN(B2:B6)</code></td><td>7.5</td></tr>
+<tr><td>Headcount</td><td><code>=COUNTA(A2:A6)</code></td><td>5</td></tr>
+<tr><td>Late days in total</td><td><code>=SUM(C2:C6)</code></td><td>6</td></tr></table>
+<p>Use <code>AutoSum</code> (<code>Alt + =</code>) for speed, but check the blue selection it proposes before pressing Enter: it happily stops one row short.</p>
+<p><code>=ROUND(AVERAGE(B2:B6),1)</code> keeps the report tidy at one decimal. Rounding is presentation, not accuracy, so do it at the end, never inside the calculation chain.</p>
+<div class="box task"><b>Exercise.</b> You have 40 names in column A and 35 amounts in column B. How many names and how many amounts did you actually receive?
+<details><summary>Show the answer</summary><p><code>=COUNTA(A2:A41)</code> gives 40 and <code>=COUNT(B2:B41)</code> gives 35, so five amounts are missing or stored as text. That gap is itself a finding: report it before building anything on incomplete data.</p></details></div>
+</section>
+<section class="lesson" id="l5">
+<h2>Lesson 5 — Filling formulas and the $ sign</h2>
+<p>When you copy a formula down, Excel moves the references with it: <code>=B2*C2</code> in row 3 becomes <code>=B3*C3</code>. That is what you want most of the time. When you need one cell to stay fixed (a tax rate, an exchange rate, a commission percentage) you lock it with <code>$</code>.</p>
+<table><tr><th>Written as</th><th>Name</th><th>When copied</th></tr>
+<tr><td><code>B2</code></td><td>relative</td><td>Column and row both move</td></tr>
+<tr><td><code>$B$2</code></td><td>absolute</td><td>Nothing moves</td></tr>
+<tr><td><code>B$2</code></td><td>row locked</td><td>Row stays, column moves</td></tr>
+<tr><td><code>$B2</code></td><td>column locked</td><td>Column stays, row moves</td></tr></table>
+<p>Press <code>F4</code> while the cursor is on a reference to cycle through the four forms.</p>
+<h3>Worked example: commission at a fixed rate</h3>
+<p>The commission rate sits in <code>F1</code> (0.05). Sales are in column D.</p>
+<table><tr><th>Sales</th><th>Commission</th></tr>
+<tr><td>10000</td><td><code>=D2*$F$1</code> = 500</td></tr>
+<tr><td>25000</td><td><code>=D3*$F$1</code> = 1250</td></tr>
+<tr><td>8000</td><td><code>=D4*$F$1</code> = 400</td></tr></table>
+<p>Without the dollar signs, row 3 would read <code>=D3*F2</code>, which is an empty cell, so the commission becomes zero and the report quietly lies. If the first row of a column is correct and everything below is wrong, suspect a missing <code>$</code> before anything else.</p>
+<h3>Three ways to fill</h3>
+<table><tr><th>Method</th><th>Use it when</th></tr>
+<tr><td>Drag the fill handle</td><td>Short distances, or you want to watch it</td></tr>
+<tr><td>Double-click the fill handle</td><td>Long continuous ranges, fastest</td></tr>
+<tr><td>Select the range and press <code>Ctrl + D</code></td><td>The range is already selected; <code>Ctrl + R</code> fills right</td></tr></table>
+<p>A safe habit: write the formula in the first row, check the number by hand once, fill, then click the last row and read its formula to confirm the references still point where you think.</p>
+<div class="box task"><b>Exercise.</b> Prices are in <code>B2:B30</code> and the VAT rate is in <code>H1</code>. Write the formula for price including 14% VAT, fill it down, then change H1 to 0.15 and check every row updates.
+<details><summary>Show the answer</summary><p><code>=B2*(1+$H$1)</code>. The <code>$H$1</code> is absolute so it stays put while <code>B2</code> walks down the rows.</p></details></div>
+</section>
+<section class="lesson" id="l6">
+<h2>Lesson 6 — IF: let the sheet decide</h2>
+<p><code>=IF(condition, value if true, value if false)</code></p>
+<table><tr><th>Goal</th><th>Formula</th></tr>
+<tr><td>Pass at 50 or more</td><td><code>=IF(B2&gt;=50,"Pass","Fail")</code></td></tr>
+<tr><td>Flag amounts over 1000</td><td><code>=IF(C2&gt;1000,"Review","Normal")</code></td></tr>
+<tr><td>Mark missing values</td><td><code>=IF(C2="","Missing",C2)</code></td></tr></table>
+<p>Comparison operators: <code>=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>&lt;&gt;</code> (not equal). Text results need quotes: <code>"Pass"</code>, not Pass.</p>
+<h3>Nested IF and IFS</h3>
+<p><code>=IF(B2&gt;=80,"Excellent",IF(B2&gt;=60,"Good","Weak"))</code></p>
+<p>Order matters: test the highest band first, otherwise every score falls into the first bucket it meets. With four bands or more, <code>IFS</code> is cleaner:</p>
+<p><code>=IFS(B2&gt;=90,"A",B2&gt;=80,"B",B2&gt;=70,"C",B2&gt;=60,"D",TRUE,"F")</code></p>
+<p>The final <code>TRUE</code> means "anything else" and protects you from blank cells and odd values.</p>
+<h3>Where this shows up at work</h3>
+<table><tr><th>Situation</th><th>Condition</th><th>Output</th></tr>
+<tr><td>Lateness</td><td>Clock-in after 09:00</td><td>"Late" / "On time"</td></tr>
+<tr><td>Customer discount</td><td>Lifetime spend 10,000 or more</td><td>"10% discount" / "None"</td></tr>
+<tr><td>Reorder stock</td><td>Quantity below reorder level</td><td>"Order" / "In stock"</td></tr>
+<tr><td>Overdue invoice</td><td>Days overdue greater than 30</td><td>"Escalate" / "Normal"</td></tr></table>
+<p>The condition can point at another cell: <code>=IF(B2&gt;$H$1,"Above limit","Below limit")</code> with the limit in <code>$H$1</code> means you change the threshold once, not in fifty rows.</p>
+<div class="box task"><b>Exercise.</b> Commission is 5% for salaries of 8000 or more, 3% from 5000 to 7999, and 1% below that. Write the formula for a salary in C2.
+<details><summary>Show the answer</summary><p><code>=IF(C2&gt;=8000,C2*0.05,IF(C2&gt;=5000,C2*0.03,C2*0.01))</code>. Highest band first, so 8000 never falls through to 3%.</p></details></div>
+</section>
+<section class="lesson" id="l7">
+<h2>Lesson 7 — Sort and filter</h2>
+<p>Select the whole table, then Data, Sort. Sorting a single column breaks the rows apart, so if Excel offers to "expand the selection", accept it.</p>
+<table><tr><th>Goal</th><th>How</th></tr>
+<tr><td>Newest first</td><td>Sort by Date, Newest to Oldest</td></tr>
+<tr><td>Largest amount first</td><td>Sort by Amount, Largest to Smallest</td></tr>
+<tr><td>Sort by department, then amount</td><td>Add Level: department, then amount</td></tr>
+<tr><td>Sort by a custom order (months, regions)</td><td>Sort, Custom List</td></tr></table>
+<p>Filter with <code>Ctrl + Shift + L</code>. Each header gets an arrow: filter by text (including "contains"), by number (greater than, between, top 10), by date (this month, between), or by colour.</p>
+<h3>The trap that catches experienced people</h3>
+<table><tr><th>Function</th><th>After filtering it sums</th></tr>
+<tr><td><code>=SUM(D2:D500)</code></td><td>Every row, including hidden ones</td></tr>
+<tr><td><code>=SUBTOTAL(109,D2:D500)</code></td><td>Visible rows only</td></tr></table>
+<p>If a manager filters to one month and reads a total, that total must describe the filtered rows. Use <code>SUBTOTAL(109,...)</code> in any report that has a filter on it.</p>
+<div class="box task"><b>Exercise.</b> A table has 300 rows. Show only the ten largest amounts and total them.
+<details><summary>Show the answer</summary><p>Filter the amount column, Number Filters, Top 10. Then <code>=SUBTOTAL(109,D2:D301)</code>, not SUM, so the total matches what is on screen.</p></details></div>
+</section>
+<section class="lesson" id="l8">
+<h2>Lesson 8 — XLOOKUP: join two tables</h2>
+<p>Your sales sheet holds product codes. The product sheet holds the name, price and category. XLOOKUP walks the code across and brings back the rest.</p>
+<p><code>=XLOOKUP(lookup value, lookup range, return range, value if not found)</code></p>
+<h3>Worked example</h3>
+<table><tr><th>Code</th><th>Name</th><th>Price</th><th>Category</th></tr>
+<tr><td>P-101</td><td>Monitor 24</td><td>4500</td><td>Displays</td></tr>
+<tr><td>P-102</td><td>Keyboard</td><td>600</td><td>Accessories</td></tr></table>
+<p>In the sales sheet, with the code in B2:</p>
+<pre>=XLOOKUP(B2,Products!$A$2:$A$500,Products!$B$2:$B$500,"Code not found")</pre>
+<p>Always write the fourth argument. Without it you get <code>#N/A</code> in the middle of a report, which looks worse than an honest "Code not found".</p>
+<table><tr><th>Situation</th><th>VLOOKUP</th><th>XLOOKUP</th></tr>
+<tr><td>Return a column to the left of the lookup column</td><td>Cannot</td><td>Works</td></tr>
+<tr><td>A column is inserted in the middle</td><td>Returns the wrong column</td><td>Unaffected</td></tr>
+<tr><td>Value not found</td><td>Needs IFERROR around it</td><td>Fourth argument</td></tr></table>
+<h3>Two conditions at once</h3>
+<p>Join the criteria with <code>&amp;</code> and look up the same joined key:</p>
+<pre>=XLOOKUP(A2&amp;"|"&amp;B2,Products!$A$2:$A$500&amp;"|"&amp;Products!$C$2:$C$500,Products!$D$2:$D$500,"Not found")</pre>
+<div class="box task"><b>Exercise.</b> Employee names are in column A. Bring each phone number from a directory in <code>Dir!A:C</code> (name, department, phone), then count how many names have no match.
+<details><summary>Show the answer</summary><p><code>=XLOOKUP(A2,Dir!$A$2:$A$200,Dir!$C$2:$C$200,"Not found")</code>, then <code>=COUNTIF(E2:E500,"Not found")</code>. That count is the size of the data problem, and it belongs in the message you send with the report.</p></details></div>
+</section>
+<section class="lesson" id="l9">
+<h2>Lesson 9 — Smart tables and conditional formatting</h2>
+<p>Press <code>Ctrl + T</code> inside a data range and it becomes a table. This single keystroke fixes three problems at once: the range grows when you add rows, formulas fill themselves into new rows, and Pivot Tables point at the table name instead of a fixed range.</p>
+<table><tr><th>Before</th><th>After</th></tr>
+<tr><td>Range <code>A1:D500</code> is fixed</td><td>Adding a row extends the table</td></tr>
+<tr><td>You drag formulas down</td><td>New rows get the formula automatically</td></tr>
+<tr><td>Headers scroll away</td><td>Headers stay pinned</td></tr>
+<tr><td>Pivot needs its range updated</td><td>Pivot reads the table name</td></tr></table>
+<p>Rename the table in Table Design to something meaningful: <code>Sales</code>, <code>Customers</code>. No spaces. Then formulas read like sentences:</p>
+<pre>=[@Quantity]*[@Price]
+=SUM(Sales[Total])
+=XLOOKUP([@Code],Products[Code],Products[Price])</pre>
+<h3>Conditional formatting</h3>
+<table><tr><th>Goal</th><th>Rule</th></tr>
+<tr><td>Amounts over 10,000</td><td>Highlight Cells Rules, Greater Than</td></tr>
+<tr><td>Top 10% of values</td><td>Top/Bottom Rules, Top 10%</td></tr>
+<tr><td>Quick visual comparison</td><td>Data Bars</td></tr>
+<tr><td>Colour the whole row when status is "Late"</td><td>New Rule, Use a formula: <code>=$F2="Late"</code></td></tr></table>
+<p>In that last rule the <code>$</code> sits before the column only, so the whole row colours while the rule moves down row by row. <code>$F$2</code> would colour one row and stop.</p>
+<div class="box task"><b>Exercise.</b> Turn your sales data into a table named <code>Sales</code>, add a Total column with a structured formula, then type a new row and confirm the formula appears by itself.
+<details><summary>Show the answer</summary><p>After <code>Ctrl + T</code> and renaming, type <code>=[@Quantity]*[@Price]</code> in the first cell of the new column. Start typing in the row directly below the table and it expands, taking the formula with it.</p></details></div>
+</section>
+<section class="lesson" id="l10">
+<h2>Lesson 10 — Cleaning data</h2>
+<p>A correct formula on dirty data returns a confident wrong number. Real data arrives from systems and from other people, so cleaning comes before analysis, every time.</p>
+<table><tr><th>Problem</th><th>How you spot it</th><th>Fix</th></tr>
+<tr><td>Extra spaces</td><td>The filter shows two values that look identical</td><td><code>=TRIM(A2)</code></td></tr>
+<tr><td>Invisible characters</td><td>Text will not match despite looking the same</td><td><code>=CLEAN(A2)</code></td></tr>
+<tr><td>Duplicate rows</td><td>Count is higher than the number of records you expect</td><td>Data, Remove Duplicates</td></tr>
+<tr><td>Numbers stored as text</td><td>Green triangle, sum equals zero</td><td>Convert to Number, or <code>=VALUE(A2)</code></td></tr>
+<tr><td>Dates stored as text</td><td>They will not group by month in a Pivot</td><td>Text to Columns, Date, or <code>=DATEVALUE(A2)</code></td></tr>
+<tr><td>Full name in one column</td><td>You cannot filter by first name</td><td>Text to Columns by space, or Flash Fill</td></tr>
+<tr><td>Blank rows</td><td>Filters and totals stop early</td><td>Filter on Blanks and delete them</td></tr></table>
+<h3>Text to Columns</h3>
+<ol><li>Select the column.</li><li>Data, Text to Columns.</li><li>Delimited if there is a separator (space, comma, dash), or Fixed width.</li><li>On the last step set the type of each column: Text, Date (choose YMD for system exports), or General.</li></ol>
+<h3>A seven-point check before any report</h3>
+<ol>
+<li>Any duplicate rows? Compare <code>COUNTA</code> with what you expect.</li>
+<li>Is the amount column really numeric? Does the status bar show a sum?</li>
+<li>Is the date column really dates? Try sorting it: text sorts alphabetically.</li>
+<li>Are key columns empty anywhere? <code>=COUNTBLANK(range)</code>.</li>
+<li>Are labels consistent? "Cairo" and "cairo" are two different cities to a filter.</li>
+<li>Are the dates plausible? 2036 instead of 2026 happens more than you would think.</li>
+<li>Any absurd values? Large negatives, rows of zeros, a single outlier that changes the average.</li>
+</ol>
+<div class="box task"><b>Exercise.</b> A name column shows 1,200 rows but you expect 1,000 records. Find out why, without deleting anything yet.
+<details><summary>Show the answer</summary><p><code>=COUNTA(A2:A1201)</code> confirms 1200. Then select the table and use Data, Remove Duplicates on the columns that define a record (for example code plus date). Excel reports how many duplicates it removed and how many remain. Work on a copy, and keep the original until the report is signed off.</p></details></div>
+</section>
+<section class="lesson" id="l11">
+<h2>Lesson 11 — Text and date functions</h2>
+<p>Half the data you meet is text with information buried inside it: a product code with the category in the first letters, an invoice number with the year in the middle.</p>
+<table><tr><th>Function</th><th>Does</th><th>On "INV-2026-0451"</th></tr>
+<tr><td><code>LEFT</code></td><td>First n characters</td><td><code>=LEFT(A2,3)</code> gives INV</td></tr>
+<tr><td><code>RIGHT</code></td><td>Last n characters</td><td><code>=RIGHT(A2,4)</code> gives 0451</td></tr>
+<tr><td><code>MID</code></td><td>From a position, n characters</td><td><code>=MID(A2,5,4)</code> gives 2026</td></tr>
+<tr><td><code>LEN</code></td><td>Length</td><td><code>=LEN(A2)</code> gives 13</td></tr>
+<tr><td><code>FIND</code></td><td>Position of a character</td><td><code>=FIND("-",A2)</code> gives 4</td></tr>
+<tr><td><code>SUBSTITUTE</code></td><td>Replace text</td><td><code>=SUBSTITUTE(A2,"INV","Invoice")</code></td></tr></table>
+<p>Join text with <code>&amp;</code>: <code>=A2&amp;" "&amp;B2</code>. Join a whole range with a separator: <code>=TEXTJOIN(", ",TRUE,A2:D2)</code>, where TRUE skips empty cells.</p>
+<h3>Dates</h3>
+<p>Excel stores a date as a number (1 January 1900 is 1), which is why you can subtract dates and add days.</p>
+<table><tr><th>Function</th><th>Result</th></tr>
+<tr><td><code>=TODAY()</code></td><td>Today's date</td></tr>
+<tr><td><code>=YEAR(A2)</code>, <code>=MONTH(A2)</code>, <code>=DAY(A2)</code></td><td>Parts of a date</td></tr>
+<tr><td><code>=A3-A2</code></td><td>Days between two dates</td></tr>
+<tr><td><code>=DATEDIF(A2,TODAY(),"Y")</code></td><td>Complete years since A2</td></tr>
+<tr><td><code>=EOMONTH(A2,0)</code></td><td>Last day of that month, the best key for grouping</td></tr>
+<tr><td><code>=EDATE(A2,3)</code></td><td>Same day, three months later</td></tr>
+<tr><td><code>=NETWORKDAYS(A2,B2)</code></td><td>Working days between two dates</td></tr></table>
+<p>Length of service, readable: <code>=DATEDIF(B2,TODAY(),"Y")&amp;" years and "&amp;DATEDIF(B2,TODAY(),"YM")&amp;" months"</code>.</p>
+<div class="box task"><b>Exercise.</b> Build a "month" column you can group in a Pivot, from a date column.
+<details><summary>Show the answer</summary><p><code>=EOMONTH(A2,0)</code> returns the last day of the month as a real date, which Pivot Tables group correctly. <code>=TEXT(A2,"yyyy-mm")</code> looks right but produces text, which sorts alphabetically and cannot be grouped by date.</p></details></div>
+</section>
+<section class="lesson" id="l12">
+<h2>Lesson 12 — SUMIF, COUNTIF and their multi-condition versions</h2>
+<p><code>=SUMIF(criteria range, criteria, sum range)</code></p>
+<p>Total sales for one rep, with reps in column B and amounts in D: <code>=SUMIF(B2:B500,"Mona",D2:D500)</code>.</p>
+<table><tr><th>Question</th><th>Formula</th></tr>
+<tr><td>How many invoices for Mona</td><td><code>=COUNTIF(B2:B500,"Mona")</code></td></tr>
+<tr><td>How many invoices over 10,000</td><td><code>=COUNTIF(D2:D500,"&gt;10000")</code></td></tr>
+<tr><td>How many invoices mention shipping</td><td><code>=COUNTIF(C2:C500,"*shipping*")</code></td></tr>
+<tr><td>How many blank cells</td><td><code>=COUNTIF(A2:A500,"")</code></td></tr></table>
+<h3>SUMIFS and COUNTIFS</h3>
+<p><code>=SUMIFS(sum range, criteria range 1, criteria 1, criteria range 2, criteria 2, ...)</code></p>
+<pre>=SUMIFS(D2:D500,B2:B500,"Mona",A2:A500,"&gt;="&amp;DATE(2026,12,1),A2:A500,"&lt;="&amp;DATE(2026,12,31))</pre>
+<p>The argument order differs from SUMIF: in SUMIFS the range to add comes first. That reversal is the most common reason a SUMIFS returns zero.</p>
+<table><tr><th>You want</th><th>Write</th></tr>
+<tr><td>Greater than a value in H1</td><td><code>"&gt;"&amp;H1</code></td></tr>
+<tr><td>Equals a value in H2</td><td><code>H2</code></td></tr>
+<tr><td>Empty</td><td><code>""</code></td></tr>
+<tr><td>Not empty</td><td><code>"&lt;&gt;"</code></td></tr>
+<tr><td>Starts with INV</td><td><code>"INV*"</code></td></tr></table>
+<p>Use <code>DATE(2026,12,1)</code> rather than the text "2026-12-01": date text breaks between machines and locales.</p>
+<h3>A small report with no Pivot at all</h3>
+<table><tr><th>Rep</th><th>Invoices</th><th>Total</th><th>Average</th></tr>
+<tr><td>Mona</td><td><code>=COUNTIF($B$2:$B$500,A2)</code></td><td><code>=SUMIF($B$2:$B$500,A2,$D$2:$D$500)</code></td><td><code>=IFERROR(C2/B2,0)</code></td></tr></table>
+<p>The criteria point at a cell, not at typed text, so one formula fills down the whole list.</p>
+<div class="box task"><b>Exercise.</b> Your SUMIFS returns zero and you know the data is there. What are the four usual causes?
+<details><summary>Show the answer</summary><p>Arguments in SUMIF order (sum range must come first), a date criterion stored as text rather than a real date, extra spaces making the text not match, or amounts stored as text so they are counted rather than summed. Remove one criterion at a time until the number appears.</p></details></div>
+</section>
+<section class="lesson" id="l13">
+<h2>Lesson 13 — Pivot Tables</h2>
+<p>A Pivot Table takes a long list and summarises it: rows, columns, values. It never changes your data, it reads it and builds a summary next to it.</p>
+<ol><li>Turn the data into a table (<code>Ctrl + T</code>) named <code>Sales</code>.</li><li>Click inside it, then Insert, PivotTable, New Worksheet.</li><li>Drag <b>Rep</b> to Rows.</li><li>Drag <b>Amount</b> to Values and confirm it says Sum, not Count.</li><li>Drag <b>Date</b> to Columns; modern Excel groups it by month automatically.</li></ol>
+<table><tr><th>Area</th><th>What it does</th><th>Example</th></tr>
+<tr><td>Rows</td><td>Main breakdown</td><td>Product, rep, region</td></tr>
+<tr><td>Columns</td><td>Second breakdown</td><td>Month, year, payment method</td></tr>
+<tr><td>Values</td><td>The numbers calculated</td><td>Sum of amount, count of invoices, average</td></tr>
+<tr><td>Filters</td><td>Filters the whole report</td><td>One year, one branch</td></tr></table>
+<h3>Moves worth knowing</h3>
+<table><tr><th>You want</th><th>Do this</th></tr>
+<tr><td>Each rep's share of the total</td><td>Add Amount to Values twice, then Show Values As, % of Grand Total</td></tr>
+<tr><td>Count invoices rather than sum them</td><td>Value Field Settings, Count</td></tr>
+<tr><td>Group by month</td><td>Right-click a date in Rows, Group, Months</td></tr>
+<tr><td>Compare with last year</td><td>Show Values As, % Difference From, (previous) Year</td></tr>
+<tr><td>Refresh after adding rows</td><td>Right-click, Refresh, or <code>Alt + F5</code></td></tr></table>
+<div class="box warn"><b>Three failures that repeat:</b> you add rows and forget to refresh; amounts are stored as text so the Pivot counts instead of sums; the source is a fixed range rather than a table, so new rows never appear.</div>
+<h3>Worked example</h3>
+<table><tr><th>Row labels</th><th>Sum of amount</th><th>% of total</th></tr>
+<tr><td>Mona</td><td>30000</td><td>80.0%</td></tr><tr><td>Ahmed</td><td>7500</td><td>20.0%</td></tr><tr><td>Grand total</td><td>37500</td><td>100%</td></tr></table>
+<p>The value of that table is the sentence it produces: Mona generated 80% of sales. A report that ends in a table nobody reads is not a report.</p>
+<div class="box task"><b>Exercise.</b> The manager now wants the same report by region instead of by product. Do you build a new one?
+<details><summary>Show the answer</summary><p>No. Drag the product field out of Rows and drag region in. Same Pivot, same values. That is the whole point: the layout is a drag, not a rebuild.</p></details></div>
+</section>
+<section class="lesson" id="l14">
+<h2>Lesson 14 — Charts: pick the right one</h2>
+<table><tr><th>Question</th><th>Chart</th><th>Why</th></tr>
+<tr><td>Who is biggest?</td><td>Bar or column</td><td>Comparing categories</td></tr>
+<tr><td>How does it change over time?</td><td>Line</td><td>Trend across time</td></tr>
+<tr><td>How much of the whole?</td><td>Pie or donut, five slices maximum</td><td>Shares, not many categories</td></tr>
+<tr><td>Are we hitting the target?</td><td>Columns plus a target line</td><td>Comparison against a threshold</td></tr>
+<tr><td>Is there a relationship between two measures?</td><td>Scatter</td><td>Correlation, not sequence</td></tr></table>
+<div class="box warn"><b>A pie with twelve slices communicates nothing</b>, because nobody can compare angles that close. Above five categories use a sorted bar chart. And 3D charts distort by size: leave them out of anything serious.</div>
+<h3>Steps for a chart that reads in three seconds</h3>
+<ol><li>Sort the data first, largest at the top.</li><li>Select the data only, never the total row: it flattens every other column.</li><li>Insert the chart.</li><li>Delete gridlines and extra borders; keep one axis.</li><li>Write the title as the finding, not the topic: "December sales fell 20% below November" beats "Monthly sales".</li><li>Label the values directly when there are few points.</li></ol>
+<h3>Sales against target</h3>
+<ol><li>Put the target in its own column next to sales.</li><li>Select month, sales and target, then Insert, Combo Chart.</li><li>Sales as columns, target as a line.</li><li>If the scales differ wildly, tick Secondary Axis for the line.</li></ol>
+<div class="box task"><b>Exercise.</b> You have eight products and want to show each one's share of the total. Is a pie right?
+<details><summary>Show the answer</summary><p>No. Use a horizontal bar chart sorted descending, or group the smallest products into "Other" so the pie has four or five slices. Either way, write the important percentages as numbers next to the chart.</p></details></div>
+</section>
+<section class="lesson" id="l15">
+<h2>Lesson 15 — The one-page dashboard</h2>
+<p>A dashboard is not a collage of charts. It tells a story in a fixed order: where we are, what is changing, what needs action.</p>
+<ol>
+<li><b>KPI cards on top:</b> three or four numbers only. Total sales, number of transactions, average invoice, percentage of target.</li>
+<li><b>Trend:</b> a line chart of sales by month.</li>
+<li><b>Detail:</b> a bar chart of the top five products or regions.</li>
+<li><b>Filter:</b> a slicer for month or region.</li>
+<li><b>Notes:</b> two or three plain sentences at the bottom saying what matters.</li>
+</ol>
+<table><tr><th>Card</th><th>Formula</th></tr>
+<tr><td>Total sales</td><td><code>=SUM(Sales[Total])</code></td></tr>
+<tr><td>Transactions</td><td><code>=COUNTA(Sales[Invoice])</code></td></tr>
+<tr><td>Average invoice</td><td><code>=IFERROR(SUM(Sales[Total])/COUNTA(Sales[Invoice]),0)</code></td></tr>
+<tr><td>Against target</td><td><code>=SUM(Sales[Total])/Target</code></td></tr></table>
+<h3>Connecting a slicer to everything</h3>
+<ol><li>Build two or three Pivot Tables from the same table.</li><li>Select a Pivot, then Insert, Slicer, choose Month.</li><li>Right-click the slicer, Report Connections, tick every Pivot.</li><li>Click a month: every chart moves together.</li></ol>
+<p>If the slicer only moves one Pivot, the Pivots are not built from the same source. They must all read the same table.</p>
+<h3>Five checks before you send it</h3>
+<ol><li>Does the dashboard total equal the data total?</li><li>Does the filter change every chart?</li><li>Does at least one chart answer "what needs action"?</li><li>Are all numbers formatted the same way?</li><li>Is the file named so someone else can find it?</li></ol>
+<div class="box task"><b>Exercise.</b> Your dashboard looks good but the manager says "I don't see the problem". What is missing?
+<details><summary>Show the answer</summary><p>The conclusion. Add three lines: the strongest product, the weakest month, and one recommendation. Also highlight the one negative figure in a single colour. A dashboard without a conclusion leaves the analysis to the reader.</p></details></div>
+</section>
+<section class="lesson" id="l16">
+<h2>Lesson 16 — Power Query: record once, repeat forever</h2>
+<p>Manual cleaning repeats every month. Power Query records the steps once and replays them on new data whenever you press Refresh.</p>
+<ol><li>Data, Get Data, From File, From Workbook (or From Folder).</li><li>Pick the file and sheet, then choose <b>Transform Data</b> rather than Load.</li><li>In the editor: Use First Row as Headers.</li><li>Set the type of every column: Date, Decimal Number, Text.</li><li>Delete the columns and rows you do not need.</li><li>Close and Load into a new sheet as a table.</li></ol>
+<p>The type step matters most. Left as General, Excel guesses, and it guesses dates as text more often than you would like.</p>
+<h3>Combine monthly files</h3>
+<ol><li>Put every month's file in one folder with consistent names.</li><li>Get Data, From Folder, then Combine.</li><li>Power Query appends them and adds a column with the source file name.</li><li>Next month: drop the file in the folder and press Refresh.</li></ol>
+<h3>Unpivot: wide to long</h3>
+<p>Data often arrives with one column per month. A Pivot needs one row per month.</p>
+<table><tr><th>Name</th><th>Jan</th><th>Feb</th></tr><tr><td>Mona</td><td>100</td><td>150</td></tr></table>
+<p>Select the month columns, right-click, Unpivot Columns:</p>
+<table><tr><th>Name</th><th>Attribute</th><th>Value</th></tr><tr><td>Mona</td><td>Jan</td><td>100</td></tr><tr><td>Mona</td><td>Feb</td><td>150</td></tr></table>
+<p>Rename Attribute to Month and Value to Amount, and the data is ready for a Pivot.</p>
+<table><tr><th>Need</th><th>Step</th></tr>
+<tr><td>Remove empty rows</td><td>Remove Empty Rows</td></tr>
+<tr><td>Remove duplicates</td><td>Remove Duplicates on the key column</td></tr>
+<tr><td>Trim spaces</td><td>Transform, Format, Trim</td></tr>
+<tr><td>Split a column</td><td>Split Column, By Delimiter</td></tr>
+<tr><td>Join two tables</td><td>Home, Merge Queries</td></tr>
+<tr><td>Add a calculated column</td><td>Add Column, Custom Column</td></tr></table>
+<div class="box warn">When a refresh fails, the cause is usually a changed column type or a file removed from the folder. Fix the step in the query, never by hand-editing the output, otherwise the fix disappears next month.</div>
+<div class="box task"><b>Exercise.</b> The manager says a month is missing from the report. Everything is built in Power Query. What do you do first?
+<details><summary>Show the answer</summary><p>Check that the file is in the folder with the same naming pattern, then Refresh. If the file is genuinely missing, ask for it. Do not paste rows in by hand: that breaks the query and the next refresh will wipe it.</p></details></div>
+</section>
+<section class="lesson" id="l17">
+<h2>Lesson 17 — Capstone: a full sales report</h2>
+<p>Deliver a complete sales report, from raw data to a one-page dashboard, that a manager can read without you in the room.</p>
+<h3>The data you need</h3>
+<table><tr><th>Column</th><th>Type</th><th>Example</th></tr>
+<tr><td>Invoice</td><td>text</td><td>INV-2026-0451</td></tr>
+<tr><td>Date</td><td>date</td><td>2026-12-02</td></tr>
+<tr><td>Customer</td><td>text</td><td>Al Noor Ltd</td></tr>
+<tr><td>Product code</td><td>text</td><td>P-101</td></tr>
+<tr><td>Quantity</td><td>number</td><td>3</td></tr>
+<tr><td>Unit price</td><td>number</td><td>4500</td></tr>
+<tr><td>Rep</td><td>text</td><td>Mona</td></tr>
+<tr><td>Region</td><td>text</td><td>Cairo</td></tr></table>
+<p>No data of your own? Build 300 rows with sensible numbers. The project is graded on method, not on volume.</p>
+<h3>Steps</h3>
+<ol>
+<li><b>Import</b> through Power Query and set every column type.</li>
+<li><b>Clean</b>: remove duplicates, trim spaces, confirm dates are dates and amounts are numbers.</li>
+<li><b>Load</b> as a table named <code>Sales</code>.</li>
+<li><b>Calculated columns</b>: Total <code>=[@Quantity]*[@Price]</code>, product name and category by XLOOKUP, month <code>=EOMONTH([@Date],0)</code>.</li>
+<li><b>Verify</b>: total of the Total column equals quantity times price computed a second way.</li>
+<li><b>Pivot 1</b>: sales by month, shown as a line chart.</li>
+<li><b>Pivot 2</b>: top ten products by total, as a bar chart.</li>
+<li><b>Pivot 3</b>: sales by region with percentage of total.</li>
+<li><b>Pivot 4</b>: rep performance, with total, invoice count and average invoice.</li>
+<li><b>Dashboard</b>: cards on top, charts below, slicers for month and region connected to everything.</li>
+<li><b>Notes</b>: three findings with numbers (top product and its share, best month, weakest region) and one recommendation someone could act on.</li>
+<li><b>Delivery</b>: clear sheet names (Data, Analysis, Dashboard), no stray scratch sheets, file named <code>sales-report-2026-12.xlsx</code>.</li>
+</ol>
+<h3>Marking guide</h3>
+<table><tr><th>Item</th><th>Points</th><th>How to check</th></tr>
+<tr><td>Data imported, types correct</td><td>15</td><td>Dates filter by month, amounts sum</td></tr>
+<tr><td>No duplicates or blank rows</td><td>10</td><td>Row count matches expected invoices</td></tr>
+<tr><td>Calculated columns correct</td><td>15</td><td>Every row: total equals quantity times price</td></tr>
+<tr><td>Four Pivots present and correct</td><td>20</td><td>Each total matches the source data</td></tr>
+<tr><td>Charts fit the question</td><td>15</td><td>Line for time, bars for comparison, no twelve-slice pie</td></tr>
+<tr><td>Dashboard readable without explanation</td><td>15</td><td>Show it to someone and ask what the main point is</td></tr>
+<tr><td>Findings written with numbers</td><td>10</td><td>Every sentence contains a figure, not an adjective</td></tr></table>
+<h3>How to present it in sixty seconds</h3>
+<ol><li>Where the data came from and how many rows.</li><li>What you cleaned and what you found wrong.</li><li>The single most important number on the dashboard.</li><li>The most important finding, and its likely cause.</li><li>The recommendation.</li></ol>
+</section>
+<section class="lesson" id="l18">
+<h2>Lesson 18 — Project 2: a monthly budget</h2>
+<p>A second project in a different domain, same method: numbers turned into a decision.</p>
+<table><tr><th>Column</th><th>Type</th><th>Example</th></tr>
+<tr><td>Date</td><td>date</td><td>2026-12-01</td></tr>
+<tr><td>Category</td><td>text</td><td>Transport</td></tr>
+<tr><td>Fixed or variable</td><td>text</td><td>Fixed</td></tr>
+<tr><td>Amount</td><td>number</td><td>120</td></tr>
+<tr><td>Payment method</td><td>text</td><td>Cash</td></tr></table>
+<ol>
+<li>Load the data as a table named <code>Expenses</code>.</li>
+<li>Add a month column: <code>=EOMONTH([@Date],0)</code>.</li>
+<li>Pivot 1: category in Rows, amount in Values, sorted descending.</li>
+<li>Pivot 2: fixed versus variable, with percentage of total.</li>
+<li>Pivot 3: amount by month, if you have more than one month.</li>
+<li>Write a budget per category next to the list, then compute the gap: <code>=SUMIFS(Expenses[Amount],Expenses[Category],[@Category])-[@Budget]</code>.</li>
+<li>Conditional formatting in red for every category over budget.</li>
+<li>Build a small dashboard: total spend, share of variable spending, a bar chart of categories, a month slicer.</li>
+<li>Write three findings and three specific savings steps with numbers.</li>
+</ol>
+<h3>Worked example</h3>
+<table><tr><th>Category</th><th>Actual</th><th>Budget</th><th>Difference</th><th>Status</th></tr>
+<tr><td>Food</td><td>3400</td><td>3000</td><td>-400</td><td>Over</td></tr>
+<tr><td>Transport</td><td>1200</td><td>1500</td><td>300</td><td>Within</td></tr>
+<tr><td>Entertainment</td><td>900</td><td>500</td><td>-400</td><td>Over</td></tr></table>
+<p>The finding is not "I spend too much". It is: two categories are 400 over each, and bringing entertainment back to its limit saves 400 without touching food. That is a decision.</p>
+<div class="box"><b>Reuse it:</b> the same file works every month. Add the new rows, press Refresh, and the dashboard updates. The same method applies to any work context with expenses, purchases or a spend limit.</div>
+</section>
+<section class="lesson" id="l19">
+<h2>Lesson 19 — Five real work situations</h2>
+<h3>1. "Give me the top ten customers by sales"</h3>
+<p>Pivot: customer in Rows, amount in Values, sort largest to smallest, then Value Filters, Top 10. Copy the result as values into a clean sheet if the recipient should not see the Pivot itself. Clean names with TRIM first, or one customer splits into two rows.</p>
+<h3>2. "These numbers don't match the old report"</h3>
+<p>Compare row counts with <code>COUNTA</code> and totals with <code>SUM</code>. Different total: look for duplicate rows or missing rows with XLOOKUP on the invoice number. Same total but different count: zero-value or cancelled rows. A constant difference points at one duplicated or reversed entry. Then reply with the cause and the evidence, never with "I don't know".</p>
+<h3>3. "Compare this month with last month"</h3>
+<p>Add a month column with <code>=EOMONTH([@Date],0)</code>, put months in Columns and amount in Values, then add difference <code>=B2-A2</code> and percentage <code>=IFERROR((B2-A2)/A2,0)</code>. Report both numbers: 100% growth from 100 to 200 is not the same achievement as 10% from 10,000 to 11,000.</p>
+<h3>4. "Calculate commission for the reps"</h3>
+<p>Up to 50k pays 1%, 50k to 100k pays 2%, above 100k pays 3%, applied to the rep's total:</p>
+<pre>=IF(B2&gt;=100000,B2*0.03,IF(B2&gt;=50000,B2*0.02,B2*0.01))</pre>
+<p>Ask one question before you build it: is the rate applied to the whole total, or is each band paid at its own rate? The two produce different money.</p>
+<h3>5. "I need this report every week, automatically"</h3>
+<p>Put each week's file in a folder with the same columns, build the query once, and refresh weekly. What took forty minutes takes three, and the difference is time you spend on something that needs judgement.</p>
+<div class="box"><b>One habit across all five:</b> ask which basis the numbers use (invoice date or payment date, with or without tax), and send one sentence of conclusion with the file.</div>
+</section>
+<section class="lesson" id="l20">
+<h2>Lesson 20 — A 30-day plan and a portfolio</h2>
+<table><tr><th>Week</th><th>Focus</th><th>Daily practice, 15-25 minutes</th></tr>
+<tr><td>1</td><td>Foundations</td><td>Take any table and practise formulas and functions: three days of IF, three of XLOOKUP, one review day</td></tr>
+<tr><td>2</td><td>Cleaning and totals</td><td>Clean one messy file a day (spaces, duplicates, dates), and build one small SUMIFS report</td></tr>
+<tr><td>3</td><td>Pivots and charts</td><td>One Pivot and one chart a day from the same data, plus one sentence of conclusion</td></tr>
+<tr><td>4</td><td>Project</td><td>Finish the sales report or the budget project and mark it against the rubric</td></tr></table>
+<p>Twenty minutes a day beats five hours on Friday. Skills settle through repetition, not through watching.</p>
+<h3>Three files worth keeping</h3>
+<ol><li><b>Sales report</b>: data, Pivots, dashboard, three findings.</li><li><b>Budget</b>: actual against plan, with a decision at the end.</li><li><b>Automation file</b>: Power Query combining files, one Refresh updates everything.</li></ol>
+<p>Every file should carry a sheet called "Method" with a few lines: where the data came from, the key formulas, and the assumptions you made.</p>
+<h3>How to hand work over</h3>
+<table><tr><th>Item</th><th>Standard</th></tr>
+<tr><td>File name</td><td>Report type plus month and year, no "copy" or "final2"</td></tr>
+<tr><td>First sheet</td><td>A summary or dashboard, never raw data</td></tr>
+<tr><td>Sheet names</td><td>Data, Analysis, Dashboard, Method</td></tr>
+<tr><td>Formulas</td><td>Real formulas, not numbers typed over</td></tr>
+<tr><td>Notes</td><td>Three lines: key number, key finding, recommendation</td></tr>
+<tr><td>Scratch work</td><td>Hidden or removed</td></tr></table>
+<h3>Ten questions to test yourself</h3>
+<ol><li>Can you tell a number from a number stored as text without opening the cell?</li><li>Do you know when to use <code>$</code>?</li><li>Do you know why SUM is wrong after filtering?</li><li>Can you join two tables on a product code?</li><li>Can you clean a thousand rows in five minutes?</li><li>Can you build a Pivot Table unaided?</li><li>Can you choose the right chart for a question?</li><li>Can you build a dashboard whose filter drives every chart?</li><li>Can you record a Power Query and refresh it?</li><li>Can you explain your work to someone in sixty seconds?</li></ol>
+<p>Eight confident yeses means you can use Excel on real work. The other two are next month's plan.</p>
+<h3>Where to go next</h3>
+<p>SQL for data that lives in a database, and Power BI for reports you share as a link. Both reuse the thinking you just practised: clean, calculate, summarise, conclude.</p>
+</section>
+<div class="pager"><a href="../">&larr; Today Skill home</a><a href="https://remoon.is-a.dev/ra-k7f3q9/#/course/excel" hreflang="ar" lang="ar">النسخة العربية &rarr;</a></div>
+</main>
+<div data-reviews></div>
+<script src="https://remoon.is-a.dev/reviews.js" data-site="ra-k7f3q9" defer></script>
+<footer><div class="wrap">Free and complete, no account needed. Content and design by <b dir="ltr">Remoon Esam</b> · <a href="https://wa.me/201223352462" rel="noopener">WhatsApp</a> · <a href="https://remoon.is-a.dev/ra-k7f3q9/">Arabic platform</a></div><div class="rc-copy" dir="ltr" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate">© 2026 Remoon Esam. All rights reserved.</div></footer>
+</body>
+</html>
