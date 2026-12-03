@@ -100,7 +100,7 @@ body.has-cart .fab{bottom:88px}
 <body>
 <header id="hd">
   <div class="logo">الديوان</div>
-  <a class="wa-top" href="https://wa.me/201223352462?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%A7%D9%84%D8%AF%D9%8A%D9%88%D8%A7%D9%86">اطلب واتساب</a>
+  <a class="wa-top" href="#menu">اطلب</a>
 </header>
 
 <div class="hero">
@@ -141,7 +141,7 @@ body.has-cart .fab{bottom:88px}
   <div class="info">
     <div class="card"><h3>المواعيد</h3><p>يوميًا<br>اسأل واتساب عن مواعيد اليوم</p></div>
     <div class="card"><h3>العنوان</h3><p>سمالوط — الطريق الصحراوي</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85+%D8%A7%D9%84%D8%AF%D9%8A%D9%88%D8%A7%D9%86+%D8%B3%D9%85%D8%A7%D9%84%D9%88%D8%B7">افتح في الخريطة</a></div>
-    <div class="card"><h3>للطلب</h3><p>واتساب<br><a href="https://wa.me/201223352462" style="color:inherit" target="_blank" rel="noopener">ابعت طلبك من هنا</a></p></div>
+    <div class="card"><h3>للطلب</h3><p>نموذج تجريبي<br><a href="#menu" style="color:inherit">اطلب من المنيو</a></p></div>
   </div>
 </section>
 
@@ -151,9 +151,9 @@ body.has-cart .fab{bottom:88px}
 
 <div class="cart" id="cart">
   <span id="cartTxt"></span>
-  <a id="cartGo" href="#" style="color:#08210f;text-decoration:underline">ابعت الطلب واتساب</a>
+  <a id="cartGo" href="#" style="color:#08210f;text-decoration:underline">ابعت الطلب</a>
 </div>
-<a class="fab" aria-label="واتساب" href="https://wa.me/201223352462?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D8%A7%D9%84%D8%AF%D9%8A%D9%88%D8%A7%D9%86"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.6.8 5 2.3 7L4 29l7.2-2.2c1.9 1 3.9 1.5 4.8 1.5 6.6 0 12-5.4 12-12S22.6 3 16 3zm6.1 16.9c-.3.8-1.6 1.6-2.3 1.7-.6.1-1.4.1-2.2-.1-.5-.2-1.2-.4-2-.8-3.6-1.5-5.9-5.2-6.1-5.4-.2-.2-1.4-1.9-1.4-3.7s.9-2.6 1.3-3c.3-.3.7-.4 1-.4h.7c.2 0 .5-.1.8.6.3.8 1.1 2.7 1.2 2.9.1.2.2.4 0 .7-.1.3-.2.4-.4.7-.2.2-.4.5-.6.7-.2.2-.4.4-.2.8.2.4 1 1.6 2.1 2.6 1.4 1.3 2.6 1.7 3 1.9.4.2.6.1.8-.1.2-.2.9-1.1 1.2-1.5.3-.4.5-.3.9-.2.4.1 2.2 1 2.6 1.2.4.2.6.3.7.5.1.2.1.9-.2 1.7z"/></svg></a>
+<a class="fab" aria-label="اطلب" href="#menu"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.6.8 5 2.3 7L4 29l7.2-2.2c1.9 1 3.9 1.5 4.8 1.5 6.6 0 12-5.4 12-12S22.6 3 16 3zm6.1 16.9c-.3.8-1.6 1.6-2.3 1.7-.6.1-1.4.1-2.2-.1-.5-.2-1.2-.4-2-.8-3.6-1.5-5.9-5.2-6.1-5.4-.2-.2-1.4-1.9-1.4-3.7s.9-2.6 1.3-3c.3-.3.7-.4 1-.4h.7c.2 0 .5-.1.8.6.3.8 1.1 2.7 1.2 2.9.1.2.2.4 0 .7-.1.3-.2.4-.4.7-.2.2-.4.5-.6.7-.2.2-.4.4-.2.8.2.4 1 1.6 2.1 2.6 1.4 1.3 2.6 1.7 3 1.9.4.2.6.1.8-.1.2-.2.9-1.1 1.2-1.5.3-.4.5-.3.9-.2.4.1 2.2 1 2.6 1.2.4.2.6.3.7.5.1.2.1.9-.2 1.7z"/></svg></a>
 <button class="top" id="topBtn" aria-label="لفوق">↑</button>
 
 <script>
@@ -180,7 +180,7 @@ let WA='201223352462';
 function placeOrder(parts){
 const items=Object.keys(cart).map(k=>cart[k].c+'x '+k+' ('+(cart[k].p*cart[k].c)+' ج)');
 const total=Object.keys(cart).reduce((t,k)=>t+cart[k].p*cart[k].c,0);
-location.href='https://wa.me/'+WA+'?text='+encodeURIComponent('عايز أطلب من الديوان:\n'+items.join('\n')+'\nالإجمالي التوضيحي: '+total+' ج\n(الأسعار توضيحية — الأسعار النهائية من المطعم)')
+var _t='طلب من الديوان (نموذج تجريبي):\n'+items.join('\n')+'\nالإجمالي التوضيحي: '+total+' ج\n(الأسعار توضيحية — الأسعار النهائية من المطعم)';if(window.demoOrderBlocked){window.demoOrderBlocked(_t)}else{document.getElementById('menu').scrollIntoView({behavior:'smooth'})}
 }
 const POPULAR=["كفتة بلدي","محشي مشكل"];
 const MENU={
@@ -265,6 +265,7 @@ a.logo{min-height:44px;display:inline-flex;align-items:center}
 </style>
 <script src="https://remoon.is-a.dev/contact-cta.js" data-site="demo-el-diwan" defer></script>
 <script src="https://remoon-counter.pages.dev/counter.js" defer></script>
+<script src="/demo-order.js" defer></script>
 </body>
 </html>
 
