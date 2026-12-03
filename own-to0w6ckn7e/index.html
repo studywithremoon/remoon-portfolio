@@ -51,11 +51,11 @@ app.innerHTML='<h1>لوحة الزوار</h1><p class="sub">قديم + جديد 
 function fmt(n){return (n||0).toLocaleString('en-US')}
 function pathsTable(site,box){
  fetch(API+'/paths?s='+encodeURIComponent(site),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
-  var rows=(j.paths||[]).slice(0,20);
+  var rows=(j.paths||[]);
   if(!rows.length){box.innerHTML='';return}
   var h='<table class="ptb"><thead><tr><th>الصفحة</th><th>قديم</th><th>جديد</th><th>الإجمالي</th></tr></thead><tbody>';
   rows.forEach(function(r){h+='<tr><td class="pth">'+r.path+'</td><td>'+fmt(r.base)+'</td><td>'+fmt(r.live)+'</td><td>'+fmt(r.total)+'</td></tr>'});
-  if(j.unattributed>0)h+='<tr><td class="pth" style="opacity:.7">صفحات قديمة مش معروفة</td><td>'+fmt(j.unattributed)+'</td><td>0</td><td>'+fmt(j.unattributed)+'</td></tr>';
+  if(j.unattributed>0)h+='<tr><td class="pth" style="opacity:.7">قديم غير مفصّل</td><td>'+fmt(j.unattributed)+'</td><td>0</td><td>'+fmt(j.unattributed)+'</td></tr>';
   h+='</tbody></table>';
   box.innerHTML=h;
  }).catch(function(){});
