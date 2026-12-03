@@ -116,8 +116,7 @@
 
   function say(t, ok) { msg.textContent = t; msg.className = 'rv-msg ' + (ok ? 'ok' : 'bad'); }
 
-  function load() {
-    rpc('rv_public', { p_limit: 60, p_site: site }).then(function (d) {
+  function paint(d) {
       var items = (d && d.items) || [];
       var total = (d && d.total) || items.length;
       var av = d && d.avg ? Number(d.avg) : 0;
@@ -145,7 +144,16 @@
         card.appendChild(meta);
         list.appendChild(card);
       }
+  }
+
+  function load() {
+    var ck = 'rv2:' + site;
+    try { var raw = localStorage.getItem(ck); if (raw) { paint(JSON.parse(raw)); } } catch (e) {}
+    rpc('rv_public', { p_limit: 60, p_site: site }).then(function (d) {
+      try { if (d && typeof d === 'object') { localStorage.setItem(ck, JSON.stringify(d)); } } catch (e) {}
+      paint(d);
     }).catch(function () {
+      if (list.children.length) { return; }
       list.innerHTML = '';
       list.appendChild(el('div', 'rv-empty', t('تعذر تحميل الآراء الآن.','Could not load reviews right now.')));
     });
