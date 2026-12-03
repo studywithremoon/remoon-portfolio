@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#132a45"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7fe3ff"/>
+      <stop offset="1" stop-color="#b7a4ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <g fill="#ffffff" opacity="0.06" font-family="monospace" font-size="26">
+    <text x="60" y="120">#include &lt;iostream&gt;</text>
+    <text x="60" y="170">int main() {</text>
+    <text x="60" y="220">  std::cout &lt;&lt; "hello";</text>
+    <text x="60" y="270">  return 0;</text>
+    <text x="60" y="320">}</text>
+    <text x="900" y="120">vector&lt;int&gt; v;</text>
+    <text x="900" y="170">for (auto x : v) {}</text>
+    <text x="900" y="220">class Node { ... };</text>
+  </g>
+  <circle cx="1050" cy="620" r="190" fill="#7fe3ff" opacity="0.10"/>
+  <circle cx="150" cy="640" r="150" fill="#b7a4ff" opacity="0.10"/>
+  <g font-family="'Segoe UI',Tahoma,sans-serif" text-anchor="middle">
+    <text x="600" y="380" font-size="86" font-weight="800" fill="url(#acc)" direction="ltr">CodeWithRemoon</text>
+    <text x="600" y="470" font-size="42" fill="#e8eef8">كورس برمجة كامل بالعربي</text>
+    <text x="600" y="540" font-size="34" fill="#9db0c8">16 وحدة · 50 درس · مجانًا</text>
+  </g>
+</svg>
