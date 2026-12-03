@@ -233,7 +233,7 @@ $("prices").innerHTML=C.areas.map(function(p,i){var h=+p[1]==mn;return '<div cla
 if(window.IO)document.querySelectorAll("#prices .rv,#srv .s").forEach(function(e){window.IO.observe(e)});
 $("ar").innerHTML=C.areas.map(function(x,i){return '<option value="'+i+'">'+esc(x[0])+"</option>"}).join("");
 $("sv").innerHTML=C.services.map(function(s){return "<option>"+esc(s[1])+"</option>"}).join("");
-$("waTop").href=$("waF").href=wa("السلام عليكم، عاوز أطلب توصيل");est()}
+$("waTop").href=$("waF").href=wa("عاوز أطلب توصيل");est()}
 function est(){$("est").textContent="سعر التوصيل التقريبي: "+C.areas[$("ar").value][1]+" جنيه"}
 $("ar").onchange=est;render();
 if(API.indexOf("http")==0)fetch(SB+"/rpc/dm_delivery_config",{method:"POST",headers:HDR,body:"{}"}).then(function(r){return r.json()}).then(function(d){if(!d.ok)return;var t=d.settings;var ok=function(v){return v&&String(v).indexOf("[")<0&&String(v).indexOf("مثال")<0};if(ok(t.tel))C.tel=t.tel;if(ok(t.wa))C.wa=t.wa;if(ok(t.hours))C.hours=t.hours;if(d.areas.length&&d.areas.every(function(a){return ok(a[0])}))C.areas=d.areas;render()}).catch(function(){});
