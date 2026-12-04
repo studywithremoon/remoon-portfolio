@@ -1,0 +1,7 @@
+/* ds v2 - accessories: gold on warm light */
+:focus-visible{outline:2px solid var(--gold2,#e09b2d);outline-offset:3px}
+.prod{border-radius:20px;box-shadow:0 22px 44px -30px rgba(60,40,10,.45);border:1px solid rgba(60,40,10,.08)}
+.flash{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:18px}
+.prod .add,.btn{min-height:44px}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

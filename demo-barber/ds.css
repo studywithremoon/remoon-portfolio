@@ -1,0 +1,6 @@
+/* ds v2 - barber: amber and charcoal */
+:focus-visible{outline:2px solid var(--amber,#f0a43a);outline-offset:3px}
+.btn{min-height:48px}
+.tagline{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

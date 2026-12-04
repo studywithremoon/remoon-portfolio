@@ -1,0 +1,4 @@
+/* ds v2 - premium index */
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

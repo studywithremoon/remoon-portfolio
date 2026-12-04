@@ -1,0 +1,8 @@
+/* ds v2 - dental: sage and blush */
+:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+.btn{min-height:48px}
+.row{border-radius:20px;box-shadow:0 22px 44px -32px rgba(47,74,62,.35)}
+.row .e{color:var(--sage);display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:rgba(111,143,123,.12);font-size:20px}
+.row .e .sv{width:22px;height:22px}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
