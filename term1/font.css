@@ -1,0 +1,2 @@
+@font-face{font-family:'CairoR';src:url(font.woff2) format('woff2');font-weight:400 800;font-display:swap}
+html,body,button,input,textarea,select{font-family:'CairoR',Tahoma,'Segoe UI',system-ui,sans-serif}body{line-height:1.85;letter-spacing:0;font-feature-settings:'kern','liga'}h1,h2,h3{line-height:1.45;font-weight:800}.qt{line-height:1.8;font-weight:700}.opt{font-weight:600;line-height:1.7}.c span,.ex p{line-height:1.95}.logo{font-family:Georgia,'Times New Roman',serif}
