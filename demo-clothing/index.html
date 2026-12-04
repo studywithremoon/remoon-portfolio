@@ -158,7 +158,7 @@ function render(){
  $('#cats').innerHTML=CATS.map(c=>`<span class="${c===cat?'on':''}" onclick="cat='${c}';render()">${c}</span>`).join('');
  const q=$('#q').value.trim();
  const list=P.filter(x=>(cat==='الكل'||x.c===cat)&&(!q||x.n.includes(q)||x.c.includes(q)));
- $('#grid').innerHTML=list.map(x=>`<div class="prod"><div class="ph"><span class="off-tag">-${Math.round((1-x.p/x.o)*100)}%</span><button class="fav" onclick="fav(${x.id})">${favs[x.id]?'❤':''}</button><img src="${im(x.img)}" alt="${x.n}" loading="lazy" decoding="async"></div><div class="info"><div class="cat">${x.c}</div><b>${x.n}</b><div class="rate">${stars(x.r)} <span>(${x.rc})</span></div><div class="pr"><b>${fmt(x.p)}</b><s>${x.o.toLocaleString('en-US')}</s></div><button class="add" onclick="add(${x.id})">ضيف للسلة </button></div></div>`).join('');
+ $('#grid').innerHTML=list.map(x=>`<div class="prod"><div class="ph"><span class="off-tag">-${Math.round((1-x.p/x.o)*100)}%</span><button class="fav" onclick="fav(${x.id})">${favs[x.id]?'♥':'♡'}</button><img src="${im(x.img)}" alt="${x.n}" loading="lazy" decoding="async"></div><div class="info"><div class="cat">${x.c}</div><b>${x.n}</b><div class="rate">${stars(x.r)} <span>(${x.rc})</span></div><div class="pr"><b>${fmt(x.p)}</b><s>${x.o.toLocaleString('en-US')}</s></div><button class="add" onclick="add(${x.id})">ضيف للسلة </button></div></div>`).join('');
  $('#empty').style.display=list.length?'none':'block';
  const n=Object.values(cart).reduce((a,b)=>a+b,0);$('#cart-n').textContent=n;
  renderCart();
