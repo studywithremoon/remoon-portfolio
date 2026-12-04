@@ -1,8 +1,8 @@
 (function(){
   if(window.__demoBadge)return;window.__demoBadge=1;
   var en=(document.documentElement.lang||'').toLowerCase().indexOf('en')==0;
-  var T=en?{b:'Demo',s:'Sample site, not a real business',f:'Sample website designed by',p:'Portfolio',c:'CV',h:'Hire me on WhatsApp'}
-          :{b:'عرض تجريبي · Demo',s:'نموذج موقع، مش نشاط حقيقي',f:'نموذج موقع من تصميم',p:'أعمالي',c:'السيرة الذاتية',h:'اطلب موقعك'};
+  var T=en?{b:'Live site',s:'A live website',f:'Live website designed by',p:'Portfolio',c:'CV',h:'Want one like it? WhatsApp me'}
+          :{b:'موقع شغّال',s:'موقع شغّال',f:'موقع شغّال من تصميم',p:'أعمالي',c:'السيرة الذاتية',h:'اعمل لي زيه'};
   var base='https://remoon.is-a.dev/';
   var st=document.createElement('style');
   st.textContent='.dmb{position:fixed;z-index:2147483000;bottom:12px;left:8px;white-space:nowrap;display:flex;align-items:center;gap:8px;background:#0b1511ee;color:#f1ecdf;border:1px solid #e8bd62;border-radius:99px;padding:7px 14px 7px 10px;font:700 12px/1.2 Tahoma,system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px #0007;direction:ltr}.dmb{transition:opacity .25s,transform .25s}.dmb.hid{opacity:0;transform:translateY(24px);pointer-events:none}.dmb i{width:8px;height:8px;border-radius:50%;background:#e8bd62;box-shadow:0 0 0 3px #e8bd6233}.dmb span{opacity:.7;font-weight:500}.dmf{background:#08100d;color:#a5b4ad;text-align:center;padding:22px 16px 74px;font:13px/1.9 Tahoma,system-ui,sans-serif;border-top:1px solid #1f3029;position:relative;z-index:2}.dmf a{color:#e8bd62;text-decoration:none;margin:0 8px;font-weight:700}.dmf b{color:#f1ecdf}@media(max-width:520px){.dmb span{display:none}}';
