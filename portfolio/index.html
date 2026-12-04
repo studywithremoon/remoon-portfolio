@@ -119,7 +119,7 @@ footer a{color:#C2CCD6}
 
 
 /* ---------- 3D hero scene ---------- */
-.scene{position:relative;height:clamp(250px,66vw,330px);margin:26px 0 4px;perspective:900px;perspective-origin:50% 45%;
+.scene{display:none;position:relative;height:clamp(250px,66vw,330px);margin:26px 0 4px;perspective:900px;perspective-origin:50% 45%;
 transform-style:preserve-3d;transform:rotateX(calc(var(--my,0)*-6deg)) rotateY(calc(var(--mx,0)*8deg));transition:transform .25s ease-out}
 .lay{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform;transform:translate3d(0,0,0) var(--base,none)}
 .scene .grid{inset:auto 6% -6% 6%;height:58%;border-radius:18px;
@@ -336,6 +336,28 @@ transition:transform .4s,box-shadow .4s}
 .scene .wc{left:20%;top:8%;z-index:3;--base:translateZ(60px);box-shadow:0 34px 60px -26px rgba(0,0,0,.95),0 0 0 1px rgba(34,227,195,.18)}
 .scene .wl{left:-3%;top:30%;width:50%;--base:rotateY(16deg) translateZ(0);opacity:.92}
 .scene .wr{right:-3%;top:30%;width:50%;--base:rotateY(-16deg) translateZ(0);opacity:.92}
+/* glass hero scene */
+main{overflow-x:clip}
+.hero{position:relative}.hero:after{content:"";position:absolute;inset:-60px -20% auto;height:70%;z-index:-1;pointer-events:none;background:radial-gradient(50% 60% at 85% 10%,rgba(200,40,170,.28),transparent 70%),radial-gradient(45% 55% at 5% 30%,rgba(100,60,255,.25),transparent 70%)}
+
+.gx{position:relative;height:clamp(330px,96vw,400px);margin:22px 0 6px;isolation:isolate}
+.gx:before{content:"";position:absolute;inset:-20% -30% 0;z-index:-1;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent);filter:saturate(1.15);background:radial-gradient(60% 55% at 70% 38%,rgba(214,40,160,.55),transparent 70%),radial-gradient(55% 60% at 22% 70%,rgba(110,60,255,.5),transparent 72%),radial-gradient(40% 40% at 50% 95%,rgba(47,242,216,.18),transparent 70%)}
+.gx:after{content:"";position:absolute;left:4%;right:4%;bottom:0;height:34%;z-index:-1;background:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/100% 18px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/26px 100%;transform:perspective(260px) rotateX(58deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(to top,#000,transparent);mask-image:linear-gradient(to top,#000,transparent)}
+.gx .xgw{position:absolute;border-radius:14px;overflow:hidden;background:rgba(22,14,40,.55);border:1px solid rgba(255,255,255,.18);box-shadow:0 30px 60px -24px rgba(0,0,0,.9),0 0 0 1px rgba(255,80,200,.12),0 0 38px -6px rgba(200,60,255,.45);will-change:transform}
+.gx .xgw:before{content:"";display:block;height:16px;background:rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.1);background-image:radial-gradient(circle,#ff6b9a 2.2px,transparent 3px),radial-gradient(circle,#ffd36b 2.2px,transparent 3px),radial-gradient(circle,#6bffb5 2.2px,transparent 3px);background-size:12px 16px;background-repeat:no-repeat;background-position:8px 50%,20px 50%,32px 50%}
+.gx .xgw img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top center;opacity:.95}
+.gx .xg1{width:80%;left:10%;top:12%;z-index:3;animation:gxf 6s ease-in-out infinite}
+.gx .xg2{width:50%;left:-2%;top:36%;z-index:2;transform:perspective(600px) rotateY(18deg);opacity:.85;animation:gxf2 7s ease-in-out infinite}
+.gx .xg3{width:50%;right:-2%;top:4%;z-index:1;transform:perspective(600px) rotateY(-18deg);opacity:.8;animation:gxf2 8s ease-in-out -2s infinite}
+.gx .xgc{position:absolute;z-index:4;display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:14px;font-size:12.5px;font-weight:600;color:#fff;background:rgba(40,16,70,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);box-shadow:0 10px 30px -10px rgba(220,60,200,.6)}
+.gx .xgc i{width:8px;height:8px;border-radius:50%;background:#2FF2D8;box-shadow:0 0 10px #2FF2D8}
+.gx .xc1{right:2%;bottom:14%;animation:gxf 5s ease-in-out -1s infinite}
+.gx .xc2{left:3%;top:8%;animation:gxf 6.5s ease-in-out -3s infinite}
+.gx .xc2 i{background:#ff5ac8;box-shadow:0 0 10px #ff5ac8}
+@keyframes gxf{50%{transform:translateY(-9px)}}
+@keyframes gxf2{50%{translate:0 7px}}
+@media (prefers-reduced-motion:reduce){.gx *{animation:none!important}}
+@media (min-width:900px){.gx{height:420px;order:2;margin:0}}
 </style>
 <noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
 <style id="tap">@media (pointer:coarse){.top a{display:inline-block;padding:10px 4px;margin:-10px -4px}}</style></head>
@@ -371,14 +393,12 @@ transition:transform .4s,box-shadow .4s}
       <a class="btn g" href="#contact">تواصل معايا</a>
     </div>
     </div>
-  <div class="scene rv" id="scene" aria-hidden="true">
-      <div class="lay grid" data-d=".35"></div>
-      <div class="lay halo h1" data-d=".55"></div>
-      <div class="lay halo h2" data-d=".8"></div>
-      <div class="lay win wl" data-d="0.9"><div class="cbar"><i></i><i></i><i></i></div><img src="/img/pf/restaurant.webp" alt="" width="1200" height="750" decoding="async"></div>
-      <div class="lay win wr" data-d="0.9"><div class="cbar"><i></i><i></i><i></i></div><img src="/img/pf/pharmacy.webp" alt="" width="1200" height="750" decoding="async"></div>
-      <div class="lay win wc" data-d="1.5"><div class="cbar"><i></i><i></i><i></i></div><img src="/img/pf/realestate.webp" alt="" width="1200" height="750" decoding="async"></div>
-      <div class="lay orb" data-d="2.3"></div>
+  <div class="gx rv" aria-hidden="true">
+      <div class="xgw xg3"><img src="/img/pf/pharmacy.webp" alt="" width="1200" height="750" decoding="async"></div>
+      <div class="xgw xg2"><img src="/img/pf/restaurant.webp" alt="" width="1200" height="750" decoding="async"></div>
+      <div class="xgw xg1"><img src="/img/pf/realestate.webp" alt="" width="1200" height="750" decoding="async" fetchpriority="high"></div>
+      <div class="xgc xc2"><i></i>طلب على واتساب</div>
+      <div class="xgc xc1"><i></i>يفتح بسرعة</div>
     </div>
 
     </section>
