@@ -17,7 +17,7 @@
 @font-face{font-family:'PlexL';src:url(/fonts/bricolagegro-800-la.normal.woff2) format('woff2');font-display:swap;font-weight:800}
 
 :root{
---bg:#07070B; --bg2:#0A0C12; --card:#111620; --line:#2A3547; --line2:#37445C;
+--bg:#07070B; --bg2:#0A0C12; --card:#161C28; --line:#33415A; --line2:#41506B;
 --ink:#FFFFFF; --mut:#B8C2C8; --acc:#2FF2D8; --acc2:#57BEFF;
 --r:20px; --pad:20px;
 }
@@ -116,7 +116,7 @@ background:radial-gradient(70% 120% at 50% 0%,rgba(34,227,195,.14),transparent 6
 border:1px solid var(--line2);background:rgba(255,255,255,.02);font-size:14.5px;transition:.25s ease}
 .link span{color:var(--mut);font-size:12.5px;direction:ltr}
 .link:hover{border-color:rgba(34,227,195,.45);background:rgba(34,227,195,.07)}
-footer{border-top:1px solid var(--line);padding:20px var(--pad) 34px;color:#9BA7B4;font-size:12.5px;text-align:center;position:relative;z-index:1}
+footer{border-top:1px solid var(--line);padding:20px var(--pad) 34px;color:#9AA6B4;font-size:12.5px;text-align:center;position:relative;z-index:1}
 footer a{color:#C2CCD6}
 
 
@@ -185,8 +185,8 @@ background:radial-gradient(320px 220px at var(--px,50%) var(--py,50%),rgba(255,2
 /* ---------- background: slow gradient + halos ---------- */
 .bgfx{position:fixed;inset:-10%;z-index:0;pointer-events:none;
 background:
- radial-gradient(46vw 40vw at 20% 8%,rgba(47,242,216,.09),transparent 62%),
- radial-gradient(40vw 34vw at 84% 22%,rgba(87,190,255,.08),transparent 64%);
+ radial-gradient(46vw 40vw at 20% 8%,rgba(47,242,216,.12),transparent 62%),
+ radial-gradient(40vw 34vw at 84% 22%,rgba(87,190,255,.10),transparent 64%);
 animation:drift 26s ease-in-out infinite alternate;will-change:transform}
 @keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-3%,4%,0) scale(1.08)}}
 
@@ -194,8 +194,10 @@ animation:drift 26s ease-in-out infinite alternate;will-change:transform}
 .rv{transform-origin:right center}
 .card.rv.in{transform:perspective(760px) rotateX(var(--crx,0deg)) rotateY(var(--cry,0deg))}
 .rv:not(.in){opacity:0;transform:translate3d(0,26px,-70px) rotateY(11deg)}
+.card.rv:not(.in){opacity:1;transform:translateY(16px)}
+.card.rv{transition:opacity .3s ease,transform .45s cubic-bezier(.2,.7,.2,1),border-color .3s ease,box-shadow .3s ease}
 
-.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 
 @media (min-width:700px){
@@ -215,6 +217,25 @@ animation:drift 26s ease-in-out infinite alternate;will-change:transform}
 @media (min-width:1040px){
  .grid{grid-template-columns:repeat(3,1fr)}
 }
+@media (max-width:619px){
+ body{background:
+  radial-gradient(70vw 45vw at 80% -6%,rgba(47,242,216,.10),transparent 62%),
+  radial-gradient(60vw 40vw at 8% 30%,rgba(87,190,255,.07),transparent 64%),
+  #07070B}
+ .light,.bgfx,.grain{display:none}
+ .halo{filter:none;opacity:.9}
+ .halo.h1{background:radial-gradient(circle,rgba(47,242,216,.30),rgba(47,242,216,0) 62%)}
+ .halo.h2{display:none}
+ .lay.grid{opacity:.75}
+ .scene{perspective:700px}
+ .code{box-shadow:0 18px 34px -22px rgba(0,0,0,.85)}
+ .card .body,.card .tag{transform:none}
+ .card .shot{transform:none}
+ .card{transform:none!important;will-change:auto;transform-style:flat}
+ .card:hover{box-shadow:0 18px 40px -28px rgba(47,242,216,.45)}
+ .nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(7,7,11,.96)}
+ .sheen{display:none}
+}
 @media (prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  .rv{opacity:1;transform:none;transition:none}
@@ -222,6 +243,7 @@ animation:drift 26s ease-in-out infinite alternate;will-change:transform}
  .light{transform:none!important}
 }
 </style>
+<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <div class="bgfx" aria-hidden="true"></div>
@@ -393,7 +415,8 @@ function reveal(){
 }
 reveal();
 setTimeout(reveal,500);
-setTimeout(function(){rv.forEach(function(e){e.classList.add('in');});},2200);
+setTimeout(function(){rv.forEach(function(e){e.classList.add('in');});},1200);
+if(location.hash)setTimeout(function(){rv.forEach(function(e){e.classList.add('in');});},60);
 addEventListener('scroll',reveal,{passive:true});
 
 var chips=[].slice.call(document.querySelectorAll('.chip'));
@@ -427,7 +450,8 @@ function frame(){
       el.style.transform='translate3d('+(cx*20*dep).toFixed(1)+'px,'+((cy*12*dep)+(sp*dep*16)).toFixed(1)+'px,'+(dep*10).toFixed(0)+'px) var(--base,none)';
     }
   }
-  for(var j=0;j<cards.length;j++){
+  var tiltOn=h>=620;
+  for(var j=0;j<cards.length&&tiltOn;j++){
     var r=cards[j].getBoundingClientRect();
     if(r.bottom<-120||r.top>h+120)continue;
     var p=(r.top+r.height/2-h/2)/(h/2); p=Math.max(-1.3,Math.min(1.3,p));
