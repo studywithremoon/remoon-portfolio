@@ -358,6 +358,15 @@ main{overflow-x:clip}
 @keyframes gxf2{50%{translate:0 7px}}
 @media (prefers-reduced-motion:reduce){.gx *{animation:none!important}}
 @media (min-width:900px){.gx{height:420px;order:2;margin:0}}
+
+.gx .xgw{display:block;color:inherit;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(calc(var(--by,0deg) + var(--ry,0deg))) scale(var(--s,1));transition:transform .16s ease-out,box-shadow .2s,opacity .2s;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:none}
+.gx .xg1{--by:0deg;animation:gxt 6s ease-in-out infinite}
+.gx .xg2{--by:18deg;animation:gxt 7s ease-in-out -1s infinite}
+.gx .xg3{--by:-18deg;animation:gxt 8s ease-in-out -2s infinite}
+.gx .xgw.on{z-index:6;--s:1.07;opacity:1;box-shadow:0 36px 70px -24px rgba(0,0,0,.95),0 0 0 1px rgba(255,120,220,.5),0 0 54px -4px rgba(230,70,220,.75)}
+.gx .xgc{pointer-events:none}
+@keyframes gxt{50%{translate:0 -8px}}
+@media (prefers-reduced-motion:reduce){.gx .xgw{animation:none!important;transition:none}}
 </style>
 <noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
 <style id="tap">@media (pointer:coarse){.top a{display:inline-block;padding:10px 4px;margin:-10px -4px}}</style></head>
@@ -393,12 +402,12 @@ main{overflow-x:clip}
       <a class="btn g" href="#contact">تواصل معايا</a>
     </div>
     </div>
-  <div class="gx rv" aria-hidden="true">
-      <div class="xgw xg3"><img src="/img/pf/pharmacy.webp" alt="" width="1200" height="750" decoding="async"></div>
-      <div class="xgw xg2"><img src="/img/pf/restaurant.webp" alt="" width="1200" height="750" decoding="async"></div>
-      <div class="xgw xg1"><img src="/img/pf/realestate.webp" alt="" width="1200" height="750" decoding="async" fetchpriority="high"></div>
-      <div class="xgc xc2"><i></i>طلب على واتساب</div>
-      <div class="xgc xc1"><i></i>يفتح بسرعة</div>
+  <div class="gx rv">
+      <a class="xgw xg3" href="/demo-pharmacy/" aria-label="افتح ديمو الصيدلية"><img src="/img/pf/pharmacy.webp" alt="" width="1200" height="750" decoding="async"></a>
+      <a class="xgw xg2" href="/demo-restaurant/" aria-label="افتح ديمو المطعم"><img src="/img/pf/restaurant.webp" alt="" width="1200" height="750" decoding="async"></a>
+      <a class="xgw xg1" href="/demo-realestate/" aria-label="افتح ديمو العقارات"><img src="/img/pf/realestate.webp" alt="" width="1200" height="750" decoding="async" fetchpriority="high"></a>
+      <div class="xgc xc2" aria-hidden="true"><i></i>طلب على واتساب</div>
+      <div class="xgc xc1" aria-hidden="true"><i></i>يفتح بسرعة</div>
     </div>
 
     </section>
@@ -632,5 +641,6 @@ kick();
 })();
 </script>
 <script src="/pf-stats.js" defer></script>
+<script>(function(){var cs=document.querySelectorAll('.gx .xgw');for(var i=0;i<cs.length;i++)(function(c){function mv(e){var r=c.getBoundingClientRect();c.style.setProperty('--ry',(((e.clientX-r.left)/r.width-.5)*16).toFixed(1)+'deg');c.style.setProperty('--rx',((-((e.clientY-r.top)/r.height-.5))*12).toFixed(1)+'deg')}function on(e){c.classList.add('on');mv(e)}function off(){c.classList.remove('on');c.style.removeProperty('--ry');c.style.removeProperty('--rx')}c.addEventListener('pointerenter',on);c.addEventListener('pointerdown',on);c.addEventListener('pointermove',mv);c.addEventListener('pointerleave',off);c.addEventListener('pointercancel',off);c.addEventListener('pointerup',off)})(cs[i])})();</script>
 </body>
 </html>
