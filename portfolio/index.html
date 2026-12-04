@@ -96,7 +96,7 @@ background:rgba(6,8,12,.9);border:1px solid rgba(47,242,216,.55);color:var(--acc
 .go svg{width:14px;height:14px;transition:transform .3s ease}
 .card:hover .go svg{transform:translate(-2px,-2px)}
 
-.about{padding:56px var(--pad) 10px}
+.about{padding:26px var(--pad) 10px}
 .about .box{border:1px solid var(--line);border-radius:24px;padding:22px;background:
 linear-gradient(160deg,rgba(34,227,195,.07),rgba(42,168,255,.03) 40%,rgba(255,255,255,0) 70%),var(--bg2)}
 .about p{color:#E4EBF1;font-size:15.5px;margin:0 0 12px;max-width:56ch}
@@ -248,12 +248,12 @@ background:linear-gradient(180deg,#101520,#080A10);box-shadow:0 34px 80px -50px 
 color:#fff;opacity:.92;text-shadow:0 10px 34px rgba(0,0,0,.75)}
 .hero-card .glow{position:absolute;left:0;right:0;top:26%;height:46%;pointer-events:none;
 background:radial-gradient(58% 100% at 50% 0%,rgba(47,230,199,.22),transparent 72%)}
-.hero-card .info{position:relative;padding:16px 16px 18px}
+.hero-card .info{position:static;padding:16px 16px 18px}
 .hero-card h3{font-size:clamp(1.35rem,6vw,1.8rem);margin:8px 0 0}
 .hero-card p{color:var(--mut);font-size:14px;line-height:1.65;margin:6px 0 0}
-.stats{display:flex;gap:8px;margin-top:14px}
-.stats span{flex:1;text-align:center;border:1px solid rgba(51,65,90,.75);border-radius:14px;padding:9px 6px;font-size:11.5px;color:var(--mut);background:rgba(255,255,255,.02)}
-.stats b{display:block;font-family:'PlexL',sans-serif;font-size:17px;color:var(--acc);margin-bottom:2px}
+.cstats{display:flex;gap:8px;margin-top:14px}
+.cstats span{flex:1;text-align:center;border:1px solid rgba(51,65,90,.75);border-radius:14px;padding:9px 6px;font-size:11.5px;color:var(--mut);background:rgba(255,255,255,.02)}
+.cstats b{display:block;font-family:'PlexL',sans-serif;font-size:17px;color:var(--acc);margin-bottom:2px}
 
 .sites{display:grid;gap:14px}
 .site{position:relative;display:block;border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;
@@ -269,7 +269,7 @@ background:linear-gradient(180deg,#101520,#080A10);border-inline-start:3px solid
 .site:hover .go{background:rgba(255,255,255,.07)}
 
 .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
-margin:0 calc(var(--pad) * -1);padding:2px var(--pad) 16px}
+margin:0 calc(var(--pad) * -1);padding:2px var(--pad) 4px}
 .rail::-webkit-scrollbar{display:none}
 .demo{flex:0 0 74%;max-width:320px;scroll-snap-align:start;border:1px solid var(--line);border-radius:16px;overflow:hidden;
 text-decoration:none;color:inherit;background:linear-gradient(180deg,#101520,#080A10);border-top:2px solid var(--acc);
@@ -291,6 +291,10 @@ transition:transform .4s,box-shadow .4s}
   .demo{max-width:none;flex:none}
   .hero-card .frame{aspect-ratio:16/8}
 }
+.hero-card .kind,.site .kind{position:absolute;top:12px;inset-inline-end:12px;z-index:3;background:rgba(8,10,16,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.site .go{display:none}
+.site .frame{aspect-ratio:16/9.2}
+.hero-card .info{padding-top:14px}
 .nums{margin-top:6px;font-size:11.5px;color:var(--acc);opacity:.9;font-variant-numeric:tabular-nums}
 .demo .nums{margin:0 12px 12px}
 </style>
@@ -370,7 +374,7 @@ transition:transform .4s,box-shadow .4s}
         <span class="kind">موقع</span>
         <h3>Today Skill</h3>
         <p>منصة تعلّم عربي مبسّط: ١٢ كورس و١٠١ درس بصوت مصري، مع تمارين وامتحانات.</p>
-        <div class="stats"><span><b>١٢</b>كورس</span><span><b>١٠١</b>درس</span><span><b>عربي</b>اللغة</span><span><b data-stats="total">—</b>زيارة</span></div>
+        <div class="cstats"><span><b>١٢</b>كورس</span><span><b>١٠١</b>درس</span><span><b>عربي</b>اللغة</span><span><b data-stats="total">—</b>زيارة</span></div>
       </div>
     </a>
     <div class="sites">
