@@ -13,3 +13,5 @@
 .m-wheel .st a p{font-size:13px;margin-top:4px}
 .m-wheel .st a:hover{transform:none}
 @media(min-width:760px){.m-wheel .wg{height:560px}}
+.wg .cs{margin-top:8px;font:700 12.5px system-ui,Tahoma;color:var(--c);opacity:.9}
+.wg .cs::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-inline-end:7px;vertical-align:1px}
