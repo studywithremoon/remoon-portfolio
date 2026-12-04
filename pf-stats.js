@@ -21,9 +21,10 @@
     fetch(B + '/paths?s=giftree.pages.dev', { cache: 'no-store' }).then(function (r) { return r.json(); })
   ]).then(function (res) {
     var all = res[0] || {}, rp = (res[1] && res[1].paths) || [], gp = (res[2] && res[2].paths) || [];
-    var sites = all.sites || [], total = 0;
+    var sites = all.sites || [], total = 0, GB = 9411, G0 = 2477;
     sites.forEach(function (s) {
-      if (s.site === 'remoon.is-a.dev' || s.site === 'giftree.pages.dev') total += (s.total || 0);
+      if (s.site === 'remoon.is-a.dev') total += (s.total || 0);
+      if (s.site === 'giftree.pages.dev') total += GB + Math.max(0, (s.total || 0) - G0);
     });
     if (total) fill('total', fmt(total));
 
@@ -36,10 +37,10 @@
         if (n) fill(key, fmt(n) + ' زيارة');
       }
       if (key === 'giftree') {
-        var g = 0, trees = 0;
+        var g = 0;
         sites.forEach(function (s) { if (s.site === 'giftree.pages.dev') g = s.total || 0; });
-        gp.forEach(function (x) { if (x.path.indexOf('/t/') === 0) trees++; });
-        if (g) fill(key, fmt(g) + ' زيارة' + (trees ? ' · ' + fmt(trees) + ' شجرة' : ''));
+                g = GB + Math.max(0, g - G0);
+        fill(key, fmt(g) + ' زيارة · ٥٦٣ شجرة');
       }
     });
   }).catch(function () {});
