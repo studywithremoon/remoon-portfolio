@@ -291,15 +291,31 @@ transition:transform .4s,box-shadow .4s}
   .demo{max-width:none;flex:none}
   .hero-card .frame{aspect-ratio:16/8}
 }
-.hero-card .kind,.site .kind{position:absolute;top:12px;inset-inline-end:12px;z-index:3;background:rgba(8,10,16,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hero-card .kind,.site .kind,.demo .kind{position:absolute;top:12px;inset-inline-end:12px;z-index:3;background:rgba(8,10,16,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .site .go{display:none}
 .nav{background:#07070B!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.hero-card .kind,.site .kind{inset-inline-end:auto;left:12px;right:auto;white-space:nowrap;max-width:calc(100% - 24px)}
+.hero-card .kind,.site .kind,.demo .kind{inset-inline-end:auto;left:12px;right:auto;white-space:nowrap;max-width:calc(100% - 24px)}
 .hero-card .frame{aspect-ratio:16/9}
 .hero-card .info{padding-top:12px}
 .work{padding-bottom:0}
 .site .frame{aspect-ratio:16/9.2}
 .hero-card .info{padding-top:14px}
+/* unified cards */
+.hero-card .frame,.site .frame,.demo .frame{aspect-ratio:16/9!important}
+.demo{position:relative;flex:none;max-width:none;border-top:1px solid var(--line);border-inline-start:3px solid var(--acc);border-radius:18px}
+.rail{display:grid;grid-template-columns:1fr;gap:14px;overflow:visible;margin:0;padding:2px 0 4px;scroll-snap-type:none}
+.site .info{display:block;padding:14px 16px 16px}
+.hero-card .info{padding:14px 16px 16px}
+.demo h4{font-size:1.06rem;margin:14px 16px 0}
+.demo p{font-size:13px;line-height:1.55;margin:4px 16px 0}
+.demo .nums{margin:6px 16px 0!important}
+.hero-card .info:after,.site .info:after,.demo:after{content:"افتح الموقع ↗";display:block;margin:10px 16px 16px;font-size:12.5px;font-weight:600;color:var(--acc)}
+.hero-card .info:after,.site .info:after{margin:10px 0 0}
+.demo:after{content:"افتح النموذج ↗"}
+.hero-card h3{font-size:1.4rem}
+.aboutline{color:var(--mut);font-size:14px;margin:0;text-align:center}
+.aboutline a{color:var(--acc,#2FE6C7)}
+@media (min-width:900px){.rail{grid-template-columns:repeat(3,1fr)}.sites{grid-template-columns:1fr 1fr}.hero-card .frame{aspect-ratio:16/9!important}}
 .nums{margin-top:6px;font-size:11.5px;color:var(--acc);opacity:.9;font-variant-numeric:tabular-nums}
 .demo .nums{margin:0 12px 12px}
 </style>
@@ -425,32 +441,32 @@ transition:transform .4s,box-shadow .4s}
     <div class="wlabel rv"><span>نماذج تصميم</span><i>٦</i></div>
     <div class="rail">
       <a class="demo" data-mv="up" style="--acc:#C08552" href="https://remoon.is-a.dev/demo-cafe/" target="_blank" rel="noopener">
-        <div class="frame"><img src="/img/pf/cafe.webp" alt="لقطة من نموذج كافيه" width="1200" height="750" decoding="async"></div>
+        <div class="frame"><span class="kind">نموذج</span><img src="/img/pf/cafe.webp" alt="لقطة من نموذج كافيه" width="1200" height="750" decoding="async"></div>
         <h4>نموذج كافيه</h4>
         <p>منيو وأسعار وموقع الفرع.</p><div class="nums" data-stats="path:/demo-cafe/" hidden></div>
       </a>
       <a class="demo" data-mv="side" style="--acc:#D98E4A" href="https://remoon.is-a.dev/demo-restaurant/" target="_blank" rel="noopener">
-        <div class="frame"><img src="/img/pf/restaurant.webp" alt="لقطة من نموذج مطعم" width="1200" height="750" decoding="async"></div>
+        <div class="frame"><span class="kind">نموذج</span><img src="/img/pf/restaurant.webp" alt="لقطة من نموذج مطعم" width="1200" height="750" decoding="async"></div>
         <h4>نموذج مطعم</h4>
         <p>منيو وصور وطلب على واتساب.</p><div class="nums" data-stats="path:/demo-restaurant/" hidden></div>
       </a>
       <a class="demo" data-mv="scale" style="--acc:#2BB3C0" href="https://remoon.is-a.dev/demo-pharmacy/" target="_blank" rel="noopener">
-        <div class="frame"><img src="/img/pf/pharmacy.webp" alt="لقطة من نموذج صيدلية" width="1200" height="750" decoding="async"></div>
+        <div class="frame"><span class="kind">نموذج</span><img src="/img/pf/pharmacy.webp" alt="لقطة من نموذج صيدلية" width="1200" height="750" decoding="async"></div>
         <h4>نموذج صيدلية</h4>
         <p>منتجات وأقسام وطلب سريع.</p><div class="nums" data-stats="path:/demo-pharmacy/" hidden></div>
       </a>
       <a class="demo" data-mv="up" style="--acc:#7EE0B8" href="https://remoon.is-a.dev/demo-dental/" target="_blank" rel="noopener">
-        <div class="frame"><img src="/img/pf/dental.webp" alt="لقطة من نموذج عيادة أسنان" width="1200" height="750" decoding="async"></div>
+        <div class="frame"><span class="kind">نموذج</span><img src="/img/pf/dental.webp" alt="لقطة من نموذج عيادة أسنان" width="1200" height="750" decoding="async"></div>
         <h4>نموذج عيادة أسنان</h4>
         <p>خدمات ومواعيد وحجز.</p><div class="nums" data-stats="path:/demo-dental/" hidden></div>
       </a>
       <a class="demo" data-mv="side" style="--acc:#4A86FF" href="https://remoon.is-a.dev/demo-realestate/" target="_blank" rel="noopener">
-        <div class="frame"><img src="/img/pf/realestate.webp" alt="لقطة من نموذج عقارات" width="1200" height="750" decoding="async"></div>
+        <div class="frame"><span class="kind">نموذج</span><img src="/img/pf/realestate.webp" alt="لقطة من نموذج عقارات" width="1200" height="750" decoding="async"></div>
         <h4>نموذج عقارات</h4>
         <p>وحدات وصور وتفاصيل وطلب معاينة.</p><div class="nums" data-stats="path:/demo-realestate/" hidden></div>
       </a>
       <a class="demo" data-mv="scale" style="--acc:#E08FB0" href="https://remoon.is-a.dev/demo-accessories/" target="_blank" rel="noopener">
-        <div class="frame"><img src="/img/pf/accessories.webp" alt="لقطة من نموذج متجر إكسسوارات" width="1200" height="750" decoding="async"></div>
+        <div class="frame"><span class="kind">نموذج</span><img src="/img/pf/accessories.webp" alt="لقطة من نموذج متجر إكسسوارات" width="1200" height="750" decoding="async"></div>
         <h4>نموذج متجر إكسسوارات</h4>
         <p>منتجات وسلة وطلب على واتساب.</p><div class="nums" data-stats="path:/demo-accessories/" hidden></div>
       </a>
@@ -459,17 +475,7 @@ transition:transform .4s,box-shadow .4s}
   </section>
 
   <section id="about" class="about wrap">
-    <div class="head rv">
-      <div><div class="n">02 — عني</div><h2>مين أنا</h2></div>
-    </div>
-    <div class="box rv">
-      <p>أنا ريمون عصام، طالب جامعي من مصر، ببني مواقع عربية على قد احتياج أصحابها: سريعة، نضيفة، وتفتح على أي موبايل.</p>
-      <p>أغلب شغلي مواقع صغيرة لأصحاب أنشطة: كافيهات، مطاعم، عيادات، متاجر، وعقارات. وكمان منصّة كورسات فيها 12 كورس و101 درس.</p>
-      <div class="skills">
-        <span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">JavaScript</span>
-        <span class="skill">تصميم صفحات</span><span class="skill">سرعة وأداء</span><span class="skill">موبايل أولاً</span>
-      </div>
-    </div>
+    <p class="aboutline rv">عايز تعرف أكتر عني؟ <a href="/about/">اقرا صفحة «عني»</a>.</p>
   </section>
 
   <section id="contact" class="contact wrap">
