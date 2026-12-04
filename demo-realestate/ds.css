@@ -1,0 +1,11 @@
+/* ds v2 - realestate: deep blue glass */
+html{scroll-padding-top:72px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.eyebrow{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.btn{min-height:48px}
+.btn-gold{box-shadow:0 14px 30px -12px rgba(246,183,60,.6)}
+.prop{border-radius:22px;border:1px solid rgba(30,50,110,.08);box-shadow:0 26px 54px -32px rgba(12,24,70,.55)}
+.prop .pbadge{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.stat{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.tab{min-height:44px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

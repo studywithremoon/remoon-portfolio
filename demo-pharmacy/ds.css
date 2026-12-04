@@ -1,0 +1,7 @@
+/* ds v2 - pharmacy: mint glass */
+html{scroll-padding-top:72px}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.btn{min-height:46px}
+.hcard,.feat{-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 20px 40px -28px #000}
+.hero p{line-height:1.8}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
