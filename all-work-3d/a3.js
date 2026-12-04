@@ -14,11 +14,11 @@ var items=cards.map(function(a){var w=document.createElement('div');w.className=
 var vh=innerHeight,ticking=false;
 function upd(){ticking=false;vh=innerHeight;items.forEach(function(it){var r=it.w.getBoundingClientRect();
  var p=Math.max(0,Math.min(1,(vh-r.top)/(vh*.6)));var e=1-Math.pow(1-p,3),k=1-e;
- it.w.style.opacity=(.15+.85*e).toFixed(3);
- it.w.style.transform=p>=1?'':'perspective(900px) translate3d(0,'+(k*70).toFixed(1)+'px,'+(-k*160).toFixed(0)+'px) rotateX('+(k*34).toFixed(1)+'deg) rotateZ('+(k*-2.5).toFixed(2)+'deg) scale('+(.9+.1*e).toFixed(3)+')';
+ it.w.style.opacity=(.6+.4*e).toFixed(3);
+ it.w.style.transform=p>=1?'':'perspective(900px) translate3d(0,'+(k*44).toFixed(1)+'px,'+(-k*90).toFixed(0)+'px) rotateX('+(k*24).toFixed(1)+'deg) scale('+(.94+.06*e).toFixed(3)+')';
  var on=r.bottom>0&&r.top<vh;it.im.classList.toggle('off',!on)})}
 function req(){if(!ticking){ticking=true;requestAnimationFrame(upd)}}
-addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();setInterval(function(){if(!document.hidden)upd()},300);
 /* physical touch: tilt to the finger, press in, spring back */
 items.forEach(function(it){var a=it.a;
  function tilt(e){var r=a.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;

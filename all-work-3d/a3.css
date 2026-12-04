@@ -6,9 +6,9 @@ h1{background:none!important;-webkit-text-fill-color:currentColor!important;colo
 .hero3d.on canvas{opacity:1}
 .hero3d.on .poster{opacity:0;transition:opacity .9s ease .4s}
 .hero3d+header .kicker{margin-top:8px}
-.wg{display:grid;grid-template-columns:1fr!important;gap:22px;grid-auto-rows:auto;perspective:1100px}
+.wg{display:grid;grid-template-columns:1fr!important;gap:22px;grid-auto-rows:auto}
 .cw{transform-origin:50% 100%;will-change:transform,opacity}
-.wg a{display:flex;flex-direction:column;border-radius:20px;border:1px solid rgba(201,166,74,.22);border-top:2px solid var(--gold,#c9a64a);background:#100f0d;box-shadow:0 22px 34px -26px rgba(0,0,0,.9);position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.34,1.56,.64,1),border-color .3s;-webkit-tap-highlight-color:transparent;touch-action:pan-y}
+.wg a{display:flex;flex-direction:column;border-radius:20px;border:1px solid rgba(201,166,74,.22);border-top:2px solid var(--gold,#c9a64a);background:#100f0d;box-shadow:0 22px 34px -26px rgba(0,0,0,.9);position:relative;overflow:hidden;transition:transform .7s cubic-bezier(.34,1.56,.64,1),border-color .3s;-webkit-tap-highlight-color:transparent;touch-action:pan-y}
 .wg a.tl{transition:transform .06s linear,border-color .2s;border-color:var(--gold,#c9a64a)}
 .wg a::after,.wg .k{display:none}
 .wg .im{aspect-ratio:16/10;background:#0b0e14;overflow:hidden;position:relative}
@@ -26,3 +26,5 @@ h1{background:none!important;-webkit-text-fill-color:currentColor!important;colo
 @media(min-width:760px){.wg{max-width:560px;margin-inline:auto}}
 @media(prefers-reduced-motion:reduce){.cw{transform:none!important;opacity:1!important}.wg a,.wg a.tl{transition:none}.wg .im img.pan{animation:none}.hero3d canvas{transition:none}}
 [style*="position:fixed"][style*="border-radius:50%"] *{color:#e6cd86!important;fill:#e6cd86!important}
+
+@media(max-width:520px){.hero3d{height:176px;margin-top:0}.hero3d+header .kicker{margin-top:0}.hero3d+header h1{font-size:clamp(40px,12vw,56px)}.hero3d+header .ar-name{margin-top:6px}.hero3d+header .lead{margin-top:10px;font-size:15.5px;line-height:1.8}.hero3d+header .rule{margin:14px 0}.sec h2{margin-top:6px}}
