@@ -34,7 +34,7 @@ $('go').onclick=async()=>{$('err').textContent='';$('go').disabled=true;const p=
 $('pw').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
 function shell(h){$('login').classList.add('hide');$('app').classList.remove('hide');$('app').innerHTML=h}
 function out(){return `<button class="g" id="out">خروج</button>`}
-function home(){shell(`<div class="top"><h1>أهلاً ${esc(S)} </h1>${out()}</div><p class="m">آخر تحديث: ${C.updated}</p>`+C.subjects.map((s,i)=>`<button class="sub" data-i="${i}">${esc(s.name)}${s.sample?'<span class="tag">نموذج تجريبي</span>':''}${s.unconfirmed?'<span class="tag">أسئلة تدريبية</span>':''}<div class="m">${s.sections.reduce((n,x)=>n+x.items.length,0)} سؤال</div></button>`).join(''));
+function home(){shell(`<div class="top"><h1>أهلاً ${esc(S)} </h1>${out()}</div><p class="m">آخر تحديث: ${C.updated}</p>`+C.subjects.map((s,i)=>`<button class="sub" data-i="${i}">${esc(s.name)}${s.sample?'<span class="tag">نموذج تصميم</span>':''}${s.unconfirmed?'<span class="tag">أسئلة تدريبية</span>':''}<div class="m">${s.sections.reduce((n,x)=>n+x.items.length,0)} سؤال</div></button>`).join(''));
  document.querySelectorAll('.sub').forEach(b=>b.onclick=()=>subject(+b.dataset.i));bind()}
 function bind(){const o=$('out');if(o)o.onclick=()=>{sessionStorage.clear();location.reload()}}
 function subject(i){const s=C.subjects[i];
