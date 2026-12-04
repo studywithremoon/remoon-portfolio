@@ -587,6 +587,101 @@ footer a{color:var(--mut)}
 <p>SQL for data that lives in a database, and Power BI for reports you share as a link. Both reuse the thinking you just practised: clean, calculate, summarise, conclude.</p>
 </section>
 <div class="pager"><a href="../">&larr; Today Skill home</a><a href="https://remoon.is-a.dev/ra-k7f3q9/#/course/excel" hreflang="ar" lang="ar">النسخة العربية &rarr;</a></div>
+<section class="lesson" id="selftest">
+<h2>Self-test: ten questions, scored in your browser</h2>
+<p>Ten questions, one per habit that keeps a spreadsheet correct. Pick an answer for each, press the button, and you get a score plus the reason for every answer. Nothing is sent anywhere: the scoring runs in your browser, and there is no sign-up.</p>
+<style>
+.quiz .q{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:14px 0;background:var(--card)}
+.quiz .qt{margin:0 0 10px;font-size:16px}
+.quiz label{display:block;padding:9px 11px;border:1px solid var(--line);border-radius:8px;margin:7px 0;cursor:pointer;font-size:15px;line-height:1.5}
+.quiz label:hover{border-color:var(--acc)}
+.quiz input{margin-inline-end:8px;accent-color:var(--acc)}
+.quiz label.ok{border-color:#34d399;background:rgba(52,211,153,.12)}
+.quiz label.bad{border-color:#f87171;background:rgba(248,113,113,.12)}
+.quiz .why{display:none;margin:10px 0 0;color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:8px}
+.quiz .why.show{display:block}
+.quiz .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0 6px}
+.quiz button{background:var(--acc);color:#06231f;border:0;border-radius:10px;padding:12px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}
+.quiz button.ghost{background:transparent;color:var(--mut);border:1px solid var(--line);font-weight:600}
+.quiz .score{font-weight:700;margin:0;font-size:16px}
+.quiz .score.big{color:var(--acc)}
+@media(max-width:620px){.quiz button{width:100%}.quiz .row{display:block}.quiz .score{margin-top:10px}}
+</style><div class="quiz">
+<div class="q" data-correct="1"><p class="qt"><b>1.</b> Cell A1 holds 2, B1 holds 3 and C1 holds 4. What does =A1+B1*C1 return?</p>
+<label><input type="radio" name="q1" value="0"> 20</label>
+<label><input type="radio" name="q1" value="1"> 14</label>
+<label><input type="radio" name="q1" value="2"> 9</label>
+<p class="why">Excel multiplies before it adds, so it computes 3*4=12 and then adds 2. Use brackets, =(A1+B1)*C1, when you want 20.</p></div>
+<div class="q" data-correct="1"><p class="qt"><b>2.</b> You fill =B2*C2 down a column, but the tax rate sits in F1 and every row must use it. What do you write for the rate?</p>
+<label><input type="radio" name="q2" value="0"> F1</label>
+<label><input type="radio" name="q2" value="1"> $F$1</label>
+<label><input type="radio" name="q2" value="2"> F$1 only in the first row</label>
+<p class="why">A dollar sign locks the reference. $F$1 stays on F1 when the formula is filled down or across; plain F1 moves to F2, F3 and so on.</p></div>
+<div class="q" data-correct="0"><p class="qt"><b>3.</b> Score is in A2 and holds 50. What does =IF(A2&gt;=50,"Pass","Fail") show?</p>
+<label><input type="radio" name="q3" value="0"> Pass</label>
+<label><input type="radio" name="q3" value="1"> Fail</label>
+<label><input type="radio" name="q3" value="2"> An error</label>
+<p class="why">The test A2&gt;=50 is true when A2 is exactly 50, so IF returns the first value, Pass.</p></div>
+<div class="q" data-correct="2"><p class="qt"><b>4.</b> What does XLOOKUP return when the value is not found and you gave no if_not_found argument?</p>
+<label><input type="radio" name="q4" value="0"> 0</label>
+<label><input type="radio" name="q4" value="1"> An empty cell</label>
+<label><input type="radio" name="q4" value="2"> #N/A</label>
+<p class="why">Without the fourth argument, a missing match returns #N/A. Add an if_not_found text such as "Not found" to control what shows.</p></div>
+<div class="q" data-correct="0"><p class="qt"><b>5.</b> A column has the numbers 5 and 9, a blank cell and the word "n/a". What does COUNT return on that column?</p>
+<label><input type="radio" name="q5" value="0"> 2</label>
+<label><input type="radio" name="q5" value="1"> 3</label>
+<label><input type="radio" name="q5" value="2"> 4</label>
+<p class="why">COUNT counts only numbers. Blanks and text are ignored. COUNTA would count the text and skip only the blank.</p></div>
+<div class="q" data-correct="0"><p class="qt"><b>6.</b> In SUMIFS, which argument comes first?</p>
+<label><input type="radio" name="q6" value="0"> The range to sum</label>
+<label><input type="radio" name="q6" value="1"> The first criteria range</label>
+<label><input type="radio" name="q6" value="2"> The first criterion</label>
+<p class="why">SUMIFS starts with sum_range, then pairs of criteria_range and criterion. SUMIF is different: its sum range comes last.</p></div>
+<div class="q" data-correct="1"><p class="qt"><b>7.</b> You change a number in the source table of a Pivot Table. The pivot still shows the old total. What do you do?</p>
+<label><input type="radio" name="q7" value="0"> Rebuild the pivot from scratch</label>
+<label><input type="radio" name="q7" value="1"> Refresh it (Data, Refresh All)</label>
+<label><input type="radio" name="q7" value="2"> Retype the total</label>
+<p class="why">A Pivot Table does not recalculate when source cells change. Refresh reads the source again; no rebuilding is needed.</p></div>
+<div class="q" data-correct="0"><p class="qt"><b>8.</b> Some numbers were pasted as text and show a green corner. SUM leaves them out. What fixes it?</p>
+<label><input type="radio" name="q8" value="0"> Convert them to real numbers, for example with Text to Columns or VALUE</label>
+<label><input type="radio" name="q8" value="1"> Format the cells as bold</label>
+<label><input type="radio" name="q8" value="2"> Sort the column</label>
+<p class="why">SUM ignores text. Turning the values into real numbers lets every formula count them, and formatting or sorting does not change what a cell holds.</p></div>
+<div class="q" data-correct="1"><p class="qt"><b>9.</b> Which chart fits monthly sales over twelve months?</p>
+<label><input type="radio" name="q9" value="0"> Pie</label>
+<label><input type="radio" name="q9" value="1"> Line</label>
+<label><input type="radio" name="q9" value="2"> Bubble</label>
+<p class="why">A line shows change over time and makes a rise or fall easy to see. A pie is for a few parts of one whole.</p></div>
+<div class="q" data-correct="0"><p class="qt"><b>10.</b> What happens to the cleaning steps you recorded in Power Query when next month's file arrives and you press Refresh?</p>
+<label><input type="radio" name="q10" value="0"> They run again on the new data</label>
+<label><input type="radio" name="q10" value="1"> You must record them again</label>
+<label><input type="radio" name="q10" value="2"> They are deleted</label>
+<p class="why">Power Query keeps the steps as a list and replays them on the new data, which is why it saves time on monthly reports.</p></div>
+<div class="row"><button type="button" id="quizcheck">Check my answers</button><button type="button" class="ghost" id="quizreset">Clear</button><p class="score" id="quizscore" aria-live="polite"></p></div>
+</div>
+<noscript><p>This self-test needs JavaScript to score your answers. Every question still works as a reading exercise: the answer is in the lesson it comes from.</p></noscript>
+<script>
+(function(){
+  var root=document.querySelector('.quiz'); if(!root) return;
+  var qs=[].slice.call(root.querySelectorAll('.q'));
+  function clear(){ qs.forEach(function(q){ [].forEach.call(q.querySelectorAll('label'),function(l){l.classList.remove('ok','bad');}); q.querySelector('.why').classList.remove('show'); }); var el=document.getElementById('quizscore'); el.textContent=''; el.classList.remove('big'); }
+  document.getElementById('quizcheck').addEventListener('click',function(){
+    var right=0, answered=0;
+    qs.forEach(function(q){
+      var correct=parseInt(q.getAttribute('data-correct'),10);
+      var picked=q.querySelector('input:checked');
+      [].forEach.call(q.querySelectorAll('label'),function(l,i){ l.classList.remove('ok','bad'); if(i===correct) l.classList.add('ok'); });
+      if(picked){ answered++; var idx=[].slice.call(q.querySelectorAll('input')).indexOf(picked); if(idx===correct){ right++; } else { picked.parentNode.classList.add('bad'); } }
+      q.querySelector('.why').classList.add('show');
+    });
+    var el=document.getElementById('quizscore');
+    el.textContent=right+' out of 10 correct. '+(answered<10? 'You answered '+answered+' of 10, so the rest count as missed.' : (right===10? 'Everything right. Go on to the capstone lesson.' : 'Open the explanation for each one you missed; that is where the learning is.'));
+    if(right>=8) el.classList.add('big');
+  });
+  document.getElementById('quizreset').addEventListener('click',function(){ [].forEach.call(root.querySelectorAll('input'),function(i){i.checked=false;}); clear(); });
+})();
+</script>
+</section>
 </main>
 <div data-reviews></div>
 <script src="https://remoon.is-a.dev/reviews.js" data-site="ra-k7f3q9" defer></script>
