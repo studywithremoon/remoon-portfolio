@@ -206,9 +206,14 @@ animation:drift 26s ease-in-out infinite alternate;will-change:transform}
  .links{flex-direction:row;max-width:none;justify-content:center}
  .link{flex:1 1 0;max-width:300px}
 }
+@media (min-width:900px){
+ .hero{display:grid;grid-template-columns:1.04fr .96fr;gap:44px;align-items:center;min-height:0;padding:52px var(--pad) 46px}
+ .hcopy{order:1;min-width:0}
+ .scene{order:2;margin:0;height:clamp(300px,30vw,400px)}
+ .hero h1{font-size:clamp(2.4rem,4.1vw,3.9rem);max-width:19ch}
+}
 @media (min-width:1040px){
  .grid{grid-template-columns:repeat(3,1fr)}
- .hero h1{max-width:15ch}
 }
 @media (prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
@@ -235,11 +240,22 @@ animation:drift 26s ease-in-out infinite alternate;will-change:transform}
 
 <main>
     <section id="home" class="hero wrap">
+    <div class="hcopy">
     <p class="kick rv"><b></b> ريمون عصام · مصمّم ومطوّر مواقع</p>
     <h1 class="rv">مواقع عربية <em>سريعة</em>، تفتح قبل ما تعدّ لثانية.</h1>
     <p class="lede rv">ببني المواقع من أول الشكل لحد آخر سطر كود: نضيفة، خفيفة، وتفتح على أي موبايل بشبكة ضعيفة.</p>
 
-    <div class="scene rv" id="scene" aria-hidden="true">
+    <div class="stats rv">
+      <div class="stat"><b>11</b><span>مشروع منشور</span></div>
+      <div class="stat"><b>12</b><span>كورس</span></div>
+      <div class="stat"><b>101</b><span>درس</span></div>
+    </div>
+    <div class="cta rv">
+      <a class="btn p" href="#work">شوف أعمالي</a>
+      <a class="btn g" href="#contact">تواصل معايا</a>
+    </div>
+    </div>
+  <div class="scene rv" id="scene" aria-hidden="true">
       <div class="lay grid" data-d=".35"></div>
       <div class="lay halo h1" data-d=".55"></div>
       <div class="lay halo h2" data-d=".8"></div>
@@ -262,16 +278,7 @@ animation:drift 26s ease-in-out infinite alternate;will-change:transform}
       <div class="lay orb" data-d="2.3"></div>
     </div>
 
-    <div class="stats rv">
-      <div class="stat"><b>11</b><span>مشروع منشور</span></div>
-      <div class="stat"><b>12</b><span>كورس</span></div>
-      <div class="stat"><b>101</b><span>درس</span></div>
-    </div>
-    <div class="cta rv">
-      <a class="btn p" href="#work">شوف أعمالي</a>
-      <a class="btn g" href="#contact">تواصل معايا</a>
-    </div>
-  </section>
+    </section>
 
   <section id="work" class="work wrap">
     <div class="head rv">
