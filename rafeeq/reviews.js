@@ -96,7 +96,7 @@
     }
     return '<div class="rv-sum"><div class="rv-avg"><b>' + (avg ? avg.toFixed(1).replace('.0', '') : '—') + '</b><small>من ٥</small></div>' +
       '<div class="rv-sumtx">' + starRow(Math.round(avg)) +
-      '<small>' + ar(total) + (total===1?' رأي منشور':(total===2?' رأيان منشوران:' آراء منشورة')) + '</small></div></div>';
+      '<small>' + ar(total) + (total===1?' رأي منشور':(total===2?' رأيان منشوران' : ' آراء منشورة')) + '</small></div></div>';
   }
 
   function shareRow() {
