@@ -695,6 +695,101 @@ Product rank = RANKX ( ALLSELECTED ( Products[product] ), [Revenue], , DESC, DEN
 <div class="box"><b>Check yourself:</b> would you put your name on this page in front of the person who owns the numbers?</div>
 
 </section>
+<section class="lesson" id="selftest">
+<h2>Self-test: ten questions, scored in your browser</h2>
+<p>Ten questions, one per Power BI habit that keeps a report honest. Pick an answer for each, press the button, and you get a score plus the reason for every answer. Nothing is sent anywhere: the scoring runs in your browser, and there is no sign-up.</p>
+<style>
+.quiz .q{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:14px 0;background:var(--card)}
+.quiz .qt{margin:0 0 10px;font-size:16px}
+.quiz label{display:block;padding:9px 11px;border:1px solid var(--line);border-radius:8px;margin:7px 0;cursor:pointer;font-size:15px;line-height:1.5}
+.quiz label:hover{border-color:var(--acc)}
+.quiz input{margin-inline-end:8px;accent-color:var(--acc)}
+.quiz label.ok{border-color:#34d399;background:rgba(52,211,153,.12)}
+.quiz label.bad{border-color:#f87171;background:rgba(248,113,113,.12)}
+.quiz .why{display:none;margin:10px 0 0;color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:8px}
+.quiz .why.show{display:block}
+.quiz .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0 6px}
+.quiz button{background:var(--acc);color:#06231f;border:0;border-radius:10px;padding:12px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}
+.quiz button.ghost{background:transparent;color:var(--mut);border:1px solid var(--line);font-weight:600}
+.quiz .score{font-weight:700;margin:0;font-size:16px}
+.quiz .score.big{color:var(--acc)}
+@media(max-width:620px){.quiz button{width:100%}.quiz .row{display:block}.quiz .score{margin-top:10px}}
+</style><div class="quiz">
+<div class="q" data-correct="1"><p class="qt"><b>1.</b> You need the share of sales that changes when a slicer is used. Should it be a measure or a calculated column?</p>
+<label><input type="radio" name="q1" value="0"> A calculated column, because it is stored per row</label>
+<label><input type="radio" name="q1" value="1"> A measure, because it is calculated in the current filter context</label>
+<label><input type="radio" name="q1" value="2"> Either, they always give the same result</label>
+<p class="why">A measure is calculated when the report is drawn, using whatever filters are active. A calculated column is stored per row at refresh and cannot react to a slicer.</p></div>
+<div class="q" data-correct="1"><p class="qt"><b>2.</b> In a star model, which way does a filter travel by default across a one-to-many relationship?</p>
+<label><input type="radio" name="q2" value="0"> From the many side to the one side</label>
+<label><input type="radio" name="q2" value="1"> From the one side (lookup) to the many side (fact)</label>
+<label><input type="radio" name="q2" value="2"> In both directions always</label>
+<p class="why">A filter on a lookup table such as Product flows to the fact table, which is why a Product slicer changes the sales total.</p></div>
+<div class="q" data-correct="1"><p class="qt"><b>3.</b> What does DIVIDE(a, b) do when b is 0?</p>
+<label><input type="radio" name="q3" value="0"> Returns an error</label>
+<label><input type="radio" name="q3" value="1"> Returns blank, or the alternate result you give it</label>
+<label><input type="radio" name="q3" value="2"> Returns 0 always</label>
+<p class="why">DIVIDE handles the zero case: it returns blank unless you pass a third argument. The / operator raises an error instead.</p></div>
+<div class="q" data-correct="0"><p class="qt"><b>4.</b> What does CALCULATE do?</p>
+<label><input type="radio" name="q4" value="0"> Changes the filter context a measure is evaluated in</label>
+<label><input type="radio" name="q4" value="1"> Deletes rows from a table</label>
+<label><input type="radio" name="q4" value="2"> Refreshes the dataset</label>
+<p class="why">CALCULATE evaluates an expression after applying the filters you give it, which is the core idea behind most DAX.</p></div>
+<div class="q" data-correct="0"><p class="qt"><b>5.</b> Which shape is a star schema?</p>
+<label><input type="radio" name="q5" value="0"> One fact table in the middle with lookup tables around it</label>
+<label><input type="radio" name="q5" value="1"> Many fact tables joined in a chain</label>
+<label><input type="radio" name="q5" value="2"> A single wide table with no relationships</label>
+<p class="why">A star has a central fact table (events, sales) joined to small lookup tables (date, product, customer).</p></div>
+<div class="q" data-correct="0"><p class="qt"><b>6.</b> Year-to-date and last-month measures need which table to work reliably?</p>
+<label><input type="radio" name="q6" value="0"> A date table with one row per day, marked as the date table</label>
+<label><input type="radio" name="q6" value="1"> A table of customers</label>
+<label><input type="radio" name="q6" value="2"> No special table</label>
+<p class="why">Time intelligence functions need a continuous date table. Without it, gaps and the wrong grain give wrong totals.</p></div>
+<div class="q" data-correct="0"><p class="qt"><b>7.</b> A slicer should not filter one card on the page. Where do you change that?</p>
+<label><input type="radio" name="q7" value="0"> Format, Edit interactions</label>
+<label><input type="radio" name="q7" value="1"> Power Query</label>
+<label><input type="radio" name="q7" value="2"> The relationship view</label>
+<p class="why">Edit interactions lets you choose, visual by visual, whether a slicer or chart filters another visual.</p></div>
+<div class="q" data-correct="0"><p class="qt"><b>8.</b> You change a column type in Power Query. Where is that recorded?</p>
+<label><input type="radio" name="q8" value="0"> As a step in Applied Steps</label>
+<label><input type="radio" name="q8" value="1"> Nowhere, it is a one-time change</label>
+<label><input type="radio" name="q8" value="2"> In the report title</label>
+<p class="why">Each action becomes a step in Applied Steps and is replayed on every refresh.</p></div>
+<div class="q" data-correct="0"><p class="qt"><b>9.</b> Which visual fits sales for each month of one year?</p>
+<label><input type="radio" name="q9" value="0"> Line or column chart over time</label>
+<label><input type="radio" name="q9" value="1"> Pie chart with twelve slices</label>
+<label><input type="radio" name="q9" value="2"> Map</label>
+<p class="why">Time on the axis with a line or columns shows the change. Twelve pie slices cannot be compared.</p></div>
+<div class="q" data-correct="1"><p class="qt"><b>10.</b> You publish a report. Does the data update by itself every morning?</p>
+<label><input type="radio" name="q10" value="0"> Yes, publishing sets up refresh automatically</label>
+<label><input type="radio" name="q10" value="1"> No, you set up a scheduled refresh for the dataset</label>
+<label><input type="radio" name="q10" value="2"> Only if you delete the report</label>
+<p class="why">Publishing sends the report and its data as they are. Refresh must be configured separately, and a source on your own computer may need a gateway.</p></div>
+<div class="row"><button type="button" id="quizcheck">Check my answers</button><button type="button" class="ghost" id="quizreset">Clear</button><p class="score" id="quizscore" aria-live="polite"></p></div>
+</div>
+<noscript><p>This self-test needs JavaScript to score your answers. Every question still works as a reading exercise: the answer is in the lesson it comes from.</p></noscript>
+<script>
+(function(){
+  var root=document.querySelector('.quiz'); if(!root) return;
+  var qs=[].slice.call(root.querySelectorAll('.q'));
+  function clear(){ qs.forEach(function(q){ [].forEach.call(q.querySelectorAll('label'),function(l){l.classList.remove('ok','bad');}); q.querySelector('.why').classList.remove('show'); }); var el=document.getElementById('quizscore'); el.textContent=''; el.classList.remove('big'); }
+  document.getElementById('quizcheck').addEventListener('click',function(){
+    var right=0, answered=0;
+    qs.forEach(function(q){
+      var correct=parseInt(q.getAttribute('data-correct'),10);
+      var picked=q.querySelector('input:checked');
+      [].forEach.call(q.querySelectorAll('label'),function(l,i){ l.classList.remove('ok','bad'); if(i===correct) l.classList.add('ok'); });
+      if(picked){ answered++; var idx=[].slice.call(q.querySelectorAll('input')).indexOf(picked); if(idx===correct){ right++; } else { picked.parentNode.classList.add('bad'); } }
+      q.querySelector('.why').classList.add('show');
+    });
+    var el=document.getElementById('quizscore');
+    el.textContent=right+' out of 10 correct. '+(answered<10? 'You answered '+answered+' of 10, so the rest count as missed.' : (right===10? 'Everything right. Go on to the capstone lesson.' : 'Open the explanation for each one you missed; that is where the learning is.'));
+    if(right>=8) el.classList.add('big');
+  });
+  document.getElementById('quizreset').addEventListener('click',function(){ [].forEach.call(root.querySelectorAll('input'),function(i){i.checked=false;}); clear(); });
+})();
+</script>
+</section>
 </main>
 <div data-reviews></div>
 <script src="https://remoon.is-a.dev/reviews.js" data-site="ra-k7f3q9" defer></script>
