@@ -1,0 +1,7 @@
+/* ds v2 - clothing: dark with amber glass */
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.prod{border-radius:20px;border:1px solid rgba(255,255,255,.09);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 22px 44px -30px #000}
+.flash{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:18px}
+.prod .add,.btn{min-height:44px}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

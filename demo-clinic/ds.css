@@ -1,0 +1,6 @@
+/* ds v2 - clinic: calm clean */
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.btn{min-height:48px}
+.svc{border-radius:20px;box-shadow:0 22px 44px -32px rgba(10,40,60,.4)}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
