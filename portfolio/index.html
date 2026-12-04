@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ريمون عصام · Remoon Esam | أعمالي</title>
-<meta name="description" content="بورتفوليو ريمون عصام: 11 مشروع موقع وأداة وديمو، كل واحد مفتوح تقدر تشوفه.">
+<meta name="description" content="بورتفوليو ريمون عصام: 12 مشروع موقع وأداة وديمو، كل واحد مفتوح تقدر تشوفه.">
 <meta name="theme-color" content="#07070B">
 <link rel="canonical" href="https://remoon.is-a.dev/portfolio/">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -229,6 +229,70 @@ animation:drift 26s ease-in-out infinite alternate}
  .card{transform:none!important;transition:none}
  .light{transform:none!important}
 }
+
+/* ---------- work section v2: hierarchy, brand accents, rail ---------- */
+.wgroup{margin-top:22px}
+.wlabel{display:flex;align-items:center;gap:10px;margin:0 0 12px;color:var(--mut);font-size:12.5px;font-weight:600;letter-spacing:.06em}
+.wlabel:before{content:"";width:24px;height:1px;background:currentColor;opacity:.45}
+.wlabel i{font-style:normal;color:var(--acc);font-family:'PlexL',sans-serif;font-size:11px;letter-spacing:.12em}
+.kind{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--acc);
+padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04)}
+.frame{position:relative;overflow:hidden;background:#0B0E14}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;will-change:transform}
+
+.hero-card{position:relative;display:block;border:1px solid var(--line);border-radius:24px;overflow:hidden;text-decoration:none;color:inherit;
+background:linear-gradient(180deg,#101520,#080A10);box-shadow:0 34px 80px -50px var(--acc);transition:border-color .35s}
+.hero-card:hover{border-color:var(--acc)}
+.hero-card .frame{aspect-ratio:16/10;border-bottom:1px solid rgba(51,65,90,.6)}
+.hero-card .num{position:absolute;top:10px;inset-inline-start:14px;z-index:2;font-family:'PlexL',sans-serif;font-weight:800;font-size:clamp(38px,11vw,64px);line-height:.9;
+color:#fff;opacity:.92;text-shadow:0 10px 34px rgba(0,0,0,.75)}
+.hero-card .glow{position:absolute;left:0;right:0;top:26%;height:46%;pointer-events:none;
+background:radial-gradient(58% 100% at 50% 0%,rgba(47,230,199,.22),transparent 72%)}
+.hero-card .info{position:relative;padding:16px 16px 18px}
+.hero-card h3{font-size:clamp(1.35rem,6vw,1.8rem);margin:8px 0 0}
+.hero-card p{color:var(--mut);font-size:14px;line-height:1.65;margin:6px 0 0}
+.stats{display:flex;gap:8px;margin-top:14px}
+.stats span{flex:1;text-align:center;border:1px solid rgba(51,65,90,.75);border-radius:14px;padding:9px 6px;font-size:11.5px;color:var(--mut);background:rgba(255,255,255,.02)}
+.stats b{display:block;font-family:'PlexL',sans-serif;font-size:17px;color:var(--acc);margin-bottom:2px}
+
+.sites{display:grid;gap:14px}
+.site{position:relative;display:block;border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;
+background:linear-gradient(180deg,#101520,#080A10);border-inline-start:3px solid var(--acc);transition:transform .4s,box-shadow .4s}
+.site:hover{box-shadow:0 26px 60px -44px var(--acc);transform:translateY(-2px)}
+.site .frame{aspect-ratio:16/9;border-bottom:1px solid rgba(51,65,90,.55)}
+.site .info{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px 14px}
+.site h3{font-size:1.06rem;margin:6px 0 0}
+.site h3 i{font-style:normal;font-family:'PlexL',sans-serif;font-size:10.5px;letter-spacing:.14em;color:var(--acc);margin-inline-end:8px;opacity:.9}
+.site p{color:var(--mut);font-size:13px;line-height:1.55;margin:4px 0 0}
+.site .go{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--acc);border:1px solid rgba(255,255,255,.16)}
+.site .go svg{width:15px;height:15px}
+.site:hover .go{background:rgba(255,255,255,.07)}
+
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+margin:0 calc(var(--pad) * -1);padding:2px var(--pad) 16px}
+.rail::-webkit-scrollbar{display:none}
+.demo{flex:0 0 74%;max-width:320px;scroll-snap-align:start;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+text-decoration:none;color:inherit;background:linear-gradient(180deg,#101520,#080A10);border-top:2px solid var(--acc);
+transition:transform .4s,box-shadow .4s}
+.demo:hover{transform:translateY(-3px);box-shadow:0 24px 54px -42px var(--acc)}
+.demo .frame{aspect-ratio:16/10;border-bottom:1px solid rgba(51,65,90,.5)}
+.demo h4{font-size:.98rem;margin:10px 12px 0}
+.demo p{color:var(--mut);font-size:12.5px;line-height:1.5;margin:3px 12px 12px}
+
+[data-mv]{opacity:0;transition:opacity .5s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+[data-mv="up"]{transform:translateY(28px)}
+[data-mv="side"]{transform:translateX(30px)}
+[data-mv="scale"]{transform:scale(.95)}
+[data-mv].in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){[data-mv]{opacity:1!important;transform:none!important}}
+@media (min-width:900px){
+  .sites{grid-template-columns:1fr 1fr}
+  .rail{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin:0;padding:2px 0 6px}
+  .demo{max-width:none;flex:none}
+  .hero-card .frame{aspect-ratio:16/8}
+}
+.nums{margin-top:6px;font-size:11.5px;color:var(--acc);opacity:.9;font-variant-numeric:tabular-nums}
+.demo .nums{margin:0 12px 12px}
 </style>
 <noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
 </head>
@@ -255,7 +319,7 @@ animation:drift 26s ease-in-out infinite alternate}
     <p class="lede rv">ببني المواقع من أول الشكل لحد آخر سطر كود: نضيفة، خفيفة، وتفتح على أي موبايل بشبكة ضعيفة.</p>
 
     <div class="stats rv">
-      <div class="stat"><b>11</b><span>مشروع منشور</span></div>
+      <div class="stat"><b>12</b><span>مشروع منشور</span></div>
       <div class="stat"><b>12</b><span>كورس</span></div>
       <div class="stat"><b>101</b><span>درس</span></div>
     </div>
@@ -289,71 +353,100 @@ animation:drift 26s ease-in-out infinite alternate}
 
     </section>
 
-  <section id="work" class="work wrap">
+<section id="work" class="work wrap">
     <div class="head rv">
       <div>
         <div class="n">01 — أعمالي</div>
-        <h2>11 مشروع، كلهم مفتوحين</h2>
+        <h2>شغلي، كلهم مفتوحين</h2>
         <p>دوس على أي واحد يفتح عندك.</p>
       </div>
     </div>
-    <div class="grid">
-      <a class="card" href="https://remoon.is-a.dev/ra-k7f3q9/" target="_blank" rel="noopener">
-        <div class="sheen" aria-hidden="true"></div><div class="shot"><span class="tag">موقع</span><img src="/img/card2-todayskill.webp" alt="لقطة من موقع Today Skill" width="720" height="450" loading="lazy" decoding="async"></div>
-        <div class="body"><h3>Today Skill</h3><p>صفحة مذاكرة بتجمع الكورسات والدروس في مكان واحد.</p>
-        <span class="go">افتح الموقع <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
+  <div class="wgroup">
+    <div class="wlabel rv"><span>مواقع شغالة</span><i>٦</i></div>
+    <a class="hero-card" data-mv="scale" style="--acc:#2FE6C7" href="https://remoon.is-a.dev/ra-k7f3q9/" target="_blank" rel="noopener">
+      <div class="frame"><span class="num">01</span><img src="/img/pf/todayskill.webp" alt="لقطة من موقع Today Skill" width="1200" height="750" loading="eager" decoding="async"></div>
+      <div class="glow" aria-hidden="true"></div>
+      <div class="info">
+        <span class="kind">موقع</span>
+        <h3>Today Skill</h3>
+        <p>منصة تعلّم عربي مبسّط: ١٢ كورس و١٠١ درس بصوت مصري، مع تمارين وامتحانات.</p>
+        <div class="stats"><span><b>١٢</b>كورس</span><span><b>١٠١</b>درس</span><span><b>عربي</b>اللغة</span><span><b data-stats="total">—</b>زيارة</span></div>
+      </div>
+    </a>
+    <div class="sites">
+      <a class="site" data-mv="side" style="--acc:#8B5CF6" href="https://remoon.is-a.dev/rafeeq/" target="_blank" rel="noopener">
+        <div class="frame"><img src="/img/pf/rafeeq.webp" alt="لقطة من رفيق" width="1200" height="750" decoding="async"></div>
+        <div class="info">
+          <div><span class="kind">موقع</span><h3><i>02</i>رفيق</h3><p>تطبيق مذاكرة بيعمل ملخّصات وكروت مراجعة.</p><div class="nums" data-stats="path:/rafeeq/" hidden></div></div>
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
       </a>
-      <a class="card" href="https://remoon.is-a.dev/rafeeq/" target="_blank" rel="noopener">
-        <div class="sheen" aria-hidden="true"></div><div class="shot"><span class="tag">موقع</span><img src="/img/card2-rafeeq.webp" alt="لقطة من موقع رفيق" width="720" height="450" loading="lazy" decoding="async"></div>
-        <div class="body"><h3>رفيق</h3><p>موقع مشروع رفيق: صفحة تعريف وتواصل.</p>
-        <span class="go">افتح الموقع <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
+      <a class="site" data-mv="scale" style="--acc:#38BDF8" href="https://remoon.is-a.dev/codewithremoon/" target="_blank" rel="noopener">
+        <div class="frame"><img src="/img/pf/cwr.webp" alt="لقطة من CodeWithRemoon" width="1200" height="750" decoding="async"></div>
+        <div class="info">
+          <div><span class="kind">موقع</span><h3><i>03</i>CodeWithRemoon</h3><p>كورس برمجة مجاني بالعربي، بدروس تفاعلية واختبارات.</p><div class="nums" data-stats="path:/codewithremoon/" hidden></div></div>
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
       </a>
-      <a class="card" href="https://remoon.is-a.dev/codewithremoon/" target="_blank" rel="noopener">
-        <div class="sheen" aria-hidden="true"></div><div class="shot"><span class="tag">موقع</span><img src="/img/card2-cwr.webp" alt="لقطة من منصّة CodeWithRemoon" width="720" height="450" loading="lazy" decoding="async"></div>
-        <div class="body"><h3>CodeWithRemoon</h3><p>منصّة الكورسات: 12 كورس و101 درس.</p>
-        <span class="go">افتح الموقع <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
+      <a class="site" data-mv="up" style="--acc:#34D399" href="https://giftree.pages.dev/" target="_blank" rel="noopener">
+        <div class="frame"><img src="/img/pf/giftree.webp" alt="لقطة من شجرة الأمنيات" width="1200" height="750" decoding="async"></div>
+        <div class="info">
+          <div><span class="kind">أداة</span><h3><i>04</i>شجرة الأمنيات</h3><p>شجرة هدايا: أصحابك يكتبوا رسايل ويهدوا زينة في مكان واحد.</p><div class="nums" data-stats="giftree" hidden></div></div>
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
       </a>
-      <a class="card" href="https://giftree.pages.dev/" target="_blank" rel="noopener">
-        <div class="sheen" aria-hidden="true"></div><div class="shot"><span class="tag">أداة</span><img src="/img/card2-giftree.webp" alt="لقطة من شجرة الأمنيات" width="720" height="450" loading="lazy" decoding="async"></div>
-        <div class="body"><h3>شجرة الأمنيات</h3><p>أداة تفاعلية للتهاني والمناسبات.</p>
-        <span class="go">افتح الموقع <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
+      <a class="site" data-mv="side" style="--acc:#F59E0B" href="https://remoon.is-a.dev/d-1d1a6a/" target="_blank" rel="noopener">
+        <div class="frame"><img src="/img/pf/delivery.webp" alt="لقطة من التوصيل السريع" width="1200" height="750" decoding="async"></div>
+        <div class="info">
+          <div><span class="kind">أداة</span><h3><i>05</i>التوصيل السريع</h3><p>صفحة طلب توصيل بخطوات قصيرة وطلب على واتساب.</p><div class="nums" data-stats="path:/d-1d1a6a/" hidden></div></div>
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
       </a>
-      <a class="card" href="https://remoon.is-a.dev/d-1d1a6a/" target="_blank" rel="noopener">
-        <div class="sheen" aria-hidden="true"></div><div class="shot"><span class="tag">أداة</span><img src="/img/card2-delivery.webp" alt="لقطة من صفحة التوصيل السريع" width="720" height="450" loading="lazy" decoding="async"></div>
-        <div class="body"><h3>التوصيل السريع</h3><p>صفحة طلب توصيل بخطوات قصيرة.</p>
-        <span class="go">افتح الصفحة <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
-      </a>
-      <a class="card" href="https://remoon.is-a.dev/demo-cafe/" target="_blank" rel="noopener">
-        <div class="sheen" aria-hidden="true"></div><div class="shot"><span class="tag">ديمو</span><img src="/img/card2-cafe.webp" alt="لقطة من نموذج كافيه" width="720" height="450" loading="lazy" decoding="async"></div>
-        <div class="body"><h3>نموذج كافيه</h3><p>منيو وأسعار وصور، جاهز لأي كافيه.</p>
-        <span class="go">افتح الديمو <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
-      </a>
-      <a class="card" href="https://remoon.is-a.dev/demo-restaurant/" target="_blank" rel="noopener">
-        <div class="sheen" aria-hidden="true"></div><div class="shot"><span class="tag">ديمو</span><img src="/img/card2-restaurant.webp" alt="لقطة من نموذج مطعم" width="720" height="450" loading="lazy" decoding="async"></div>
-        <div class="body"><h3>نموذج مطعم</h3><p>منيو وطلب ومواعيد العمل.</p>
-        <span class="go">افتح الديمو <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
-      </a>
-      <a class="card" href="https://remoon.is-a.dev/demo-pharmacy/" target="_blank" rel="noopener">
-        <div class="sheen" aria-hidden="true"></div><div class="shot"><span class="tag">ديمو</span><img src="/img/card2-pharmacy.webp" alt="لقطة من نموذج صيدلية" width="720" height="450" loading="lazy" decoding="async"></div>
-        <div class="body"><h3>نموذج صيدلية</h3><p>منتجات وأقسام وطلب سريع.</p>
-        <span class="go">افتح الديمو <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
-      </a>
-      <a class="card" href="https://remoon.is-a.dev/demo-dental/" target="_blank" rel="noopener">
-        <div class="sheen" aria-hidden="true"></div><div class="shot"><span class="tag">ديمو</span><img src="/img/card2-dental.webp" alt="لقطة من نموذج عيادة أسنان" width="720" height="450" loading="lazy" decoding="async"></div>
-        <div class="body"><h3>نموذج عيادة أسنان</h3><p>خدمات ومواعيد وحجز.</p>
-        <span class="go">افتح الديمو <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
-      </a>
-      <a class="card" href="https://remoon.is-a.dev/demo-realestate/" target="_blank" rel="noopener">
-        <div class="sheen" aria-hidden="true"></div><div class="shot"><span class="tag">ديمو</span><img src="/img/card2-realestate.webp" alt="لقطة من نموذج عقارات" width="720" height="450" loading="lazy" decoding="async"></div>
-        <div class="body"><h3>نموذج عقارات</h3><p>وحدات وصور وتفاصيل وطلب معاينة.</p>
-        <span class="go">افتح الديمو <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
-      </a>
-      <a class="card" href="https://remoon.is-a.dev/demo-accessories/" target="_blank" rel="noopener">
-        <div class="sheen" aria-hidden="true"></div><div class="shot"><span class="tag">ديمو</span><img src="/img/card2-accessories.webp" alt="لقطة من نموذج متجر إكسسوارات" width="720" height="450" loading="lazy" decoding="async"></div>
-        <div class="body"><h3>نموذج متجر إكسسوارات</h3><p>منتجات وسلة وطلب على واتساب.</p>
-        <span class="go">افتح الديمو <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
+      <a class="site" data-mv="scale" style="--acc:#E2B75F" href="https://remoon-counter.pages.dev/" target="_blank" rel="noopener">
+        <div class="frame"><img src="/img/pf/counter.webp" alt="لقطة من عدّاد الزيارات" width="1200" height="750" decoding="async"></div>
+        <div class="info">
+          <div><span class="kind">أداة</span><h3><i>06</i>عدّاد الزيارات</h3><p>عدّاد بيتجمّع على السيرفر، من غير كوكيز ولا بيانات شخصية.</p></div>
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
       </a>
     </div>
+  </div>
+
+  <div class="wgroup">
+    <div class="wlabel rv"><span>نماذج تصميم</span><i>٦</i></div>
+    <div class="rail">
+      <a class="demo" data-mv="up" style="--acc:#C08552" href="https://remoon.is-a.dev/demo-cafe/" target="_blank" rel="noopener">
+        <div class="frame"><img src="/img/pf/cafe.webp" alt="لقطة من نموذج كافيه" width="1200" height="750" decoding="async"></div>
+        <h4>نموذج كافيه</h4>
+        <p>منيو وأسعار وموقع الفرع.</p><div class="nums" data-stats="path:/demo-cafe/" hidden></div>
+      </a>
+      <a class="demo" data-mv="side" style="--acc:#D98E4A" href="https://remoon.is-a.dev/demo-restaurant/" target="_blank" rel="noopener">
+        <div class="frame"><img src="/img/pf/restaurant.webp" alt="لقطة من نموذج مطعم" width="1200" height="750" decoding="async"></div>
+        <h4>نموذج مطعم</h4>
+        <p>منيو وصور وطلب على واتساب.</p><div class="nums" data-stats="path:/demo-restaurant/" hidden></div>
+      </a>
+      <a class="demo" data-mv="scale" style="--acc:#2BB3C0" href="https://remoon.is-a.dev/demo-pharmacy/" target="_blank" rel="noopener">
+        <div class="frame"><img src="/img/pf/pharmacy.webp" alt="لقطة من نموذج صيدلية" width="1200" height="750" decoding="async"></div>
+        <h4>نموذج صيدلية</h4>
+        <p>منتجات وأقسام وطلب سريع.</p><div class="nums" data-stats="path:/demo-pharmacy/" hidden></div>
+      </a>
+      <a class="demo" data-mv="up" style="--acc:#7EE0B8" href="https://remoon.is-a.dev/demo-dental/" target="_blank" rel="noopener">
+        <div class="frame"><img src="/img/pf/dental.webp" alt="لقطة من نموذج عيادة أسنان" width="1200" height="750" decoding="async"></div>
+        <h4>نموذج عيادة أسنان</h4>
+        <p>خدمات ومواعيد وحجز.</p><div class="nums" data-stats="path:/demo-dental/" hidden></div>
+      </a>
+      <a class="demo" data-mv="side" style="--acc:#4A86FF" href="https://remoon.is-a.dev/demo-realestate/" target="_blank" rel="noopener">
+        <div class="frame"><img src="/img/pf/realestate.webp" alt="لقطة من نموذج عقارات" width="1200" height="750" decoding="async"></div>
+        <h4>نموذج عقارات</h4>
+        <p>وحدات وصور وتفاصيل وطلب معاينة.</p><div class="nums" data-stats="path:/demo-realestate/" hidden></div>
+      </a>
+      <a class="demo" data-mv="scale" style="--acc:#E08FB0" href="https://remoon.is-a.dev/demo-accessories/" target="_blank" rel="noopener">
+        <div class="frame"><img src="/img/pf/accessories.webp" alt="لقطة من نموذج متجر إكسسوارات" width="1200" height="750" decoding="async"></div>
+        <h4>نموذج متجر إكسسوارات</h4>
+        <p>منتجات وسلة وطلب على واتساب.</p><div class="nums" data-stats="path:/demo-accessories/" hidden></div>
+      </a>
+</div>
+  </div>
   </section>
 
   <section id="about" class="about wrap">
@@ -470,5 +563,33 @@ cards.forEach(function(c){
 kick();
 })();
 </script>
+
+<script>
+(function(){
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var mv=[].slice.call(document.querySelectorAll('[data-mv]'));
+function show(){var lim=innerHeight*.95;mv.forEach(function(e){if(e.classList.contains('in'))return;var r=e.getBoundingClientRect();if(r.top<lim) e.classList.add('in');});}
+show();setTimeout(show,400);setTimeout(show,1200);
+addEventListener('scroll',show,{passive:true});
+if(rm)return;
+var imgs=[].slice.call(document.querySelectorAll('#work .frame img'));
+var tick=false;
+function px(){
+  var h=innerHeight;
+  imgs.forEach(function(im){
+    var f=im.parentElement, r=f.getBoundingClientRect();
+    if(r.bottom<-60||r.top>h+60)return;
+    var p=(r.top+r.height/2-h/2)/h; p=Math.max(-1.2,Math.min(1.2,p));
+    im.style.transform='translate3d(0,'+(p*7).toFixed(1)+'px,0) scale(1.06)';
+  });
+  tick=false;
+}
+function kick(){if(!tick){tick=true;requestAnimationFrame(px);}}
+addEventListener('scroll',kick,{passive:true});
+addEventListener('resize',kick,{passive:true});
+kick();
+})();
+</script>
+<script src="/pf-stats.js" defer></script>
 </body>
 </html>
