@@ -330,6 +330,12 @@ transition:transform .4s,box-shadow .4s}
 .scene .phone{left:2%;right:auto;bottom:auto;top:36%;width:84px;height:158px;border-radius:18px;padding:5px;--base:rotateY(8deg) translateZ(40px)}
 .scene .pscreen{border-radius:13px}.scene .pscreen img{object-position:50% top}
 .scene .orb{display:none}
+.scene .win{bottom:auto;right:auto;left:auto;height:auto;width:60%;border-radius:11px;overflow:hidden;background:linear-gradient(165deg,#12161F,#0A0D13);border:1px solid #26303F;box-shadow:0 28px 50px -28px rgba(0,0,0,.9)}
+.scene .win .cbar{padding:6px 9px}.scene .win .cbar i{width:5px;height:5px}
+.scene .win img{display:block;width:100%;height:auto!important;aspect-ratio:16/10;object-fit:cover;object-position:top center}
+.scene .wc{left:20%;top:8%;z-index:3;--base:translateZ(60px);box-shadow:0 34px 60px -26px rgba(0,0,0,.95),0 0 0 1px rgba(34,227,195,.18)}
+.scene .wl{left:-3%;top:30%;width:50%;--base:rotateY(16deg) translateZ(0);opacity:.92}
+.scene .wr{right:-3%;top:30%;width:50%;--base:rotateY(-16deg) translateZ(0);opacity:.92}
 </style>
 <noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
 <style id="tap">@media (pointer:coarse){.top a{display:inline-block;padding:10px 4px;margin:-10px -4px}}</style></head>
@@ -369,13 +375,9 @@ transition:transform .4s,box-shadow .4s}
       <div class="lay grid" data-d=".35"></div>
       <div class="lay halo h1" data-d=".55"></div>
       <div class="lay halo h2" data-d=".8"></div>
-      <div class="lay code" data-d="1.15">
-        <div class="cbar"><i></i><i></i><i></i></div>
-        <img src="/img/pf/realestate.webp" alt="" width="1200" height="750" decoding="async">
-      </div>
-      <div class="lay phone" data-d="1.7">
-        <div class="pscreen"><img src="/img/pf/dental.webp" alt="" width="1200" height="750" decoding="async"></div>
-      </div>
+      <div class="lay win wl" data-d="0.9"><div class="cbar"><i></i><i></i><i></i></div><img src="/img/pf/restaurant.webp" alt="" width="1200" height="750" decoding="async"></div>
+      <div class="lay win wr" data-d="0.9"><div class="cbar"><i></i><i></i><i></i></div><img src="/img/pf/pharmacy.webp" alt="" width="1200" height="750" decoding="async"></div>
+      <div class="lay win wc" data-d="1.5"><div class="cbar"><i></i><i></i><i></i></div><img src="/img/pf/realestate.webp" alt="" width="1200" height="750" decoding="async"></div>
       <div class="lay orb" data-d="2.3"></div>
     </div>
 
