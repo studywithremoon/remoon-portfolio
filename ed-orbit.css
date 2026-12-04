@@ -66,3 +66,10 @@
 .orbit.imgs .node b{font-size:8px;top:-8px}
 }
 html{background:#08070a;color-scheme:dark}
+
+/* imgs mobile fit: keep every node inside the viewport (the 12-node ring used to overflow at 390) */
+@media(max-width:620px){
+  .orbit.imgs{--ns:clamp(50px,15vw,70px);--rad:clamp(82px,29.5vw,140px)}
+  .orbit.imgs .node b{display:none}
+  .orbit.imgs .node img{border-width:1px}
+}
