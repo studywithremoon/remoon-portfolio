@@ -5,5 +5,5 @@ var sites=(res[0]&&res[0].sites)||[],paths=(res[1]&&res[1].paths)||[],GB=9411,G0
 cards.forEach(function(a){var u;try{u=new URL(a.href)}catch(e){return}var n=0;
 if(u.hostname==='giftree.pages.dev'){sites.forEach(function(s){if(s.site==='giftree.pages.dev')n=GB+Math.max(0,(s.total||0)-G0)})}
 else if(u.hostname==='remoon.is-a.dev'){paths.forEach(function(x){if(x.path===u.pathname||x.path.indexOf(u.pathname)===0)n+=(x.total||0)})}
-if(!n)return;var el=document.createElement('div');el.className='cs';el.textContent=fmt(n)+' زيارة';var b=a.querySelector('.b'),o=a.querySelector('.o');b.insertBefore(el,o)})
+if(n<2000)return;var el=document.createElement('div');el.className='cs';el.textContent=fmt(n)+' زيارة';var b=a.querySelector('.b'),o=a.querySelector('.o');b.insertBefore(el,o)})
 }).catch(function(){})})();
