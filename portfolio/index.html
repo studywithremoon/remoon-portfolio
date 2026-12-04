@@ -192,6 +192,7 @@ animation:drift 26s ease-in-out infinite alternate;will-change:transform}
 
 /* ---------- section entrance in 3D ---------- */
 .rv{transform-origin:right center}
+.card.rv.in{transform:perspective(760px) rotateX(var(--crx,0deg)) rotateY(var(--cry,0deg))}
 .rv:not(.in){opacity:0;transform:translate3d(0,26px,-70px) rotateY(11deg)}
 
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
@@ -375,10 +376,18 @@ animation:drift 26s ease-in-out infinite alternate;will-change:transform}
 (function(){
 var d=document.documentElement, rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var rv=[].slice.call(document.querySelectorAll('.rv'));
-if('IntersectionObserver' in window){
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -6% 0px',threshold:.06});
-  rv.forEach(function(e){io.observe(e);});
-}else{rv.forEach(function(e){e.classList.add('in');});}
+function reveal(){
+  var lim=innerHeight*.94;
+  for(var i=0;i<rv.length;i++){
+    if(rv[i].classList.contains('in'))continue;
+    var r=rv[i].getBoundingClientRect();
+    if(r.top<lim||r.bottom<0)rv[i].classList.add('in');
+  }
+}
+reveal();
+setTimeout(reveal,500);
+setTimeout(function(){rv.forEach(function(e){e.classList.add('in');});},2200);
+addEventListener('scroll',reveal,{passive:true});
 
 var chips=[].slice.call(document.querySelectorAll('.chip'));
 var secs=chips.map(function(c){return document.querySelector(c.getAttribute('href'));});
@@ -393,21 +402,24 @@ if(rm)return;
 var scene=document.getElementById('scene');
 var lays=scene?[].slice.call(scene.querySelectorAll('.lay')):[];
 var cards=[].slice.call(document.querySelectorAll('.card'));
-var tx=0,ty=0,cx=0,cy=0,sy=0,dirty=true,running=false;
+var tx=0,ty=0,cx=0,cy=0,sy=0,dirty=true,running=false,h=innerHeight;
 
 function lerp(a,b,t){return a+(b-a)*t}
 
 function frame(){
+  h=innerHeight;
+  reveal();
   cx=lerp(cx,tx,.09); cy=lerp(cy,ty,.09);
   if(scene){
     scene.style.setProperty('--mx',cx.toFixed(3));
     scene.style.setProperty('--my',cy.toFixed(3));
+    var sr=scene.getBoundingClientRect();
+    var sp=Math.max(-1,Math.min(1,(h/2-(sr.top+sr.height/2))/h));
     for(var i=0;i<lays.length;i++){
       var el=lays[i], dep=parseFloat(el.dataset.d||'1');
-      el.style.transform='translate3d('+(cx*22*dep).toFixed(1)+'px,'+((cy*14*dep)+(sy*dep*6)).toFixed(1)+'px,'+(dep*10).toFixed(0)+'px) var(--base,none)';
+      el.style.transform='translate3d('+(cx*20*dep).toFixed(1)+'px,'+((cy*12*dep)+(sp*dep*16)).toFixed(1)+'px,'+(dep*10).toFixed(0)+'px) var(--base,none)';
     }
   }
-  var h=innerHeight;
   for(var j=0;j<cards.length;j++){
     var r=cards[j].getBoundingClientRect();
     if(r.bottom<-120||r.top>h+120)continue;
