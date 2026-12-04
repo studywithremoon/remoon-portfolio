@@ -1,4 +1,5 @@
 .wg{grid-template-columns:1fr!important;gap:18px;grid-auto-rows:auto}
+.m-wheel .wg,.m-flip .fc{-webkit-user-select:none;user-select:none}
 .wg a{border-radius:20px;border-top-width:3px}
 .wg .im{aspect-ratio:16/10}
 .wg .b{padding:14px 16px 16px}
@@ -11,7 +12,7 @@
 .a3bar button[aria-pressed=true]{border-color:var(--gold,#c9a64a);color:var(--gold2,#e6cd86)}
 /* flip */
 .m-flip .wg{perspective:1200px}
-.m-flip .fc{position:relative;aspect-ratio:4/4.3;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.m-flip .fc{position:relative;aspect-ratio:4/3.5;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .m-flip .fi{position:absolute;inset:0;transition:transform .7s cubic-bezier(.2,.8,.25,1);transform-style:preserve-3d}
 .m-flip .fc.on .fi{transform:rotateY(180deg)}
 .m-flip .fs{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;overflow:hidden;border:1px solid var(--line,#2a2620);border-top:3px solid var(--c);background:linear-gradient(180deg,#14120f,#0b0a0c);display:flex;flex-direction:column}
