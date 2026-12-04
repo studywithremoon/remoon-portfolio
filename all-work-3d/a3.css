@@ -25,3 +25,4 @@ h1{background:none!important;-webkit-text-fill-color:currentColor!important;colo
 [style*="position:fixed"][style*="border-radius:50%"]{background:#1a1813!important;background-image:none!important;border:1px solid rgba(201,166,74,.5)!important;box-shadow:none!important;color:var(--gold2,#e6cd86)!important}
 @media(min-width:760px){.wg{max-width:560px;margin-inline:auto}}
 @media(prefers-reduced-motion:reduce){.cw{transform:none!important;opacity:1!important}.wg a,.wg a.tl{transition:none}.wg .im img.pan{animation:none}.hero3d canvas{transition:none}}
+[style*="position:fixed"][style*="border-radius:50%"] *{color:#e6cd86!important;fill:#e6cd86!important}
