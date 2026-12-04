@@ -25,6 +25,7 @@
     + '.wa-cta svg{flex:0 0 auto;width:16px;height:16px;display:block}'
     + '.wa-cta span{display:block}'
     + '@media (max-width:600px){.wa-cta{bottom:12px;right:12px;max-width:calc(100vw - 96px);padding:7px 11px;font-size:12px}body{padding-bottom:96px!important}}'
+    + '.wa-cta{transition:opacity .25s,transform .25s}.wa-cta.hid{opacity:0;transform:translateY(20px);pointer-events:none}'
     + '@media print{.wa-cta{display:none}}';
   var st = document.createElement('style'); st.textContent = css;
   (document.head || document.documentElement).appendChild(st);
@@ -39,4 +40,5 @@
     + '<span></span>';
   a.querySelector('span').textContent = label;
   (document.body || document.documentElement).appendChild(a);
+  var tm;window.addEventListener('scroll',function(){a.classList.add('hid');clearTimeout(tm);tm=setTimeout(function(){a.classList.remove('hid')},700)},{passive:true});
 })();
