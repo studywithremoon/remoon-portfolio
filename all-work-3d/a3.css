@@ -27,3 +27,9 @@
 .m-compact .wg .cs{margin-top:4px}
 @media(min-width:760px){.wg{max-width:560px;margin-inline:auto}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+.wg a{transition:transform .5s cubic-bezier(.2,.8,.25,1),box-shadow .4s,border-color .3s;will-change:transform;-webkit-tap-highlight-color:transparent;transform-style:preserve-3d}
+.wg a.tl{transition:transform .08s linear}
+.wg a:active{transform:scale(.975)}
+.wg a .im img{transition:transform .9s cubic-bezier(.2,.8,.25,1)}
+.wg a:hover .im img,.wg a.tl .im img{transform:scale(1.05)}
+@media(prefers-reduced-motion:reduce){.wg a,.wg a .im img{transition:none}.wg a:active{transform:none}}
