@@ -52,7 +52,7 @@ const pts=new T.Points(pg,pm);sc.add(pts);
 const pals=[[0x35e0b4,0x4a7dff,0],[0x4a7dff,0xb45cff,.5],[0xb45cff,0xff5ca8,.2],[0x35e0b4,0xffb84a,.1],[0x4a7dff,0x35e0b4,0]];
 const secs=[...document.querySelectorAll('[data-s]')];
 let tx=0,ty=0,px=0,py=0,sp=0,sTarget=0,last=0,vis=true;
-const place=[[0,0,0,1],[-1.6,.2,0,.8],[1.7,-.4,-1,.7],[-1.2,.1,0,.9],[0,0,1,1.05]]; // x,y,z,scale per section (RTL: text on right, object left)
+const place=[[0,0,0,1],[-1.6,.2,0,.8],[1.7,-.4,-1,.7],[0,0,1,1.05]]; // x,y,z,scale per section (RTL: text on right, object left)
 function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 resize();addEventListener('resize',resize);
 const onp=e=>{const p=e.touches?e.touches[0]:e;tx=(p.clientX/innerWidth-.5)*2;ty=(p.clientY/innerHeight-.5)*2};
