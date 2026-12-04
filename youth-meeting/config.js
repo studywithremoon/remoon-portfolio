@@ -1,0 +1,1 @@
+window.CFG = { URL: "https://iteczyffjacaxernesqf.supabase.co", KEY: "sb_publishable__TA8c_Dniz-VLhG1NG-H8A_s89E4Bfk", BIBLE: "bible/" };
