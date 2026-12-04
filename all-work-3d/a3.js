@@ -1,22 +1,30 @@
 (function(){
 var wg=document.querySelector('.wg');if(!wg)return;
-var bar=document.createElement('div');bar.className='a3bar';
-bar.innerHTML='<button type="button" data-m="list" aria-pressed="true">قائمة كاملة</button><button type="button" data-m="compact" aria-pressed="false">نظرة سريعة</button>';
-wg.parentNode.insertBefore(bar,wg);
-var b=document.body;b.classList.add('m-list');
-bar.addEventListener('click',function(e){var m=e.target.getAttribute('data-m');if(!m)return;
- b.classList.remove('m-list','m-compact');b.classList.add('m-'+m);
- [].forEach.call(bar.children,function(x){x.setAttribute('aria-pressed',x===e.target)})});
-if(matchMedia('(prefers-reduced-motion:reduce)').matches||!window.IntersectionObserver)return;
-var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -6% 0px'});
-[].forEach.call(wg.children,function(a){a.classList.add('rv');io.observe(a)});
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var cards=[].slice.call(wg.children);
+var TALL={'ra-k7f3q9':'todayskill','rafeeq':'rafeeq','codewithremoon':'cwr','d-1d1a6a':'delivery'};
+cards.forEach(function(a){
+ var u;try{u=new URL(a.href)}catch(e){return}
+ var key=u.hostname==='giftree.pages.dev'?'giftree':TALL[u.pathname.replace(/\//g,'')];
+ var im=a.querySelector('.im img');
+ if(key&&im&&!rm){var t=new Image();t.onload=function(){var box=a.querySelector('.im').clientHeight,h=t.naturalHeight*(a.querySelector('.im').clientWidth/t.naturalWidth),d=Math.min(h-box,box*5);if(d<box*.3)return;im.src=t.src;im.className='pan';im.removeAttribute('loading');im.style.setProperty('--d',(-d)+'px');im.style.setProperty('--dur',Math.max(10,d/22)+'s')};t.src='/img/pf/tall-'+key+'.webp'}
+});
+if(rm)return;
+var items=cards.map(function(a){var w=document.createElement('div');w.className='cw';a.parentNode.insertBefore(w,a);w.appendChild(a);return {w:w,a:a,im:a.querySelector('.im')}});
+var vh=innerHeight,ticking=false;
+function upd(){ticking=false;vh=innerHeight;items.forEach(function(it){var r=it.w.getBoundingClientRect();
+ var p=Math.max(0,Math.min(1,(vh-r.top)/(vh*.6)));var e=1-Math.pow(1-p,3),k=1-e;
+ it.w.style.opacity=(.15+.85*e).toFixed(3);
+ it.w.style.transform=p>=1?'':'perspective(900px) translate3d(0,'+(k*70).toFixed(1)+'px,'+(-k*160).toFixed(0)+'px) rotateX('+(k*34).toFixed(1)+'deg) rotateZ('+(k*-2.5).toFixed(2)+'deg) scale('+(.9+.1*e).toFixed(3)+')';
+ var on=r.bottom>0&&r.top<vh;it.im.classList.toggle('off',!on)})}
+function req(){if(!ticking){ticking=true;requestAnimationFrame(upd)}}
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();
+/* physical touch: tilt to the finger, press in, spring back */
+items.forEach(function(it){var a=it.a;
+ function tilt(e){var r=a.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  a.classList.add('tl');a.style.transform='perspective(700px) rotateX('+(-y*14).toFixed(2)+'deg) rotateY('+(x*16).toFixed(2)+'deg) translateZ(-18px) scale(.972)'}
+ function rel(){a.classList.remove('tl');a.style.transform=''}
+ a.addEventListener('pointerdown',tilt);
+ a.addEventListener('pointermove',function(e){if(a.classList.contains('tl')||e.pointerType==='mouse')tilt(e)});
+ ['pointerup','pointercancel','pointerleave'].forEach(function(t){a.addEventListener(t,rel)})});
 })();
-(function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-var wg=document.querySelector('.wg');if(!wg)return;
-function tilt(a,e){var r=a.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
- a.classList.add('tl');a.style.transform='perspective(800px) rotateX('+(-y*7).toFixed(2)+'deg) rotateY('+(x*9).toFixed(2)+'deg) scale(.985)'}
-function reset(a){a.classList.remove('tl');a.style.transform=''}
-[].forEach.call(wg.children,function(a){
- a.addEventListener('pointerdown',function(e){tilt(a,e)});
- a.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'||e.buttons||a.classList.contains('tl'))tilt(a,e)});
- ['pointerup','pointercancel','pointerleave'].forEach(function(t){a.addEventListener(t,function(){reset(a)})})})})();
