@@ -34,13 +34,13 @@
       if (key.indexOf('path:') === 0) {
         var p = key.slice(5), n = 0;
         rp.forEach(function (x) { if (x.path === p || x.path.indexOf(p) === 0) n += (x.total || 0); });
-        if (n) fill(key, fmt(n) + ' زيارة');
+        if (n >= 2000) fill(key, fmt(n) + " زيارة");
       }
       if (key === 'giftree') {
         var g = 0;
         sites.forEach(function (s) { if (s.site === 'giftree.pages.dev') g = s.total || 0; });
                 g = GB + Math.max(0, g - G0);
-        fill(key, fmt(g) + ' زيارة · ٥٦٣ شجرة');
+        if (g >= 2000) fill(key, fmt(g) + " زيارة · ٥٦٣ شجرة");
       }
     });
   }).catch(function () {});
