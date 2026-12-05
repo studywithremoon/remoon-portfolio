@@ -352,18 +352,20 @@ h1.name i{background-image:linear-gradient(176deg,#f7eeda 0%,#eedbb2 26%,#ddc18d
 }
 </style>
 
+
 <style id="intro">
-/* instant open: no loader screen, short soft reveal */
+/* instant open: no loader, letters reveal by CSS animation (no JS timing) */
 #pre{display:none!important}
-html,body{background:#080706}
-h1.name i{transition-duration:.66s,1s;transition-delay:calc(var(--i,0)*26ms)}
-.mask>span{transition-duration:.9s}
-.rule{transition-duration:1.1s;transition-delay:.05s}
-.eyebrow,.lead{transition:opacity .8s var(--ease),transform .9s var(--ease)}
+h1.name i{opacity:0;transform:translateY(.34em);transition:none;
+  animation:lIn .66s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0)*26ms)}
+@keyframes lIn{to{opacity:1;transform:none}}
+.mask>span{transform:none!important}
+.rule{transform:scaleX(1)!important;transition:none}
+.eyebrow,.lead{opacity:1}
+@media (prefers-reduced-motion:reduce){h1.name i{animation:none;opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div id="pre"><div class="in"><div class="nm" style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;direction:ltr">Remoon Esam</div><div class="cnt"><span id="pnum">0</span></div><div class="bar"><i></i></div></div></div>
 <div id="cur" aria-hidden="true"></div>
 <header class="nav"><a class="nav-nm" href="#heroWrap">Remoon Esam</a><a class="nav-cta" href="https://wa.me/201223352462" target="_blank" rel="noopener">WhatsApp</a></header>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -509,12 +511,11 @@ h1.name i{transition-duration:.66s,1s;transition-delay:calc(var(--i,0)*26ms)}
 
 <script src="/counter.js" defer></script>
 <script>
-/* no loader: the page opens instantly, the hero reveals itself */
+/* no loader: the page opens instantly */
 (function(){
   var pre=document.getElementById('pre');
   if(pre&&pre.parentNode) pre.parentNode.removeChild(pre);
-  var go=function(){document.body.classList.add('ready')};
-  requestAnimationFrame(function(){requestAnimationFrame(go)});
+  document.body.classList.add('ready');
 })();
 </script>
 

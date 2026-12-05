@@ -126,7 +126,6 @@ footer .row2 a{color:var(--mut)}
 </style>
 </head>
 <body>
-<div id="pre"><div class="in"><div class="nm">ريمون عصام</div><div class="cnt"><span id="pnum">0</span></div><div class="bar"><i></i></div></div></div>
 <div id="cur" aria-hidden="true"></div>
 
 <header class="hero no-gl" id="hero">
@@ -262,18 +261,8 @@ footer .row2 a{color:var(--mut)}
   var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hero=document.getElementById('hero');
 
-  /* ---------- preloader ---------- */
-  var pre=document.getElementById('pre'), pnum=document.getElementById('pnum'), bar=pre.querySelector('.bar i');
-  var t0=performance.now(), DUR=rm?250:1150;
-  pre.classList.add('on');
-  (function tick(t){
-    var p=Math.min(1,(t-t0)/DUR), e=1-Math.pow(1-p,3);
-    pnum.textContent=Math.round(e*100);
-    bar.style.width=(e*100)+'%';
-    if(p<1) requestAnimationFrame(tick);
-    else setTimeout(function(){pre.classList.add('done');document.body.classList.add('ready');
-      setTimeout(function(){pre.remove()},800);},120);
-  })(t0);
+  /* ---------- no loader: open instantly ---------- */
+  document.body.classList.add('ready');
 
   /* ---------- split text ---------- */
   document.querySelectorAll('.split').forEach(function(el){
