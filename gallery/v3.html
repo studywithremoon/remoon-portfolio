@@ -4,11 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>ريمون عصام — أعمال مختارة</title>
+<title>Remoon Esam — أعمال مختارة</title>
 <link rel="preload" href="/fonts/amiri-700-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/cormorant-600-la.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/amiri-400-ar.woff2) format('woff2')}
 @font-face{font-family:'Amiri';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/amiri-700-ar.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300;font-display:swap;src:url(/fonts/cormorant-300-la.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/cormorant-400-la.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/cormorant-600-la.woff2) format('woff2')}
 @font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibmplexsansa-400-ar.normal.woff2) format('woff2')}
 :root{--bg:#080706;--ink:#f5f0e5;--mut:#a89e8c;--dim:#6f6759;--gold:#C9A961;--gold2:#efdcb0;
   --line:rgba(201,169,97,.18);--line2:rgba(255,255,255,.07);
@@ -43,16 +47,28 @@ body.has3d #gl{pointer-events:auto;cursor:none}
   linear-gradient(160deg,#0d0b08,#080706 60%)}
 body.has3d .hero{background:none}
 .hero .bgfx{position:absolute;inset:-10%;z-index:0;
-  background:radial-gradient(46% 40% at 22% 32%,rgba(232,201,143,.26),transparent 62%),
-  radial-gradient(42% 38% at 82% 78%,rgba(201,169,97,.14),transparent 64%),
-  conic-gradient(from 210deg at 30% 30%,rgba(239,220,176,.10),transparent 30%,rgba(201,169,97,.10) 60%,transparent 85%);
+  background:radial-gradient(42% 36% at 24% 28%,rgba(232,201,143,.15),transparent 62%),
+  radial-gradient(38% 34% at 78% 74%,rgba(201,169,97,.08),transparent 64%),
+  conic-gradient(from 210deg at 30% 30%,rgba(239,220,176,.05),transparent 30%,rgba(201,169,97,.05) 60%,transparent 85%);
   filter:blur(26px);animation:spin 40s linear infinite}
 body.has3d .hero .bgfx{display:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 .hero .inner{position:relative;z-index:2;width:100%;padding:clamp(80px,12vh,120px) 0 clamp(40px,8vh,70px)}
 .eyebrow{font-size:13px;letter-spacing:.22em;color:#b6ab97;margin:0 0 clamp(16px,3vh,30px);display:flex;align-items:center;gap:14px}
 .eyebrow:before{content:"";width:46px;height:1px;background:rgba(201,169,97,.5);display:block}
-h1.name{font-family:var(--serif);font-weight:700;font-size:clamp(62px,12vw,150px);line-height:.96;margin:0}
+h1.name{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(84px,11.4vw,184px);
+  line-height:.9;letter-spacing:-.012em;margin:0;direction:ltr;unicode-bidi:isolate;text-align:start}
+h1.name .ln{display:block}
+h1.name .w{display:inline-block;white-space:nowrap}
+h1.name i{font-style:normal;display:inline-block;
+  background-image:linear-gradient(178deg,#fbf1d8 0%,#efd9a8 28%,#dcbe83 52%,#c9a961 72%,#9d7a37 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 14px 38px rgba(201,169,97,.15));
+  opacity:0;transform:translateY(.34em);
+  transition:opacity .9s var(--ease),transform 1.2s var(--ease);
+  transition-delay:calc(var(--i,0)*46ms)}
+h1.name i.sp{width:.26em}
+.ready h1.name i{opacity:1;transform:none}
 .mask{display:block;overflow:hidden;padding-bottom:.06em}
 .mask>span{display:block;transform:translateY(112%);transition:transform 1.2s var(--ease)}
 .ready .mask>span{transform:none}
@@ -140,8 +156,8 @@ footer .row2 a{color:var(--mut)}
 @media(max-width:900px){
   .wrap{padding:0 20px}
   .nav{display:flex;position:fixed;top:0;inset-inline:0;z-index:40;align-items:center;justify-content:space-between;
-    padding:9px 18px;background:rgba(8,7,6,.74);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
-  .nav-nm{font-family:var(--serif);font-size:19px;line-height:1.2}
+    padding:9px 18px;background:rgba(8,7,6,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
+  .nav-nm{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:21px;line-height:1.2;direction:ltr;letter-spacing:.01em}
   .nav-cta{font-size:12.5px;padding:7px 15px;border:1px solid rgba(201,169,97,.42);color:var(--gold2);border-radius:2px}
   .hero{align-items:flex-end}
   .hero .inner{padding:0 0 74px}
@@ -150,10 +166,75 @@ footer .row2 a{color:var(--mut)}
   .svc .head{grid-template-columns:40px 1fr auto}
   .svc .desc{padding-inline-start:58px}
   .wui{padding-top:66px;padding-bottom:92px}
-  .wui>.wrap:nth-child(2){transform:translateY(-10svh)}
   .wbot{gap:16px}
   .wrow{grid-template-columns:42px 1fr}
   .wprog{inset-inline:20px}
+}
+
+/* ============ mobile-native layout (<=820) ============ */
+.mono,.mcount{display:none}
+@media(max-width:820px){
+  .wrap{padding:0 16px}
+  /* hero = exactly one screen: 3D mark in the top half, copy under it */
+  .heroWrap{height:auto}
+  .hero{position:relative;height:100dvh;min-height:560px;display:flex;align-items:center;overflow:hidden;padding:58px 0 24px}
+  .hero .inner{padding:0;position:relative;z-index:2;width:100%}
+  #gl{position:absolute;top:0;left:0;width:100%;height:100dvh}
+  body.has3d #gl{pointer-events:none}
+  .eyebrow{font-size:13px;margin:0 0 16px;gap:10px;justify-content:center}
+  .eyebrow:before{display:none}
+  h1.name{font-size:clamp(74px,27vw,112px);line-height:.88;text-align:center}
+  h1.name .w{display:block}
+  .rule{margin:18px 0 14px}
+  .lead{font-size:17px;line-height:1.62;max-width:31ch;margin:0 auto;text-align:center}
+  .links{margin-top:28px;gap:10px}
+  .btn{font-size:15px;padding:15px 16px;flex:1 1 0;justify-content:center}
+  .scrollhint{inset-inline:0;left:0;right:0;bottom:12px;justify-content:center;font-size:12px;gap:8px}
+  .scrollhint i{height:22px}
+  /* marquee */
+  .mq{padding:12px 0}
+  .mq span{font-size:17px;padding:0 18px}
+  /* work = native snap strip */
+  .workWrap{height:auto}
+  .work{position:static;height:auto;overflow:visible}
+  .work:after{display:none}
+  .wui{display:none!important}
+  .whead{padding:24px 0 12px;display:flex!important;align-items:baseline}
+  .whead .lab{display:none}
+  .whead h2{font-size:26px}
+  .mcount{display:inline-block;margin-inline-start:auto;font-size:12.5px;letter-spacing:.16em;
+    color:var(--gold);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+  body.has3d .wlist{display:flex}
+  .wlist{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:12px;
+    margin:0 -16px;padding:0 12px 8px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none}
+  .wlist::-webkit-scrollbar{display:none}
+  .wrow{position:relative;flex:0 0 calc(100vw - 24px);scroll-snap-align:center;display:block;
+    border:0;padding:0;background:none}
+  .wrow>div{display:flex;flex-direction:column;gap:8px}
+  .wrow .frame{order:-1;width:100%;aspect-ratio:16/10;border:1px solid var(--line2)}
+  .wrow .frame img{clip-path:none!important}
+  .wrow .n{position:absolute;top:10px;inset-inline-start:10px;z-index:3;padding:2px 8px;
+    background:rgba(8,7,6,.74);border:1px solid var(--line2);color:var(--gold2);font-size:12.5px;letter-spacing:.14em}
+  .wrow h3{font-size:22px;margin:2px 0 0}
+  .wrow .kind{font-size:15px;line-height:1.6;margin:0}
+  .wrow .open{font-size:15px;margin-top:2px}
+  /* services */
+  .shead{padding:22px 0 8px}
+  .shead h2{font-size:24px}
+  .svc .item{padding:14px 0}
+  .svc .head{grid-template-columns:32px 1fr}
+  .svc .plus{display:none}
+  .svc .ttl{font-size:20px}
+  .svc .desc{max-height:none;opacity:1;margin-top:4px;padding-inline-start:0;font-size:15px;line-height:1.65}
+  /* stats */
+  .stats{padding:26px 0;gap:20px 14px}
+  .stat .v{font-size:38px}
+  .stat .k{font-size:14px;margin-top:4px}
+  /* footer */
+  footer{padding:44px 0 30px}
+  footer .big{font-size:29px;margin:0 0 20px;max-width:20ch}
+  footer .links{margin-top:0}
+  footer .row2{font-size:13.5px;padding-top:20px;margin-top:24px}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -164,9 +245,9 @@ footer .row2 a{color:var(--mut)}
 </style>
 </head>
 <body>
-<div id="pre"><div class="in"><div class="nm">ريمون عصام</div><div class="cnt"><span id="pnum">0</span></div><div class="bar"><i></i></div></div></div>
+<div id="pre"><div class="in"><div class="nm" style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;direction:ltr">Remoon Esam</div><div class="cnt"><span id="pnum">0</span></div><div class="bar"><i></i></div></div></div>
 <div id="cur" aria-hidden="true"></div>
-<header class="nav"><a class="nav-nm" href="#heroWrap">ريمون عصام</a><a class="nav-cta" href="https://wa.me/201223352462" target="_blank" rel="noopener">واتساب</a></header>
+<header class="nav"><a class="nav-nm" href="#heroWrap">Remoon Esam</a><a class="nav-cta" href="https://wa.me/201223352462" target="_blank" rel="noopener">واتساب</a></header>
 <canvas id="gl" aria-hidden="true"></canvas>
 
 <div class="heroWrap" id="heroWrap">
@@ -175,7 +256,7 @@ footer .row2 a{color:var(--mut)}
     <div class="inner">
       <div class="wrap">
         <p class="eyebrow">مصمّم ومطوّر مواقع — القاهرة والمنيا</p>
-        <h1 class="name mask"><span>ريمون عصام</span></h1>
+        <h1 class="name" id="name"><span class="ln">Remoon Esam</span></h1>
         <div class="rule"></div>
         <p class="lead">أصمّم وأبني مواقع عربية سريعة وواضحة للمحلات والمشاريع الصغيرة. كل اللي تحت شغّال على النت الآن.</p>
         <div class="links">
@@ -200,7 +281,7 @@ footer .row2 a{color:var(--mut)}
       </div></div>
       <div class="wprog"><i id="wbar"></i></div>
     </div>
-    <div class="wrap"><div class="whead"><span class="lab">01 — الأعمال</span><h2>أعمال مختارة</h2></div>
+    <div class="wrap"><div class="whead"><span class="lab">01 — الأعمال</span><h2>أعمال مختارة</h2><span class="mcount" id="mcount">01 / 11</span></div>
     <div class="wlist" id="wlist">
       <a class="wrow" href="https://remoon.is-a.dev/ra-k7f3q9/" target="_blank" rel="noopener">
         <span class="n">01</span>
@@ -304,7 +385,7 @@ footer .row2 a{color:var(--mut)}
       <a class="btn solid mag" href="https://wa.me/201223352462" target="_blank" rel="noopener">كلّمني على واتساب</a>
       <a class="btn ghost mag" href="https://www.linkedin.com/in/remoon-esam" target="_blank" rel="noopener">LinkedIn</a>
     </div>
-    <div class="row2"><span>© 2026 ريمون عصام — القاهرة والمنيا</span><span><a href="/en/">English</a></span></div>
+    <div class="row2"><span>© 2026 Remoon Esam — القاهرة والمنيا</span><span><a href="/en/">English</a></span></div>
   </div>
 </footer>
 
@@ -326,6 +407,23 @@ footer .row2 a{color:var(--mut)}
 })();
 </script>
 
+<script>
+/* per-letter reveal for the hero name */
+(function(){
+  var n=document.querySelector('#name .ln'); if(!n) return;
+  var txt=n.textContent.trim(); n.textContent=''; var k=0;
+  var words=txt.split(/\s+/);
+  words.forEach(function(word,wi){
+    var w=document.createElement('span'); w.className='w';
+    [].forEach.call(word,function(ch){
+      var i=document.createElement('i'); i.textContent=ch; i.style.setProperty('--i',k++); w.appendChild(i);
+    });
+    n.appendChild(w);
+    if(wi<words.length-1){ n.appendChild(document.createTextNode(' ')); k++; }
+  });
+})();
+</script>
+
 <script type="module">
 const P=[{"url": "https://remoon.is-a.dev/ra-k7f3q9/", "kind": "موقع", "img": "/img/card-todayskill3.webp", "title": "Today Skill", "desc": "منصة تعلّم: ١٢ كورس مجاني في الداتا و١٠١ درس قصير بصوت مصري، مع تدريبات وامتحانات."}, {"url": "https://remoon.is-a.dev/codewithremoon/", "kind": "موقع", "img": "/img/pf/cwr.webp", "title": "CodeWithRemoon", "desc": "كورس برمجة كامل بالعربي: ١٦ وحدة و٥٠ درس، مجاني وبدون تسجيل، بدروس تفاعلية واختبارات."}, {"url": "https://giftree.pages.dev/", "kind": "موقع", "img": "/img/pf/giftree.webp", "title": "شجرة الأمنيات", "desc": "موقع شجرة هدايا: أصحابك يكتبوا رسايل ويهدوا زينة، والكل يشوفها في مكان واحد."}, {"url": "https://remoon.is-a.dev/rafeeq/", "kind": "موقع", "img": "/img/pf/rafeeq.webp", "title": "رفيق", "desc": "تطبيق مذاكرة: يلخّص المادة، ويطلع منها كروت مراجعة وأسئلة تختبر نفسك بيها."}, {"url": "https://remoon.is-a.dev/d-1d1a6a/", "kind": "موقع", "img": "/img/pf/delivery.webp", "title": "التوصيل السريع", "desc": "موقع توصيل شغّال: شرح الخدمة، وصفحة طلب، وطلب على واتساب."}, {"url": "https://remoon.is-a.dev/demo-cafe/", "kind": "شغّال", "img": "/img/pf/cafe.webp", "title": "موقع كافيه", "desc": "منيو وأسعار وموقع الفرع."}, {"url": "https://remoon.is-a.dev/demo-restaurant/", "kind": "شغّال", "img": "/img/pf/restaurant.webp", "title": "موقع مطعم", "desc": "منيو وصور وطلب مباشر على واتساب."}, {"url": "https://remoon.is-a.dev/demo-pharmacy/", "kind": "شغّال", "img": "/img/pf/pharmacy.webp", "title": "موقع صيدلية", "desc": "خدمات ومنتجات وطلب سريع."}, {"url": "https://remoon.is-a.dev/demo-dental/", "kind": "شغّال", "img": "/img/pf/dental.webp", "title": "موقع عيادة أسنان", "desc": "خدمات وأسعار وحجز كشف أونلاين."}, {"url": "https://remoon.is-a.dev/demo-realestate/", "kind": "شغّال", "img": "/img/pf/realestate.webp", "title": "موقع عقارات", "desc": "وحدات معروضة ومعاينة بميعاد."}, {"url": "https://remoon.is-a.dev/demo-accessories/", "kind": "شغّال", "img": "/img/pf/accessories.webp", "title": "موقع متجر إكسسوارات", "desc": "منتجات وسلة وطلب على واتساب."}];
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -333,10 +431,17 @@ const mobile=matchMedia('(max-width:820px)').matches;
 
 /* ---------- UI (runs immediately, no dependency on three) ---------- */
 document.querySelectorAll('.split').forEach(function(el){
-  var txt=el.textContent; el.textContent='';
-  [].forEach.call(txt,function(ch,i){
-    var s=document.createElement('span'); s.textContent=ch===' '?'\u00a0':ch;
-    s.style.transitionDelay=(i*22)+'ms'; el.appendChild(s);
+  var txt=el.textContent.trim(); el.textContent='';
+  var words=txt.split(/\s+/), k=0;
+  words.forEach(function(word,wi){
+    var w=document.createElement('i');
+    w.style.cssText='font-style:normal;display:inline-block;white-space:nowrap';
+    [].forEach.call(word,function(ch){
+      var sp=document.createElement('span'); sp.textContent=ch;
+      sp.style.transitionDelay=(k++*22)+'ms'; w.appendChild(sp);
+    });
+    el.appendChild(w);
+    if(wi<words.length-1){ el.appendChild(document.createTextNode(' ')); k++; }
   });
 });
 if('IntersectionObserver' in window){
@@ -398,13 +503,24 @@ function workP(){
 function uiLoop(){
   marquee();
   if(curOn){cx+=(mtx-cx)*.2;cy+=(mty-cy)*.2;cur.style.transform='translate('+cx+'px,'+cy+'px) translate(-50%,-50%)';}
-  var wp=workP();
+  var wp=mobile?0:workP();
   wbar.style.width=(wp*100).toFixed(2)+'%';
   var i=Math.round(wp*(P.length-1)); if(i!==activeIdx) setActive(i);
   requestAnimationFrame(uiLoop);
 }
 requestAnimationFrame(uiLoop);
 lastY=scrollY;
+
+/* mobile snap strip counter */
+(function(){
+  var st=document.getElementById('wlist'), mc=document.getElementById('mcount');
+  if(!st||!mc) return;
+  st.addEventListener('scroll',function(){
+    var w=(st.children[0]&&st.children[0].offsetWidth)||1;
+    var n=Math.min(P.length,Math.round(Math.abs(st.scrollLeft)/(w+12))+1);
+    mc.textContent=String(n).padStart(2,'0')+' / '+String(P.length).padStart(2,'0');
+  },{passive:true});
+})();
 
 /* ---------- 3D: lazy loaded after first paint ---------- */
 var started=false, dead=false, force=location.search.indexOf('force3d')>=0;
@@ -452,51 +568,44 @@ function init(T){
   var pmrem=new T.PMREMGenerator(renderer);
   var env=pmrem.fromEquirectangular(envTexture()).texture;
 
-  /* hero scene */
-  var s1=new T.Scene(); s1.environment=env;
-  var heroZ=mobile?8.4:5.4, heroScale=mobile?.38:.64, heroX=mobile?0:-1.35, heroY=mobile?.55:.05;
-  var cam1=new T.PerspectiveCamera(38,1,.1,100); cam1.position.set(0,0,heroZ);
-  function monogram(){
-    var gold=new T.MeshStandardMaterial({color:0xf7dfae,metalness:.88,roughness:.22,envMapIntensity:4.6});
-    var grp=new T.Group();
-    /* R */
-    var R=new T.Shape();
-    R.moveTo(-1.10,-1.00); R.lineTo(-0.82,-1.00); R.lineTo(-0.82,0.10);
-    R.lineTo(-0.62,-0.02); R.lineTo(-0.10,-1.00); R.lineTo(0.20,-1.00);
-    R.lineTo(-0.40,0.02);
-    R.bezierCurveTo(-0.10,0.06,-0.02,0.34,-0.02,0.52);
-    R.bezierCurveTo(-0.02,0.82,-0.26,1.00,-0.62,1.00);
-    R.lineTo(-1.10,1.00); R.lineTo(-1.10,-1.00);
-    var rHole=new T.Path();
-    rHole.moveTo(-0.82,0.76); rHole.lineTo(-0.60,0.76);
-    rHole.bezierCurveTo(-0.40,0.76,-0.32,0.66,-0.32,0.52);
-    rHole.bezierCurveTo(-0.32,0.38,-0.40,0.28,-0.60,0.28);
-    rHole.lineTo(-0.82,0.28); rHole.lineTo(-0.82,0.76);
-    R.holes.push(rHole);
-    /* E */
-    var E=new T.Shape();
-    E.moveTo(0.06,1.00); E.lineTo(1.30,1.00); E.lineTo(1.30,0.74); E.lineTo(0.44,0.74);
-    E.lineTo(0.44,0.16); E.lineTo(1.18,0.16); E.lineTo(1.18,-0.10); E.lineTo(0.44,-0.10);
-    E.lineTo(0.44,-0.74); E.lineTo(1.30,-0.74); E.lineTo(1.30,-1.00); E.lineTo(0.06,-1.00);
-    E.lineTo(0.06,1.00);
-    var opt={depth:.30,bevelEnabled:true,bevelThickness:.035,bevelSize:.035,bevelSegments:3,curveSegments:28};
-    var rM=new T.Mesh(new T.ExtrudeGeometry(R,opt),gold);
-    var eM=new T.Mesh(new T.ExtrudeGeometry(E,opt),gold);
-    rM.position.z=-0.15; eM.position.z=0.15;
-    grp.add(rM); grp.add(eM);
-    /* centre the whole mark */
-    var box=new T.Box3().setFromObject(grp), c=new T.Vector3();
-    box.getCenter(c); grp.children.forEach(function(m){m.position.x-=c.x; m.position.y-=c.y;});
-    return grp;
-  }
-  var knot=monogram();
-  knot.position.set(heroX,heroY,0); knot.scale.setScalar(heroScale);
-  s1.add(knot);
-  var key=new T.DirectionalLight(0xfff2d8,3.0); key.position.set(3,4,6); s1.add(key);
-  var rim=new T.DirectionalLight(0xffe3b0,2.2); rim.position.set(-5,-1,4); s1.add(rim);
-  var top=new T.PointLight(0xfff8ea,6,12); top.position.set(0,3,3); s1.add(top);
-  var front=new T.DirectionalLight(0xfffaf0,2.6); front.position.set(.5,.6,9); s1.add(front);
-  s1.add(new T.AmbientLight(0xffffff,.14));
+  /* hero scene: liquid gold light field (fragment shader, no geometry) */
+  var s1=new T.Scene();
+  var cam1=new T.OrthographicCamera(-1,1,1,-1,0,1);
+  var OCT=mobile?3:5;
+  var uni={uT:{value:0},uM:{value:new T.Vector2(0,0)},uS:{value:0},uR:{value:new T.Vector2(1,1)},uP:{value:mobile?.95:1}};
+  var smat=new T.ShaderMaterial({
+    uniforms:uni,transparent:true,depthWrite:false,depthTest:false,blending:T.AdditiveBlending,
+    vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.0,1.0);}',
+    fragmentShader:[
+      'precision highp float;',
+      'varying vec2 vUv;',
+      'uniform float uT,uS,uP;uniform vec2 uM,uR;',
+      'float h21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+      'float nz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);',
+      'float a=h21(i),b=h21(i+vec2(1.0,0.0)),c=h21(i+vec2(0.0,1.0)),d=h21(i+vec2(1.0,1.0));',
+      'return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}',
+      'float fbm(vec2 p){float v=0.0,a=0.5;for(int i=0;i<'+OCT+';i++){v+=a*nz(p);p*=2.03;a*=0.5;}return v;}',
+      'void main(){',
+      'vec2 p=(vUv-0.5)*vec2(uR.x/max(uR.y,1.0),1.0);',
+      'float t=uT*0.05;',
+      'p+=uM*0.18;',
+      'p.y+=uS*0.55;',
+      'float w=fbm(p*1.3+vec2(t*0.8,-t*0.55));',
+      'float g=fbm(p*2.05+vec2(w*1.15,-t*1.1));',
+      'float m=smoothstep(0.42,0.95,w*0.62+g*0.58);',
+      'float m2=smoothstep(0.52,1.0,fbm(p*3.1-vec2(t*1.3,t*0.45)));',
+      'vec3 gold=vec3(0.86,0.67,0.31);',
+      'vec3 warm=vec3(1.0,0.95,0.82);',
+      'vec3 col=mix(gold,warm,pow(g,1.7));',
+      'float vig=smoothstep(1.18,0.10,length(p*vec2(0.82,1.0)));',
+      'float a=(m*0.55+m2*0.16)*vig*uP;',
+      'a*=1.0-uS*0.30;','a*=mix(0.28,1.0,smoothstep(0.0,0.62,vUv.y));',
+      'gl_FragColor=vec4(col*a,clamp(a,0.0,1.0));',
+      '}'
+    ].join('\n')
+  });
+  var quad=new T.Mesh(new T.PlaneGeometry(2,2),smat);
+  quad.frustumCulled=false; s1.add(quad);
 
   /* work scene: 3D coverflow */
   var s2=new T.Scene(); s2.environment=env;
@@ -518,9 +627,10 @@ function init(T){
 
   var vw=0,vh=0;
   function size(){
-    vw=innerWidth; vh=innerHeight;
+    if(mobile){ vw=cv.clientWidth||innerWidth; vh=cv.clientHeight||innerHeight; }
+    else { vw=innerWidth; vh=innerHeight; }
     renderer.setSize(vw,vh,false);
-    cam1.aspect=vw/vh; cam1.updateProjectionMatrix();
+    uni.uR.value.set(vw,vh);
     cam2.aspect=vw/vh; cam2.updateProjectionMatrix();
     var halfTan=Math.tan(cam2.fov*Math.PI/360);
     var fill=mobile?0.9:0.5;
@@ -530,7 +640,7 @@ function init(T){
   }
   size(); addEventListener('resize',size,{passive:true});
 
-  var frames=0, t0=performance.now(), on=false, dead3d=false, lastIdx=-1;
+  var frames=0, t0=performance.now(), on=false, dead3d=false, lastIdx=-1, sx=0, sy=0;
   function fail(){
     dead3d=true; dead=true;
     try{ renderer.dispose(); }catch(e){}
@@ -541,19 +651,17 @@ function init(T){
     if(dead3d) return;
     requestAnimationFrame(draw);
     if(document.hidden) return;
-    var t=now/1000, hp=heroP(), wp=workP();
+    var t=now/1000, hp=mobile?0:heroP(), wp=mobile?0:workP();
     var heroIn=heroWrap.getBoundingClientRect().bottom>0;
     var workIn=workWrap.getBoundingClientRect().bottom>0 && workWrap.getBoundingClientRect().top<vh;
     if(heroIn){
-      cam1.position.z=heroZ-(mobile?1.1:1.9)*hp;
-      cam1.position.y=(mobile?0:.1)+hp*(mobile?.35:.75);
-      cam1.lookAt(0,0,0);
-      knot.rotation.y=-.30+Math.sin(t*.34)*.42+hp*1.2+mxN*.55;
-      knot.rotation.x=.06+Math.sin(t*.42)*.04-myN*.16;
-      knot.position.y=heroY+Math.sin(t*.55)*.06-hp*(mobile?.3:.4);
+      sx+=(mxN-.5-sx)*.045; sy+=(myN-.5-sy)*.045;
+      uni.uT.value=t;
+      uni.uM.value.set(sx*1.25,sy*.9);
+      uni.uS.value=Math.min(1,Math.max(0,-heroWrap.getBoundingClientRect().top/Math.max(1,innerHeight)));
       renderer.render(s1,cam1);
       if(!on){on=true;cv.classList.add('on');document.body.classList.add('has3d');}
-    } else if(workIn){
+    } else if(workIn && !mobile){
       var raw=wp*(P.length-1), ri=Math.round(raw), df=raw-ri;
       var idx=ri+Math.sign(df)*Math.pow(Math.abs(df),2.4);
       for(var i=0;i<cards.length;i++){
@@ -583,6 +691,7 @@ function init(T){
 
   /* click the active card on the canvas */
   cv.addEventListener('click',function(){
+    if(mobile) return;
     var i=Math.round(workP()*(P.length-1)); var p=P[i];
     if(p && workWrap.getBoundingClientRect().top<=0) window.open(p.url,'_blank','noopener');
   });
