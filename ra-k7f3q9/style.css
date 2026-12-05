@@ -391,3 +391,13 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
   .rsn-share{top:9px!important;bottom:auto!important;left:12px!important;right:auto!important;width:38px!important;height:38px!important;padding:0!important;box-shadow:0 4px 14px #00000066!important}
   .rsn-share svg{width:18px!important;height:18px!important}
 }
+
+/* light theme: hero and byline stay legible with the warm palette */
+[data-theme=light] .hero{background:#ffffff!important;border:1px solid #ddd0b4!important;box-shadow:0 14px 34px #0000000f!important;color:#1a1a1f!important}
+[data-theme=light] .hero h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:#6B5526!important;color:#6B5526!important;font-weight:700}
+[data-theme=light] .hero p{color:#5c5747!important;opacity:1!important}
+[data-theme=light] .hero .sc{background:#f7f4ee!important;border:1px solid #e2d8c2!important;color:#1a1a1f!important}
+[data-theme=light] .hero .sct,[data-theme=light] .hero .sci,[data-theme=light] .hero .sca{color:#4a4436!important}
+[data-theme=light] .bystrip{color:#6B5526!important}
+[data-theme=light] .bystrip b{color:#6B5526!important}
+[data-theme=light] .bystrip{background:#f7f4ee!important;border-bottom-color:#e2d8c2!important}
