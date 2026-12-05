@@ -587,7 +587,7 @@ var base=isAr?'en/':'../';
 function cur(){var c='';ids.forEach(function(i){var e=document.getElementById(i);if(e&&e.getBoundingClientRect().top<140)c=i});return c}
 var tk=0;function up(){tk=0;var c=cur();if(L)L.href=base+(c?'#'+c:'');
 document.querySelectorAll('.mnav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')=='#'+c)});
-var w=document.querySelector('.waFix');if(w){var f=document.getElementById('contact'),ft=document.querySelector('footer');var h=false;[f,ft].forEach(function(e){if(e&&e.getBoundingClientRect().top<innerHeight-40)h=true});w.classList.toggle('off',h||scrollY<520)}}
+var w=document.querySelector('.waFix');if(w){var f=document.getElementById('contact'),ft=document.querySelector('footer'),wk=document.getElementById('work');var h=false;[f,ft].forEach(function(e){if(e&&e.getBoundingClientRect().top<innerHeight-40)h=true});if(wk){var rw=wk.getBoundingClientRect();if(rw.top<innerHeight-40&&rw.bottom>140)h=true}w.classList.toggle('off',h||scrollY<520)}}
 addEventListener('scroll',function(){if(!tk)tk=requestAnimationFrame(up)},{passive:true});up();
 if(L)L.addEventListener('click',function(){up()});
 
