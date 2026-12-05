@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skills check: 21 questions across seven free courses | Today Skill</title>
+<meta name="description" content="A free 21-question skills check across Excel, SQL, Power BI, Python, data analysis, statistics and Word. Scored in your browser, with a score per course and the exact lesson to open next. No sign-up.">
+<link rel="canonical" href="https://remoon.is-a.dev/ra-k7f3q9/en/checkup/"><link rel="preconnect" href="https://remoon-counter.pages.dev" crossorigin>
+<link rel="alternate" hreflang="ar" href="https://remoon.is-a.dev/ra-k7f3q9/">
+<link rel="alternate" hreflang="en" href="https://remoon.is-a.dev/ra-k7f3q9/en/checkup/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Today Skill">
+<meta property="og:title" content="Skills check: 21 questions across seven free courses">
+<meta property="og:description" content="Answer three questions per course, get a score for each one and the exact lesson to open next. Free, scored in your browser, no sign-up.">
+<meta property="og:url" content="https://remoon.is-a.dev/ra-k7f3q9/en/checkup/">
+<meta property="og:image" content="https://remoon.is-a.dev/ra-k7f3q9/og-cover.png">
+<meta name="theme-color" content="#0a0f1f">
+<style>
+:root{--bg:#0a0f1f;--card:#101a2e;--ink:#e8eefc;--mut:#9aa8c4;--acc:#5eead4;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--acc)}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);padding:14px 0}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px;color:var(--ink);text-decoration:none}
+.brand span{color:var(--acc)}
+header.top nav a{color:var(--mut);text-decoration:none;font-size:14px;margin-inline-start:14px}
+h1{font-size:33px;line-height:1.25;margin:36px 0 10px}
+.lede{font-size:18px;color:var(--mut);margin:0 0 22px}
+h2{font-size:23px;margin:34px 0 10px}
+h3{font-size:17px;margin:18px 0 6px}
+p{margin:0 0 12px}
+ul{margin:0 0 14px;padding-inline-start:22px}
+li{margin:5px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:18px 0;font-size:15px}
+.box b{color:var(--ink)}
+.coursehead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:30px;padding-top:16px}
+.coursehead h2{margin:0;font-size:20px}
+.coursehead span{color:var(--mut);font-size:13px}
+.q{border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin:14px 0;background:var(--card)}
+.qt{margin:0 0 10px;font-size:16px}
+.q label{display:block;padding:9px 11px;border:1px solid var(--line);border-radius:8px;margin:7px 0;cursor:pointer;font-size:15px;line-height:1.5}
+.q label:hover{border-color:var(--acc)}
+.q input{margin-inline-end:8px;accent-color:var(--acc)}
+.q label.ok{border-color:#34d399;background:rgba(52,211,153,.12)}
+.q label.bad{border-color:#f87171;background:rgba(248,113,113,.12)}
+.q .why{display:none;margin:10px 0 0;color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:8px}
+.q .why.show{display:block}
+.q .why a{white-space:nowrap}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:22px 0 6px}
+button{background:var(--acc);color:#06231f;border:0;border-radius:10px;padding:13px 22px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}
+button.ghost{background:transparent;color:var(--mut);border:1px solid var(--line);font-weight:600}
+#score{font-weight:700;font-size:16px;margin:0}
+#score.big{color:var(--acc)}
+#result{display:none;margin:16px 0 0;background:var(--card);border:1px solid var(--acc);border-radius:12px;padding:16px 18px}
+#result.show{display:block}
+#result h3{margin:0 0 8px;font-size:17px}
+.bdrow{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.bdrow:last-child{border-bottom:0}
+.bdname{font-weight:700;font-size:15px;min-width:118px}
+.bdscore{font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px}
+.bdnext{flex:1 1 100%;font-size:14px;color:var(--mut)}
+.bdnext a{margin-inline-end:10px;white-space:nowrap}
+.bdnext.good{color:var(--acc)}
+.plan{margin:12px 0 0;font-size:15px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 40px;color:var(--mut);font-size:13px}
+footer a{color:var(--mut)}
+@media(max-width:620px){h1{font-size:26px}.row{display:block}button{width:100%;margin-bottom:10px}#score{margin-top:8px}.bd th:nth-child(2),.bd td:nth-child(2){display:none}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Quiz","name":"Skills check: 21 questions across seven free courses","about":["Excel","SQL","Power BI","Python","Data analysis","Statistics","Word"],"educationalLevel":"Beginner","inLanguage":"en","isAccessibleForFree":true,"url":"https://remoon.is-a.dev/ra-k7f3q9/en/checkup/","author":{"@type":"Person","name":"Remoon Esam"},"publisher":{"@type":"Organization","name":"Today Skill"}}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../">Today <span>Skill</span></a><nav><a href="../">All courses</a><a href="https://remoon.is-a.dev/ra-k7f3q9/#/course/excel" hreflang="ar" lang="ar">العربية</a></nav></div></header>
+<main class="wrap">
+<h1>Where do you stand? A 21-question skills check</h1>
+<p class="lede">Three questions from each of the seven English courses on this site. Answer what you know, skip the rest, and press the button: you get a score for every course and the exact lesson to open next. Nothing is sent anywhere, and there is no sign-up.</p>
+<div class="box"><b>How to use it:</b> answer honestly rather than guessing, because a guess costs you a lesson you actually needed. Two minutes is enough. Then work through the lessons listed under the courses you scored lowest on, and take the check again in two weeks.</div>
+<div class="coursehead" id="c-excel"><h2>Excel</h2><span>3 questions &middot; <a href="../excel/">course</a></span></div>
+<div class="q" data-course="excel" data-lesson="12" data-correct="2">
+<p class="qt"><b>1.</b> You need the total of the amount column for the North region, in March only, from a 900-row table that keeps growing. What do you build?</p>
+<label><input type="radio" name="q1" value="0"> Sort by region, then add up the rows you can see.</label>
+<label><input type="radio" name="q1" value="1"> A SUM formula for each month, typed by hand once.</label>
+<label><input type="radio" name="q1" value="2"> SUMIFS with one criterion for the region and two date bounds, pointed at whole columns or a table.</label>
+<p class="why">SUMIFS takes the column to add plus pairs of criteria range and criteria, so one formula answers any region and any month and keeps working when rows are added. Sorting and adding by hand breaks the first time someone appends a row. <a href="../excel/#l12">Open Excel lesson 12</a>.</p></div>
+<div class="q" data-course="excel" data-lesson="5" data-correct="1">
+<p class="qt"><b>2.</b> You wrote a formula in row 2 that multiplies the row amount by a tax rate sitting in F1. You filled it down and rows 5 and below now use the wrong rate. What is the fix?</p>
+<label><input type="radio" name="q2" value="0"> Retype the rate into every row.</label>
+<label><input type="radio" name="q2" value="1"> Lock the rate cell as $F$1 before filling down, so it stays put while the row part moves.</label>
+<label><input type="radio" name="q2" value="2"> Turn the rate cell into text so it stops moving.</label>
+<p class="why">The $ sign is what decides which part of a reference moves when a formula is filled. F1 shifts down with every row; $F$1 stays on the rate. <a href="../excel/#l5">Open Excel lesson 5</a>.</p></div>
+<div class="q" data-course="excel" data-lesson="8" data-correct="2">
+<p class="qt"><b>3.</b> Sales rows carry a product code. A second sheet maps each code to a name and a price. You need the price on every sales row, and it must survive sorting and new rows.</p>
+<label><input type="radio" name="q3" value="0"> Copy the prices from the other sheet and paste them in.</label>
+<label><input type="radio" name="q3" value="1"> VLOOKUP with a column number you counted by hand.</label>
+<label><input type="radio" name="q3" value="2"> XLOOKUP on the code, with the price column returned and a value for codes that are not found.</label>
+<p class="why">XLOOKUP finds by key and returns by column, so inserting a column cannot break it, and the not-found argument makes missing codes visible instead of showing a wrong price. A hand-counted column number breaks silently, and pasted prices go stale. <a href="../excel/#l8">Open Excel lesson 8</a>.</p></div>
+<div class="coursehead" id="c-sql"><h2>SQL</h2><span>3 questions &middot; <a href="../sql/">course</a></span></div>
+<div class="q" data-course="sql" data-lesson="7" data-correct="1">
+<p class="qt"><b>4.</b> You want only the regions whose total sales pass 100,000. You put total &gt; 100000 in WHERE and the query fails.</p>
+<label><input type="radio" name="q4" value="0"> Wrap the query in another WHERE on the outside.</label>
+<label><input type="radio" name="q4" value="1"> Move the condition to HAVING, after GROUP BY.</label>
+<label><input type="radio" name="q4" value="2"> Keep it in WHERE and add the total to the SELECT list.</label>
+<p class="why">WHERE runs on single rows before any grouping, so at that point there is no total to test. HAVING runs after GROUP BY and filters the groups themselves. <a href="../sql/#l7">Open SQL lesson 7</a>.</p></div>
+<div class="q" data-course="sql" data-lesson="11" data-correct="2">
+<p class="qt"><b>5.</b> A customer list LEFT JOINed to orders comes back with more rows than customers, and the sales total is far too high.</p>
+<label><input type="radio" name="q5" value="0"> Switch to INNER JOIN so the extra rows disappear.</label>
+<label><input type="radio" name="q5" value="1"> Add DISTINCT to the SELECT so each customer appears once.</label>
+<label><input type="radio" name="q5" value="2"> Some customers have several orders, so the join repeats each customer once per order; aggregate the orders on their own side first, or sum only the orders table.</label>
+<p class="why">A one-to-many join fans out: the many side repeats the one side. DISTINCT would tidy the row count while leaving the doubled sum wrong, and INNER JOIN would hide the customers with no orders. <a href="../sql/#l11">Open SQL lesson 11</a>.</p></div>
+<div class="q" data-course="sql" data-lesson="4" data-correct="0">
+<p class="qt"><b>6.</b> The discount column has some NULLs. Why does WHERE discount &lt;&gt; 0 leave those rows out?</p>
+<label><input type="radio" name="q6" value="0"> A comparison with NULL is unknown, not true, so the row is not kept; NULLs need their own condition.</label>
+<label><input type="radio" name="q6" value="1"> NULL counts as zero, so those rows were filtered as equal to 0.</label>
+<label><input type="radio" name="q6" value="2"> The column has the wrong data type and the engine skips it.</label>
+<p class="why">NULL means unknown, and any comparison with unknown evaluates to unknown, which WHERE does not keep. Write the condition you actually mean, such as discount &lt;&gt; 0 OR discount IS NULL. <a href="../sql/#l4">Open SQL lesson 4</a>.</p></div>
+<div class="coursehead" id="c-powerbi"><h2>Power BI</h2><span>3 questions &middot; <a href="../powerbi/">course</a></span></div>
+<div class="q" data-course="powerbi" data-lesson="7" data-correct="2">
+<p class="qt"><b>7.</b> You need a revenue figure that answers whatever date range and slicer the reader picks.</p>
+<label><input type="radio" name="q7" value="0"> A calculated column, calculated once when the data refreshes.</label>
+<label><input type="radio" name="q7" value="1"> A column built in Power Query.</label>
+<label><input type="radio" name="q7" value="2"> A measure, calculated at query time in whatever filter context the page gives it.</label>
+<p class="why">A measure is evaluated per query inside the current filter context, so it follows the slicers. A calculated column is computed once, row by row, at refresh and cannot react to a filter. <a href="../powerbi/#l7">Open Power BI lesson 7</a>.</p></div>
+<div class="q" data-course="powerbi" data-lesson="9" data-correct="0">
+<p class="qt"><b>8.</b> Average order value in the report is the average of eight monthly averages, and it does not match the totals. Why?</p>
+<label><input type="radio" name="q8" value="0"> Averaging averages ignores how many orders each month had, so a quiet month counts as much as a big one.</label>
+<label><input type="radio" name="q8" value="1"> DAX cannot average a column with blanks in it.</label>
+<label><input type="radio" name="q8" value="2"> The numbers are rounded somewhere in the report.</label>
+<p class="why">An average of averages is a weighted average with the wrong weights. Divide total revenue by total orders instead: DIVIDE ( [Revenue], [Orders] ). <a href="../powerbi/#l9">Open Power BI lesson 9</a>.</p></div>
+<div class="q" data-course="powerbi" data-lesson="8" data-correct="0">
+<p class="qt"><b>9.</b> You need each product's share of total revenue, and the total has to ignore the product filter the reader applied.</p>
+<label><input type="radio" name="q9" value="0"> DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALL ( Products ) ) )</label>
+<label><input type="radio" name="q9" value="1"> Revenue divided by the number of rows in the table.</label>
+<label><input type="radio" name="q9" value="2"> [Revenue] divided by [Revenue].</label>
+<p class="why">CALCULATE changes the filter context the measure is evaluated in, and ALL ( Products ) removes the product filter from the denominator. That is the whole trick behind a share of total. <a href="../powerbi/#l8">Open Power BI lesson 8</a>.</p></div>
+<div class="coursehead" id="c-python"><h2>Python</h2><span>3 questions &middot; <a href="../python/">course</a></span></div>
+<div class="q" data-course="python" data-lesson="10" data-correct="1">
+<p class="qt"><b>10.</b> Your script stops and prints a traceback. Where do you start reading?</p>
+<label><input type="radio" name="q10" value="0"> Delete the try and except blocks so the error cannot happen.</label>
+<label><input type="radio" name="q10" value="1"> The last line, which names the error, then the line just above it that points into your own file.</label>
+<label><input type="radio" name="q10" value="2"> The first line, which shows where the program began.</label>
+<p class="why">A traceback is read bottom-up: the final line is the error type and message, and the frame above it is the line of your code that raised it. That line is the one to fix. <a href="../python/#l10">Open Python lesson 10</a>.</p></div>
+<div class="q" data-course="python" data-lesson="7" data-correct="1">
+<p class="qt"><b>11.</b> You have 5,000 rows and want to know how many times each product code appears. Which structure holds that?</p>
+<label><input type="radio" name="q11" value="0"> A set, because a set removes duplicates.</label>
+<label><input type="radio" name="q11" value="1"> A dict from code to count, adding one per row.</label>
+<label><input type="radio" name="q11" value="2"> A list holding all 5,000 codes in order.</label>
+<p class="why">A dict gives one lookup per code and keeps the count next to it. A list makes you scan it for every row, and a set removes the duplicates you were trying to count. <a href="../python/#l7">Open Python lesson 7</a>.</p></div>
+<div class="q" data-course="python" data-lesson="11" data-correct="2">
+<p class="qt"><b>12.</b> Adding prices in a script gives 0.30000000000000004 where you expected 0.30. What is the right fix for money?</p>
+<label><input type="radio" name="q12" value="0"> Wrap every step in round(x, 2).</label>
+<label><input type="radio" name="q12" value="1"> Store the amounts as strings so nothing changes them.</label>
+<label><input type="radio" name="q12" value="2"> Keep money as integer cents, or use Decimal, and round once when you print.</label>
+<p class="why">Binary floating point cannot hold most decimal fractions exactly, so the error shows up when you add them. Integer cents or Decimal removes it, and one rounding at the end keeps the total honest. <a href="../python/#l11">Open Python lesson 11</a>.</p></div>
+<div class="coursehead" id="c-data"><h2>Data analysis</h2><span>3 questions &middot; <a href="../data/">course</a></span></div>
+<div class="q" data-course="data" data-lesson="3" data-correct="0">
+<p class="qt"><b>13.</b> Nine orders are between 200 and 400 EGP and one order is 20,000. Which number do you put in the report as the typical order?</p>
+<label><input type="radio" name="q13" value="0"> The median, and say in one line that the mean is pulled up by the single large order.</label>
+<label><input type="radio" name="q13" value="1"> The largest, so nobody is misled by a low figure.</label>
+<label><input type="radio" name="q13" value="2"> The mean, because it uses every row.</label>
+<p class="why">One large value drags the mean far above what a normal order looks like. The median describes the middle row, and naming the outlier is what keeps the reader from drawing the wrong conclusion. <a href="../data/#l3">Open Data analysis lesson 3</a>.</p></div>
+<div class="q" data-course="data" data-lesson="4" data-correct="1">
+<p class="qt"><b>14.</b> One month had 30 complaints from 900 orders. Another had 12 from 200. Which month had the worse complaint rate?</p>
+<label><input type="radio" name="q14" value="0"> The first, because 30 is a bigger number than 12.</label>
+<label><input type="radio" name="q14" value="1"> The second: 12 of 200 is 6%, against 3.3% for 30 of 900.</label>
+<label><input type="radio" name="q14" value="2"> They are equal, since both are complaints.</label>
+<p class="why">A count without its denominator says almost nothing. 30/900 = 3.3% and 12/200 = 6%, so the month with fewer complaints had nearly twice the rate. <a href="../data/#l4">Open Data analysis lesson 4</a>.</p></div>
+<div class="q" data-course="data" data-lesson="8" data-correct="0">
+<p class="qt"><b>15.</b> Ice cream sales and drowning incidents both rise in summer. What does that chart prove?</p>
+<label><input type="radio" name="q15" value="0"> That the two move together, and that something else such as hot weather can drive both; on its own it proves no cause.</label>
+<label><input type="radio" name="q15" value="1"> That ice cream causes drowning.</label>
+<label><input type="radio" name="q15" value="2"> Nothing at all, because correlation is meaningless.</label>
+<p class="why">Correlation is a fact about the data and a question about the world. Before claiming cause you need a mechanism, an order in time, and the obvious third factors ruled out. <a href="../data/#l8">Open Data analysis lesson 8</a>.</p></div>
+<div class="coursehead" id="c-stats"><h2>Statistics</h2><span>3 questions &middot; <a href="../stats/">course</a></span></div>
+<div class="q" data-course="stats" data-lesson="7" data-correct="2">
+<p class="qt"><b>16.</b> A test comes back with p = 0.03. What does that mean?</p>
+<label><input type="radio" name="q16" value="0"> The result is 3% better than before.</label>
+<label><input type="radio" name="q16" value="1"> There is a 3% chance the change does not work.</label>
+<label><input type="radio" name="q16" value="2"> If there were no real difference, data this extreme would turn up about 3 times in 100.</label>
+<p class="why">A p-value is a statement about the data under an assumption of no effect, not the probability that the assumption is true, and not the size of the effect. The size comes from the lift and its interval. <a href="../stats/#l7">Open Statistics lesson 7</a>.</p></div>
+<div class="q" data-course="stats" data-lesson="4" data-correct="1">
+<p class="qt"><b>17.</b> A page reports p95 latency of 2.1 seconds. What have you promised the user?</p>
+<label><input type="radio" name="q17" value="0"> The slowest request ever took 2.1 seconds.</label>
+<label><input type="radio" name="q17" value="1"> One request in twenty took longer than 2.1 seconds.</label>
+<label><input type="radio" name="q17" value="2"> The average request took 2.1 seconds.</label>
+<p class="why">p95 is the value with 95% of requests below it, so the tail above it is one request in twenty. That tail is what people remember, which is why p95 is quoted instead of the average. <a href="../stats/#l4">Open Statistics lesson 4</a>.</p></div>
+<div class="q" data-course="stats" data-lesson="6" data-correct="1">
+<p class="qt"><b>18.</b> A survey of 40 people says 62% prefer option A. A survey of 4,000 says 54%. Which number do you act on?</p>
+<label><input type="radio" name="q18" value="0"> The 62%, because the number is higher.</label>
+<label><input type="radio" name="q18" value="1"> The 4,000-person result: with 40 people the margin is roughly plus or minus 15 points, so 62% could easily be near 47%.</label>
+<label><input type="radio" name="q18" value="2"> Both equally, because the question was the same.</label>
+<p class="why">Uncertainty shrinks with the square root of the sample size. Forty responses leave a range wide enough to reverse the answer; four thousand narrows it to about one and a half points. <a href="../stats/#l6">Open Statistics lesson 6</a>.</p></div>
+<div class="coursehead" id="c-word"><h2>Word</h2><span>3 questions &middot; <a href="../word/">course</a></span></div>
+<div class="q" data-course="word" data-lesson="5" data-correct="0">
+<p class="qt"><b>19.</b> You made a line bold and 16 point instead of applying Heading 1. What actually breaks?</p>
+<label><input type="radio" name="q19" value="0"> Word does not treat it as a heading, so it is missing from the navigation pane, the table of contents and the PDF bookmarks.</label>
+<label><input type="radio" name="q19" value="1"> Nothing, since it looks the same on the page.</label>
+<label><input type="radio" name="q19" value="2"> The file will not open on another computer.</label>
+<p class="why">Styles carry structure, not only looks. Every automatic feature in Word reads that structure, so a heading built from bold text is invisible to all of them. <a href="../word/#l5">Open Word lesson 5</a>.</p></div>
+<div class="q" data-course="word" data-lesson="7" data-correct="0">
+<p class="qt"><b>20.</b> One wide table needs a landscape page inside a portrait report. What do you insert around it?</p>
+<label><input type="radio" name="q20" value="0"> A section break, Next Page, before the table and another after it.</label>
+<label><input type="radio" name="q20" value="1"> Two page breaks.</label>
+<label><input type="radio" name="q20" value="2"> Nothing: set the whole document to landscape.</label>
+<p class="why">Orientation belongs to a section. Page breaks stay inside the same section, so the whole document turns sideways; the two section breaks isolate the one landscape page. <a href="../word/#l7">Open Word lesson 7</a>.</p></div>
+<div class="q" data-course="word" data-lesson="18" data-correct="2">
+<p class="qt"><b>21.</b> After an edit, the contents page numbers and the date on the cover are out of date. What do you do before sending the file?</p>
+<label><input type="radio" name="q21" value="0"> Retype the numbers and the date by hand.</label>
+<label><input type="radio" name="q21" value="1"> Save as PDF, which updates every field on the way out.</label>
+<label><input type="radio" name="q21" value="2"> Select all and press F9 to update the fields, and update the table of contents, because anything typed as text never changes.</label>
+<p class="why">A field keeps the value it last calculated, and text keeps whatever you typed. Updating the fields, then checking the contents page, is the last step before a document leaves your machine. <a href="../word/#l18">Open Word lesson 18</a>.</p></div>
+<div class="row"><button type="button" id="check">Score my answers</button><button type="button" class="ghost" id="reset">Clear</button><p id="score" aria-live="polite"></p></div>
+<div id="result" aria-live="polite"><h3 id="rhead">Your score by course</h3><div id="bdbody"></div><p class="plan" id="plan"></p></div>
+<noscript><p>This check needs JavaScript to score your answers. Every question still works as a reading exercise, and the explanation for each one is in the lesson it comes from.</p></noscript>
+
+<h2>What the score means</h2>
+<ul>
+<li><b>18 to 21:</b> you are past the basics. Skip ahead to the projects and capstones and build one end to end.</li>
+<li><b>13 to 17:</b> a solid base with gaps in specific places. The lessons listed against your lowest course are the ones to open first.</li>
+<li><b>8 to 12:</b> about half of this is new. Pick one course, finish its 20 lessons, then take the check again.</li>
+<li><b>Under 8:</b> start at lesson 1 of one course rather than at seven at once. Twenty minutes a day gets you through a course in a month.</li>
+</ul>
+<p>A low score here is not a verdict on you; it is a map of where to spend the next two weeks. The courses are free, they need no account, and each one ends with a project you can show.</p>
+<p style="margin-top:26px"><a href="../">All seven courses &rarr;</a></p>
+</main>
+<div data-reviews></div>
+<script src="https://remoon.is-a.dev/reviews.js" data-site="ra-k7f3q9" defer></script>
+<footer><div class="wrap">Free and complete, no account needed. Content and design by <b dir="ltr">Remoon Esam</b> &middot; <a href="https://wa.me/201223352462" rel="noopener">WhatsApp</a></div><div class="rc-copy" dir="ltr" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate">&copy; 2026 Remoon Esam. All rights reserved.</div><div dir="rtl" style="font-size:12.5px;opacity:.72;margin:8px auto 0;max-width:820px;padding:0 20px;text-align:left">مفيش تتبّع، ومفيش بيانات بتتبعت لشركة تالتة.</div></footer>
+<script src="https://remoon-counter.pages.dev/counter.js" defer></script>
+<script>
+(function(){
+  var COURSES=[["excel","Excel","../excel/"],["sql","SQL","../sql/"],["powerbi","Power BI","../powerbi/"],["python","Python","../python/"],["data","Data analysis","../data/"],["stats","Statistics","../stats/"],["word","Word","../word/"]];
+  var root=document.getElementById('result');
+  var qs=[].slice.call(document.querySelectorAll('.q'));
+  function clearMarks(){
+    qs.forEach(function(q){
+      [].forEach.call(q.querySelectorAll('label'),function(l){l.classList.remove('ok','bad');});
+      q.querySelector('.why').classList.remove('show');
+    });
+    var s=document.getElementById('score'); s.textContent=''; s.classList.remove('big');
+    root.classList.remove('show');
+    document.getElementById('bdbody').innerHTML='';
+    document.getElementById('plan').innerHTML='';
+  }
+  document.getElementById('check').addEventListener('click',function(){
+    var right=0, answered=0, per={};
+    COURSES.forEach(function(c){ per[c[0]]={right:0,missed:[]}; });
+    qs.forEach(function(q){
+      var c=q.getAttribute('data-course'), lesson=parseInt(q.getAttribute('data-lesson'),10);
+      var correct=parseInt(q.getAttribute('data-correct')||'0',10);
+      var labels=[].slice.call(q.querySelectorAll('label'));
+      var inputs=[].slice.call(q.querySelectorAll('input'));
+      labels.forEach(function(l){l.classList.remove('ok','bad');});
+      labels[correct].classList.add('ok');
+      var picked=q.querySelector('input:checked');
+      if(picked){
+        answered++;
+        var idx=inputs.indexOf(picked);
+        if(idx===correct){ right++; per[c].right++; }
+        else { picked.parentNode.classList.add('bad'); per[c].missed.push(lesson); }
+      } else {
+        per[c].missed.push(lesson);
+      }
+      q.querySelector('.why').classList.add('show');
+    });
+    var rows='', weakest=null, weakestRight=99;
+    COURSES.forEach(function(c){
+      var d=per[c[0]];
+      if(d.right<weakestRight){ weakestRight=d.right; weakest=c; }
+      var missed = d.missed.filter(function(v,i,a){ return a.indexOf(v)===i; });
+      var next = missed.length
+        ? 'Open '+(missed.length>1?'lessons ':'lesson ')+missed.map(function(l){ return '<a href="'+c[2]+'#l'+l+'">'+l+'</a>'; }).join(' and ')
+        : '';
+      rows += '<div class="bdrow"><span class="bdname">'+c[1]+'</span><span class="bdscore">'+d.right+' of 3</span>'
+        + (missed.length ? '<span class="bdnext">'+next+'</span>' : '<span class="bdnext good">All three right. Go to the capstone.</span>')
+        + '</div>';
+    });
+    document.getElementById('bdbody').innerHTML=rows;
+    var el=document.getElementById('score');
+    el.textContent=right+' out of 21 correct. '+(answered<21 ? 'You answered '+answered+' of 21, so the rest count as missed.' : '');
+    if(right>=18) el.classList.add('big');
+    var plan;
+    if(right>=18) plan='You are past the basics: open a capstone and build it end to end, then use the missed lessons above to close the gaps.';
+    else if(right>=13) plan='Solid base with specific gaps. Start with <b>'+weakest[1]+'</b> and open the lessons listed beside it.';
+    else if(right>=8) plan='About half of this is new. Pick one course, finish its 20 lessons, then take this check again: <b>'+weakest[1]+'</b> is the natural place to start.';
+    else plan='Start at lesson 1 of one course instead of seven at once. <b>'+weakest[1]+'</b> is the place to begin.';
+    document.getElementById('plan').innerHTML=plan;
+    root.classList.add('show');
+  });
+  document.getElementById('reset').addEventListener('click',function(){
+    [].forEach.call(document.querySelectorAll('.q input'),function(i){i.checked=false;});
+    clearMarks();
+    document.getElementById('result').scrollIntoView({block:'nearest'});
+  });
+})();
+</script>
+</body>
+</html>
