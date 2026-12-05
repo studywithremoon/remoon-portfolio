@@ -383,5 +383,5 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 .vfac:hover .vplay{transform:translate(-50%,-50%) scale(1.08)}
 
 /* name legibility in the byline strip: clear sans, not the display italic */
-.bystrip{font-size:13px}
-.bystrip b{font-family:Cairo,system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;font-style:normal;font-weight:700;letter-spacing:.9px}
+.bystrip{font-size:16px;letter-spacing:.2px}
+.bystrip b{font-family:Cairo,system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;font-style:normal;font-weight:800;font-size:16px;letter-spacing:.5px}
