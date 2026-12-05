@@ -21,6 +21,7 @@ body:after{content:"";position:fixed;inset:0;z-index:6;pointer-events:none;opaci
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");background-size:160px 160px}
 a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 .wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+.nav{display:none}
 /* preloader */
 #pre{position:fixed;inset:0;z-index:60;background:#080706;display:grid;place-items:center;transition:opacity .7s var(--ease),visibility .7s}
 #pre.done{opacity:0;visibility:hidden}
@@ -148,7 +149,8 @@ footer .row2 a{color:var(--mut)}
   .stats{grid-template-columns:repeat(2,1fr);gap:26px 16px}
   .svc .head{grid-template-columns:40px 1fr auto}
   .svc .desc{padding-inline-start:58px}
-  .wui{padding-top:66px}
+  .wui{padding-top:66px;padding-bottom:92px}
+  .wui>.wrap:nth-child(2){transform:translateY(-10svh)}
   .wbot{gap:16px}
   .wrow{grid-template-columns:42px 1fr}
   .wprog{inset-inline:20px}
@@ -427,17 +429,21 @@ function init(T){
     var c=document.createElement('canvas'); c.width=1024; c.height=512;
     var x=c.getContext('2d');
     var g=x.createLinearGradient(0,0,0,512);
-    g.addColorStop(0,'#161210'); g.addColorStop(.42,'#2a2117'); g.addColorStop(.55,'#0a0806'); g.addColorStop(1,'#050403');
+    g.addColorStop(0,'#453726'); g.addColorStop(.42,'#7d6440'); g.addColorStop(.55,'#1c140c'); g.addColorStop(1,'#0a0705');
     x.fillStyle=g; x.fillRect(0,0,1024,512);
     function blob(px,py,r,col){
       var rg=x.createRadialGradient(px,py,0,px,py,r);
       rg.addColorStop(0,col); rg.addColorStop(1,'rgba(0,0,0,0)');
       x.fillStyle=rg; x.fillRect(px-r,py-r,r*2,r*2);
     }
-    blob(760,120,150,'rgba(255,244,220,1)');
-    blob(300,90,110,'rgba(239,220,176,.85)');
-    blob(980,300,180,'rgba(201,169,97,.6)');
+    blob(760,110,190,'rgba(255,250,238,1)');
+    blob(300,80,150,'rgba(255,244,214,1)');
+    blob(980,300,200,'rgba(232,201,143,.85)');
     blob(120,360,140,'rgba(120,96,58,.55)');
+    var bg=x.createLinearGradient(0,110,0,290);
+    bg.addColorStop(0,'rgba(255,248,230,0)'); bg.addColorStop(.42,'rgba(255,250,238,.92)'); bg.addColorStop(.62,'rgba(255,236,198,.55)'); bg.addColorStop(1,'rgba(255,248,230,0)');
+    x.fillStyle=bg; x.fillRect(0,90,1024,220);
+    blob(512,215,330,'rgba(255,246,226,.35)');
     var t=new T.CanvasTexture(c);
     t.mapping=T.EquirectangularReflectionMapping;
     t.colorSpace=T.SRGBColorSpace;
@@ -448,16 +454,48 @@ function init(T){
 
   /* hero scene */
   var s1=new T.Scene(); s1.environment=env;
-  var heroZ=mobile?8.4:5.4, heroScale=mobile?.34:.8, heroX=mobile?0:-1.35, heroY=mobile?.55:.05;
+  var heroZ=mobile?8.4:5.4, heroScale=mobile?.38:.64, heroX=mobile?0:-1.35, heroY=mobile?.55:.05;
   var cam1=new T.PerspectiveCamera(38,1,.1,100); cam1.position.set(0,0,heroZ);
-  var knot=new T.Mesh(
-    new T.TorusKnotGeometry(1.02,.33,mobile?140:240,mobile?22:36,2,3),
-    new T.MeshStandardMaterial({color:0xe8c98f,metalness:1,roughness:.19,envMapIntensity:2.4})
-  );
+  function monogram(){
+    var gold=new T.MeshStandardMaterial({color:0xf7dfae,metalness:.88,roughness:.22,envMapIntensity:4.6});
+    var grp=new T.Group();
+    /* R */
+    var R=new T.Shape();
+    R.moveTo(-1.10,-1.00); R.lineTo(-0.82,-1.00); R.lineTo(-0.82,0.10);
+    R.lineTo(-0.62,-0.02); R.lineTo(-0.10,-1.00); R.lineTo(0.20,-1.00);
+    R.lineTo(-0.40,0.02);
+    R.bezierCurveTo(-0.10,0.06,-0.02,0.34,-0.02,0.52);
+    R.bezierCurveTo(-0.02,0.82,-0.26,1.00,-0.62,1.00);
+    R.lineTo(-1.10,1.00); R.lineTo(-1.10,-1.00);
+    var rHole=new T.Path();
+    rHole.moveTo(-0.82,0.76); rHole.lineTo(-0.60,0.76);
+    rHole.bezierCurveTo(-0.40,0.76,-0.32,0.66,-0.32,0.52);
+    rHole.bezierCurveTo(-0.32,0.38,-0.40,0.28,-0.60,0.28);
+    rHole.lineTo(-0.82,0.28); rHole.lineTo(-0.82,0.76);
+    R.holes.push(rHole);
+    /* E */
+    var E=new T.Shape();
+    E.moveTo(0.06,1.00); E.lineTo(1.30,1.00); E.lineTo(1.30,0.74); E.lineTo(0.44,0.74);
+    E.lineTo(0.44,0.16); E.lineTo(1.18,0.16); E.lineTo(1.18,-0.10); E.lineTo(0.44,-0.10);
+    E.lineTo(0.44,-0.74); E.lineTo(1.30,-0.74); E.lineTo(1.30,-1.00); E.lineTo(0.06,-1.00);
+    E.lineTo(0.06,1.00);
+    var opt={depth:.30,bevelEnabled:true,bevelThickness:.035,bevelSize:.035,bevelSegments:3,curveSegments:28};
+    var rM=new T.Mesh(new T.ExtrudeGeometry(R,opt),gold);
+    var eM=new T.Mesh(new T.ExtrudeGeometry(E,opt),gold);
+    rM.position.z=-0.15; eM.position.z=0.15;
+    grp.add(rM); grp.add(eM);
+    /* centre the whole mark */
+    var box=new T.Box3().setFromObject(grp), c=new T.Vector3();
+    box.getCenter(c); grp.children.forEach(function(m){m.position.x-=c.x; m.position.y-=c.y;});
+    return grp;
+  }
+  var knot=monogram();
   knot.position.set(heroX,heroY,0); knot.scale.setScalar(heroScale);
   s1.add(knot);
-  var key=new T.DirectionalLight(0xfff2d8,1.6); key.position.set(3,4,5); s1.add(key);
-  var rim=new T.DirectionalLight(0xffe3b0,.9); rim.position.set(-4,-2,-3); s1.add(rim);
+  var key=new T.DirectionalLight(0xfff2d8,3.0); key.position.set(3,4,6); s1.add(key);
+  var rim=new T.DirectionalLight(0xffe3b0,2.2); rim.position.set(-5,-1,4); s1.add(rim);
+  var top=new T.PointLight(0xfff8ea,6,12); top.position.set(0,3,3); s1.add(top);
+  var front=new T.DirectionalLight(0xfffaf0,2.6); front.position.set(.5,.6,9); s1.add(front);
   s1.add(new T.AmbientLight(0xffffff,.14));
 
   /* work scene: 3D coverflow */
@@ -488,7 +526,7 @@ function init(T){
     var fill=mobile?0.9:0.5;
     cam2.position.z=(CW/(fill*2))/(halfTan*cam2.aspect);
     cam2.position.z=Math.max(3.2,Math.min(14,cam2.position.z));
-    R=mobile?2.9:3.4; STEP=mobile?0.66:0.5; LX=mobile?0.42:1; CY=mobile?0.5:0;
+    R=mobile?2.9:3.4; STEP=mobile?0.66:0.5; LX=mobile?0.42:1; CY=mobile?1.15:0;
   }
   size(); addEventListener('resize',size,{passive:true});
 
@@ -510,8 +548,8 @@ function init(T){
       cam1.position.z=heroZ-(mobile?1.1:1.9)*hp;
       cam1.position.y=(mobile?0:.1)+hp*(mobile?.35:.75);
       cam1.lookAt(0,0,0);
-      knot.rotation.y=t*.22+hp*1.9+mxN*.5;
-      knot.rotation.x=.18+Math.sin(t*.42)*.07+myN*.3;
+      knot.rotation.y=-.30+Math.sin(t*.34)*.42+hp*1.2+mxN*.55;
+      knot.rotation.x=.06+Math.sin(t*.42)*.04-myN*.16;
       knot.position.y=heroY+Math.sin(t*.55)*.06-hp*(mobile?.3:.4);
       renderer.render(s1,cam1);
       if(!on){on=true;cv.classList.add('on');document.body.classList.add('has3d');}
