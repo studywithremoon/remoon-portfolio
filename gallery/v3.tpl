@@ -150,7 +150,7 @@ footer .row2 a{color:var(--mut)}
     <div class="bgfx"></div>
     <div class="inner">
       <div class="wrap">
-        <p class="eyebrow">مصمّم ومطوّر مواقع — القاهرة والمنيا</p>
+        <p class="eyebrow">مصمّم ومطوّر مواقع — مصر</p>
         <h1 class="name mask"><span>ريمون عصام</span></h1>
         <div class="rule"></div>
         <p class="lead">أصمّم وأبني مواقع عربية سريعة وواضحة للمحلات والمشاريع الصغيرة. كل اللي تحت شغّال على النت الآن.</p>
@@ -214,7 +214,7 @@ footer .row2 a{color:var(--mut)}
       <a class="btn solid mag" href="https://wa.me/201223352462" target="_blank" rel="noopener">كلّمني على واتساب</a>
       <a class="btn ghost mag" href="https://www.linkedin.com/in/remoon-esam" target="_blank" rel="noopener">LinkedIn</a>
     </div>
-    <div class="row2"><span>© 2026 ريمون عصام — القاهرة والمنيا</span><span><a href="/en/">English</a></span></div>
+    <div class="row2"><span>© 2026 ريمون عصام — مصر</span><span><a href="/en/">English</a></span></div>
   </div>
 </footer>
 
