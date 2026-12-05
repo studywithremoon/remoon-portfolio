@@ -51,7 +51,7 @@ h1 em{font-style:normal;color:var(--gold2)}
 section{padding:68px 0;border-top:1px solid var(--line)}
 h2{font:600 clamp(26px,5.6vw,38px)/1.4 'Plex',sans-serif;margin-bottom:10px}
 .sub{color:var(--mut);max-width:34em;margin-bottom:34px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(2,1fr);max-width:720px;gap:18px}
 .pk{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:28px 24px;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
 .pk:hover{transform:translateY(-4px);border-color:rgba(201,166,74,.45)}
 .pk.hot{border-color:rgba(201,166,74,.55);background:linear-gradient(180deg,#171309,var(--bg2))}
@@ -116,11 +116,8 @@ footer a{color:var(--gold2)}
 <h2 class="rv">اختار اللي على قدّ نشاطك</h2>
 <p class="sub rv">الأسعار دي بداية. السعر النهائي بيتحدد حسب اللي محتاجه، وبقولهولك واضح قبل ما نبدأ.</p>
 <div class="grid3">
-<div class="pk rv"><h3>صفحة واحدة</h3><p>للي عايز يبدأ ويظهر بسرعة.</p><div class="price"><span class="off">عرض الإطلاق</span>يبدأ من <b data-p="1">السعر على واتساب</b></div>
-<ul><li>صفحة كاملة: عنك، خدماتك، صور، مكانك</li><li>زرار واتساب</li><li>لوحة تحكم لتعديل النصوص والصور</li><li>عدّاد زوار</li></ul>
-<a class="ghost" href="https://wa.me/201223352462?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D9%88%D8%A7%D8%AD%D8%AF%D8%A9" rel="noopener">اسأل عن السعر</a></div>
 <div class="pk hot rv"><span class="tag">الأكتر طلبًا</span><h3>موقع كامل</h3><p>كذا صفحة: منيو أو خدمات، معرض، تواصل.</p><div class="price"><span class="off">عرض الإطلاق</span>يبدأ من <b data-p="2">السعر على واتساب</b></div>
-<ul><li>كل اللي في الصفحة الواحدة</li><li>صفحات منفصلة للمنيو/الخدمات والمعرض والتواصل</li><li>ساعات العمل وخريطة المكان</li><li>جاهز لجوجل عشان يظهروا لما حد يدوّر عليك</li></ul>
+<ul><li>صفحة كاملة عنك وعن خدماتك مع زرار واتساب</li><li>صفحات منفصلة للمنيو/الخدمات والمعرض والتواصل</li><li>لوحة تحكم لتعديل النصوص والصور مع عدّاد زوار</li><li>ساعات العمل وخريطة المكان</li><li>جاهز لجوجل عشان يظهروا لما حد يدوّر عليك</li></ul>
 <a class="btn" href="https://wa.me/201223352462?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%20%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84" rel="noopener">اسأل عن السعر</a></div>
 <div class="pk rv"><h3>موقع موسّع</h3><p>لما نشاطك محتاج صفحات وتفاصيل أكتر.</p><div class="price"><span class="off">عرض الإطلاق</span>يبدأ من <b data-p="3">السعر على واتساب</b></div>
 <ul><li>كل اللي في الموقع الكامل</li><li>صفحات أكتر على حسب نشاطك: أقسام، فروع، فريق</li><li>معرض صور أكبر</li><li>لوحة تحكم كاملة لتعديل النصوص والصور مع عدّاد الزوار</li></ul>
@@ -201,7 +198,7 @@ footer a{color:var(--gold2)}
 <script>
 /* الأسعار بالجنيه: عدّلها من هنا بس */
 var MAINT=250;document.querySelectorAll("[data-m]").forEach(function(e){e.textContent=MAINT.toLocaleString("en-US")+" جنيه"});
-var PRICES={1:{old:2200,now:1500},2:{old:3500,now:2500},3:{old:5500,now:4000}};
+var PRICES={2:{old:3500,now:2500},3:{old:5500,now:4000}};
 document.querySelectorAll("[data-p]").forEach(function(e){var v=PRICES[e.getAttribute("data-p")];if(!v)return;var f=function(n){return n.toLocaleString("en-US")+" جنيه"};e.innerHTML="<s>"+f(v.old)+"</s> <em>"+f(v.now)+"</em>"});
 (function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver'in window)){els.forEach(function(e){e.classList.add('in')});return}
 var o=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}})},{threshold:.12});els.forEach(function(e){o.observe(e)})})();
