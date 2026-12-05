@@ -531,6 +531,22 @@
     if (t) t.textContent = n === 1 ? 'فيه تعديل واحد مش متحفظ' : 'فيه ' + n + ' تعديلات مش متحفظة';
   }
 
+  /* بيمسح الصورة القديمة من التخزين بعد ما تتبدّل (من غير ما يقطع أي حاجة لو فشل) */
+  async function dropOldImage(oldUrl, key) {
+    try {
+      var marker = '/storage/v1/object/public/site-images/' + CFG.site + '/';
+      var i = String(oldUrl || '').indexOf(marker);
+      if (i < 0) return;
+      var path = CFG.site + '/' + String(oldUrl).slice(i + marker.length).split('?')[0];
+      if (path.indexOf('..') > -1) return;
+      var still = Object.keys(S.content).some(function (k) {
+        return k !== key && S.content[k] && S.content[k].value === oldUrl;
+      });
+      if (still) return;
+      await api('/storage/v1/object/site-images/' + path, { method: 'DELETE' });
+    } catch (e) {}
+  }
+
   async function saveAll() {
     var list = Object.keys(S.dirty).map(function (k) { return S.dirty[k]; });
     if (!list.length) return;
@@ -561,8 +577,10 @@
     try {
       await api('/rest/v1/site_content?site_id=eq.' + encodeURIComponent(CFG.site) +
         '&key=eq.' + encodeURIComponent(key), { method: 'DELETE' });
+      var oldVal = S.content[key] && S.content[key].value;
       delete S.content[key];
       delete S.dirty[key];
+      if (oldVal) dropOldImage(oldVal, key);
       var def = (S.defaults.items || {})[key] || { value: '', kind: 'text' };
       var item = document.querySelector('[data-item="' + cssEsc(key) + '"]');
       if (item) {
@@ -613,8 +631,10 @@
       });
 
       var url = CFG.url + '/storage/v1/object/public/site-images/' + path;
+      var oldImg = S.content[key] && S.content[key].value;
       S.dirty[key] = { key: key, kind: 'image', value: url };
       await saveAll();
+      if (!S.dirty[key] && oldImg && oldImg !== url) dropOldImage(oldImg, key);
 
       var item = document.querySelector('[data-item="' + cssEsc(key) + '"]');
       if (item) {
