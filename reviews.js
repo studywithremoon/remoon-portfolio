@@ -87,12 +87,12 @@
   var lbText = el('label', null, t('رأيك في الموقع','Your review'));
   var fText = el('textarea'); fText.maxLength = 600; fText.placeholder = t('إيه اللي عجبك وإيه اللي محتاج تعديل','What works and what needs fixing');
   var lbMore = el('label', null, t('إيه اللي ناقص أو يتعدل؟ (اختياري)','Anything missing or to improve? (optional)'));
-  var fMore = el('input'); fMore.type = 'text'; fMore.maxLength = 160; fMore.placeholder = t('مثال: عايز صفحة أسعار أو صور أوضح','e.g. a pricing page, or clearer photos');
+  var fMore = el('input'); fMore.type = 'text'; fMore.maxLength = 160; fMore.placeholder = t('مثال: عايز صفحة أسعار أو صور أوضح','e.g. a pricing page, or clearer photos'); fMore.setAttribute('aria-label', t('اقتراحك (اختياري)','Your suggestion (optional)'));
   var hp = el('input', 'rv-hp'); hp.type = 'text'; hp.tabIndex = -1; hp.autocomplete = 'off'; hp.setAttribute('aria-hidden', 'true');
   var a = 2 + Math.floor(Math.random() * 7), b2 = 2 + Math.floor(Math.random() * 7);
   var cap = el('div', 'rv-cap');
   var capQ = el('span', null, t('كلمة التحقق: ','Verification: ') + a + ' + ' + b2 + ' =');
-  var capIn = el('input'); capIn.type = 'number'; capIn.inputMode = 'numeric';
+  var capIn = el('input'); capIn.type = 'number'; capIn.inputMode = 'numeric'; capIn.setAttribute('aria-label', t('ناتج الجمع','Sum'));
   cap.appendChild(capQ); cap.appendChild(capIn);
   var send = el('button', 'rv-send', t('إرسال الرأي','Send review')); send.type = 'button';
   var msg = el('p', 'rv-msg');
