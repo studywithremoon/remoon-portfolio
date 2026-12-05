@@ -59,13 +59,15 @@
 
       if (r.kind === 'image' || el.tagName === 'IMG') {
         if (el.getAttribute('src') !== r.value) {
-          var orig = el.getAttribute('src');
-          el.removeAttribute('srcset');
-          el.onerror = function () {
-            el.onerror = null;
-            if (orig) el.setAttribute('src', orig);
-          };
-          el.setAttribute('src', r.value);
+          (function (img, url) {
+            var orig = img.getAttribute('src');
+            img.removeAttribute('srcset');
+            img.onerror = function () {
+              img.onerror = null;
+              if (orig) img.setAttribute('src', orig);
+            };
+            img.setAttribute('src', url);
+          })(el, r.value);
         }
       } else if (r.kind === 'html') {
         el.innerHTML = clean(r.value);
