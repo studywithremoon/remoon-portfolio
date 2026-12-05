@@ -385,3 +385,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 /* name legibility in the byline strip: clear sans, not the display italic */
 .bystrip{font-size:16px;letter-spacing:.2px}
 .bystrip b{font-family:Cairo,system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;font-style:normal;font-weight:800;font-size:16px;letter-spacing:.5px}
+
+@media(max-width:820px){body{padding-bottom:76px}}
+/* rsn-safe: keeps the floating share button off the last block of text */
