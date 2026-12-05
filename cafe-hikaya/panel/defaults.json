@@ -1,0 +1,303 @@
+{
+  "site": "hikaya",
+  "site_name": "كافيه حكاية",
+  "base": "/cafe-hikaya/",
+  "generated": "2026-12-05T08:30:35.753Z",
+  "pages": {
+    "index": {
+      "file": "index.html",
+      "dir": "",
+      "title": "كافيه حكاية | قهوة مختصة ومشروبات وحلويات في الزمالك"
+    }
+  },
+  "items": {
+    "index.title": {
+      "kind": "text",
+      "value": "كافيه حكاية | قهوة مختصة ومشروبات وحلويات في الزمالك",
+      "label": "عنوان الصفحة (اللي بيظهر في جوجل والتاب)",
+      "tag": "title"
+    },
+    "index.description": {
+      "kind": "text",
+      "value": "كافيه حكاية: قهوة مختصة ومشروبات باردة وحلويات منزلية في الزمالك، بجلسات هادية وwi-fi سريع.",
+      "label": "وصف الصفحة (اللي بيظهر في جوجل)",
+      "tag": "meta"
+    },
+    "index.a-1": {
+      "kind": "html",
+      "value": "<i>ح</i>كافيه حكاية",
+      "label": "لينك",
+      "tag": "a"
+    },
+    "index.a-2": {
+      "kind": "text",
+      "value": "حكايتنا",
+      "label": "لينك",
+      "tag": "a"
+    },
+    "index.a-3": {
+      "kind": "text",
+      "value": "المنيو",
+      "label": "لينك",
+      "tag": "a"
+    },
+    "index.a-4": {
+      "kind": "text",
+      "value": "المكان",
+      "label": "لينك",
+      "tag": "a"
+    },
+    "index.a-5": {
+      "kind": "text",
+      "value": "المواعيد",
+      "label": "لينك",
+      "tag": "a"
+    },
+    "index.a-6": {
+      "kind": "text",
+      "value": "عايز موقع زي ده",
+      "label": "لينك",
+      "tag": "a"
+    },
+    "index.img-1": {
+      "kind": "image",
+      "value": "img/hero.webp",
+      "label": "صورة",
+      "tag": "img"
+    },
+    "index.h1-1": {
+      "kind": "html",
+      "value": "فنجان قهوة<br>وحكاية تبدأ بيها يومك.",
+      "label": "عنوان رئيسي",
+      "tag": "h1"
+    },
+    "index.p-1": {
+      "kind": "text",
+      "value": "بن محمص عندنا كل أسبوع، حلويات منزلية طازة، ومكان هادي تقعد فيه ساعة من غير ما حد يستعجلك.",
+      "label": "نص",
+      "tag": "p"
+    },
+    "index.a-7": {
+      "kind": "text",
+      "value": "عايز موقع زي ده",
+      "label": "لينك",
+      "tag": "a"
+    },
+    "index.a-8": {
+      "kind": "text",
+      "value": "شوف المنيو",
+      "label": "لينك",
+      "tag": "a"
+    },
+    "index.h2-1": {
+      "kind": "text",
+      "value": "قهوة بنحبها زيك",
+      "label": "عنوان قسم",
+      "tag": "h2"
+    },
+    "index.p-2": {
+      "kind": "text",
+      "value": "كافيه حكاية فتح أبوابه في الزمالك على فكرة بسيطة: مكان تقعد فيه تشرب قهوة كويسة وتكمل شغلك أو حكايتك.",
+      "label": "نص",
+      "tag": "p"
+    },
+    "index.p-3": {
+      "kind": "text",
+      "value": "بنحمّص البن في مصر كل أسبوع، وبنعمل الحلويات يومياً في مطبخنا، والمشروبات بتتعمل بعناية من باريستات متدربين.",
+      "label": "نص",
+      "tag": "p"
+    },
+    "index.img-2": {
+      "kind": "image",
+      "value": "img/a.webp",
+      "label": "صورة",
+      "tag": "img"
+    },
+    "index.h2-2": {
+      "kind": "text",
+      "value": "اختار مزاجك",
+      "label": "عنوان قسم",
+      "tag": "h2"
+    },
+    "index.p-4": {
+      "kind": "text",
+      "value": "مشروبات ساخنة وباردة وحلويات طازجة كل يوم.",
+      "label": "نص",
+      "tag": "p"
+    },
+    "index.h3-1": {
+      "kind": "text",
+      "value": "قهوة مختصة",
+      "label": "عنوان فرعي",
+      "tag": "h3"
+    },
+    "index.p-5": {
+      "kind": "text",
+      "value": "إسبريسو وفلات وايت وV60 من بن أصلي وحمص متوسط.",
+      "label": "نص",
+      "tag": "p"
+    },
+    "index.h3-2": {
+      "kind": "text",
+      "value": "مشروبات باردة",
+      "label": "عنوان فرعي",
+      "tag": "h3"
+    },
+    "index.p-6": {
+      "kind": "text",
+      "value": "آيس لاتيه وكولد برو ولمون نعناع ومشروبات موسمية.",
+      "label": "نص",
+      "tag": "p"
+    },
+    "index.h3-3": {
+      "kind": "text",
+      "value": "حلويات منزلية",
+      "label": "عنوان فرعي",
+      "tag": "h3"
+    },
+    "index.p-7": {
+      "kind": "text",
+      "value": "تشيز كيك وبراونيز وكرواسون محشي بتتعمل يومياً.",
+      "label": "نص",
+      "tag": "p"
+    },
+    "index.h3-4": {
+      "kind": "text",
+      "value": "فطار",
+      "label": "عنوان فرعي",
+      "tag": "h3"
+    },
+    "index.p-8": {
+      "kind": "text",
+      "value": "صباحيات: شكشوكة وتوست أفوكادو وبان كيك ومعاهم قهوة.",
+      "label": "نص",
+      "tag": "p"
+    },
+    "index.h3-5": {
+      "kind": "text",
+      "value": "الشاي والأعشاب",
+      "label": "عنوان فرعي",
+      "tag": "h3"
+    },
+    "index.p-9": {
+      "kind": "text",
+      "value": "شاي أسود وأخضر وأعشاب مصرية في براد تكفي اتنين.",
+      "label": "نص",
+      "tag": "p"
+    },
+    "index.h3-6": {
+      "kind": "text",
+      "value": "حجز الجلسات",
+      "label": "عنوان فرعي",
+      "tag": "h3"
+    },
+    "index.p-10": {
+      "kind": "text",
+      "value": "احجز طاولة مجموعة أو جلسة عمل هادية مع مقعد قريب من الكهرباء.",
+      "label": "نص",
+      "tag": "p"
+    },
+    "index.h2-3": {
+      "kind": "text",
+      "value": "جلسة تحبها",
+      "label": "عنوان قسم",
+      "tag": "h2"
+    },
+    "index.img-3": {
+      "kind": "image",
+      "value": "img/hero.webp",
+      "label": "صورة",
+      "tag": "img"
+    },
+    "index.img-4": {
+      "kind": "image",
+      "value": "img/a.webp",
+      "label": "صورة",
+      "tag": "img"
+    },
+    "index.img-5": {
+      "kind": "image",
+      "value": "img/b.webp",
+      "label": "صورة",
+      "tag": "img"
+    },
+    "index.h2-4": {
+      "kind": "text",
+      "value": "زبايننا بيقولوا",
+      "label": "عنوان قسم",
+      "tag": "h2"
+    },
+    "index.p-11": {
+      "kind": "text",
+      "value": "أحلى فلات وايت جربته في القاهرة. والمكان هادي لدرجة إني خلصت شغل يومين فيه.",
+      "label": "نص",
+      "tag": "p"
+    },
+    "index.p-12": {
+      "kind": "text",
+      "value": "التشيز كيك عندهم بيخلص بدري، فاحجز طاولتك وخد قطعتك قبل الضهر.",
+      "label": "نص",
+      "tag": "p"
+    },
+    "index.p-13": {
+      "kind": "text",
+      "value": "جلسة مع صحابي كانت أحلى من أي مكان تاني، والخدمة بابتسامة.",
+      "label": "نص",
+      "tag": "p"
+    },
+    "index.h2-5": {
+      "kind": "text",
+      "value": "مواعيد الكافيه",
+      "label": "عنوان قسم",
+      "tag": "h2"
+    },
+    "index.p-14": {
+      "kind": "text",
+      "value": "الزمالك، شارع ٢٦ يوليو، بجوار نادي الجزيرة، القاهرة",
+      "label": "نص",
+      "tag": "p"
+    },
+    "index.p-15": {
+      "kind": "text",
+      "value": "الدور الأرضي، والباركينج في الشارع الجانبي.",
+      "label": "نص",
+      "tag": "p"
+    },
+    "index.a-9": {
+      "kind": "text",
+      "value": "عايز موقع زي ده",
+      "label": "لينك",
+      "tag": "a"
+    },
+    "index.p-16": {
+      "kind": "html",
+      "value": "واتساب: <span dir=\"ltr\">01223352462</span>",
+      "label": "نص",
+      "tag": "p"
+    },
+    "index.h2-6": {
+      "kind": "text",
+      "value": "عايز موقع زي ده لكافيهك؟",
+      "label": "عنوان قسم",
+      "tag": "h2"
+    },
+    "index.p-17": {
+      "kind": "text",
+      "value": "ابعتلنا على واتساب وقولنا نوع نشاطك، ونجهزلك موقع بنفس الشكل في أيام.",
+      "label": "نص",
+      "tag": "p"
+    },
+    "index.a-10": {
+      "kind": "text",
+      "value": "عايز موقع زي ده",
+      "label": "لينك",
+      "tag": "a"
+    },
+    "site.whatsapp": {
+      "kind": "text",
+      "value": "201223352462",
+      "label": "رقم الواتساب (بأرقام إنجليزي من غير +)",
+      "tag": "meta"
+    }
+  }
+}
