@@ -26,7 +26,7 @@
 
   function show(orderText) {
     var w = document.createElement('div'); w.className = 'dmg';
-    w.innerHTML = '<div class="b"><h4>نموذج تجريبي</h4>'
+    w.innerHTML = '<div class="b"><h4>تجربة طلب</h4>'
       + '<p>ده موقع تجريبي — الطلب مش بيتبعت لأي مكان، ومفيش رقم حقيقي متوصل لصاحب النشاط.</p>'
       + (orderText ? '<div class="o"></div>' : '')
       + '<button type="button">تمام</button>'
