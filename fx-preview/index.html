@@ -3,11 +3,14 @@
 <meta name="theme-color" content="#04070c"><title>موقعك يتحرك</title>
 <link rel="stylesheet" href="style.css"><style>
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
-</style></head><body>
+
+.skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.skip:focus{position:fixed;left:12px;top:12px;width:auto;height:auto;overflow:visible;background:#111;color:#fff;padding:10px 14px;border-radius:6px;z-index:99999;font-size:14px;text-decoration:none;outline:2px solid #fff}
+</style></head><body><a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <canvas id="gl" aria-hidden="true"></canvas>
 <div class="grain"></div>
 <header><b class="lg">موقعك</b><span class="mode" id="mode"></span></header>
-<main>
+<main id="main">
 <section class="hero" data-s="0"><div class="in"><span class="tag">جرّب بإيدك: اسحب واسكرول</span>
 <h1 id="h">موقعك يبان <em>أحلى</em> من أي موقع تاني</h1>
 <p class="lead">تصميم عربي سريع، فيه حركة وعمق ثلاثي الأبعاد يرد على لمستك.</p>

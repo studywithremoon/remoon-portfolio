@@ -103,6 +103,9 @@
 @media(prefers-reduced-motion:reduce){.knot:before,.float,.spin,.shine{animation:none}.shine{display:none}.tilt{transform:none;transition:none}}
 
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+.skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.skip:focus{position:fixed;left:12px;top:12px;width:auto;height:auto;overflow:visible;background:#111;color:#fff;padding:10px 14px;border-radius:6px;z-index:99999;font-size:14px;text-decoration:none;outline:2px solid #fff}
 </style><link rel="stylesheet" href="/ed-orbit.css"><style id="tap">@media (pointer:coarse){.top a{display:inline-block;padding:10px 4px;margin:-10px -4px}}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://remoon.is-a.dev/about/#person","name":"Remoon Esam","alternateName":"ريمون عصام","url":"https://remoon.is-a.dev/about/","jobTitle":"Web designer and developer","sameAs":["https://www.linkedin.com/in/remoon-esam","https://wuzzuf.net/me/remoon-esam-55fe7c11ac","https://kafiil.com/u/remoon_esam","https://www.instagram.com/remoon_esam/"]}</script><style id="wg">
 .wg{display:grid;grid-auto-rows:1fr;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
 .wg a{position:relative;display:flex;flex-direction:column;border:1px solid var(--line,#2a2620);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;background:linear-gradient(180deg,#14120f,#0b0a0c);border-top:3px solid var(--c);transition:transform .35s,box-shadow .35s}
@@ -118,7 +121,7 @@
 
 @media (min-width:760px){.wg{grid-template-columns:repeat(3,1fr)}}
 </style></head>
-<body>
+<body><a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <div class="intro" aria-hidden="true"><i></i><b>Remoon Esam</b></div>
 <div class="w">
 <div class="top"><a href="/">← الرئيسية</a><div class="r"><a href="/cv/">السيرة الذاتية</a><a href="/all-work/">كل الأعمال</a></div></div>
