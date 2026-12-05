@@ -106,3 +106,34 @@ html{background:#08070a;color-scheme:dark}
   .orbit.imgs .cap,.cap{margin-top:18px;min-height:0}
   .orbwrap .cap{max-width:100%!important;width:auto!important;padding-inline:4px;margin-inline:auto}
 }
+
+/* Selected work: clean card grid (replaces the orbit) */
+.wgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:26px 0 0}
+.wcard{position:relative;display:flex;flex-direction:column;min-width:0;border-radius:16px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.09);
+  background:linear-gradient(180deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,.015) 100%);
+  transition:transform .38s cubic-bezier(.22,.7,.3,1),border-color .38s ease,box-shadow .38s ease}
+.wcard:hover,.wcard:focus-visible{transform:translateY(-4px);border-color:rgba(201,166,74,.45);
+  box-shadow:0 24px 44px -26px rgba(0,0,0,.92),0 0 0 1px rgba(201,166,74,.08) inset}
+.wcard .shot{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;background:#0b101c}
+.wcard .shot:after{content:"";position:absolute;inset:auto 0 0 0;height:38%;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(6,9,16,.55))}
+.wcard .shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.22,.7,.3,1)}
+.wcard:hover .shot img{transform:scale(1.045)}
+.wcard .meta{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:13px 15px 15px;direction:ltr}
+.wcard .meta b{font:600 15px/1.3 system-ui,Tahoma,sans-serif;color:var(--ink);letter-spacing:-.01em}
+.wcard .meta i{font:500 10.5px/1 system-ui,Tahoma,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-style:normal;white-space:nowrap}
+.wcard.rv{opacity:0;transform:translateY(14px)}
+.wcard.rv.on{opacity:1;transform:none;transition:opacity .55s ease,transform .55s cubic-bezier(.22,.7,.3,1),border-color .38s ease,box-shadow .38s ease}
+.wgrid .wcard:nth-child(3n+2).on{transition-delay:.07s}
+.wgrid .wcard:nth-child(3n+3).on{transition-delay:.14s}
+@media(max-width:900px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+@media(max-width:620px){.wgrid{grid-template-columns:1fr;gap:13px}
+  .wcard .meta{padding:11px 13px 13px}
+  .wcard .meta b{font-size:14.5px}}
+@media(prefers-reduced-motion:reduce){.wcard,.wcard.rv,.wcard.rv.on{opacity:1;transform:none;transition:none}
+  .wcard:hover{transform:none}.wcard:hover .shot img{transform:none}}
+
+/* mobile heading breathing room (ascenders were clipping) */
+.sec h2{line-height:1.34;padding-top:3px}
+@media(max-width:620px){.sec h2{line-height:1.4;padding-top:4px}}
