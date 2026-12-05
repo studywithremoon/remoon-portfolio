@@ -30,7 +30,7 @@
     var BOTTOM = (me && me.getAttribute('data-bottom')) || 'calc(18px + env(safe-area-inset-bottom))';
     var BTN_CSS = 'position:fixed;z-index:2147483000;left:16px;bottom:' + BOTTOM + ';' +
       'width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;' +
-      'background:linear-gradient(135deg,#e8bd62,#3fd9ae);box-shadow:0 6px 20px rgba(0,0,0,.28);padding:0;' +
+      'background:linear-gradient(135deg,#C9A961,#8A6B2F);box-shadow:0 6px 20px rgba(0,0,0,.28);padding:0;' +
       'font:inherit;-webkit-tap-highlight-color:transparent';
 
     try {
