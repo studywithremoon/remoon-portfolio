@@ -462,7 +462,7 @@ function init(T){
   /* work scene: 3D coverflow */
   var s2=new T.Scene(); s2.environment=env;
   var cam2=new T.PerspectiveCamera(38,1,.1,100); cam2.position.set(0,0,6); cam2.lookAt(0,0,0);
-  var CW=2.4, CH=1.5, R=3.4, STEP=0.52, LX=1;
+  var CW=2.4, CH=1.5, R=3.4, STEP=0.52, LX=1, CY=0;
   var loader=new T.TextureLoader();
   var cards=P.map(function(p,i){
     var g=new T.Group();
@@ -487,7 +487,7 @@ function init(T){
     var fill=mobile?0.9:0.5;
     cam2.position.z=(CW/(fill*2))/(halfTan*cam2.aspect);
     cam2.position.z=Math.max(3.2,Math.min(14,cam2.position.z));
-    R=mobile?2.9:3.4; STEP=mobile?0.66:0.5; LX=mobile?0.42:1;
+    R=mobile?2.9:3.4; STEP=mobile?0.66:0.5; LX=mobile?0.42:1; CY=mobile?0.5:0;
   }
   size(); addEventListener('resize',size,{passive:true});
 
@@ -522,7 +522,7 @@ function init(T){
         var vis=Math.abs(a)<1.9;
         g.visible=vis;
         if(!vis) continue;
-        g.position.set(Math.sin(a)*R*LX, Math.sin(a)*0.18, Math.cos(a)*R-R);
+        g.position.set(Math.sin(a)*R*LX, CY+Math.sin(a)*0.18, Math.cos(a)*R-R);
         g.rotation.y=-a*0.85;
         g.rotation.z=-a*0.045;
         var sc=1-Math.min(.22,Math.abs(a)*.14);
