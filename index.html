@@ -259,9 +259,21 @@ footer .row2 a{color:var(--mut)}
   .hero .bgfx{animation:none!important}
 }
 </style>
+
+
+<style id="intro">
+/* instant open: no loader, letters reveal by CSS animation (no JS timing) */
+#pre{display:none!important}
+h1.name i{opacity:0;transform:translateY(.34em);transition:none;
+  animation:lIn .66s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0)*26ms)}
+@keyframes lIn{to{opacity:1;transform:none}}
+.mask>span{transform:none!important}
+.rule{transform:scaleX(1)!important;transition:none}
+.eyebrow,.lead{opacity:1}
+@media (prefers-reduced-motion:reduce){h1.name i{animation:none;opacity:1;transform:none}}
+</style>
 </head>
 <body>
-<div id="pre"><div class="in"><div class="nm" style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;direction:ltr">Remoon Esam</div><div class="cnt"><span id="pnum">0</span></div><div class="bar"><i></i></div></div></div>
 <div id="cur" aria-hidden="true"></div>
 <header class="nav"><a class="nav-nm" href="#heroWrap">Remoon Esam</a><a class="nav-cta" href="https://wa.me/201223352462" target="_blank" rel="noopener">WhatsApp</a></header>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -407,20 +419,11 @@ footer .row2 a{color:var(--mut)}
 
 <script src="/counter.js" defer></script>
 <script>
-/* preloader + no-JS safety, classic script so it never waits on the 3D module */
+/* no loader: the page opens instantly */
 (function(){
-  var pre=document.getElementById('pre'),pnum=document.getElementById('pnum'),bar=pre.querySelector('.bar i');
-  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var t0=performance.now(),DUR=rm?300:(location.search.indexOf('slowpre')>=0?6000:1100);
-  pre.classList.add('on');
-  (function tick(t){
-    var p=Math.min(1,(t-t0)/DUR),e=1-Math.pow(1-p,3);
-    pnum.textContent=Math.round(e*100); bar.style.width=(e*100)+'%';
-    if(p<1) requestAnimationFrame(tick);
-    else setTimeout(function(){pre.classList.add('done');document.body.classList.add('ready');
-      setTimeout(function(){if(pre.parentNode)pre.remove()},800);},110);
-  })(t0);
-  setTimeout(function(){if(pre&&pre.parentNode){pre.classList.add('done');document.body.classList.add('ready')}},2600);
+  var pre=document.getElementById('pre');
+  if(pre&&pre.parentNode) pre.parentNode.removeChild(pre);
+  document.body.classList.add('ready');
 })();
 </script>
 
