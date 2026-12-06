@@ -2,8 +2,8 @@
    Reads the dashboard's keys from Supabase, caches them, and falls back to the copy
    committed in the repo. A database outage must never take the page down. */
 (function () {
-  var SUPABASE_URL = "";       // e.g. https://xxxx.supabase.co
-  var SUPABASE_ANON_KEY = "";  // public anon key
+  var SUPABASE_URL = "https://iteczyffjacaxernesqf.supabase.co";
+  var SUPABASE_ANON_KEY = "sb_publishable__TA8c_Dniz-VLhG1NG-H8A_s89E4Bfk";
   var TTL_MS = 5 * 60 * 1000;
   var CACHE_KEY = "site-content-v1";
 
@@ -29,7 +29,7 @@
 
   function fromDb() {
     if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return Promise.resolve(null);
-    return fetch(SUPABASE_URL + "/rest/v1/site_content?select=key,value", {
+    return fetch(SUPABASE_URL + "/rest/v1/portfolio_content?select=key,value", {
       headers: { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + SUPABASE_ANON_KEY }
     }).then(function (r) {
       if (!r.ok) return null;

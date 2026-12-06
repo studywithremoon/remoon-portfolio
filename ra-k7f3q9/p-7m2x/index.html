@@ -94,8 +94,8 @@ button.ghost{background:transparent;color:var(--tx);border:1px solid var(--line)
 </div>
 
 <script type="module">
-const SUPABASE_URL = "";       // filled once the project exists
-const SUPABASE_ANON_KEY = "";  // filled once the project exists
+const SUPABASE_URL = "https://iteczyffjacaxernesqf.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable__TA8c_Dniz-VLhG1NG-H8A_s89E4Bfk";
 const OWNER = "remooesam8@gmail.com";
 
 const $ = s => document.querySelector(s);
@@ -157,7 +157,7 @@ $("#go")?.addEventListener("click", async () => {
 $("#out")?.addEventListener("click", async () => { await db.auth.signOut(); location.reload(); });
 
 async function load(){
-  const { data, error } = await db.from("site_content").select("key,value,updated_at,updated_by");
+  const { data, error } = await db.from("portfolio_content").select("key,value,updated_at,updated_by");
   if(error){ setStatus("مش قادر أقرا من القاعدة: " + error.message, "warn"); return; }
   let latest = null;
   for(const row of data){
@@ -225,7 +225,7 @@ $("#save")?.addEventListener("click", async () => {
   setStatus("بيتحفظ…");
   state.home = { title:$("#hTitle").value, description:$("#hDesc").value, what_i_do:$("#hDo").value };
   const rows = ["projects","pricing","home"].map(k => ({ key:k, value:state[k] }));
-  const { error } = await db.from("site_content").upsert(rows, { onConflict:"key" });
+  const { error } = await db.from("portfolio_content").upsert(rows, { onConflict:"key" });
   if(error){ setStatus("الحفظ فشل: " + error.message, "warn"); return; }
   setStatus("اتحفظ ✓", "ok");
   await load();
