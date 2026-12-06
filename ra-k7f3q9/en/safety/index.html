@@ -167,6 +167,23 @@ footer a{color:var(--mut)}
 <p>And one habit for the whole course: when something feels urgent, wait. Almost every attack depends on you acting before you think.</p>
 <div class="box"><b>Do this today:</b> Do the three fastest items now: turn on automatic updates, check which apps can see your location, and confirm your phone backup actually runs.</div>
 </section>
+<style>
+.quiz .q{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:14px 0;background:var(--card)}
+.quiz .qt{margin:0 0 10px;font-size:16px}
+.quiz label{display:block;padding:9px 11px;border:1px solid var(--line);border-radius:8px;margin:7px 0;cursor:pointer;font-size:15px;line-height:1.5}
+.quiz label:hover{border-color:var(--acc)}
+.quiz input{margin-inline-end:8px;accent-color:var(--acc)}
+.quiz label.ok{border-color:#34d399;background:rgba(52,211,153,.12)}
+.quiz label.bad{border-color:#f87171;background:rgba(248,113,113,.12)}
+.quiz .why{display:none;margin:10px 0 0;color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:8px}
+.quiz .why.show{display:block}
+.quiz .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0 6px}
+.quiz button{background:var(--acc);color:#06231f;border:0;border-radius:10px;padding:12px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}
+.quiz button.ghost{background:transparent;color:var(--mut);border:1px solid var(--line);font-weight:600}
+.quiz .score{font-weight:700;margin:0;font-size:16px}
+.quiz .score.big{color:var(--acc)}
+@media(max-width:620px){.quiz button{width:100%}.quiz .row{display:block}.quiz .score{margin-top:10px}}
+</style>
 <div class="quiz">
 <div class="q" data-correct="1"><p class="qt"><b>1.</b> Your email password is also used on an old shop site that gets breached. What is the risk?</p>
 <label><input type="radio" name="q1" value="0"> Nothing, the shop cannot log in to your email.</label>
