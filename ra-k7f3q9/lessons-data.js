@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 COURSES.data={title:'تحليل البيانات (Data Analysis)',icon:'DATA',grad:'linear-gradient(135deg,#38bdf8,#6366f1)',time:'حوالي ٥ ساعات',desc:'من السؤال للقرار: تنظيف البيانات، حساب المقاييس، فهم العلاقات، وعرض النتيجة بشكل مقنع.',lessons:[]};
 COURSES.data.lessons=[
 {title:'إيه هو تحليل البيانات؟',sub:'الرحلة من السؤال للقرار',

@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 (function(){
 'use strict';
 var SITE='https://remoon.is-a.dev/';

@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 (function(){
 var L=localStorage,force=/[?&]welcome=1/.test(location.search);
 if(!force){try{if(L.getItem('sd-welcome'))return}catch(e){}}

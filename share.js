@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 /* Remoon Esam - share button + optional live numbers block.
    Usage: <script src="https://remoon.is-a.dev/share.js" defer></script>
           <script src="https://remoon.is-a.dev/share.js" data-nums="1" data-site="pf" defer></script>

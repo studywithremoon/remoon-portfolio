@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 /* مساعد الكود: ملعب كود، تمارين بتصحح نفسها، شرح للأخطاء، وملخصات برمجة. كله على جهازك. */
 (() => {
 const R = window.RAF; if (!R) return;

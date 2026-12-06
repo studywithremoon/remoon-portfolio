@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 /* Remoon Esam - visitor counter (GoatCounter, free).
    Usage: <script src="https://remoon.is-a.dev/counter.js" data-site="rafeeq" defer></script>
    Never blocks the page: the counter loads after the page, every call is guarded. */

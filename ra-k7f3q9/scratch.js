@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 // Today Skill scratch-to-reveal reward cards
 window.Scratch=(function(){
 function g(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}

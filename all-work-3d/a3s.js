@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 (function(){var B='https://remoon-counter.pages.dev',cards=[].slice.call(document.querySelectorAll('.wg>a'));if(!cards.length||!window.fetch)return;
 var fmt=function(n){return n.toLocaleString('en-US')};
 Promise.all([fetch(B+'/all',{cache:'no-store'}).then(function(r){return r.json()}),fetch(B+'/paths?s=remoon.is-a.dev',{cache:'no-store'}).then(function(r){return r.json()})]).then(function(res){

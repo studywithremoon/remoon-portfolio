@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 (function(){
   if(window.__demoBadge)return;window.__demoBadge=1;
   var en=(document.documentElement.lang||'').toLowerCase().indexOf('en')==0;

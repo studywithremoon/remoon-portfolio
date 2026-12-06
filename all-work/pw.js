@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 (function(){
 var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var phones=[].slice.call(document.querySelectorAll('.ph'));

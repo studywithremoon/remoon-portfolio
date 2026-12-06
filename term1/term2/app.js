@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 (function(){
 'use strict';
 var SITE='https://remoon.is-a.dev/mozakra-tanya-term1-x7q2k9m4/term2/';

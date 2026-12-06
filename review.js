@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 (function(){
   var r=0,box=document.getElementById('rvw');if(!box)return;
   var st=document.querySelectorAll('#rvw .st');

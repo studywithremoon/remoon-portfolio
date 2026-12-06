@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 (function(){
 var L=localStorage;
 try{if(L.getItem('wl-done')==='1')return}catch(e){}

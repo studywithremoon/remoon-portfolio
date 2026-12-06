@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 /* ============================================================
    ربط الموقع باللوحة — بيتحط على صفحات الموقع بسطر واحد:
    <script src="/panel/site.js" data-site="cafe" data-url="..." data-key="..." defer></script>

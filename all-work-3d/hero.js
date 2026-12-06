@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 var hero=document.querySelector('.hero3d'),cv=document.getElementById('knot');
 var poster=location.hash==='#poster';
 var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;

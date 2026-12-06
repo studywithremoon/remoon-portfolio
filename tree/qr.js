@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 /**
  * Minified by jsDelivr using Terser v5.37.0.
  * Original file: /npm/qrcode-generator@1.4.4/qrcode.js

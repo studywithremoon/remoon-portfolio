@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 /* محرك التلخيص والتحليل — شغال كله على جهازك، من غير إنترنت ومن غير أي خدمة خارجية */
 (function (root) {
   'use strict';

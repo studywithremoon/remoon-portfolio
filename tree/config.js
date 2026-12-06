@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 /* ===== إعدادات الموقع: كل حاجة هنا ===== */
 window.TREE_CONFIG = {
   WHATSAPP_NUMBER: "201223352462",   // واتساب لاستلام سكرين التحويل (بدون + أو صفر)

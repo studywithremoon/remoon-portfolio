@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 (function(){
 var G=[['all','الكل',null],['data','تحليل البيانات',['excel','data','powerbi','sql','sqlpro','python','stats']],['office','أوفيس',['excel','word','ppt']],['design','تصميم',['canva']],['work','شغل حر',['freelance']],['safe','أمان',['safe']]];
 var cur='all',app=document.getElementById('app');if(!app)return;

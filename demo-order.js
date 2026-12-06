@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 /* Demo pages: never send a visitor's order/booking to a real WhatsApp number.
    The numbers and the flow are placeholders until the business confirms its own number.
    Agency CTA ("عايز موقع زي ده؟") keeps working. */

@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 /* Site content loader.
    Reads the dashboard's keys from Supabase, caches them, and falls back to the copy
    committed in the repo. A database outage must never take the page down. */

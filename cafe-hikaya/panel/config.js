@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 /* اتكتبت تلقائيًا بأمر التركيب — عدّل بحرص */
 window.CMS_CONFIG = {
   "url": "https://iteczyffjacaxernesqf.supabase.co",

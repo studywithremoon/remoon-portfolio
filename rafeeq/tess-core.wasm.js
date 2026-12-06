@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 
 var TesseractCore = (() => {
   var _scriptDir = typeof document !== 'undefined' && document.currentScript ? document.currentScript.src : undefined;

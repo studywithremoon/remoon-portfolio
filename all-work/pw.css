@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 :root{--bg:#0b0a09;--plate:#12110f;--ink:#efe9dc;--mut:#8d867a;--gold:#c9a64a;--line:#26231d}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,'Segoe UI',Tahoma,sans-serif}

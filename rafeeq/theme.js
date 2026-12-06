@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 /* يحدد الشكل (نهاري/ليلي) قبل أول رسم عشان مفيش وميض */
 (function () {
   try {

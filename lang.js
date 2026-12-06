@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 /* Language router: picks Arabic or English from the visitor's country.
    Server side: Cloudflare header (cf-ipcountry) via https://remoon-geo.pages.dev/geo
    Fallback: browser language. A manual pick is remembered and always wins. */

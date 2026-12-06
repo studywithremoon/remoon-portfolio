@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 (function(){
 // أسئلة مقالية: يكتب إجابته، يتقيّم تلقائيا (مطابقة نقاط أساسية، تقدير تقريبي)، ثم يظهر النموذج
 var css = document.createElement('style');

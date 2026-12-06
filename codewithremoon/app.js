@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 /* CodeWithRemoon — app */
 (function () {
   'use strict';

@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 const __V="20261202ZL";
 fetch("/tree/ver.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{t=t.trim();if(t&&t!==__V&&!sessionStorage.getItem("vr")){sessionStorage.setItem("vr","1");location.reload()}}).catch(()=>{})
 ;

@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 var __create = Object.create;
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;

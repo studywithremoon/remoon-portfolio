@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 import * as T from './three.module.min.js';
 const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const low=rm||(navigator.hardwareConcurrency||4)<=4||(navigator.deviceMemory&&navigator.deviceMemory<=3)||(navigator.connection&&navigator.connection.saveData);

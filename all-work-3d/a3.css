@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 /* all work: calm gold, no glows, no gradients on text */
 h1{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--ink)!important}
 .hero3d{position:relative;height:250px;margin:6px -6px 0;display:flex;align-items:center;justify-content:center}

@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 /* modern pass v2: bolder, stronger, cleaner */
 :root{--ring:color-mix(in srgb,var(--a,#0f766e) 55%,transparent)}
 html{scroll-behavior:smooth}

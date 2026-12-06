@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 /* Remoon Esam - small Instagram link in the page footer.
    Only on remoon.is-a.dev (never on giftree or any other site, never on /tree/).
    Usage: <script src="/ig.js" defer></script> */

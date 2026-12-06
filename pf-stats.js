@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 /* Live numbers for the work cards. Reads remoon-counter.pages.dev at load.
    Nothing is hard-coded: if a fetch fails or a site has no rows, its numbers stay hidden. */
 (function () {

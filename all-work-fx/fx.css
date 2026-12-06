@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 #fxgl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 main.w{position:relative;z-index:2}
 .wg a{transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.25,1),border-color .3s,box-shadow .3s;will-change:transform}

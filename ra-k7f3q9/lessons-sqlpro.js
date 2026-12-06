@@ -1,3 +1,4 @@
+/* © 2026 Remoon Esam. All rights reserved. */
 COURSES.sqlpro={title:'مسار SQL للتحليل',icon:'SQL+',grad:'linear-gradient(135deg,#C9A961,#C9A961)',time:'حوالي ٤ ساعات',desc:'استعلامات متقدمة، تمارين محلولة جوّه الموقع، ومشاريع صغيرة تطبق بيها على كل اللي اتعلمته.'};
 COURSES.sqlpro.lessons=[
 {title:'فكّر كمحلل قبل ما تكتب',sub:'من سؤال الشغل لخطة الاستعلام',
