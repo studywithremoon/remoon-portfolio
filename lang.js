@@ -88,4 +88,11 @@
     if (host) host.appendChild(a); else d.body.appendChild(a);
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', pill); else pill();
+  // footer Instagram link: one shared file, loaded once per page
+  if (!/^\/tree(\/|$)/.test(location.pathname)) {
+    var igs = d.createElement('script');
+    igs.src = '/ig.js';
+    igs.defer = true;
+    (d.head || d.documentElement).appendChild(igs);
+  }
 })();
