@@ -18,6 +18,10 @@
 
   var t = twin();
 
+  // test/preview only: ?geo=XX simulates the visitor's country (never set by normal visits)
+  var gq = /[?&]geo=([A-Za-z]{2})(?![a-z])/i.exec(location.search);
+  var forced = gq ? gq[1].toUpperCase() : '';
+
   var q = /[?&]lang=(ar|en)(?![a-z])/i.exec(location.search);
   if (q) {
     var want = q[1].toLowerCase();
@@ -41,6 +45,7 @@
     var done = false;
     function finish(lang) { if (done) return; done = true; decide(lang); }
     function fromBrowser() { finish((navigator.language || '').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en'); }
+    if (forced) { finish(AR.indexOf(forced) >= 0 ? 'ar' : 'en'); return; }
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { try { if (ctrl) ctrl.abort(); } catch (e) {} fromBrowser(); }, 800);
     try {
