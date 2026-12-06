@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>لوحة المحتوى</title>
+<style>
+:root{--bg:#0d1117;--card:#141a22;--line:#233040;--tx:#e9eef5;--mut:#9aa8b8;--acc:#5eead4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px}
+h1{font-size:24px;margin:8px 0 4px}
+p.sub{color:var(--mut);margin:0 0 18px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+.tabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.tabs button{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font:inherit;cursor:pointer}
+.tabs button[aria-selected="true"]{border-color:var(--acc);color:var(--acc)}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,textarea,select{width:100%;background:#0b1016;color:var(--tx);border:1px solid var(--line);border-radius:9px;padding:9px 11px;font:inherit}
+textarea{min-height:80px;resize:vertical}
+button.primary{background:var(--acc);color:#06231c;border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font:inherit;cursor:pointer}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 10px}
+.item .head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 6px}
+.item .head b{font-size:14px;color:var(--mut);font-weight:500}
+.note{font-size:13px;color:var(--mut)}
+.warn{border-color:#6b4b12;background:#1d1607;color:#f0c674}
+.ok{color:var(--acc)}
+.hide{display:none}
+.badge{font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>لوحة المحتوى</h1>
+  <p class="sub">تعديل المشاريع والأسعار ونصوص الصفحة الرئيسية. أي تعديل بيتسجل باسم الحساب ووقته.</p>
+
+  <div class="card" id="boot">
+    <p class="note">جارٍ التحقق من الجلسة…</p>
+  </div>
+
+  <div class="card hide" id="signin">
+    <p style="margin:0 0 12px">ادخل بحساب <b dir="ltr">remooesam8@gmail.com</b>.</p>
+    <button class="primary" id="go">الدخول بجوجل</button>
+    <p class="note" id="signinerr" style="margin:12px 0 0"></p>
+  </div>
+
+  <div id="app" class="hide">
+    <div class="row" style="justify-content:space-between;margin:0 0 12px">
+      <span class="badge" id="who"></span>
+      <button class="ghost" id="out">خروج</button>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="projects" aria-selected="true">المشاريع</button>
+      <button role="tab" data-tab="pricing" aria-selected="false">الأسعار</button>
+      <button role="tab" data-tab="home" aria-selected="false">نصوص الرئيسية</button>
+    </div>
+
+    <div class="card" data-panel="projects">
+      <div class="row" style="justify-content:space-between">
+        <b>المشاريع</b>
+        <button class="ghost" id="addProject">+ مشروع</button>
+      </div>
+      <div id="projectsList"></div>
+    </div>
+
+    <div class="card hide" data-panel="pricing">
+      <div class="row" style="justify-content:space-between">
+        <b>الأسعار والباقات</b>
+        <button class="ghost" id="addPrice">+ باقة</button>
+      </div>
+      <div id="pricingList"></div>
+    </div>
+
+    <div class="card hide" data-panel="home">
+      <b>نصوص الصفحة الرئيسية</b>
+      <label for="hTitle">العنوان</label>
+      <input id="hTitle">
+      <label for="hDesc">الوصف</label>
+      <textarea id="hDesc"></textarea>
+      <label for="hDo">سطر «اللي بعمله»</label>
+      <textarea id="hDo"></textarea>
+    </div>
+
+    <div class="row" style="margin:16px 0 6px">
+      <button class="primary" id="save">حفظ</button>
+      <span class="note" id="status"></span>
+    </div>
+    <p class="note" id="lastSaved"></p>
+  </div>
+</div>
+
+<script type="module">
+const SUPABASE_URL = "";       // filled once the project exists
+const SUPABASE_ANON_KEY = "";  // filled once the project exists
+const OWNER = "remooesam8@gmail.com";
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let db = null, state = {projects:{items:[]}, pricing:{items:[]}, home:{title:"",description:"",what_i_do:""}};
+
+function setStatus(t, cls){ const el=$("#status"); el.textContent=t; el.className="note "+(cls||""); }
+
+if(!SUPABASE_URL || !SUPABASE_ANON_KEY){
+  $("#boot").innerHTML = '<p class="note warn">الصفحة دي لسه مش مربوطة بقاعدة البيانات. الجزء الظاهر جاهز، وناقص مفتاح المشروع.</p>';
+  $("#signin").classList.add("hide");
+} else {
+  const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+  db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  $("#boot").classList.add("hide");
+  await start();
+}
+
+async function start(){
+  const { data:{ session } } = await db.auth.getSession();
+  if(!session){ $("#signin").classList.remove("hide"); $("#app").classList.add("hide"); return; }
+  if(session.user.email !== OWNER){
+    await db.auth.signOut();
+    $("#signin").classList.remove("hide");
+    $("#signinerr").textContent = "الحساب ده مش صاحب الموقع.";
+    return;
+  }
+  $("#signin").classList.add("hide"); $("#app").classList.remove("hide");
+  $("#who").textContent = session.user.email;
+  await load();
+}
+
+$("#go")?.addEventListener("click", async () => {
+  await db.auth.signInWithOAuth({ provider:"google", options:{ redirectTo: location.origin + location.pathname } });
+});
+$("#out")?.addEventListener("click", async () => { await db.auth.signOut(); location.reload(); });
+
+async function load(){
+  const { data, error } = await db.from("site_content").select("key,value,updated_at,updated_by");
+  if(error){ setStatus("مش قادر أقرا من القاعدة: " + error.message, "warn"); return; }
+  let latest = null;
+  for(const row of data){
+    if(row.key in state) state[row.key] = row.value;
+    if(!latest || row.updated_at > latest.updated_at) latest = row;
+  }
+  renderAll();
+  if(latest) $("#lastSaved").textContent = `آخر تعديل: ${new Date(latest.updated_at).toLocaleString("ar-EG")} — ${latest.updated_by || ""}`;
+}
+
+function renderAll(){ renderProjects(); renderPricing();
+  $("#hTitle").value = state.home.title || "";
+  $("#hDesc").value = state.home.description || "";
+  $("#hDo").value = state.home.what_i_do || "";
+}
+
+function renderProjects(){
+  const box = $("#projectsList"); box.innerHTML = "";
+  state.projects.items.forEach((p, i) => {
+    const d = document.createElement("div"); d.className = "item";
+    d.innerHTML = `<div class="head"><b>مشروع ${i+1}</b>
+      <span class="row">
+        <button class="ghost" data-up="${i}" title="لأعلى">↑</button>
+        <button class="ghost" data-down="${i}" title="لأسفل">↓</button>
+        <button class="ghost" data-del="${i}">حذف</button>
+      </span></div>
+      <label>الاسم</label><input data-f="title" value="${esc(p.title)}">
+      <label>اللينك</label><input data-f="link" dir="ltr" value="${esc(p.link)}">
+      <label>الصورة (رابط)</label><input data-f="image" dir="ltr" value="${esc(p.image)}">
+      <label class="row" style="margin-top:10px"><input type="checkbox" data-f="visible" style="width:auto" ${p.visible!==false?"checked":""}> ظاهر على الموقع</label>`;
+    d.addEventListener("input", e => { const f=e.target.dataset.f; if(!f) return;
+      state.projects.items[i][f] = f==="visible" ? e.target.checked : e.target.value; });
+    box.appendChild(d);
+  });
+  box.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { state.projects.items.splice(+b.dataset.del,1); renderProjects(); });
+  box.querySelectorAll("[data-up]").forEach(b => b.onclick = () => { const i=+b.dataset.up; if(i>0){ const a=state.projects.items; [a[i-1],a[i]]=[a[i],a[i-1]]; renderProjects(); } });
+  box.querySelectorAll("[data-down]").forEach(b => b.onclick = () => { const i=+b.dataset.down; const a=state.projects.items; if(i<a.length-1){ [a[i+1],a[i]]=[a[i],a[i+1]]; renderProjects(); } });
+}
+
+function renderPricing(){
+  const box = $("#pricingList"); box.innerHTML = "";
+  state.pricing.items.forEach((p, i) => {
+    const d = document.createElement("div"); d.className="item";
+    d.innerHTML = `<div class="head"><b>باقة ${i+1}</b><button class="ghost" data-del="${i}">حذف</button></div>
+      <label>الاسم</label><input data-f="name" value="${esc(p.name)}">
+      <label>السعر</label><input data-f="price" value="${esc(p.price)}">
+      <label>ملاحظة</label><input data-f="note" value="${esc(p.note)}">
+      <label class="row" style="margin-top:10px"><input type="checkbox" data-f="visible" style="width:auto" ${p.visible!==false?"checked":""}> ظاهرة على الموقع</label>`;
+    d.addEventListener("input", e => { const f=e.target.dataset.f; if(!f) return;
+      state.pricing.items[i][f] = f==="visible" ? e.target.checked : e.target.value; });
+    box.appendChild(d);
+  });
+  box.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { state.pricing.items.splice(+b.dataset.del,1); renderPricing(); });
+}
+
+$("#addProject")?.addEventListener("click", () => { state.projects.items.push({title:"",link:"",image:"",visible:true}); renderProjects(); });
+$("#addPrice")?.addEventListener("click", () => { state.pricing.items.push({name:"",price:"",note:"",visible:true}); renderPricing(); });
+
+document.querySelectorAll("[role=tab]").forEach(t => t.onclick = () => {
+  document.querySelectorAll("[role=tab]").forEach(x => x.setAttribute("aria-selected", String(x===t)));
+  document.querySelectorAll("[data-panel]").forEach(p => p.classList.toggle("hide", p.dataset.panel !== t.dataset.tab));
+});
+
+$("#save")?.addEventListener("click", async () => {
+  setStatus("بيتحفظ…");
+  state.home = { title:$("#hTitle").value, description:$("#hDesc").value, what_i_do:$("#hDo").value };
+  const rows = ["projects","pricing","home"].map(k => ({ key:k, value:state[k] }));
+  const { error } = await db.from("site_content").upsert(rows, { onConflict:"key" });
+  if(error){ setStatus("الحفظ فشل: " + error.message, "warn"); return; }
+  setStatus("اتحفظ ✓", "ok");
+  await load();
+});
+</script>
+</body>
+</html>
