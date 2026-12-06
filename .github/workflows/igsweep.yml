@@ -1,0 +1,63 @@
+name: igsweep
+on:
+  push:
+    paths:
+      - '.github/workflows/igsweep.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          root = pathlib.Path('.')
+          tag = '<script src="/ig.js" defer></script>'
+          added = kept = skipped = 0
+          for p in sorted(root.rglob('*.html')):
+              parts = p.parts
+              if '.git' in parts or parts[0] in ('tree', 't'):
+                  skipped += 1
+                  continue
+              s = p.read_text(encoding='utf-8')
+              if re.search(r'src="/ig\.js"', s):
+                  kept += 1
+                  continue
+              m = list(re.finditer(r'</body>', s, re.I))
+              if m:
+                  i = m[-1].start()
+                  s = s[:i] + tag + '\n' + s[i:]
+              else:
+                  s = s + '\n' + tag + '\n'
+              p.write_text(s, encoding='utf-8')
+              added += 1
+          # one load per page: drop repeated tags, keep the last one
+          deduped = 0
+          pat = re.compile(r'\s*<script src="/ig\.js" defer></script>')
+          for p in sorted(root.rglob('*.html')):
+              if '.git' in p.parts:
+                  continue
+              s = p.read_text(encoding='utf-8')
+              hits = pat.findall(s)  # exact tag only, not config.js
+              if len(hits) > 1:
+                  s = pat.sub('', s)
+                  m = list(re.finditer(r'</body>', s, re.I))
+                  if m:
+                      i = m[-1].start()
+                      s = s[:i] + tag + '\n' + s[i:]
+                  else:
+                      s = s + '\n' + tag + '\n'
+                  p.write_text(s, encoding='utf-8')
+                  deduped += 1
+          print('added', added, 'kept', kept, 'skipped', skipped, 'deduped', deduped)
+          PY
+      - name: commit
+        run: |
+          git config user.name "Remoon Esam"
+          git config user.email "remooesam8+studywithremoon@gmail.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Load the Instagram link on every page"
+          git push
