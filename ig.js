@@ -48,13 +48,15 @@
         main.appendChild(wrap);
         return;
       }
+      var boxes = host.querySelectorAll('.wrap,.inner,.container');
+      var box = boxes.length ? boxes[boxes.length - 1] : host;
       var al = 'flex-start';
-      try { if ((getComputedStyle(host).textAlign || '').indexOf('center') === 0) al = 'center'; } catch (e) {}
+      try { if ((getComputedStyle(box).textAlign || '').indexOf('center') === 0) al = 'center'; } catch (e) {}
       var row = document.createElement('div');
       row.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;justify-content:' + al + ';'
-        + 'width:100%;max-width:100%;box-sizing:border-box;margin-top:14px;line-height:1';
+        + 'width:100%;max-width:100%;box-sizing:border-box;margin-top:16px;line-height:1';
       row.appendChild(a);
-      host.appendChild(row);
+      box.appendChild(row);
     }
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place);
