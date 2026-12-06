@@ -63,6 +63,7 @@
 
   function pill() {
     if (!t || d.getElementById('lgpill')) return;
+    if (d.querySelector('a.lang[href]')) return; // page ships its own switcher
     if (!d.body) { d.addEventListener('DOMContentLoaded', pill); return; }
     var a = d.createElement('a');
     a.id = 'lgpill';
@@ -91,6 +92,7 @@
       && (getComputedStyle(host).display || '').indexOf('flex') === 0;
     if (hd) {
       a.style.marginInlineStart = 'auto';
+      a.style.marginInlineEnd = '6px';
       host.insertBefore(a, host.children[host.children.length - 1]);
     } else {
       host.appendChild(a);
