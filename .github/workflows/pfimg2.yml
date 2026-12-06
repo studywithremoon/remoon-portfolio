@@ -1,0 +1,24 @@
+name: pfimg2
+on:
+  push:
+    paths:
+      - '.github/workflows/pfimg2.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: mv
+        run: |
+          set -e
+          mv "img/5-th-market-baraka.webp" "img/th-market-baraka.webp"
+          ls -l img/th-market-baraka.webp
+      - name: commit
+        run: |
+          git config user.name "Remoon Esam"
+          git config user.email "remooesam8+studywithremoon@gmail.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Put the compressed market preview in place"
+          git push
