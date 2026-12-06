@@ -37,11 +37,11 @@ $('go').onclick=async()=>{$('err').textContent='';$('go').disabled=true;const p=
 $('pw').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
 function shell(h){$('login').classList.add('hide');$('app').classList.remove('hide');$('app').innerHTML=h}
 function out(){return `<button class="g" id="out">خروج</button>`}
-function home(){shell(`<div class="top"><h1>أهلاً ${esc(S)} </h1>${out()}</div><p class="m">آخر تحديث: ${C.updated}</p>`+C.subjects.map((s,i)=>`<button class="sub" data-i="${i}">${esc(s.name)}${s.sample?'<span class="tag">نموذج تصميم</span>':''}${s.unconfirmed?'<span class="tag">أسئلة تدريبية</span>':''}<div class="m">${s.sections.reduce((n,x)=>n+x.items.length,0)} سؤال</div></button>`).join(''));
+function home(){shell(`<div class="top"><h2>أهلاً ${esc(S)} </h2>${out()}</div><p class="m">آخر تحديث: ${C.updated}</p>`+C.subjects.map((s,i)=>`<button class="sub" data-i="${i}">${esc(s.name)}${s.sample?'<span class="tag">نموذج تصميم</span>':''}${s.unconfirmed?'<span class="tag">أسئلة تدريبية</span>':''}<div class="m">${s.sections.reduce((n,x)=>n+x.items.length,0)} سؤال</div></button>`).join(''));
  document.querySelectorAll('.sub').forEach(b=>b.onclick=()=>subject(+b.dataset.i));bind()}
 function bind(){const o=$('out');if(o)o.onclick=()=>{sessionStorage.clear();location.reload()}}
 function subject(i){const s=C.subjects[i];
- shell(`<div class="top"><button class="g" id="back">← رجوع</button>${out()}</div><h1>${esc(s.name)}</h1>${s.sample?'<div class="card" style="border-color:var(--b)">⚠ ده محتوى تجريبي لتجربة الموقع، مش المنهج الحقيقي.</div>':''}${s.unconfirmed?'<div class="card" style="border-color:var(--b)">ℹ أسئلة تدريبية بصياغة أصلية على مستوى الصف الأول الثانوي الفني. ترتيب الأبواب غير مطابق لفهرس رسمي مؤكد.</div>':''}
+ shell(`<div class="top"><button class="g" id="back">← رجوع</button>${out()}</div><h2>${esc(s.name)}</h2>${s.sample?'<div class="card" style="border-color:var(--b)">⚠ ده محتوى تجريبي لتجربة الموقع، مش المنهج الحقيقي.</div>':''}${s.unconfirmed?'<div class="card" style="border-color:var(--b)">ℹ أسئلة تدريبية بصياغة أصلية على مستوى الصف الأول الثانوي الفني. ترتيب الأبواب غير مطابق لفهرس رسمي مؤكد.</div>':''}
  <input id="q" placeholder=" ابحث في الأسئلة والحلول"><div class="row"><select id="f" style="padding:12px;border-radius:12px;background:var(--c);color:var(--t);border:1px solid #ffffff22"><option value="">كل الفصول والامتحانات</option>${s.sections.map((x,j)=>x.kind==='exam'?'':`<option value="${j}">${esc(x.name)}</option>`).join('')}</select><button class="g" id="all">إظهار كل الحلول</button></div><div id="list"></div>`);
  $('back').onclick=home;bind();let show=false;
  const draw=()=>{const q=$('q').value.trim().toLowerCase(),f=$('f').value;let h='';
