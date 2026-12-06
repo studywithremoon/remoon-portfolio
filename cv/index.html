@@ -174,7 +174,7 @@ main .quiet li{border:1px solid #ffffff1a;border-radius:100px;padding:6px 14px;f
 <style data-nointro>.intro{display:none!important}</style>
 </head><body><div class="intro" aria-hidden="true"><i></i><b>Remoon Esam</b></div>
 <div class="w">
-<div class="top"><a href="/all-work/" data-en="← Portfolio">← أعمالي</a><div class="r"><a href="/about/" data-en="About me">صفحتي الشخصية</a><button id="lg" type="button">EN</button></div></div>
+<div class="top"><a href="/all-work/" data-en="← Portfolio">← أعمالي</a><div class="r"><a href="/about/" data-en="About me">صفحتي الشخصية</a></div></div>
 <header>
 <div class="kicker" data-en="Curriculum vitae">Curriculum vitae</div>
 <h1>Remoon Esam</h1>
@@ -195,8 +195,8 @@ main .quiet li{border:1px solid #ffffff1a;border-radius:100px;padding:6px 14px;f
 <script>(function(){var d=document,r=d.documentElement,B=d.getElementById('lg'),lang='ar',red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 r.classList.add('js');
 var L=d.querySelectorAll('[data-en]');for(var i=0;i<L.length;i++)L[i].setAttribute('data-ar',L[i].textContent);
-function ap(){for(var i=0;i<L.length;i++)L[i].textContent=L[i].getAttribute('data-'+lang);r.lang=lang;r.dir=lang=='ar'?'rtl':'ltr';B.textContent=lang=='ar'?'EN':'عربي'}
-B.onclick=function(){lang=lang=='ar'?'en':'ar';ap()};if(/lang=en/.test(location.search)){lang='en';ap()}
+function ap(){for(var i=0;i<L.length;i++)L[i].textContent=L[i].getAttribute('data-'+lang);r.lang=lang;r.dir=lang=='ar'?'rtl':'ltr';if(B)B.textContent=lang=='ar'?'EN':'عربي'}
+if(B)B.onclick=function(){lang=lang=='ar'?'en':'ar';ap()};if(/lang=en/.test(location.search)){lang='en';ap()}
 var R=d.querySelectorAll('.rv');
 if(!('IntersectionObserver' in window)||red){for(var j=0;j<R.length;j++)R[j].classList.add('in')}
 else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);e.target.querySelectorAll('[data-n]').forEach(count)}})},{threshold:.12});
