@@ -1,6 +1,6 @@
 <!doctype html><!-- © 2026 Remoon Esam. All rights reserved. -->
 <html lang="ar" dir="rtl"><head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; worker-src 'self'; connect-src 'self' https://studywithremoon.goatcounter.com https://jwxgewsmiltfhysbtpvn.supabase.co ; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'"><meta charset="utf-8"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; worker-src 'self'; connect-src 'self' https://jwxgewsmiltfhysbtpvn.supabase.co ; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'"><meta charset="utf-8"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
 <meta name="viewport" content="width=device-width,initial-scale=1"><style>
 *{box-sizing:border-box}html{background:#08162b}body{margin:0;background:#0a0f1f;color:#f0f9ff;font-family:system-ui,-apple-system,'Segoe UI','Noto Kufi Arabic','Noto Sans Arabic',Tahoma,sans-serif;font-size:16px;line-height:1.7}
@@ -115,7 +115,7 @@ function run(list,secs){set.innerHTML='';box.innerHTML='';var i=0,ans=[],left=se
   var bk=el('button','bt go','امتحان جديد');bk.type='button';bk.style.marginTop='10px';bk.onclick=home;r.appendChild(bk);box.appendChild(r)}
  show()}
 fetch('mcq.json').then(function(r){return r.json()}).then(function(d){DATA=d;home()}).catch(function(){box.textContent='تعذر تحميل الأسئلة'});
-})()</script><p class="foot">للمراجعة والتدريب</p></main></div><script data-goatcounter="https://studywithremoon.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>(function(){
+})()</script><p class="foot">للمراجعة والتدريب</p></main></div><script src="/counter.js" defer></script><script>(function(){
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 var box=document.getElementById('box'),set=document.getElementById('set');if(!box||!set)return;
