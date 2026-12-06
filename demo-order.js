@@ -30,7 +30,7 @@
       + '<p>ده موقع تجريبي — الطلب مش بيتبعت لأي مكان، ومفيش رقم حقيقي متوصل لصاحب النشاط.</p>'
       + (orderText ? '<div class="o"></div>' : '')
       + '<button type="button">تمام</button>'
-      + '<br><a href="https://wa.me/201223352462" target="_blank" rel="noopener">عايز موقع زي ده لشغلك؟ كلمنا واتساب</a></div>';
+      + '<br><a href="https://wa.me/201000000000" target="_blank" rel="noopener">عايز موقع زي ده لشغلك؟ كلمنا واتساب</a></div>';
     if (orderText) w.querySelector('.o').textContent = orderText;
     w.querySelector('button').onclick = function () { w.remove(); };
     w.addEventListener('click', function (e) { if (e.target === w) w.remove(); });

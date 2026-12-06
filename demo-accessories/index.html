@@ -171,7 +171,7 @@ body{background:var(--bg);color:#1d1a16}body::before{display:none}
 <div class="toast" id="toast"></div>
 
 <script>
-const WA='201223352462';
+const WA='20100 000 0000';
 const P=[
  {id:1,n:'عطر حريمي فاخر 100مل',c:'عطور',p:650,o:850,r:5,rc:128,img:'9-p-perfumew.jpg'},
  {id:2,n:'عطر رجالي أنيق 100مل',c:'عطور',p:700,o:900,r:5,rc:96,img:'8-p-perfumem.jpg'},
@@ -260,7 +260,7 @@ fetch(SB+'/rest/v1/dm_products?select=*&active=eq.true&order=sort,id',{headers:{
       +(data.business?'النشاط: '+data.business+'\n':'')
       +'التقييم: '+stars(data.rating)+' ('+data.rating+'/5)\n'
       +'الرأي: '+data.text;
-    window.open('https://wa.me/201223352462?text='+encodeURIComponent(t),'_blank');
+    window.open('https://wa.me/201000000000?text='+encodeURIComponent(t),'_blank');
   }
   document.getElementById('rvSend').addEventListener('click',function(){
     var n=document.getElementById('rvName').value.trim();
