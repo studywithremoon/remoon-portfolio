@@ -106,8 +106,27 @@ let db = null, state = {projects:{items:[]}, pricing:{items:[]}, home:{title:"",
 function setStatus(t, cls){ const el=$("#status"); el.textContent=t; el.className="note "+(cls||""); }
 
 if(!SUPABASE_URL || !SUPABASE_ANON_KEY){
-  $("#boot").innerHTML = '<p class="note warn">الصفحة دي لسه مش مربوطة بقاعدة البيانات. الجزء الظاهر جاهز، وناقص مفتاح المشروع.</p>';
+  $("#boot").innerHTML = '<p class="note warn">وضع معاينة: اللي تحت داتا وهمية للشكل بس، ومفيش حفظ. اللوحة لسه مش مربوطة بقاعدة البيانات.</p>';
   $("#signin").classList.add("hide");
+  $("#app").classList.remove("hide");
+  $("#who").textContent = "معاينة";
+  state = {
+    projects:{items:[
+      {title:"متجر ملابس", link:"https://example.com/shop", image:"", visible:true},
+      {title:"عيادة أسنان", link:"https://example.com/clinic", image:"", visible:true},
+      {title:"صفحة مطعم", link:"https://example.com/food", image:"", visible:false}
+    ]},
+    pricing:{items:[
+      {name:"صفحة واحدة", price:"١٥٠٠ جنيه", note:"تسليم ٥ أيام", visible:true},
+      {name:"موقع كامل", price:"٣٠٠٠ جنيه", note:"حتى ٥ صفحات", visible:true}
+    ]},
+    home:{title:"Remoon Esam", description:"أصمم وأبني مواقع سريعة وواضحة.", what_i_do:"أبني صفحات بتوصل الرسالة من أول نظرة."}
+  };
+  renderAll();
+  const sb = $("#save"); if(sb){ sb.disabled = true; sb.textContent = "الحفظ بعد الربط"; sb.style.opacity = ".5"; }
+  $("#status").textContent = "معاينة بدون قاعدة بيانات";
+  const t = location.hash.replace("#","");
+  if(t) document.querySelector('[role=tab][data-tab="'+t+'"]')?.click();
 } else {
   const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
   db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
