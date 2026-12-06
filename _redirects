@@ -1,0 +1,11 @@
+# Cloudflare Pages redirects. GitHub Pages ignores this file; the HTML stubs stay
+# in place so both hosts behave the same. Fragments (#/t/CODE) are carried by the
+# browser across a redirect, so /tree/#/t/CODE still lands on the right tree.
+/tree            https://giftree.pages.dev/            302
+/tree/*          https://giftree.pages.dev/:splat     302
+/t/*             https://giftree.pages.dev/t/:splat   302
+/all-work-3d/*   /all-work/                            301
+/all-work-fx/*   /all-work/                            301
+/fx-preview/*    /all-work/                            301
+/demo-cafe-v2/*  /demo-cafe/                           301
+/gallery/en.html /en/                                  301
