@@ -70,9 +70,22 @@
     a.setAttribute('hreflang', other());
     a.setAttribute('rel', 'alternate');
     a.setAttribute('aria-label', cur() === 'ar' ? 'Read this page in English' : 'اقرأ هذه الصفحة بالعربية');
-    a.style.cssText = 'position:fixed;bottom:16px;inset-inline-start:16px;z-index:70;font:600 13px/1 system-ui,Tahoma,sans-serif;padding:10px 14px;border-radius:999px;background:rgba(10,9,12,.88);color:#e6cd86;border:1px solid rgba(241,235,221,.24);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-decoration:none';
+    a.className = 'lgpill-inline';
+    var INLINE = 'font:600 13px/1 system-ui,Tahoma,sans-serif;padding:8px 13px;border-radius:999px;'
+      + 'background:rgba(230,205,134,.10);color:#e6cd86;border:1px solid rgba(230,205,134,.45);'
+      + 'text-decoration:none;white-space:nowrap;display:inline-block;vertical-align:middle;margin:0 2px';
+    var FIXED = 'position:fixed;top:10px;inset-inline-end:12px;z-index:2147483000;'
+      + 'font:600 12.5px/1 system-ui,Tahoma,sans-serif;padding:9px 13px;border-radius:999px;'
+      + 'background:rgba(10,9,12,.9);color:#e6cd86;border:1px solid rgba(241,235,221,.28);'
+      + 'backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-decoration:none;white-space:nowrap';
+    var host = null, sel = ['.top .r', 'header .in nav', 'header nav', '.top', 'header', 'nav'];
+    for (var i = 0; i < sel.length && !host; i++) {
+      var c = d.querySelector(sel[i]);
+      if (c && c.offsetParent !== null) host = c;
+    }
+    a.style.cssText = host ? INLINE : FIXED;
     a.addEventListener('click', function () { set('remoon_lang', other()); });
-    d.body.appendChild(a);
+    if (host) host.appendChild(a); else d.body.appendChild(a);
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', pill); else pill();
 })();
