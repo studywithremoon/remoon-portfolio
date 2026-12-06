@@ -1,0 +1,33 @@
+name: featv
+on:
+  push:
+    paths:
+      - '.github/workflows/featv.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          n = 0
+          for p in pathlib.Path('.').rglob('*.html'):
+              if '.git' in p.parts:
+                  continue
+              t = p.read_text(encoding='utf-8')
+              if 'feat.js?v=13' in t:
+                  p.write_text(t.replace('feat.js?v=13', 'feat.js?v=14'), encoding='utf-8')
+                  n += 1
+          print('pages bumped:', n)
+          PY
+      - name: commit
+        run: |
+          git config user.name "Remoon Esam"
+          git config user.email "remooesam8+studywithremoon@gmail.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Load the updated feat.js on every study page"
+          git push
