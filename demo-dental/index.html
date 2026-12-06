@@ -305,7 +305,7 @@ var els=document.querySelectorAll('.rv');
 els.forEach(function(e){var i=Array.prototype.indexOf.call(e.parentNode.children,e);e.style.setProperty('--d',(i%3)*0.12+'s')});
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.1,rootMargin:'0px 0px -5% 0px'});els.forEach(function(e){io.observe(e)})}else{els.forEach(function(e){e.classList.add('in')})}
 })();
-var PHONE="20100 000 0000";
+var PHONE="201000000000";
 document.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){document.querySelectorAll('.tab,form').forEach(function(x){x.classList.remove('on')});t.classList.add('on');document.getElementById(t.dataset.t).classList.add('on')}});
 function v(i){return document.getElementById(i).value}
 function setErr(k,t){var e=document.getElementById(k==='b'?'berr':'ferr');if(!e)return;e.textContent=t||'';e.style.display=t?'block':'none'}

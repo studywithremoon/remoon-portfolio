@@ -154,7 +154,7 @@ body.has-cart .fab{bottom:88px}
   <div class="info">
     <div class="card"><h3>المواعيد</h3><p>يوميًا من ٩ صباحًا<br>لـ ٢ بعد منتصف الليل</p></div>
     <div class="card"><h3>العنوان</h3><p>١٥ شارع الجمهورية</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=15+El+Gomhoreya+St">افتح في الخريطة</a></div>
-    <div class="card"><h3>للطلب</h3><p>واتساب أو تليفون<br><a href="tel:+20 100 000 0000 (رقم تجريبي — النموذج للعرض)" style="color:inherit">0100 000 0000</a></p></div>
+    <div class="card"><h3>للطلب</h3><p>واتساب أو تليفون<br><a href="tel:+201000000000" style="color:inherit">0100 000 0000</a></p></div>
   </div>
 </section>
 
@@ -191,7 +191,7 @@ const IMG={
 const API='https://jwxgewsmiltfhysbtpvn.supabase.co/rest/v1',KEY='sb_publishable_VvYkTE4e2-zXEDTmPqI8GA_aUSysAxz';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let OID=(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random());
-let WA='20100 000 0000';
+let WA='201000000000';
 const H={apikey:KEY,Authorization:'Bearer '+KEY};
 fetch(API+'/dm_settings?site=eq.restaurant&select=key,value',{headers:H}).then(r=>r.json()).then(rs=>{rs.forEach(x=>{if(x.key=='wa'&&x.value)WA=x.value})}).catch(()=>{});
 fetch(API+'/dm_menu_items?site=eq.restaurant&active=is.true&select=category,name,description,price,sort&order=sort',{headers:H}).then(r=>r.json()).then(rs=>{
