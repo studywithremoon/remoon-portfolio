@@ -1,0 +1,68 @@
+name: featmerge
+on:
+  push:
+    paths:
+      - '.github/workflows/featmerge.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          root = pathlib.Path('.')
+
+          # 1) sitemap: add the English privacy page
+          sm = root / 'sitemap.xml'
+          s = sm.read_text(encoding='utf-8')
+          if '/en/privacy/' not in s:
+              anchor = '<url><loc>https://remoon.is-a.dev/privacy/</loc><lastmod>2026-12-03</lastmod></url>'
+              add = '<url><loc>https://remoon.is-a.dev/en/privacy/</loc><lastmod>2026-12-07</lastmod></url>'
+              if anchor in s:
+                  s = s.replace(anchor, anchor + '\n  ' + add, 1)
+              else:
+                  s = s.replace('</urlset>', '  ' + add + '\n</urlset>', 1)
+              sm.write_text(s, encoding='utf-8')
+              print('sitemap: added /en/privacy/')
+
+          # 2) the shared feat.js must not add a tips link on pages that have no tips.html
+          fj = root / 'term1' / 'feat.js'
+          t = fj.read_text(encoding='utf-8')
+          target = '''if(n&&!n.querySelector('[href="tips.html"]'))'''
+          guarded = '''if(n&&location.pathname.indexOf('/term2/')<0&&!n.querySelector('[href="tips.html"]'))'''
+          if target in t:
+              fj.write_text(t.replace(target, guarded, 1), encoding='utf-8')
+              print('feat.js: tips link guarded for term2')
+          elif guarded in t:
+              print('feat.js: guard already there')
+          else:
+              raise SystemExit('feat.js: tips-link snippet not found')
+
+          # 3) one feat.js: term2 pages use the term1 copy, the dead root copy goes
+          t2 = root / 'term1' / 'term2'
+          for p in sorted(t2.glob('*.html')):
+              t = p.read_text(encoding='utf-8')
+              n = re.sub(r'src="feat\.js\?v=\d+"', 'src="../feat.js?v=13"', t)
+              if n != t:
+                  p.write_text(n, encoding='utf-8')
+                  print('term2 page switched:', p)
+          old = t2 / 'feat.js'
+          if old.exists():
+              old.unlink()
+              print('deleted term1/term2/feat.js')
+          dead = root / 'feat.js'
+          if dead.exists():
+              dead.unlink()
+              print('deleted unused root feat.js')
+          PY
+      - name: commit
+        run: |
+          git config user.name "Remoon Esam"
+          git config user.email "remooesam8+studywithremoon@gmail.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "One shared feat.js for every study page, and the English privacy page in the sitemap"
+          git push
