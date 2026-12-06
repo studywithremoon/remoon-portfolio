@@ -15,6 +15,8 @@
     var wantNums = me && me.getAttribute('data-nums') === '1';
     var siteAttr = me && me.getAttribute('data-site');
 
+    var EN = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+    var SHARE_LABEL = EN ? 'Share this page' : 'شارك الصفحة';
     var TITLE = document.title || 'الموقع';
     function cleanUrl() { try { return location.origin + location.pathname; } catch (e) { return location.href; } }
     var URL_ = cleanUrl();
@@ -40,8 +42,8 @@
     } catch (e0) {}
     var btn = el('button', BTN_CSS);
     btn.className = 'rsn-share';
-    btn.setAttribute('aria-label', 'شارك الصفحة');
-    btn.setAttribute('title', 'شارك الصفحة');
+    btn.setAttribute('aria-label', SHARE_LABEL);
+    btn.setAttribute('title', SHARE_LABEL);
     btn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0b1511" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="10.6" x2="15.4" y2="6.4"/><line x1="8.6" y1="13.4" x2="15.4" y2="17.6"/></svg>';
 
     var wrap = null;
