@@ -126,7 +126,10 @@ if(!SUPABASE_URL || !SUPABASE_ANON_KEY){
   const sb = $("#save"); if(sb){ sb.disabled = true; sb.textContent = "الحفظ بعد الربط"; sb.style.opacity = ".5"; }
   $("#status").textContent = "معاينة بدون قاعدة بيانات";
   const t = location.hash.replace("#","");
-  if(t) document.querySelector('[role=tab][data-tab="'+t+'"]')?.click();
+  if(t){
+    document.querySelectorAll("[role=tab]").forEach(x => x.setAttribute("aria-selected", String(x.dataset.tab===t)));
+    document.querySelectorAll("[data-panel]").forEach(x => x.classList.toggle("hide", x.dataset.panel!==t));
+  }
 } else {
   const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
   db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
