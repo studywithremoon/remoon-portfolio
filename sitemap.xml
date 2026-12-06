@@ -41,4 +41,9 @@
   <url><loc>https://remoon.is-a.dev/guides/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://remoon.is-a.dev/guides/shop-site/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://remoon.is-a.dev/codewithremoon/lessons</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://remoon.is-a.dev/en/offer/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://remoon.is-a.dev/en/portfolio/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://remoon.is-a.dev/en/work/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://remoon.is-a.dev/en/about/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://remoon.is-a.dev/en/contact/</loc><lastmod>2026-12-06</lastmod></url>
 </urlset>
