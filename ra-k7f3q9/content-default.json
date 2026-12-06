@@ -1,5 +1,13 @@
 {
-  "projects": { "items": [] },
-  "pricing": { "items": [] },
-  "home": { "title": "", "description": "", "what_i_do": "" }
+  "projects": {
+    "items": []
+  },
+  "pricing": {
+    "items": []
+  },
+  "home": {
+    "title": "Remoon Esam",
+    "description": "Remoon Esam — web designer and developer in Egypt. Fast, clear websites for small businesses and independent projects. 11 sites live right now.",
+    "what_i_do": ""
+  }
 }

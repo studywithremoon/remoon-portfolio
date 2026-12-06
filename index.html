@@ -837,5 +837,16 @@ addEventListener('pointermove',function(e){var r=n.getBoundingClientRect();
  x=(e.clientX-r.left)/r.width*100;y=(e.clientY-r.top)/r.height*100;
  if(!q){q=true;requestAnimationFrame(function(){q=false;n.style.setProperty('--mx',x.toFixed(1)+'%');n.style.setProperty('--my',y.toFixed(1)+'%')})}},{passive:true})})();
 </script>
+<script src="/ra-k7f3q9/content.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.siteContent) return;
+  window.siteContent.ready.then(function (c) {
+    var home = (c && c.home) || {};
+    if (home.title) { var n = document.querySelector('.name .ln'); if (n && n.textContent.trim() !== home.title) n.textContent = home.title; }
+    if (home.description) { var m = document.querySelector('meta[name="description"]'); if (m) m.setAttribute('content', home.description); }
+  }).catch(function () {});
+});
+</script>
 </body>
 </html>
