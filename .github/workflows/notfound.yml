@@ -1,0 +1,28 @@
+name: notfound
+on:
+  push:
+    paths:
+      - '.github/workflows/notfound.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          root = pathlib.Path('.')
+          page = '<!doctype html>\n<!-- © 2026 Remoon Esam. All rights reserved. -->\n<html lang="ar" dir="rtl">\n<head><meta charset="utf-8">\n<meta name="referrer" content="strict-origin-when-cross-origin">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="robots" content="noindex,follow">\n<meta name="theme-color" content="#0a090c">\n<title>الصفحة مش موجودة | Remoon Esam</title>\n<script>var p=location.pathname,m=/^\\/t\\/(?:[A-Za-z0-9-]*-)?[A-Za-z0-9]{8}\\/?$/.test(p);location.replace(m?(\'https://giftree.pages.dev\'+p+location.search+location.hash):\'/404/\')</script>\n<noscript><meta http-equiv="refresh" content="0;url=/404/"></noscript>\n<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0a090c;color:#f2ece0;font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;padding:32px;text-align:center}\na{color:#c9a961;text-decoration:none;border-bottom:1px solid #c9a96166;padding-bottom:2px}\np{line-height:1.9;font-size:16px;color:#a99f8e;margin:0 0 18px}\nb{display:block;font-size:22px;color:#f2ece0;margin-bottom:14px}</style>\n</head>\n<body><div><b>Remoon Esam</b><p>بنحوّلك على صفحة الموقع المناسبة…</p><a href="/404/">افتح صفحة الخطأ 404</a></div></body>\n</html>\n'
+          (root / '404.html').write_text(page, encoding='utf-8')
+          print('404.html rewritten:', len(page), 'bytes')
+          PY
+      - name: commit
+        run: |
+          git config user.name "Remoon Esam"
+          git config user.email "remooesam8+studywithremoon@gmail.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Make 404.html a small router instead of a copy of the old tree"
+          git push
