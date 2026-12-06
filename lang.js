@@ -57,6 +57,7 @@
 
   function pill() {
     if (!t || d.getElementById('lgpill')) return;
+    if (!d.body) { d.addEventListener('DOMContentLoaded', pill); return; }
     var a = d.createElement('a');
     a.id = 'lgpill';
     a.href = t;
