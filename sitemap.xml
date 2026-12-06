@@ -37,4 +37,5 @@
   <url><loc>https://remoon.is-a.dev/thanks/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://remoon.is-a.dev/rafeeq/</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://remoon.is-a.dev/demo-dental/</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://remoon.is-a.dev/terms/</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
 </urlset>
