@@ -44,4 +44,12 @@
   a.querySelector('span').textContent = label;
   (document.body || document.documentElement).appendChild(a);
   var tm;window.addEventListener('scroll',function(){a.classList.add('hid');clearTimeout(tm);tm=setTimeout(function(){a.classList.remove('hid')},700)},{passive:true});
+
+  // keep the fixed button from sitting on top of the last line of the page
+  try {
+    var PAD = 92;
+    var bcs = window.getComputedStyle(document.body);
+    var curPad = parseFloat(bcs.paddingBottom) || 0;
+    if (curPad < PAD) document.body.style.paddingBottom = PAD + 'px';
+  } catch (ePad) {}
 })();
