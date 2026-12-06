@@ -5,16 +5,19 @@
   var CONFIG = {
     number: '201223352462',                                  // country code + number, no + and no 00
     label: 'تواصل معانا',
-    message: 'حابب أتواصل معاكم في موقع {site}: '
+    message: 'حابب أتواصل معاكم في موقع {site}: ',
+    labelEn: 'Message me on WhatsApp',
+    messageEn: 'Hi, I would like to talk about the site {site}: '
   };
 
   var me = document.currentScript;
   var site = (me && me.getAttribute('data-name')) || (document.title || '').split(/[|·—]/)[0].trim() || (me && me.getAttribute('data-site')) || location.hostname;
   var number = (me && me.getAttribute('data-wa')) || CONFIG.number;
-  var label = (me && me.getAttribute('data-text')) || CONFIG.label;
+  var en = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+  var label = (me && me.getAttribute('data-text')) || (en ? CONFIG.labelEn : CONFIG.label);
   if (!number) return;
 
-  var msg = CONFIG.message.replace('{site}', site).replace('{url}', location.origin + location.pathname);
+  var msg = (en ? CONFIG.messageEn : CONFIG.message).replace('{site}', site).replace('{url}', location.origin + location.pathname);
   var href = 'https://wa.me/' + number + '?text=' + encodeURIComponent(msg);
 
   var css = ''
