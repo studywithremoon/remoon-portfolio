@@ -1,0 +1,35 @@
+name: cfprep
+on:
+  push:
+    paths:
+      - '.github/workflows/cfprep.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          root = pathlib.Path('.')
+          red = '# Cloudflare Pages redirects. GitHub Pages ignores this file; the HTML stubs stay\n# in place so both hosts behave the same. Fragments (#/t/CODE) are carried by the\n# browser across a redirect, so /tree/#/t/CODE still lands on the right tree.\n/tree            https://giftree.pages.dev/            302\n/tree/*          https://giftree.pages.dev/:splat     302\n/t/*             https://giftree.pages.dev/t/:splat   302\n/all-work-3d/*   /all-work/                            301\n/all-work-fx/*   /all-work/                            301\n/fx-preview/*    /all-work/                            301\n/demo-cafe-v2/*  /demo-cafe/                           301\n/gallery/en.html /en/                                  301\n'
+          p = root / '_redirects'
+          p.write_text(red, encoding='utf-8')
+          print('_redirects written')
+          sm = root / 'sitemap.xml'
+          s = sm.read_text(encoding='utf-8')
+          if 'codewithremoon/lessons</loc>' in s:
+              s = s.replace('codewithremoon/lessons</loc>', 'codewithremoon/lessons/</loc>')
+              sm.write_text(s, encoding='utf-8')
+              print('sitemap: lessons trailing slash fixed')
+          PY
+      - name: commit
+        run: |
+          git config user.name "Remoon Esam"
+          git config user.email "remooesam8+studywithremoon@gmail.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Add Cloudflare Pages redirect rules and fix the lessons sitemap entry"
+          git push
