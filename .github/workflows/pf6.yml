@@ -1,0 +1,54 @@
+name: pf6
+on:
+  push:
+    paths:
+      - '.github/workflows/pf6.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: build
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          
+          OLD_JS = 'var n=9411+t-B,e=document.getElementById("tpvnum"),w=document.getElementById("tpvn");'
+          NEW_JS = ('var n=9411+t-B;var _l=0;try{_l=+localStorage.getItem("tpv_last")||0}catch(_e){}'
+                    'var _f=Math.max(17415,_l);if(n<_f)n=_f;'
+                    'try{localStorage.setItem("tpv_last",String(n))}catch(_e){}'
+                    'var e=document.getElementById("tpvnum"),w=document.getElementById("tpvn");')
+          OLD_CATCH = '.catch(function(){})})();</script>'
+          NEW_CATCH = ('.catch(function(){try{var _l=+localStorage.getItem("tpv_last")||0;if(_l>17415){'
+                       'var e=document.getElementById("tpvnum"),w=document.getElementById("tpvn");'
+                       'if(e)e.textContent=f(_l);if(w)w.setAttribute("aria-label",f(_l)+w.getAttribute("aria-label").replace(/^[^ ]+/,""))}'
+                       '}catch(_e){}})})();</script>')
+          
+          def fix(path, dates, label_old, label_new):
+              p = pathlib.Path(path); s = p.read_text(encoding='utf-8'); o = s
+              s = s.replace('<bdi id="tpvnum">9411</bdi>', '<bdi id="tpvnum">17415</bdi>')
+              s = s.replace('aria-label="9411 ', 'aria-label="17415 ')
+              s = s.replace(label_old, label_new)
+              s = s.replace(OLD_JS, NEW_JS)
+              s = s.replace(OLD_CATCH, NEW_CATCH)
+              s = s.replace('.xgc{display:none}', '.gx .xgc{display:none!important}')
+              if s != o:
+                  p.write_text(s, encoding='utf-8')
+              print(path, 'changed', s != o,
+                    '| bdi 17415:', '<bdi id="tpvnum">17415</bdi>' in s,
+                    '| floor js:', '_f=Math.max(17415' in s,
+                    '| catch:', 'tpv_last' in s.split('catch(function(){})')[0] or 'catch(function(){try' in s,
+                    '| xgc fix:', '.gx .xgc{display:none!important}' in s)
+          
+          fix('portfolio/index.html', None, 'حتى ٤ ديسمبر ٢٠٢٦', 'حتى ٧ ديسمبر ٢٠٢٦')
+          fix('en/portfolio/index.html', None, 'up to 4 December 2026', 'up to 7 December 2026')
+          PY
+      - name: commit
+        run: |
+          git config user.name "Remoon Esam"
+          git config user.email "remooesam8+studywithremoon@gmail.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Keep the counter from ever dropping and hide the floating chips on small screens"
+          git push
