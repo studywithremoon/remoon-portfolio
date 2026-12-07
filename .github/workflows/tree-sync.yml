@@ -1,0 +1,36 @@
+name: tree-sync
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: fetch tree app
+      run: |
+        set -e
+        mkdir -p tree/f
+        for f in index.html app.js i18n.js sb.js config.js vc.js 2-hero.webp favicon.png; do
+          curl -sfL "https://giftree.pages.dev/$f" -o "tree/$f"
+        done
+        for f in b2ed8126498d.woff2 f8c8bb314ff3.woff2; do
+          curl -sfL "https://giftree.pages.dev/f/$f" -o "tree/f/$f"
+        done
+        ls -l tree | head
+    - name: rewrite for remoon.is-a.dev/tree
+      run: python3 .github/treefix.py
+    - name: commit
+      run: |
+        set -e
+        git config user.name "Remoon Esam"
+        git config user.email "remoon@users.noreply.github.com"
+        git add -A tree
+        if git diff --cached --quiet; then echo "tree already in sync"; exit 0; fi
+        git commit -m "tree: sync from giftree.pages.dev [skip ci]"
+        git push
