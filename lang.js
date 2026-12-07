@@ -210,7 +210,8 @@
       + 'background:rgba(10,9,12,.9);color:#e6cd86;border:1px solid rgba(241,235,221,.28);'
       + 'backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-decoration:none;white-space:nowrap';
     var host = null, sel = ['.top .r', 'header .in nav', 'header nav', '.top', 'header', 'nav'];
-    for (var i = 0; i < sel.length && !host; i++) {
+    // phones: never try to squeeze the pill into the header, float it clear from the start
+    for (var i = 0; W.innerWidth >= 620 && i < sel.length && !host; i++) {
       var c = d.querySelector(sel[i]);
       if (c && c.getClientRects().length && getComputedStyle(c).visibility !== 'hidden') host = c;
     }
