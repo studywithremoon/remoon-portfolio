@@ -213,5 +213,14 @@ var o=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersec
 </script>
 <script src="https://remoon-counter.pages.dev/counter.js" defer></script>
 <script src="/ig.js" defer></script>
-</body>
+<style id="visualfix">
+/* one button height on the whole page */
+.btn,.btn.sm,.ghost{height:52px!important;min-height:52px!important;box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;padding-top:0!important;padding-bottom:0!important;line-height:1!important;white-space:nowrap!important;max-width:100%!important}
+/* whatsapp green -> palette gold */
+.btn{background:var(--gold)!important;color:#141005!important;box-shadow:0 12px 30px -12px rgba(201,166,74,.55)!important}
+.btn:hover{box-shadow:0 16px 36px -12px rgba(201,166,74,.7)!important}
+.btn.sm{padding-inline:16px!important;font-size:14px!important;border-radius:12px!important}
+header{padding-top:6px!important;padding-bottom:6px!important}
+@media(max-width:420px){.btn{font-size:15px!important;padding-inline:14px!important}.btn.sm{font-size:13px!important;padding-inline:12px!important}}
+</style></body>
 </html>
