@@ -848,7 +848,14 @@
   const DAY = 864e5;
   const L = window.RAFEEQ_I18N || { num: n => Number(n || 0).toLocaleString('ar-EG'), locale: () => 'ar-EG', lang: 'ar', pick: (a, e) => a, isArabic: () => true };
   const ar = n => L.num(n);
-  const essayBlock = m => { try { return (window.NLP && window.NLP.essayBlock) ? window.NLP.essayBlock(m) : ''; } catch (e) { return ''; } };
+  const essayBlock = m => {
+    try {
+      const list = (window.NLP && window.NLP.essayQs) ? window.NLP.essayQs(m.text, 4) : [];
+      if (!list.length) return '';
+      return `<div class="card essay"><h3>أسئلة مقالية</h3><p class="muted small">جاوب بنفسك الأول، وبعدين افتح الإجابة النموذجية من مادتك.</p>` +
+        list.map((e, i) => `<details class="esq"><summary><b>${ar(i + 1)}.</b> ${esc(e.q)}</summary><div class="esa">${esc(e.a)}</div></details>`).join('') + `</div>`;
+    } catch (e) { return ''; }
+  };
   const today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); };
 
   /* ---------- الحالة ---------- */
