@@ -1830,3 +1830,20 @@
     } catch (e) { return ''; }
   };
 })();
+
+/* essay questions: build the view here because the UI helpers are not in the engine scope */
+(function () {
+  var N = window.NLP; if (!N || !N.essayQs) return;
+  var L = window.RAFEEQ_I18N || null;
+  var pick = function (a, e) { return L && L.pick ? L.pick(a, e) : a; };
+  var num = function (n) { return L && L.num ? L.num(n) : String(n); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
+  N.essayBlock = function (m) {
+    try {
+      var list = N.essayQs(m.text, 4); if (!list.length) return '';
+      return '<div class="card essay"><h3>' + pick('أسئلة مقالية', 'Essay questions') + '</h3><p class="muted small">' +
+        pick('جاوب بنفسك الأول، وبعدين افتح الإجابة النموذجية من مادتك.', 'Answer it yourself first, then open the model answer from your material.') + '</p>' +
+        list.map(function (e, i) { return '<details class="esq"><summary><b>' + num(i + 1) + '.</b> ' + esc(e.q) + '</summary><div class="esa">' + esc(e.a) + '</div></details>'; }).join('') + '</div>';
+    } catch (e) { return ''; }
+  };
+})();
