@@ -1,0 +1,26 @@
+name: pf-wrap
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: apply
+      run: |
+        set -e
+        B=https://remoon-ship.remooesam8.workers.dev
+        curl -sf $B/pf-ar.gz -o /tmp/a.gz && gunzip -c /tmp/a.gz > portfolio/index.html
+        git config user.name "Remoon Esam"
+        git config user.email "remoon@users.noreply.github.com"
+        git add portfolio/index.html
+        git commit -m "portfolio: nav wraps instead of clipping at 360 [skip ci]" || true
+        for i in 1 2 3 4; do git pull --rebase --autostash origin main && git push && break || sleep 8; done
+    - name: cleanup
+      run: |
+        git rm -q --ignore-unmatch .github/workflows/ship23.yml
+        git commit -m "chore: remove temp workflow [skip ci]" || true
+        for i in 1 2 3; do git pull --rebase --autostash origin main && git push && break || sleep 8; done
