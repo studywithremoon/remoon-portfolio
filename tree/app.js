@@ -74,7 +74,7 @@ function closeSheet(){$('back').classList.remove('on');$('sheet').classList.remo
 $('back').onclick=closeSheet;$('sClose').onclick=closeSheet;
 function pingView(id){try{if(window.__pv)return;window.__pv=1;const b=JSON.stringify({p_tree:id||null,p_path:location.pathname});fetch(SBc.url+'/rest/v1/rpc/xt_view',{method:'POST',keepalive:true,headers:{apikey:SBc.key,Authorization:'Bearer '+SBc.key,'Content-Type':'application/json'},body:b}).catch(()=>{})}catch(e){}}
 const url=id=>'https://remoon.is-a.dev/tree/#/t/'+id;
-let T=null,G=[],timer=null,OPEN=Date.parse('2026-12-31T22:00:00Z'),SKEW=0,cdt=null;
+let T=null,G=[],timer=null,OPEN=new Date(2027,0,1).getTime(),SKEW=0,cdt=null;
 const now=()=>Date.now()+SKEW,locked=()=>now()<OPEN;
 const ARD='٠١٢٣٤٥٦٧٨٩',cdNum=n=>String(n).replace(/\d/g,d=>ARD[d]),cdEN=()=>document.documentElement.lang==='en';
 function cdUnit(n,one,two,few,many,en){if(!n)return '';if(cdEN())return n+en;if(n===1)return one;if(n===2)return two;if(n<11)return cdNum(n)+' '+few;return cdNum(n)+' '+many}
