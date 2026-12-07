@@ -5,7 +5,7 @@
 
   var KEY = 'rafeeq.lang';
   var CKEY = 'rafeeq.country';
-  var API = 'https://giftree.pages.dev/api/country';
+  var API = 'https://remoon-geo.pages.dev/geo';
   var AR = /[\u0600-\u06FF]/;
 
   /* الدول اللي بتتكلم عربي — الزائر منها بيفتح عربي */

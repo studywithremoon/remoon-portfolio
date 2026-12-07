@@ -16,6 +16,27 @@ if 'giftree.pages.dev' not in idx:
     idx = idx.replace("connect-src 'self'", "connect-src 'self' https://giftree.pages.dev", 1)
     print('csp: giftree stats allowed')
 (OUT / 'index.html').write_text(idx, encoding='utf-8')
+# --- absolute endpoints: this copy is served by GitHub Pages, which has no /api ---
+for name in ('config.js', 'i18n.js'):
+    p = OUT / name
+    js = p.read_text(encoding='utf-8')
+    if "'/api/country'" in js or '"/api/country"' in js:
+        js = js.replace("'/api/country'", "'https://remoon-geo.pages.dev/geo'")
+        js = js.replace('"/api/country"', '"https://remoon-geo.pages.dev/geo"')
+        p.write_text(js, encoding='utf-8')
+        print('csp: country lookup -> remoon-geo')
+_vc = OUT / 'vc.js'
+_v = _vc.read_text(encoding='utf-8')
+if "get('/api/stats')" in _v:
+    _v = _v.replace("get('/api/stats')", "get('https://giftree.pages.dev/api/stats')", 1)
+    _vc.write_text(_v, encoding='utf-8')
+    print('vc: stats -> giftree')
+_idx = (OUT / 'index.html').read_text(encoding='utf-8')
+if 'remoon-geo.pages.dev' not in _idx:
+    _idx = _idx.replace("connect-src 'self'", "connect-src 'self' https://remoon-geo.pages.dev", 1)
+    (OUT / 'index.html').write_text(_idx, encoding='utf-8')
+    print('csp: remoon-geo allowed')
+
 # let the copy run on our own domain: the app refuses to start anywhere but giftree
 ajs = (OUT / 'app.js').read_text(encoding='utf-8')
 old = '^(giftree\\.pages\\.dev|localhost'

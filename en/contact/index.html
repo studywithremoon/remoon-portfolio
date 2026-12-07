@@ -138,7 +138,17 @@
     if(link && !/^[a-z]+:\/\/|^[\w.-]+\.[a-z]{2,}/i.test(link)){setErr('cf-link-err','That link does not look right.');bad=true}else setErr('cf-link-err','');
     if(bad){var first=f.querySelector('[aria-invalid="true"]');if(first)first.focus();return}
     var msg='New website request\nName: '+name+'\nBusiness: '+biz+'\nWhat I need: '+need+'\nWhatsApp: '+wa+(link?'\nLink: '+link:'');
-    var url=WA+'?text=I%20want%20a%20website%20for%20my%20business"sec rv"><h2>Other ways</h2><ol class="items">
+    var url=WA+'?text='+encodeURIComponent(msg);
+    var ok=document.getElementById('cf-ok');
+    document.getElementById('cf-fallback').href=url;
+    ok.classList.add('show');
+    window.open(url,'_blank','noopener');
+    ok.scrollIntoView({block:'nearest'});
+  });
+})();
+</script>
+</section>
+<section class="sec rv"><h2>Other ways</h2><ol class="items">
 <li><span class="n">01</span><div><a class="row" href="mailto:remooesam8@gmail.com"><h3>Email</h3><p><span dir="ltr">remooesam8@gmail.com</span></p><span class="go">Send an email ←</span></a></div></li>
 <li><span class="n">02</span><div><a class="row" href="https://wa.me/201223352462"><h3>WhatsApp number</h3><p><span dir="ltr">0122 335 2462</span></p><span class="go">Open WhatsApp ←</span></a></div></li>
 <li><span class="n">03</span><div><a class="row" href="https://www.linkedin.com/in/remoon-esam/"><h3>LinkedIn</h3><p>linkedin.com/in/remoon-esam</p><span class="go">Profile ←</span></a></div></li>
