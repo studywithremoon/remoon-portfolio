@@ -197,8 +197,8 @@ main .quiet li{border:1px solid #ffffff1a;border-radius:100px;padding:6px 14px;f
 <script>(function(){var d=document,r=d.documentElement,B=d.getElementById('lg'),lang='ar',red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 r.classList.add('js');
 var L=d.querySelectorAll('[data-en]');for(var i=0;i<L.length;i++)L[i].setAttribute('data-ar',L[i].textContent);
-function ap(){for(var i=0;i<L.length;i++)L[i].textContent=L[i].getAttribute('data-'+lang);r.lang=lang;r.dir=lang=='ar'?'rtl':'ltr';if(B)B.textContent=lang=='ar'?'EN':'عربي'}
-if(B)B.onclick=function(){lang=lang=='ar'?'en':'ar';ap()};if(/lang=en/.test(location.search)){lang='en';ap()}
+function ap(){L=d.querySelectorAll('[data-en]');for(var i=0;i<L.length;i++){if(!L[i].hasAttribute('data-ar'))L[i].setAttribute('data-ar',L[i].textContent);L[i].textContent=L[i].getAttribute('data-'+lang)};r.lang=lang;r.dir=lang=='ar'?'rtl':'ltr';if(B)B.textContent=lang=='ar'?'EN':'عربي'}
+if(B)B.onclick=function(){lang=lang=='ar'?'en':'ar';ap()};if(/lang=en/.test(location.search)){lang='en';ap();setTimeout(ap,400);setTimeout(ap,1500)}
 var R=d.querySelectorAll('.rv');
 if(!('IntersectionObserver' in window)||red){for(var j=0;j<R.length;j++)R[j].classList.add('in')}
 else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);e.target.querySelectorAll('[data-n]').forEach(count)}})},{threshold:.12});
