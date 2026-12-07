@@ -176,7 +176,8 @@
 | 2026-12-07 | /demo-clothing/, /en/ | demo-clothing: let the announcement bar wrap on narrow screens (4px horizontal scroll at 320) | `3d9d5c9` |
 | 2026-12-07 | /.github/, /demo-cafe/, /en/, /fonts/ +1 | fix: en/contact form script, en/demo-restaurant assets and menu key, rafeeq country CORS, /new Arabic font, tree API endpoints absolute, demo-cafe/en stub | `40dba68` |
 | 2026-12-07 | /lang.js/ | lang: the language button reads AR on English pages so the English version carries no Arabic text | `d96e5db` |
+| 2026-12-07 | /portfolio/, /en/portfolio/ | portfolio: rebuild — 6 real projects with real screenshots plus 10 design samples, live visit numbers from our own counter, and 2x2 stats on phones | `6bc2abe` |
 | 2026-12-07 | /about/, /all-work/, /awwal-fani/, /changelog/ +30 | portfolio: remove all prices from /portfolio/ and /en/portfolio/, finish English swap coverage, point every counter at the live host | `1c6e3fc` |
 
-عدد بنود الإضافات: **133**
+عدد بنود الإضافات: **134**
 
