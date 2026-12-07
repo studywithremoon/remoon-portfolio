@@ -9,7 +9,9 @@
   var CFG = (window.RAFEEQ_CONFIG && window.RAFEEQ_CONFIG.reviews) || {};
   var API = (CFG.url || '').replace(/\/+$/, '');
   var KEY = CFG.key || '';
+  var API = (CFG.counter || 'https://remoon-counter.pages.dev').replace(/\/+$/, '');
   var SITE = CFG.site || 'rafeeq';
+  var COUNTER = (CFG.counter || 'https://remoon-counter.pages.dev').replace(/\/+$/, '');
 
   function ar(n) { try { return Number(n || 0).toLocaleString('ar-EG'); } catch (e) { return String(n || 0); } }
   function esc(s) {
@@ -49,7 +51,7 @@
   /* ---------- عدّاد الزوار ---------- */
   var visitsCache = null;
   function apiStats() {
-    return fetch(API + '/stats?s=' + encodeURIComponent(location.hostname), { cache: 'no-store' })
+    return fetch(COUNTER + '/stats?s=' + encodeURIComponent(location.hostname), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .catch(function () { return null; });
   }
@@ -62,10 +64,8 @@
   }
   function visitsText(v) {
     if (!v || v.total == null) return '';
-    var en = !!(window.RAFEEQ_I18N && window.RAFEEQ_I18N.lang === 'en');
-    function n(x) { try { return en ? Number(x || 0).toLocaleString('en-US') : ar(x); } catch (e) { return String(x || 0); } }
-    var t = en ? n(v.total) + (v.total === 1 ? ' visit' : ' visits') : n(v.total) + ' زيارة';
-    if (v.today != null) t += ' · ' + (en ? n(v.today) + ' today' : n(v.today) + ' النهاردة');
+    var t = ar(v.total) + ' زيارة';
+    if (v.today != null) t += ' · ' + ar(v.today) + ' النهاردة';
     return t;
   }
   function paintVisits() {
@@ -96,7 +96,7 @@
     if (!total) {
       return '<div class="rv-sum empty"><b>لسه مفيش آراء منشورة</b><small>كن أول واحد يقول رأيه في رفيق</small></div>';
     }
-    return '<div class="rv-sum"><div class="rv-avg"><b>' + (avg ? avg.toFixed(1).replace('.0', '') : '—') + '</b><small>من ٥</small></div>' +
+    return '<div class="rv-sum"><div class="rv-avg"><b>' + (avg ? ar(Number(avg.toFixed(1))) : '—') + '</b><small>من ٥</small></div>' +
       '<div class="rv-sumtx">' + starRow(Math.round(avg)) +
       '<small>' + ar(total) + (total===1?' رأي منشور':(total===2?' رأيان منشوران' : ' آراء منشورة')) + '</small></div></div>';
   }
@@ -170,7 +170,7 @@
     function paintRate(st, mine2) {
       if (!st) { rateStat.textContent = ''; return; }
       var n = Number(st.count) || 0, a = Number(st.avg) || 0;
-      rateStat.textContent = n ? ('متوسط ' + a.toFixed(1).replace('.0', '') + ' من ٥ · ' + ar(n) + ' مقيّم') : 'لسه مفيش تقييمات — كن أول واحد';
+      rateStat.textContent = n ? ('متوسط ' + ar(Number(a.toFixed(1))) + ' من ٥ · ' + ar(n) + ' آراء') : 'لسه مفيش تقييمات — كن أول واحد';
       var all = ratePick.querySelectorAll('.rv-rp');
       for (var i = 0; i < all.length; i++) all[i].classList.toggle('on', mine2 ? +all[i].getAttribute('data-v') <= mine2 : false);
     }
