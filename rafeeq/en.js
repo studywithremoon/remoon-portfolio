@@ -376,7 +376,8 @@ window.RAFEEQ_EN = {
     [/^كمّل مذاكرة «(.+)»$/, "Continue \u201C$1\u201D"],
     [/^اعمل اختبار في «(.+)»$/, "Take a quiz on \u201C$1\u201D"],
     [/^(\d[\d,]*)\s*مادة على جهازك$/, "$1 subjects on your device"],
-    [/^صفحة\s*(\d[\d,]*)\s*من\s*(\d[\d,]*)\s*: بنقراها بالصورة$/, "Page $1 of $2: reading it as an image"]
+    [/^صفحة\s*(\d[\d,]*)\s*من\s*(\d[\d,]*)\s*: بنقراها بالصورة$/, "Page $1 of $2: reading it as an image"],
+    [/^([\d\u0660-\u0669][\d\u0660-\u0669,\u066C]*)\s*زيارة$/, "$1 visits"]
   ]
 };
 
@@ -384,6 +385,10 @@ window.RAFEEQ_EN = {
 (function () {
   var P = window.RAFEEQ_EN && window.RAFEEQ_EN.phrases;
   if (!P) return;
+  P['الخصوصية'] = 'Privacy';
+  P['الشروط'] = 'Terms';
+  P['التنقل'] = 'Navigation';
+  P['خدمات مواقع'] = 'Site services';
   P['أسئلة مقالية'] = 'Essay questions';
   P['جاوب بنفسك الأول، وبعدين افتح الإجابة النموذجية من مادتك.'] = 'Answer it yourself first, then open the model answer from your material.';
 })();

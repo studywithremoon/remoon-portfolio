@@ -77,7 +77,8 @@
   var AR_DIGITS = /[\u0660-\u0669\u06F0-\u06F9]/;
   function toLatinDigits(s) {
     return String(s).replace(/[\u0660-\u0669]/g, function (c) { return String(c.charCodeAt(0) - 0x0660); })
-                    .replace(/[\u06F0-\u06F9]/g, function (c) { return String(c.charCodeAt(0) - 0x06F0); });
+                    .replace(/[\u06F0-\u06F9]/g, function (c) { return String(c.charCodeAt(0) - 0x06F0); })
+                    .replace(/\u066C/g, ',');
   }
 
   function tr(text) {
@@ -88,10 +89,10 @@
     }
     if (!t || !AR.test(t)) return s;
     var p = P[t];
-    if (p != null) return s.replace(t, p);
+    if (p != null) return s.replace(t, toLatinDigits(p));
     for (var i = 0; i < R.length; i++) {
       if (!R[i] || !R[i][0]) continue;
-      if (R[i][0].test(t)) { R[i][0].lastIndex = 0; return s.replace(t, t.replace(R[i][0], R[i][1])); }
+      if (R[i][0].test(t)) { R[i][0].lastIndex = 0; return s.replace(t, toLatinDigits(t.replace(R[i][0], R[i][1]))); }
     }
     return s;
   }
@@ -126,6 +127,11 @@
     if (node.nodeType !== 1) return;
     var tag = node.tagName;
     if (node.isContentEditable) return;
+    /* عناصر معاها ترجمة جاهزة في data-en: استخدمها بدل ما تفضل عربي */
+    if (I.lang === 'en' && node.getAttribute) {
+      var de = node.getAttribute('data-en');
+      if (de && !node.children.length && node.textContent !== de) node.textContent = de;
+    }
     for (var a = 0; a < ATTRS.length; a++) {
       var av = node.getAttribute && node.getAttribute(ATTRS[a]);
       if (av && AR.test(av)) { var nv2 = tr(av); if (nv2 !== av) node.setAttribute(ATTRS[a], nv2); }
@@ -163,7 +169,7 @@
     }
     var label = I.lang === 'en' ? 'عربي' : 'English';
     if (el.textContent !== label) el.textContent = label;
-    var al = I.lang === 'en' ? 'التبديل إلى العربية' : 'Switch to English';
+    var al = I.lang === 'en' ? 'Switch to Arabic' : 'Switch to English';
     if (el.getAttribute('aria-label') !== al) { el.setAttribute('aria-label', al); el.setAttribute('title', al); }
   }
 
