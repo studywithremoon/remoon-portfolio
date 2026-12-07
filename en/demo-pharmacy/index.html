@@ -186,6 +186,7 @@ footer a{color:var(--mint);font-weight:700}
 <link rel="alternate" hreflang="en" href="https://remoon.is-a.dev/en/demo-pharmacy/">
 <link rel="alternate" hreflang="x-default" href="https://remoon.is-a.dev/demo-pharmacy/">
 <style>#lgpill{display:none!important}</style>
+<style id="gapfix">#products{padding-top:30px}</style>
 </head>
 <body>
 <div class="glow"></div>
@@ -338,16 +339,16 @@ footer a{color:var(--mint);font-weight:700}
   /* products */
   var P=[
     {c:'Vitamins',n:'Vitamin C 1000 effervescent',d:'20 effervescent tablets',p:85,tag:'Best seller',img:'img/photo-1607619056574-7b8d3ee536b2.webp'},
-    {c:'Skincare',n:'Vitamin C face serum',d:'30 ml - hydration and glow',p:220,old:280,img:'img/photo-1584362917165-526a968579e8.webp'},
-    {c:'Kids',n:'Baby formula 400 g',d:'0 to 12 months',p:210,img:'img/photo-1579154204601-01588f351e67.webp'},
-    {c:'Devices',n:'Digital blood pressure monitor',d:'One year guarantee - large screen',p:650,old:720,tag:'Guaranteed',img:'img/photo-1515488042361-ee00e0ddd4e4.webp'},
-    {c:'First aid',n:'Sterile gauze and plasters',d:'A complete first aid box',p:35,img:'img/photo-1556228578-8c89e6adf883.webp'},
+    {c:'Skincare',n:'Vitamin C face serum',d:'30 ml - hydration and glow',p:220,old:280,img:'img/photo-1556228720-195a672e8a03.webp'},
+    {c:'Kids',n:'Baby formula 400 g',d:'0 to 12 months',p:210,img:'img/photo-1515488042361-ee00e0ddd4e4.webp'},
+    {c:'Devices',n:'Digital blood pressure monitor',d:'One year guarantee - large screen',p:650,old:720,tag:'Guaranteed',img:'img/bp-monitor.webp'},
+    {c:'First aid',n:'Sterile gauze and plasters',d:'A complete first aid box',p:35,img:'img/gauze.webp'},
     {c:'First aid',n:'Hand sanitiser 250 ml',d:'70% alcohol',p:25,img:'img/photo-1583947215259-38e31be8751f.webp'},
-    {c:'Vitamins',n:'Omega 3 capsules',d:'60 capsules',p:180,img:'img/photo-1584634731339-252c581abfc5.webp'},
-    {c:'Skincare',n:'Sun block SPF50',d:'Face and body',p:190,img:'img/photo-1556228720-195a672e8a03.webp'},
+    {c:'Vitamins',n:'Omega 3 capsules',d:'60 capsules',p:180,img:'img/photo-1584362917165-526a968579e8.webp'},
+    {c:'Skincare',n:'Sun block SPF50',d:'Face and body',p:190,img:'img/photo-1556228578-8c89e6adf883.webp'},
     {c:'Pain relief',n:'Paracetamol 500',d:'20 tablets',p:18,img:'img/photo-1550572017-edd951b55104.webp'},
     {c:'Pain relief',n:'Fast headache relief',d:'12 effervescent tablets',p:42,img:'img/photo-1631549916768-4119b2e5f926.webp'},
-    {c:'Devices',n:'Digital thermometer',d:'Reads in 30 seconds',p:60,img:'img/photo-1584017911766-d451b3d0e843.webp'},
+    {c:'Devices',n:'Digital thermometer',d:'Reads in 30 seconds',p:60,img:'img/thermometer.webp'},
     {c:'Kids',n:'Baby nappy rash cream',d:'50 g - gentle on the skin',p:75,img:'img/photo-1519689680058-324335c77eba.webp'}
   ];
   var cats=['All'].concat(P.map(function(x){return x.c}).filter(function(v,i,a){return a.indexOf(v)===i}));
