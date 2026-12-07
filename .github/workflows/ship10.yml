@@ -24,7 +24,9 @@ jobs:
         git config user.email "remoon@users.noreply.github.com"
         git add -A
         git commit -m "tree: webfont paths under /tree/f/ + privacy link contrast [skip ci]" || true
-        git push
+        for i in 1 2 3 4; do
+          git pull --rebase --autostash origin main && git push && break || sleep 8
+        done
     - name: cleanup
       run: |
         git rm -q --ignore-unmatch .github/workflows/ship10.yml
