@@ -86,6 +86,19 @@
 
   // ---- in-place swap for pages that have no English twin ----------------------
   var swapped = false;
+  function head(lang) {
+    var en = lang === 'en';
+    var t = d.querySelector('title[data-en]');
+    if (t) {
+      if (!t.hasAttribute('data-ar')) t.setAttribute('data-ar', t.textContent);
+      t.textContent = en ? t.getAttribute('data-en') : t.getAttribute('data-ar');
+    }
+    Array.prototype.forEach.call(d.querySelectorAll('meta[data-en]'), function (m) {
+      if (!m.hasAttribute('data-ar')) m.setAttribute('data-ar', m.getAttribute('content') || '');
+      m.setAttribute('content', en ? m.getAttribute('data-en') : m.getAttribute('data-ar'));
+    });
+  }
+
   function swapTo(lang) {
     var els = d.querySelectorAll('[data-en]');
     if (!els.length) return false;
@@ -121,6 +134,7 @@
     }
     if (lang === 'en') { h.lang = 'en'; h.dir = 'ltr'; }
     swapped = lang === 'en';
+    try { head(lang); } catch (e) {}
     try { d.dispatchEvent(new CustomEvent('remoon:lang', { detail: { lang: lang } })); } catch (e) {}
     return true;
   }
