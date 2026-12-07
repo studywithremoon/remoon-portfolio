@@ -1,0 +1,30 @@
+name: ship-pf-copy
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: files
+      run: |
+        set -e
+        B=https://remoon-ship.remooesam8.workers.dev
+        curl -sf $B/pf-ar.gz -o /tmp/a.gz && gunzip -c /tmp/a.gz > portfolio/index.html
+        curl -sf $B/pf-en.gz -o /tmp/b.gz && gunzip -c /tmp/b.gz > en/portfolio/index.html
+        grep -c "بصمّم وأبنى" portfolio/index.html
+        grep -c "Arabic and English" en/portfolio/index.html
+        git config user.name "Remoon Esam"
+        git config user.email "remoon@users.noreply.github.com"
+        git add portfolio/index.html en/portfolio/index.html
+        git diff --cached --stat
+        git commit -m "portfolio: wider headline, no field or language, modern headline font [skip ci]"
+        git push
+    - name: cleanup
+      run: |
+        git rm -q --ignore-unmatch .github/workflows/ship7.yml
+        git commit -m "chore: remove temp workflow [skip ci]" || true
+        git push || true
