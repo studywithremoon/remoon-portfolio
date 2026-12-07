@@ -44,6 +44,16 @@
     + '<span></span>';
   a.querySelector('span').textContent = label;
   (document.body || document.documentElement).appendChild(a);
+  document.addEventListener('remoon:lang', function (e) {
+    var l = (e.detail && e.detail.lang) || ((document.documentElement.lang || '').toLowerCase().indexOf('en') === 0 ? 'en' : 'ar');
+    var en2 = l === 'en';
+    var lab = (me && me.getAttribute('data-text')) || (en2 ? CONFIG.labelEn : CONFIG.label);
+    var m2 = (en2 ? CONFIG.messageEn : CONFIG.message).replace('{site}', site).replace('{url}', location.origin + location.pathname);
+    a.setAttribute('aria-label', lab);
+    var sp = a.querySelector('span'); if (sp) sp.textContent = lab;
+    a.href = 'https://wa.me/' + number + '?text=' + encodeURIComponent(m2);
+  });
+
   var tm;window.addEventListener('scroll',function(){a.classList.add('hid');clearTimeout(tm);tm=setTimeout(function(){a.classList.remove('hid')},700)},{passive:true});
 
   // keep the fixed button from sitting on top of the last line of the page
