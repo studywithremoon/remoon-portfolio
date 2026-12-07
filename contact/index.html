@@ -109,7 +109,7 @@
     <div class="hint">عشان أرد عليك على نفس الرقم.</div>
     <div class="err" id="cf-wa-err" aria-live="polite"></div>
   </div>
-  <div class="f">
+  <div class="f"><label for="cf-budget">ميزانيتك (اختياري)</label><select id="cf-budget" name="budget"><option value="">مش محدد لسه</option><option>أقل من ٢٠٠٠ جنيه</option><option>٢٠٠٠ – ٥٠٠٠ جنيه</option><option>٥٠٠٠ – ١٠٠٠٠ جنيه</option><option>أكتر من ١٠٠٠٠ جنيه</option></select><div class="hint">لو حابب، ده بيساعدني أقولك أنسب باقة.</div></div><div class="f">
     <label for="cf-link">لينك صفحتك أو صفحتك على فيسبوك (اختياري)</label>
     <input id="cf-link" name="link" type="text" maxlength="200" dir="ltr" placeholder="https://" aria-describedby="cf-link-err">
     <div class="err" id="cf-link-err" aria-live="polite"></div>
@@ -129,7 +129,7 @@
   function val(id){return (document.getElementById(id).value||'').trim()}
   f.addEventListener('submit',function(e){
     e.preventDefault();
-    var name=val('cf-name'),biz=val('cf-biz'),need=val('cf-need'),wa=val('cf-wa'),link=val('cf-link');
+    var budget=val('cf-budget'),name=val('cf-name'),biz=val('cf-biz'),need=val('cf-need'),wa=val('cf-wa'),link=val('cf-link');
     var bad=false;
     if(name.length<2){setErr('cf-name-err','اكتب اسمك.');bad=true}else setErr('cf-name-err','');
     if(!biz){setErr('cf-biz-err','اختار نوع النشاط.');bad=true}else setErr('cf-biz-err','');
@@ -138,7 +138,7 @@
     if(digits.length<8){setErr('cf-wa-err','اكتب رقم واتساب صحيح.');bad=true}else setErr('cf-wa-err','');
     if(link && !/^[a-z]+:\/\/|^[\w.-]+\.[a-z]{2,}/i.test(link)){setErr('cf-link-err','اللينك شكله مش مظبوط.');bad=true}else setErr('cf-link-err','');
     if(bad){var first=f.querySelector('[aria-invalid="true"]');if(first)first.focus();return}
-    var msg='طلب موقع جديد\nالاسم: '+name+'\nالنشاط: '+biz+'\nالمطلوب: '+need+'\nرقم الواتساب: '+wa+(link?'\nاللينك: '+link:'');
+    var msg='طلب موقع جديد\nالاسم: '+name+'\nالنشاط: '+biz+'\nالمطلوب: '+need+'\nرقم الواتساب: '+wa+(budget?'\nالميزانية: '+budget:'')+(link?'\nاللينك: '+link:'');
     var url=WA+'?text='+encodeURIComponent(msg);
     var ok=document.getElementById('cf-ok');
     document.getElementById('cf-fallback').href=url;
