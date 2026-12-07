@@ -3,12 +3,20 @@ OUT = pathlib.Path('tree')
 idx = (OUT / 'index.html').read_text(encoding='utf-8')
 if 'شجرة الأمنيات' not in idx: sys.exit('index.html does not look like the tree app')
 if (OUT / 'app.js').stat().st_size < 50000: sys.exit('app.js too small')
-m = re.search(r'v=(\d{8}[A-Za-z]?)', idx)
+m = re.search(r'v=(\d{8}[A-Za-z]{0,2})', idx)
 ver = m.group(1) if m else datetime.datetime.utcnow().strftime('%Y%m%d%H')
+# the fetch pulls file by file, so a deploy landing mid-fetch leaves the copy with
+# files from two different versions. refuse to commit a mixed snapshot.
+_vf = OUT / 'ver.txt'
+if _vf.exists():
+    _fetched = _vf.read_text(encoding='utf-8').strip()
+    if _fetched != ver:
+        sys.exit('version mismatch: index.html says %s, ver.txt says %s - the files came from two different deploys, skipping this sync' % (ver, _fetched))
 idx = re.sub(r'(src|href)="/(app\.js|i18n\.js|sb\.js|config\.js|vc\.js|2-hero\.webp|favicon\.png|f/)',
              r'\1="/tree/\2', idx)
 idx = idx.replace('https://giftree.pages.dev/', 'https://remoon.is-a.dev/tree/')
 idx = re.sub(r'<meta property="og:image" content="[^"]*">', '', idx)
+idx = re.sub(r'<meta name="version" content="[^"]*">', '', idx)
 badge = '<meta name="version" content="%s">' % ver
 idx = idx.replace('</head>', badge + '</head>', 1)
 # allow the visit counter to read the stats endpoint on giftree
