@@ -197,7 +197,7 @@ main .quiet li{border:1px solid #ffffff1a;border-radius:100px;padding:6px 14px;f
 <script>(function(){var d=document,r=d.documentElement,B=d.getElementById('lg'),lang='ar',red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 r.classList.add('js');
 var L=d.querySelectorAll('[data-en]');for(var i=0;i<L.length;i++)L[i].setAttribute('data-ar',L[i].textContent);
-function ap(){L=d.querySelectorAll('[data-en]');for(var i=0;i<L.length;i++){if(!L[i].hasAttribute('data-ar'))L[i].setAttribute('data-ar',L[i].textContent);L[i].textContent=L[i].getAttribute('data-'+lang)};r.lang=lang;r.dir=lang=='ar'?'rtl':'ltr';if(B)B.textContent=lang=='ar'?'EN':'عربي'}
+function ap(){L=d.querySelectorAll('[data-en]');for(var i=0;i<L.length;i++){if(!L[i].hasAttribute('data-ar'))L[i].setAttribute('data-ar',L[i].textContent);L[i].textContent=L[i].getAttribute('data-'+lang)};var A=d.querySelectorAll('[data-en-alt]');for(var k=0;k<A.length;k++){if(!A[k].hasAttribute('data-ar-alt'))A[k].setAttribute('data-ar-alt',A[k].getAttribute('alt')||'');A[k].setAttribute('alt',A[k].getAttribute('data-'+lang+'-alt'))};r.lang=lang;r.dir=lang=='ar'?'rtl':'ltr';if(B)B.textContent=lang=='ar'?'EN':'عربي'}
 if(B)B.onclick=function(){lang=lang=='ar'?'en':'ar';ap()};if(/lang=en/.test(location.search)){lang='en';ap();setTimeout(ap,400);setTimeout(ap,1500)}
 var R=d.querySelectorAll('.rv');
 if(!('IntersectionObserver' in window)||red){for(var j=0;j<R.length;j++)R[j].classList.add('in')}
