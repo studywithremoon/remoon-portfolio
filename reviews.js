@@ -10,6 +10,7 @@
   var site = (me && me.getAttribute('data-site')) || location.hostname.replace(/^www\./, '');
   var root = document.querySelector('[data-reviews]');
   var EN = !!(me && me.getAttribute('data-lang') === 'en');
+  function arNum(n) { if (EN) return String(n); try { return Number(n).toLocaleString('ar-EG'); } catch (e) { return String(n); } }
   function t(ar, en) { return EN ? en : ar; }
   if (!root) return;
 
@@ -124,8 +125,8 @@
       if (total > 0) {
         avg.innerHTML = '';
         var s = el('span'); s.textContent = stars(Math.round(av)) + ' ';
-        var bb = el('b'); bb.textContent = (Math.round(av * 10) / 10).toString();
-        var rest = el('span'); rest.textContent = t(' من 5 · ',' out of 5 · ') + total + t(' رأي',' reviews');
+        var bb = el('b'); bb.textContent = arNum(Math.round(av * 10) / 10);
+        var rest = el('span'); rest.textContent = t(' من ٥ · ',' out of 5 · ') + arNum(total) + t(' آراء',' reviews');
         avg.appendChild(s); avg.appendChild(bb); avg.appendChild(rest);
       } else { avg.textContent = ''; }
       list.innerHTML = '';
