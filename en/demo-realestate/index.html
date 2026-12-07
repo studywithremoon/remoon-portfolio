@@ -365,6 +365,8 @@ fetch(API+'/dm_properties?site=eq.realestate&active=is.true&select=*&order=sort'
 .then(function(r){if(!r.ok)throw 0;return r.json()})
 .then(function(rows){
   if(!rows||!rows.length)return;
+  var EN={"1":["120 m² flat on Adnan Street","3 bedrooms and 2 bathrooms, 4th floor, fully finished","EGP 1,650,000","120 m² · 3 bedrooms · 2 bathrooms"],"2":["150 m² flat in the church district","3 bedrooms and a large reception, fully finished","EGP 9,500 / month","150 m² · 3 bedrooms · 2 bathrooms"],"3":["90 m² flat on Taha Hussein Street","Two bedrooms and a living room, semi-finished","EGP 850,000","90 m² · 2 bedrooms · 1 bathroom"],"4":["300 m² villa in Palm Village","5 bedrooms and a private garden, fully finished","EGP 6,500,000","300 m² · 5 bedrooms · 3 bathrooms"],"5":["250 m² duplex villa","4 bedrooms, instalments over two years","EGP 4,250,000","250 m² · 4 bedrooms · 3 bathrooms"],"6":["45 m² shop on Republic Street","5-metre frontage on the main street","EGP 2,250,000","45 m² · commercial frontage"],"7":["30 m² shop next to the university","Good for a cafe or a bookshop, excellent student spot","EGP 12,000 / month","30 m² · commercial frontage"]};
+  rows=rows.map(function(r){var e=EN[r.id];return e?{id:r.id,site:r.site,title:e[0],descr:e[1],price:e[2],specs:e[3],badge:r.badge,cat:r.cat,img:r.img,wa:r.wa}:r});
   var grid=document.getElementById('grid');if(!grid)return;
   grid.innerHTML='';
   rows.forEach(function(p){
