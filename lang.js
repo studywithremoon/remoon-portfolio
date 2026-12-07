@@ -15,7 +15,11 @@
   function other() { return cur() === 'ar' ? 'en' : 'ar'; }
   function twin() {
     var l = d.querySelector('link[rel="alternate"][hreflang="' + other() + '"]');
-    return l ? l.getAttribute('href') : null;
+    if (!l) return null;
+    var u = l.getAttribute('href') || '';
+    // a same-URL language page (?lang=en on the same path) is not a redirect twin
+    try { if (new URL(u, location.href).pathname === location.pathname) return null; } catch (e) {}
+    return u;
   }
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
