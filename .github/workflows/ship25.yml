@@ -1,0 +1,38 @@
+name: rf-fix2
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: patch
+      run: |
+        set -e
+        curl -sf "https://remoon.is-a.dev/rafeeq/reviews.js?v=77" -o /tmp/r.js
+        test -s /tmp/r.js
+        sed -i "s|var API = (CFG.counter|var COUNTER = (CFG.counter|" /tmp/r.js
+        sed -i "s|fetch(API + '/stats|fetch(COUNTER + '/stats|" /tmp/r.js
+        sed -i "s|rpc('rv_rating_stats', { p_site: SITE }).then(function (st) { paintRate(st, mine); })|rpc('rv_public', { p_limit: 1, p_site: SITE }).then(function (st) { paintRate({ count: st \&\& st.total, avg: st \&\& st.avg }, mine); })|" /tmp/r.js
+        sed -i "s|+ ar(n) + ' مقيّم')|+ ar(n) + ' آراء')|" /tmp/r.js
+        grep -q "var COUNTER = (CFG.counter" /tmp/r.js
+        grep -q "fetch(COUNTER + '/stats" /tmp/r.js
+        grep -q "rv_public', { p_limit: 1, p_site: SITE }).then(function (st) { paintRate({" /tmp/r.js
+        ! grep -q "rv_rating_stats" /tmp/r.js
+        cp /tmp/r.js rafeeq/reviews.js
+        sed -i '/remoon\.is-a\.dev\/reviews\.js" data-site="rafeeq"/d' rafeeq/index.html
+        sed -i '/<div data-reviews><\/div>/d' rafeeq/index.html
+        ! grep -q 'remoon\.is-a\.dev/reviews\.js" data-site="rafeeq"' rafeeq/index.html
+        git config user.name "Remoon Esam"
+        git config user.email "remoon@users.noreply.github.com"
+        git add rafeeq/reviews.js rafeeq/index.html
+        git commit -m "rafeeq: fix reviews api base, rating from published reviews, drop duplicate widget [skip ci]" || true
+        for i in 1 2 3 4; do git pull --rebase --autostash origin main && git push && break || sleep 8; done
+    - name: cleanup
+      run: |
+        git rm -q --ignore-unmatch .github/workflows/ship25.yml
+        git commit -m "chore: remove temp workflow [skip ci]" || true
+        for i in 1 2 3; do git pull --rebase --autostash origin main && git push && break || sleep 8; done
