@@ -2,7 +2,7 @@
 /* ds v2 - restaurant: warm ember glass */
 html{scroll-padding-top:72px}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.hero{min-height:74svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:96px 20px 72px;background:radial-gradient(70% 55% at 50% 0,rgba(232,182,76,.24),transparent 70%),linear-gradient(rgba(22,17,12,.5),rgba(22,17,12,.96)),url('/img/u/u4.png') center/cover}
+.hero{min-height:74svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:96px 20px 72px;background:radial-gradient(70% 55% at 50% 0,rgba(232,182,76,.24),transparent 70%),linear-gradient(rgba(22,17,12,.5),rgba(22,17,12,.96)),url('/img/u/u4.webp') center/cover}
 .hero h1{font-size:clamp(38px,11vw,58px);letter-spacing:-.3px;line-height:1.2}
 .hero p{line-height:1.85}
 .badge{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:rgba(255,240,210,.08)!important;border:1px solid rgba(255,230,180,.25)!important}
