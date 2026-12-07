@@ -50,6 +50,13 @@ li{margin:5px 0}
 .q .why{display:none;margin:10px 0 0;color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:8px}
 .q .why.show{display:block}
 .q .why a{white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+th{background:rgba(201,169,97,.10)}
+td.num{font-variant-numeric:tabular-nums}
+.box.task{border-left:3px solid #a78bfa}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--acc);font-weight:600}
 .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:22px 0 6px}
 button{background:var(--acc);color:#06231f;border:0;border-radius:10px;padding:13px 22px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}
 button.ghost{background:transparent;color:var(--mut);border:1px solid var(--line);font-weight:600}
@@ -84,139 +91,161 @@ footer a{color:var(--mut)}
 <h1>Where do you stand? A 21-question skills check</h1>
 <p class="lede">Three questions from each of seven courses on this site. Answer what you know, skip the rest, and press the button: you get a score for every course and the exact lesson to open next. Nothing is sent anywhere, and there is no sign-up.</p>
 <div class="box"><b>How to use it:</b> answer honestly rather than guessing, because a guess costs you a lesson you actually needed. Two minutes is enough. Then work through the lessons listed under the courses you scored lowest on, and take the check again in two weeks.</div>
+<h2>What this check covers</h2>
+<p>Each set of three questions comes from the first half of one course. If a set feels hard, that is the course to open first; the table says what each set is really testing.</p>
+<table>
+<tr><th>Course</th><th>The three questions test</th><th>Course page</th></tr>
+<tr><td>Excel</td><td>One formula that answers any filter, locking a cell before filling down, and a lookup that survives sorting and new rows</td><td><a href="../excel/">Excel</a></td></tr>
+<tr><td>SQL</td><td>Filtering before and after grouping, a join that repeats rows, and how NULL behaves in a comparison</td><td><a href="../sql/">SQL</a></td></tr>
+<tr><td>Power BI</td><td>Measures against columns, averaging averages, and a share of total that ignores one filter</td><td><a href="../powerbi/">Power BI</a></td></tr>
+<tr><td>Python</td><td>Reading a traceback, counting with a dictionary, and why money is not stored as a float</td><td><a href="../python/">Python</a></td></tr>
+<tr><td>Data analysis</td><td>Median against mean when one row is huge, rates that need a denominator, and correlation against cause</td><td><a href="../data/">Data analysis</a></td></tr>
+<tr><td>Statistics</td><td>What a p-value says, how to read a p95, and what sample size does to a percentage</td><td><a href="../stats/">Statistics</a></td></tr>
+<tr><td>Word</td><td>Real heading styles, a landscape page inside a report, and updating fields before you send</td><td><a href="../word/">Word</a></td></tr>
+</table>
+<h2>What your score will mean</h2>
+<p>The button below gives you a score per course and a named lesson for every miss. The bands are the same for everyone:</p>
+<table>
+<tr><th>Score out of 21</th><th>What it usually means</th><th>What to do next</th></tr>
+<tr><td class="num">18 to 21</td><td>You know the basics of all seven courses.</td><td>Pick one capstone and build it end to end; use the missed lessons to close the gaps.</td></tr>
+<tr><td class="num">13 to 17</td><td>A solid base with clear holes.</td><td>Start with your weakest course, open the lessons listed beside it, and retake this in two weeks.</td></tr>
+<tr><td class="num">8 to 12</td><td>About half of this is new to you.</td><td>Choose one course and finish its 20 lessons before touching the other six.</td></tr>
+<tr><td class="num">0 to 7</td><td>Starting from the beginning is the fastest route.</td><td>Take lesson 1 of one course, not seven at once, then come back to this check.</td></tr>
+</table>
+<p>Guessing is the one thing that spoils the result: a lucky answer sends you past a lesson you actually needed.</p>
 <div class="coursehead" id="c-excel"><h2>Excel</h2><span>3 questions &middot; <a href="../excel/">course</a></span></div>
 <div class="q" data-course="excel" data-lesson="12" data-correct="2">
 <p class="qt"><b>1.</b> You need the total of the amount column for the North region, in March only, from a 900-row table that keeps growing. What do you build?</p>
 <label><input type="radio" name="q1" value="0"> Sort by region, then add up the rows you can see.</label>
 <label><input type="radio" name="q1" value="1"> A SUM formula for each month, typed by hand once.</label>
 <label><input type="radio" name="q1" value="2"> SUMIFS with one criterion for the region and two date bounds, pointed at whole columns or a table.</label>
-<p class="why">SUMIFS takes the column to add plus pairs of criteria range and criteria, so one formula answers any region and any month and keeps working when rows are added. Sorting and adding by hand breaks the first time someone appends a row. <a href="../excel/#l12">Open Excel lesson 12</a>.</p></div>
+<label><input type="radio" name="q1" value="3"> Copy the March North rows onto a new sheet and put an AutoSum at the bottom.</label><p class="why">SUMIFS takes the column to add plus pairs of criteria range and criteria, so one formula answers any region and any month and keeps working when rows are added. Sorting and adding by hand breaks the first time someone appends a row. <a href="../excel/#l12">Open Excel lesson 12</a>.</p></div>
 <div class="q" data-course="excel" data-lesson="5" data-correct="1">
 <p class="qt"><b>2.</b> You wrote a formula in row 2 that multiplies the row amount by a tax rate sitting in F1. You filled it down and rows 5 and below now use the wrong rate. What is the fix?</p>
 <label><input type="radio" name="q2" value="0"> Retype the rate into every row.</label>
 <label><input type="radio" name="q2" value="1"> Lock the rate cell as $F$1 before filling down, so it stays put while the row part moves.</label>
 <label><input type="radio" name="q2" value="2"> Turn the rate cell into text so it stops moving.</label>
-<p class="why">The $ sign is what decides which part of a reference moves when a formula is filled. F1 shifts down with every row; $F$1 stays on the rate. <a href="../excel/#l5">Open Excel lesson 5</a>.</p></div>
+<label><input type="radio" name="q2" value="3"> Insert a new row above row 5 and retype the formula there so the rate comes back.</label><p class="why">The $ sign is what decides which part of a reference moves when a formula is filled. F1 shifts down with every row; $F$1 stays on the rate. <a href="../excel/#l5">Open Excel lesson 5</a>.</p></div>
 <div class="q" data-course="excel" data-lesson="8" data-correct="2">
 <p class="qt"><b>3.</b> Sales rows carry a product code. A second sheet maps each code to a name and a price. You need the price on every sales row, and it must survive sorting and new rows.</p>
 <label><input type="radio" name="q3" value="0"> Copy the prices from the other sheet and paste them in.</label>
 <label><input type="radio" name="q3" value="1"> VLOOKUP with a column number you counted by hand.</label>
 <label><input type="radio" name="q3" value="2"> XLOOKUP on the code, with the price column returned and a value for codes that are not found.</label>
-<p class="why">XLOOKUP finds by key and returns by column, so inserting a column cannot break it, and the not-found argument makes missing codes visible instead of showing a wrong price. A hand-counted column number breaks silently, and pasted prices go stale. <a href="../excel/#l8">Open Excel lesson 8</a>.</p></div>
+<label><input type="radio" name="q3" value="3"> Merge the two sheets into one by hand and delete the mapping sheet afterwards.</label><p class="why">XLOOKUP finds by key and returns by column, so inserting a column cannot break it, and the not-found argument makes missing codes visible instead of showing a wrong price. A hand-counted column number breaks silently, and pasted prices go stale. <a href="../excel/#l8">Open Excel lesson 8</a>.</p></div>
 <div class="coursehead" id="c-sql"><h2>SQL</h2><span>3 questions &middot; <a href="../sql/">course</a></span></div>
 <div class="q" data-course="sql" data-lesson="7" data-correct="1">
 <p class="qt"><b>4.</b> You want only the regions whose total sales pass 100,000. You put total &gt; 100000 in WHERE and the query fails.</p>
 <label><input type="radio" name="q4" value="0"> Wrap the query in another WHERE on the outside.</label>
 <label><input type="radio" name="q4" value="1"> Move the condition to HAVING, after GROUP BY.</label>
 <label><input type="radio" name="q4" value="2"> Keep it in WHERE and add the total to the SELECT list.</label>
-<p class="why">WHERE runs on single rows before any grouping, so at that point there is no total to test. HAVING runs after GROUP BY and filters the groups themselves. <a href="../sql/#l7">Open SQL lesson 7</a>.</p></div>
+<label><input type="radio" name="q4" value="3"> Add the total to the SELECT list and filter on it inside WHERE, since the column now exists.</label><p class="why">WHERE runs on single rows before any grouping, so at that point there is no total to test. HAVING runs after GROUP BY and filters the groups themselves. <a href="../sql/#l7">Open SQL lesson 7</a>.</p></div>
 <div class="q" data-course="sql" data-lesson="11" data-correct="2">
 <p class="qt"><b>5.</b> A customer list LEFT JOINed to orders comes back with more rows than customers, and the sales total is far too high.</p>
 <label><input type="radio" name="q5" value="0"> Switch to INNER JOIN so the extra rows disappear.</label>
 <label><input type="radio" name="q5" value="1"> Add DISTINCT to the SELECT so each customer appears once.</label>
 <label><input type="radio" name="q5" value="2"> Some customers have several orders, so the join repeats each customer once per order; aggregate the orders on their own side first, or sum only the orders table.</label>
-<p class="why">A one-to-many join fans out: the many side repeats the one side. DISTINCT would tidy the row count while leaving the doubled sum wrong, and INNER JOIN would hide the customers with no orders. <a href="../sql/#l11">Open SQL lesson 11</a>.</p></div>
+<label><input type="radio" name="q5" value="3"> Group the result by customer name and let the database drop the repeated rows.</label><p class="why">A one-to-many join fans out: the many side repeats the one side. DISTINCT would tidy the row count while leaving the doubled sum wrong, and INNER JOIN would hide the customers with no orders. <a href="../sql/#l11">Open SQL lesson 11</a>.</p></div>
 <div class="q" data-course="sql" data-lesson="4" data-correct="0">
 <p class="qt"><b>6.</b> The discount column has some NULLs. Why does WHERE discount &lt;&gt; 0 leave those rows out?</p>
 <label><input type="radio" name="q6" value="0"> A comparison with NULL is unknown, not true, so the row is not kept; NULLs need their own condition.</label>
 <label><input type="radio" name="q6" value="1"> NULL counts as zero, so those rows were filtered as equal to 0.</label>
 <label><input type="radio" name="q6" value="2"> The column has the wrong data type and the engine skips it.</label>
-<p class="why">NULL means unknown, and any comparison with unknown evaluates to unknown, which WHERE does not keep. Write the condition you actually mean, such as discount &lt;&gt; 0 OR discount IS NULL. <a href="../sql/#l4">Open SQL lesson 4</a>.</p></div>
+<label><input type="radio" name="q6" value="3"> Empty cells are stored as zero-length text, so the comparison fails on the type.</label><p class="why">NULL means unknown, and any comparison with unknown evaluates to unknown, which WHERE does not keep. Write the condition you actually mean, such as discount &lt;&gt; 0 OR discount IS NULL. <a href="../sql/#l4">Open SQL lesson 4</a>.</p></div>
 <div class="coursehead" id="c-powerbi"><h2>Power BI</h2><span>3 questions &middot; <a href="../powerbi/">course</a></span></div>
 <div class="q" data-course="powerbi" data-lesson="7" data-correct="2">
 <p class="qt"><b>7.</b> You need a revenue figure that answers whatever date range and slicer the reader picks.</p>
 <label><input type="radio" name="q7" value="0"> A calculated column, calculated once when the data refreshes.</label>
 <label><input type="radio" name="q7" value="1"> A column built in Power Query.</label>
 <label><input type="radio" name="q7" value="2"> A measure, calculated at query time in whatever filter context the page gives it.</label>
-<p class="why">A measure is evaluated per query inside the current filter context, so it follows the slicers. A calculated column is computed once, row by row, at refresh and cannot react to a filter. <a href="../powerbi/#l7">Open Power BI lesson 7</a>.</p></div>
+<label><input type="radio" name="q7" value="3"> A calculated column using SUM over the date table, refreshed whenever the page opens.</label><p class="why">A measure is evaluated per query inside the current filter context, so it follows the slicers. A calculated column is computed once, row by row, at refresh and cannot react to a filter. <a href="../powerbi/#l7">Open Power BI lesson 7</a>.</p></div>
 <div class="q" data-course="powerbi" data-lesson="9" data-correct="0">
 <p class="qt"><b>8.</b> Average order value in the report is the average of eight monthly averages, and it does not match the totals. Why?</p>
 <label><input type="radio" name="q8" value="0"> Averaging averages ignores how many orders each month had, so a quiet month counts as much as a big one.</label>
 <label><input type="radio" name="q8" value="1"> DAX cannot average a column with blanks in it.</label>
 <label><input type="radio" name="q8" value="2"> The numbers are rounded somewhere in the report.</label>
-<p class="why">An average of averages is a weighted average with the wrong weights. Divide total revenue by total orders instead: DIVIDE ( [Revenue], [Orders] ). <a href="../powerbi/#l9">Open Power BI lesson 9</a>.</p></div>
+<label><input type="radio" name="q8" value="3"> Each monthly average was rounded to one decimal, and the rounding errors add up.</label><p class="why">An average of averages is a weighted average with the wrong weights. Divide total revenue by total orders instead: DIVIDE ( [Revenue], [Orders] ). <a href="../powerbi/#l9">Open Power BI lesson 9</a>.</p></div>
 <div class="q" data-course="powerbi" data-lesson="8" data-correct="0">
 <p class="qt"><b>9.</b> You need each product's share of total revenue, and the total has to ignore the product filter the reader applied.</p>
 <label><input type="radio" name="q9" value="0"> DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALL ( Products ) ) )</label>
 <label><input type="radio" name="q9" value="1"> Revenue divided by the number of rows in the table.</label>
 <label><input type="radio" name="q9" value="2"> [Revenue] divided by [Revenue].</label>
-<p class="why">CALCULATE changes the filter context the measure is evaluated in, and ALL ( Products ) removes the product filter from the denominator. That is the whole trick behind a share of total. <a href="../powerbi/#l8">Open Power BI lesson 8</a>.</p></div>
+<label><input type="radio" name="q9" value="3"> Format [Revenue] as a percent of column total in the visual and let Power BI divide it.</label><p class="why">CALCULATE changes the filter context the measure is evaluated in, and ALL ( Products ) removes the product filter from the denominator. That is the whole trick behind a share of total. <a href="../powerbi/#l8">Open Power BI lesson 8</a>.</p></div>
 <div class="coursehead" id="c-python"><h2>Python</h2><span>3 questions &middot; <a href="../python/">course</a></span></div>
 <div class="q" data-course="python" data-lesson="10" data-correct="1">
 <p class="qt"><b>10.</b> Your script stops and prints a traceback. Where do you start reading?</p>
 <label><input type="radio" name="q10" value="0"> Delete the try and except blocks so the error cannot happen.</label>
 <label><input type="radio" name="q10" value="1"> The last line, which names the error, then the line just above it that points into your own file.</label>
 <label><input type="radio" name="q10" value="2"> The first line, which shows where the program began.</label>
-<p class="why">A traceback is read bottom-up: the final line is the error type and message, and the frame above it is the line of your code that raised it. That line is the one to fix. <a href="../python/#l10">Open Python lesson 10</a>.</p></div>
+<label><input type="radio" name="q10" value="3"> Look for the word Error in the traceback and ignore the line numbers around it.</label><p class="why">A traceback is read bottom-up: the final line is the error type and message, and the frame above it is the line of your code that raised it. That line is the one to fix. <a href="../python/#l10">Open Python lesson 10</a>.</p></div>
 <div class="q" data-course="python" data-lesson="7" data-correct="1">
 <p class="qt"><b>11.</b> You have 5,000 rows and want to know how many times each product code appears. Which structure holds that?</p>
 <label><input type="radio" name="q11" value="0"> A set, because a set removes duplicates.</label>
 <label><input type="radio" name="q11" value="1"> A dict from code to count, adding one per row.</label>
 <label><input type="radio" name="q11" value="2"> A list holding all 5,000 codes in order.</label>
-<p class="why">A dict gives one lookup per code and keeps the count next to it. A list makes you scan it for every row, and a set removes the duplicates you were trying to count. <a href="../python/#l7">Open Python lesson 7</a>.</p></div>
+<label><input type="radio" name="q11" value="3"> A tuple of the 5,000 codes, sorted, then count the repeats by eye in the output.</label><p class="why">A dict gives one lookup per code and keeps the count next to it. A list makes you scan it for every row, and a set removes the duplicates you were trying to count. <a href="../python/#l7">Open Python lesson 7</a>.</p></div>
 <div class="q" data-course="python" data-lesson="11" data-correct="2">
 <p class="qt"><b>12.</b> Adding prices in a script gives 0.30000000000000004 where you expected 0.30. What is the right fix for money?</p>
 <label><input type="radio" name="q12" value="0"> Wrap every step in round(x, 2).</label>
 <label><input type="radio" name="q12" value="1"> Store the amounts as strings so nothing changes them.</label>
 <label><input type="radio" name="q12" value="2"> Keep money as integer cents, or use Decimal, and round once when you print.</label>
-<p class="why">Binary floating point cannot hold most decimal fractions exactly, so the error shows up when you add them. Integer cents or Decimal removes it, and one rounding at the end keeps the total honest. <a href="../python/#l11">Open Python lesson 11</a>.</p></div>
+<label><input type="radio" name="q12" value="3"> Convert the prices to float twice, which drops the extra digits on the second pass.</label><p class="why">Binary floating point cannot hold most decimal fractions exactly, so the error shows up when you add them. Integer cents or Decimal removes it, and one rounding at the end keeps the total honest. <a href="../python/#l11">Open Python lesson 11</a>.</p></div>
 <div class="coursehead" id="c-data"><h2>Data analysis</h2><span>3 questions &middot; <a href="../data/">course</a></span></div>
 <div class="q" data-course="data" data-lesson="3" data-correct="0">
 <p class="qt"><b>13.</b> Nine orders are between 200 and 400 EGP and one order is 20,000. Which number do you put in the report as the typical order?</p>
 <label><input type="radio" name="q13" value="0"> The median, and say in one line that the mean is pulled up by the single large order.</label>
 <label><input type="radio" name="q13" value="1"> The largest, so nobody is misled by a low figure.</label>
 <label><input type="radio" name="q13" value="2"> The mean, because it uses every row.</label>
-<p class="why">One large value drags the mean far above what a normal order looks like. The median describes the middle row, and naming the outlier is what keeps the reader from drawing the wrong conclusion. <a href="../data/#l3">Open Data analysis lesson 3</a>.</p></div>
+<label><input type="radio" name="q13" value="3"> The mean, rounded to the nearest hundred so the large order is less visible.</label><p class="why">One large value drags the mean far above what a normal order looks like. The median describes the middle row, and naming the outlier is what keeps the reader from drawing the wrong conclusion. <a href="../data/#l3">Open Data analysis lesson 3</a>.</p></div>
 <div class="q" data-course="data" data-lesson="4" data-correct="1">
 <p class="qt"><b>14.</b> One month had 30 complaints from 900 orders. Another had 12 from 200. Which month had the worse complaint rate?</p>
 <label><input type="radio" name="q14" value="0"> The first, because 30 is a bigger number than 12.</label>
 <label><input type="radio" name="q14" value="1"> The second: 12 of 200 is 6%, against 3.3% for 30 of 900.</label>
 <label><input type="radio" name="q14" value="2"> They are equal, since both are complaints.</label>
-<p class="why">A count without its denominator says almost nothing. 30/900 = 3.3% and 12/200 = 6%, so the month with fewer complaints had nearly twice the rate. <a href="../data/#l4">Open Data analysis lesson 4</a>.</p></div>
+<label><input type="radio" name="q14" value="3"> The first, because 900 orders give more chances for something to go wrong.</label><p class="why">A count without its denominator says almost nothing. 30/900 = 3.3% and 12/200 = 6%, so the month with fewer complaints had nearly twice the rate. <a href="../data/#l4">Open Data analysis lesson 4</a>.</p></div>
 <div class="q" data-course="data" data-lesson="8" data-correct="0">
 <p class="qt"><b>15.</b> Ice cream sales and drowning incidents both rise in summer. What does that chart prove?</p>
 <label><input type="radio" name="q15" value="0"> That the two move together, and that something else such as hot weather can drive both; on its own it proves no cause.</label>
 <label><input type="radio" name="q15" value="1"> That ice cream causes drowning.</label>
 <label><input type="radio" name="q15" value="2"> Nothing at all, because correlation is meaningless.</label>
-<p class="why">Correlation is a fact about the data and a question about the world. Before claiming cause you need a mechanism, an order in time, and the obvious third factors ruled out. <a href="../data/#l8">Open Data analysis lesson 8</a>.</p></div>
+<label><input type="radio" name="q15" value="3"> That hot weather causes both, since the two lines rise together.</label><p class="why">Correlation is a fact about the data and a question about the world. Before claiming cause you need a mechanism, an order in time, and the obvious third factors ruled out. <a href="../data/#l8">Open Data analysis lesson 8</a>.</p></div>
 <div class="coursehead" id="c-stats"><h2>Statistics</h2><span>3 questions &middot; <a href="../stats/">course</a></span></div>
 <div class="q" data-course="stats" data-lesson="7" data-correct="2">
 <p class="qt"><b>16.</b> A test comes back with p = 0.03. What does that mean?</p>
 <label><input type="radio" name="q16" value="0"> The result is 3% better than before.</label>
 <label><input type="radio" name="q16" value="1"> There is a 3% chance the change does not work.</label>
 <label><input type="radio" name="q16" value="2"> If there were no real difference, data this extreme would turn up about 3 times in 100.</label>
-<p class="why">A p-value is a statement about the data under an assumption of no effect, not the probability that the assumption is true, and not the size of the effect. The size comes from the lift and its interval. <a href="../stats/#l7">Open Statistics lesson 7</a>.</p></div>
+<label><input type="radio" name="q16" value="3"> That the test itself is 97 percent reliable, so the result can be trusted.</label><p class="why">A p-value is a statement about the data under an assumption of no effect, not the probability that the assumption is true, and not the size of the effect. The size comes from the lift and its interval. <a href="../stats/#l7">Open Statistics lesson 7</a>.</p></div>
 <div class="q" data-course="stats" data-lesson="4" data-correct="1">
 <p class="qt"><b>17.</b> A page reports p95 latency of 2.1 seconds. What have you promised the user?</p>
 <label><input type="radio" name="q17" value="0"> The slowest request ever took 2.1 seconds.</label>
 <label><input type="radio" name="q17" value="1"> One request in twenty took longer than 2.1 seconds.</label>
 <label><input type="radio" name="q17" value="2"> The average request took 2.1 seconds.</label>
-<p class="why">p95 is the value with 95% of requests below it, so the tail above it is one request in twenty. That tail is what people remember, which is why p95 is quoted instead of the average. <a href="../stats/#l4">Open Statistics lesson 4</a>.</p></div>
+<label><input type="radio" name="q17" value="3"> That 95 percent of requests took longer than 2.1 seconds.</label><p class="why">p95 is the value with 95% of requests below it, so the tail above it is one request in twenty. That tail is what people remember, which is why p95 is quoted instead of the average. <a href="../stats/#l4">Open Statistics lesson 4</a>.</p></div>
 <div class="q" data-course="stats" data-lesson="6" data-correct="1">
 <p class="qt"><b>18.</b> A survey of 40 people says 62% prefer option A. A survey of 4,000 says 54%. Which number do you act on?</p>
 <label><input type="radio" name="q18" value="0"> The 62%, because the number is higher.</label>
 <label><input type="radio" name="q18" value="1"> The 4,000-person result: with 40 people the margin is roughly plus or minus 15 points, so 62% could easily be near 47%.</label>
 <label><input type="radio" name="q18" value="2"> Both equally, because the question was the same.</label>
-<p class="why">Uncertainty shrinks with the square root of the sample size. Forty responses leave a range wide enough to reverse the answer; four thousand narrows it to about one and a half points. <a href="../stats/#l6">Open Statistics lesson 6</a>.</p></div>
+<label><input type="radio" name="q18" value="3"> The 62 percent, because a smaller survey is easier to run without mistakes.</label><p class="why">Uncertainty shrinks with the square root of the sample size. Forty responses leave a range wide enough to reverse the answer; four thousand narrows it to about one and a half points. <a href="../stats/#l6">Open Statistics lesson 6</a>.</p></div>
 <div class="coursehead" id="c-word"><h2>Word</h2><span>3 questions &middot; <a href="../word/">course</a></span></div>
 <div class="q" data-course="word" data-lesson="5" data-correct="0">
 <p class="qt"><b>19.</b> You made a line bold and 16 point instead of applying Heading 1. What actually breaks?</p>
 <label><input type="radio" name="q19" value="0"> Word does not treat it as a heading, so it is missing from the navigation pane, the table of contents and the PDF bookmarks.</label>
 <label><input type="radio" name="q19" value="1"> Nothing, since it looks the same on the page.</label>
 <label><input type="radio" name="q19" value="2"> The file will not open on another computer.</label>
-<p class="why">Styles carry structure, not only looks. Every automatic feature in Word reads that structure, so a heading built from bold text is invisible to all of them. <a href="../word/#l5">Open Word lesson 5</a>.</p></div>
+<label><input type="radio" name="q19" value="3"> The text cannot be searched, because bold text is saved as a picture.</label><p class="why">Styles carry structure, not only looks. Every automatic feature in Word reads that structure, so a heading built from bold text is invisible to all of them. <a href="../word/#l5">Open Word lesson 5</a>.</p></div>
 <div class="q" data-course="word" data-lesson="7" data-correct="0">
 <p class="qt"><b>20.</b> One wide table needs a landscape page inside a portrait report. What do you insert around it?</p>
 <label><input type="radio" name="q20" value="0"> A section break, Next Page, before the table and another after it.</label>
 <label><input type="radio" name="q20" value="1"> Two page breaks.</label>
 <label><input type="radio" name="q20" value="2"> Nothing: set the whole document to landscape.</label>
-<p class="why">Orientation belongs to a section. Page breaks stay inside the same section, so the whole document turns sideways; the two section breaks isolate the one landscape page. <a href="../word/#l7">Open Word lesson 7</a>.</p></div>
+<label><input type="radio" name="q20" value="3"> A column break before the table, so it moves to the next column of the page.</label><p class="why">Orientation belongs to a section. Page breaks stay inside the same section, so the whole document turns sideways; the two section breaks isolate the one landscape page. <a href="../word/#l7">Open Word lesson 7</a>.</p></div>
 <div class="q" data-course="word" data-lesson="18" data-correct="2">
 <p class="qt"><b>21.</b> After an edit, the contents page numbers and the date on the cover are out of date. What do you do before sending the file?</p>
 <label><input type="radio" name="q21" value="0"> Retype the numbers and the date by hand.</label>
 <label><input type="radio" name="q21" value="1"> Save as PDF, which updates every field on the way out.</label>
 <label><input type="radio" name="q21" value="2"> Select all and press F9 to update the fields, and update the table of contents, because anything typed as text never changes.</label>
-<p class="why">A field keeps the value it last calculated, and text keeps whatever you typed. Updating the fields, then checking the contents page, is the last step before a document leaves your machine. <a href="../word/#l18">Open Word lesson 18</a>.</p></div>
+<label><input type="radio" name="q21" value="3"> Turn off Track Changes first, because tracking is what stops fields updating.</label><p class="why">A field keeps the value it last calculated, and text keeps whatever you typed. Updating the fields, then checking the contents page, is the last step before a document leaves your machine. <a href="../word/#l18">Open Word lesson 18</a>.</p></div>
 <div class="row"><button type="button" id="check">Score my answers</button><button type="button" class="ghost" id="reset">Clear</button><p id="score" aria-live="polite"></p></div>
 <div id="result" aria-live="polite"><h3 id="rhead">Your score by course</h3><div id="bdbody"></div><p class="plan" id="plan"></p></div>
 <noscript><p>This check needs JavaScript to score your answers. Every question still works as a reading exercise, and the explanation for each one is in the lesson it comes from.</p></noscript>
@@ -303,6 +332,15 @@ footer a{color:var(--mut)}
   });
 })();
 </script>
+<h2>After the check: a five-minute practice set</h2>
+<p>Three short tasks, one from the spreadsheet side, one from the database side and one from the numbers side. Write your answer down before you open the one underneath; that is what makes it practice rather than reading.</p>
+<div class="box task"><b>Task 1: one formula, any region.</b> A sheet has region in column A and amount in column B, rows 2 to 7: North 1,200, South 800, North 950, East 2,400, North 1,050, East 600. Write one formula that returns the North total, and give the number.
+<details><summary>Show the answer</summary><p><code>=SUMIFS(B2:B7,A2:A7,"North")</code>, which returns <b>3,200</b>: 1,200 + 950 + 1,050. Pointing the ranges at whole columns or a named table keeps it right when rows are added below; typing the three North rows by hand does not.</p></details></div>
+<div class="box task"><b>Task 2: a join that repeats rows.</b> Customers A and B each have orders. A has three orders of 100, 150 and 50; B has one order of 400. You LEFT JOIN customers to orders and group by customer, summing the total and counting rows. What do the two numbers say, and which count would you report?
+<details><summary>Show the answer</summary><p>The sums are right: A 300, B 400. The row count is not a count of orders per customer in the way you expect, because the join repeats the customer once per order: A shows 3 and B shows 1, so a count of rows is really a count of order rows here. Report <code>COUNT(DISTINCT order_id)</code> for orders, or aggregate orders on their own side before joining. The moment you add a second one-to-many table, the sum starts doubling as well.</p></details></div>
+<div class="box task"><b>Task 3: which page converts better.</b> Page one gets 2,000 visits and 60 orders. Page two gets 500 visits and 20 orders. Which converts better, and by how many points?
+<details><summary>Show the answer</summary><p>Page one: 60 / 2,000 = <b>3.0 percent</b>. Page two: 20 / 500 = <b>4.0 percent</b>, so page two is one point ahead. One point on 500 visits is 20 orders either way, which is small enough that you would want more traffic before calling it settled; the rate is still the right way to compare the two.</p></details></div>
+<p>If all three felt easy and the check still scored you low, the miss is usually in the wording: reread the question, then the lesson it points to. That lesson is chosen by the question you missed, not by the course as a whole.</p>
 <script src="/ig.js" defer></script>
 </body>
 </html>
