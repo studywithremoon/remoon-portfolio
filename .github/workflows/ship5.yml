@@ -1,0 +1,25 @@
+name: sec1
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  rm:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: remove supabase folder
+      run: |
+        set -e
+        git config user.name "Remoon Esam"
+        git config user.email "remoon@users.noreply.github.com"
+        git rm -rq --ignore-unmatch supabase
+        git diff --cached --stat
+        git commit -m "security: remove the supabase folder (SQL dump and readme) [skip ci]" || echo "nothing to remove"
+        git push
+    - name: cleanup
+      run: |
+        git rm -q --ignore-unmatch .github/workflows/ship5.yml
+        git commit -m "chore: remove temp workflow [skip ci]" || true
+        git push || true
