@@ -167,11 +167,34 @@
     var ratePick = host.querySelector('#rvRatePick');
     var rateStat = host.querySelector('#rvRateStat');
     function paintRate(st, mine2) {
-      if (!st) { rateStat.textContent = ''; return; }
-      var n = Number(st.count) || 0, a = Number(st.avg) || 0;
-      rateStat.textContent = n ? ('متوسط ' + ar(Number(a.toFixed(1))) + ' من ٥ · ' + ar(n) + ' آراء') : 'لسه مفيش تقييمات — كن أول واحد';
       var all = ratePick.querySelectorAll('.rv-rp');
-      for (var i = 0; i < all.length; i++) all[i].classList.toggle('on', mine2 ? +all[i].getAttribute('data-v') <= mine2 : false);
+      if (!st) { rateStat.textContent = ''; rateStat.style.display = 'none'; return; }
+      var n = Number(st.count) || 0, a = Number(st.avg) || 0;
+      var base = mine2 ? mine2 : (n ? a : 0);
+      var whole = Math.floor(base), frac = base - whole;
+      for (var i = 0; i < all.length; i++) {
+        var b = all[i], v = +b.getAttribute('data-v');
+        var full = v <= whole;
+        var part = (!full && v === whole + 1) ? frac : 0;
+        b.style.backgroundImage = '';
+        b.style.webkitBackgroundClip = '';
+        b.style.backgroundClip = '';
+        b.style.color = '';
+        b.style.webkitTextFillColor = '';
+        if (part > 0.05 && part < 0.95) {
+          b.style.backgroundImage = 'linear-gradient(to left, #f59e0b ' + Math.round(part * 100) + '%, #e7e2f8 0)';
+          b.style.webkitBackgroundClip = 'text';
+          b.style.backgroundClip = 'text';
+          b.style.color = 'transparent';
+          b.style.webkitTextFillColor = 'transparent';
+          b.classList.remove('on');
+        } else {
+          b.classList.toggle('on', full || part > 0.5);
+        }
+      }
+      if (mine2) { rateStat.textContent = 'تقييمك: ' + ar(mine2) + ' من ٥'; rateStat.style.display = ''; }
+      else if (!n) { rateStat.textContent = 'لسه مفيش تقييمات — كن أول واحد'; rateStat.style.display = ''; }
+      else { rateStat.textContent = ''; rateStat.style.display = 'none'; }
     }
     var mine = 0;
     try { mine = parseInt(localStorage.getItem('rvMyRate') || '0', 10) || 0; } catch (e0) {}
@@ -180,7 +203,7 @@
       var b = e.target.closest('.rv-rp');
       if (!b) return;
       var v = +b.getAttribute('data-v');
-      ratePick.querySelectorAll('.rv-rp').forEach(function (x) { x.classList.toggle('on', +x.getAttribute('data-v') <= v); });
+      ratePick.querySelectorAll('.rv-rp').forEach(function (x) { x.style.backgroundImage = ''; x.style.webkitBackgroundClip = ''; x.style.backgroundClip = ''; x.style.color = ''; x.style.webkitTextFillColor = ''; x.classList.toggle('on', +x.getAttribute('data-v') <= v); });
       rpc('rv_rate', { p_rating: v, p_site: SITE, p_hp: '' }).then(function (res) {
         if (res && res.ok) {
           try { localStorage.setItem('rvMyRate', String(v)); } catch (e1) {}
