@@ -92,7 +92,7 @@ body{padding-bottom:96px}
       if(!lm) return;
       var d=new Date(lm);
       if(isNaN(d.getTime())) return;
-      c.setAttribute('data-ts',d.toISOString());c.textContent=d.getDate()+' '+mm[d.getMonth()]+' '+d.getFullYear();
+      var mm=M();c.setAttribute('data-ts',d.toISOString());c.textContent=d.getDate()+' '+mm[d.getMonth()]+' '+d.getFullYear();
     }).catch(function(){});
   });
 })();
