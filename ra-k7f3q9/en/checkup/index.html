@@ -53,7 +53,7 @@ li{margin:5px 0}
 table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
 th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
 th{background:rgba(201,169,97,.10)}
-td.num{font-variant-numeric:tabular-nums}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .box.task{border-left:3px solid #a78bfa}
 details{margin-top:8px}
 summary{cursor:pointer;color:var(--acc);font-weight:600}
@@ -103,16 +103,6 @@ footer a{color:var(--mut)}
 <tr><td>Statistics</td><td>What a p-value says, how to read a p95, and what sample size does to a percentage</td><td><a href="../stats/">Statistics</a></td></tr>
 <tr><td>Word</td><td>Real heading styles, a landscape page inside a report, and updating fields before you send</td><td><a href="../word/">Word</a></td></tr>
 </table>
-<h2>What your score will mean</h2>
-<p>The button below gives you a score per course and a named lesson for every miss. The bands are the same for everyone:</p>
-<table>
-<tr><th>Score out of 21</th><th>What it usually means</th><th>What to do next</th></tr>
-<tr><td class="num">18 to 21</td><td>You know the basics of all seven courses.</td><td>Pick one capstone and build it end to end; use the missed lessons to close the gaps.</td></tr>
-<tr><td class="num">13 to 17</td><td>A solid base with clear holes.</td><td>Start with your weakest course, open the lessons listed beside it, and retake this in two weeks.</td></tr>
-<tr><td class="num">8 to 12</td><td>About half of this is new to you.</td><td>Choose one course and finish its 20 lessons before touching the other six.</td></tr>
-<tr><td class="num">0 to 7</td><td>Starting from the beginning is the fastest route.</td><td>Take lesson 1 of one course, not seven at once, then come back to this check.</td></tr>
-</table>
-<p>Guessing is the one thing that spoils the result: a lucky answer sends you past a lesson you actually needed.</p>
 <div class="coursehead" id="c-excel"><h2>Excel</h2><span>3 questions &middot; <a href="../excel/">course</a></span></div>
 <div class="q" data-course="excel" data-lesson="12" data-correct="2">
 <p class="qt"><b>1.</b> You need the total of the amount column for the North region, in March only, from a 900-row table that keeps growing. What do you build?</p>
@@ -251,12 +241,13 @@ footer a{color:var(--mut)}
 <noscript><p>This check needs JavaScript to score your answers. Every question still works as a reading exercise, and the explanation for each one is in the lesson it comes from.</p></noscript>
 
 <h2>What the score means</h2>
-<ul>
-<li><b>18 to 21:</b> you are past the basics. Skip ahead to the projects and capstones and build one end to end.</li>
-<li><b>13 to 17:</b> a solid base with gaps in specific places. The lessons listed against your lowest course are the ones to open first.</li>
-<li><b>8 to 12:</b> about half of this is new. Pick one course, finish its 20 lessons, then take the check again.</li>
-<li><b>Under 8:</b> start at lesson 1 of one course rather than at seven at once. Twenty minutes a day gets you through a course in a month.</li>
-</ul>
+<table>
+<tr><th>Score out of 21</th><th>What it means and what to do next</th></tr>
+<tr><td class="num">18 to 21</td><td>You are past the basics. Skip ahead to the projects and capstones and build one end to end.</td></tr>
+<tr><td class="num">13 to 17</td><td>A solid base with gaps in specific places. The lessons listed against your lowest course are the ones to open first.</td></tr>
+<tr><td class="num">8 to 12</td><td>About half of this is new. Pick one course, finish its 20 lessons, then take the check again.</td></tr>
+<tr><td class="num">Under 8</td><td>Start at lesson 1 of one course rather than at seven at once. Twenty minutes a day gets you through a course in a month.</td></tr>
+</table>
 <p>A low score here is not a verdict on you; it is a map of where to spend the next two weeks. The courses are free, they need no account, and each one ends with a project you can show.</p>
 <p style="margin-top:26px"><a href="../">All seven courses &rarr;</a></p>
 </main>
