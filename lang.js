@@ -138,9 +138,24 @@
     try { d.dispatchEvent(new CustomEvent('remoon:lang', { detail: { lang: lang } })); } catch (e) {}
     return true;
   }
+  // some blocks are injected after the first pass (share/credit widgets): sweep them again
+  function late() {
+    try {
+      var els = d.querySelectorAll('[data-en]:not([data-ar])');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.tagName === 'META' || el.tagName === 'TITLE') continue;
+        if (!el.hasAttribute('data-ar')) el.setAttribute('data-ar', el.textContent);
+        el.textContent = el.getAttribute('data-en');
+      }
+      if (h.lang === 'en') { h.lang = 'en'; h.dir = 'ltr'; }
+    } catch (e) {}
+  }
+
   function applySwap(lang) {
     if (lang === 'en') {
       if (!swapped) swapTo('en');
+      if (window.addEventListener) { window.addEventListener('load', function () { if (swapped) late(); }); setTimeout(function () { if (swapped) late(); }, 700); setTimeout(function () { if (swapped) late(); }, 1600); }
     } else if (swapped) {
       swapTo('ar');
     }
