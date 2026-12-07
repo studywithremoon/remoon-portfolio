@@ -1,0 +1,28 @@
+name: ship
+on: push
+permissions:
+  contents: write
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: files
+      run: |
+        set -e
+        B=https://remoon-ship.remooesam8.workers.dev
+        curl -sf $B/lang.js -o /tmp/l.gz && gunzip -c /tmp/l.gz > lang.js
+        curl -sf $B/page.gz -o /tmp/p.gz && gunzip -c /tmp/p.gz > demo-pharmacy/index.html
+        node --check lang.js && echo JS_OK
+        git config user.name "Remoon Esam"
+        git config user.email "remoon@users.noreply.github.com"
+        git rm -q --ignore-unmatch tmp-test.txt .github/workflows/pf9.yml .github/workflows/pf10.yml .github/workflows/pf11.yml .github/workflows/1-og3.yml .github/workflows/langv4.yml
+        git add -A
+        git diff --cached --stat
+        git commit -m "demo-pharmacy: English on the same URL + lang.js twin fix [skip ci]"
+        git push
+    - name: cleanup
+      run: |
+        git rm -q --ignore-unmatch .github/workflows/ship.yml
+        git commit -m "chore: remove temp workflow [skip ci]" || true
+        git push || true
