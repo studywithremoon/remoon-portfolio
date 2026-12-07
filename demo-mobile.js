@@ -4,9 +4,17 @@
 (function(){
   if(window.__demoMobile)return;window.__demoMobile=1;
   var SEL='.fab,.wa-cta,.dmb,.top';
+  var st=document.createElement('style');
+  st.textContent='.dmf-wa{display:none;text-align:center;padding:18px 16px 26px;font:700 15px/1.4 Tahoma,system-ui,sans-serif;background:#0b1511;border-top:1px solid #1f3029}.dmf-wa a{display:inline-block;background:#25d366;color:#062b16;text-decoration:none;padding:12px 24px;border-radius:99px}';
+  (document.head||document.documentElement).appendChild(st);
   function waVisible(sel){var w=document.querySelector(sel);if(!w)return 0;var c=0;
-    w.querySelectorAll('a[href*="wa.me"],a[href*="whatsapp"]').forEach(function(x){var r=x.getBoundingClientRect(),cs=getComputedStyle(x);
-      if(r.height>0&&r.width>0&&cs.display!=='none'&&cs.visibility!=='hidden')c++;});return c;}
+    w.querySelectorAll('a[href*="wa.me"],a[href*="whatsapp"]').forEach(function(x){
+      var r=x.getBoundingClientRect(),cs=getComputedStyle(x);
+      if(cs.display==='none'||cs.visibility==='hidden')return;
+      if(x.checkVisibility&&!x.checkVisibility())return;
+      if(r.height<8||r.width<8)return;
+      if(r.right<=0||r.left>=window.innerWidth)return;
+      c++;});return c;}
   function ensureFooter(){
     if(document.querySelector('.dmf')||document.querySelector('.dmf-wa'))return;
     var f=document.createElement('div');f.className='dmf-wa';
