@@ -67,7 +67,7 @@ function openSheet(title,sub,body,foot){$('sTitle').textContent=title;$('sSub').
 function closeSheet(){$('back').classList.remove('on');$('sheet').classList.remove('on')}
 $('back').onclick=closeSheet;$('sClose').onclick=closeSheet;
 function pingView(id){try{if(window.__pv)return;window.__pv=1;const b=JSON.stringify({p_tree:id||null,p_path:location.pathname});fetch(SBc.url+'/rest/v1/rpc/xt_view',{method:'POST',keepalive:true,headers:{apikey:SBc.key,Authorization:'Bearer '+SBc.key,'Content-Type':'application/json'},body:b}).catch(()=>{})}catch(e){}}
-const url=id=>location.origin+'/t/'+id;
+const url=id=>'https://remoon.is-a.dev/tree/#/t/'+id;
 let T=null,G=[],timer=null,OPEN=Date.parse('2026-12-31T22:00:00Z'),SKEW=0,cdt=null;
 const now=()=>Date.now()+SKEW,locked=()=>now()<OPEN;
 function cdText(){let d=Math.max(0,OPEN-now()),D=Math.floor(d/864e5),H=Math.floor(d%864e5/36e5),M=Math.floor(d%36e5/6e4),S=Math.floor(d%6e4/1e3);return (D+' يوم  '+H+' ساعة  '+M+' دقيقة  '+S+' ثانية').replace(/\d/g,x=>'٠١٢٣٤٥٦٧٨٩'[x])}
@@ -159,7 +159,7 @@ let emo=EMO[0];function formSheet(edit){const t=edit?T:{};emo=edit?(t.emoji||'')
   catch(e){$('fErr').textContent=errMsg(e);$('fGo').disabled=false;$('fGo').textContent='حاول مرة أخرى'}}}
 function oi(k){const u=ORN[k]||ORN.ball;return 'src="'+u+'" srcset="'+u.replace("/o/","/o/s/")+' 96w, '+u+' 160w" sizes="72px" decoding="async" loading="lazy"'}
 /* share */
-function shareSheet(){const u='https://giftree.pages.dev/t/'+T.id,base=isEN()?('Leave me a gift on my tree:\n'):((T.title||'شجرتي')+'\nاترك لي هدية على شجرتي:\n');
+function shareSheet(){const u=url(T.id),base=isEN()?('Leave me a gift on my tree:\n'):((T.title||'شجرتي')+'\nاترك لي هدية على شجرتي:\n');
  const mkq=s=>{try{const q=qrcode(0,'M');q.addData(s);q.make();return q.createDataURL(6,4)}catch(e){return ''}};
  let cur=u;const waURL=s=>'https://wa.me/?text='+encodeURIComponent(base+s),tgURL=s=>'https://t.me/share/url?url='+encodeURIComponent(s)+'&text='+encodeURIComponent(base.trim()),msURL=s=>/Android|iPhone|iPad/i.test(navigator.userAgent)?'fb-messenger://share/?link='+encodeURIComponent(s):'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(s),SH=!!(navigator.share);
  openSheet('شجرتك جاهزة','شاركها مع أصدقائك ليتركوا لك هدايا','<div class="stack"><input class="linkbox" id="lnk" readonly value="'+esc(u)+'"><div class="ok" id="cp"></div><div class="qrw"><img id="qri" alt="QR" src="'+mkq(u)+'"></div><p class="hint" style="margin:0;text-align:center;font-size:.78rem">امسح الرمز بالهاتف لتُفتح شجرتك مباشرة</p></div>','<a class="pill wa" id="wa" href="'+waURL(u)+'">شارك عبر واتساب</a>'+'<a class="pill ghost" id="tg" target="_blank" rel="noopener noreferrer" href="'+tgURL(u)+'">تيليجرام</a><a class="pill ghost" id="ms" href="'+msURL(u)+'">ماسنجر</a>'+(SH?'<button class="pill ghost" id="shn">مشاركة من الهاتف</button>':'')+'<button class="pill ghost" id="cpb">انسخ الرابط</button><button class="pill ghost" id="qdl">حمّل صورة الرمز</button>');
@@ -256,7 +256,7 @@ function boxAnim(){return '<div class="gbox" id="gbox" role="button" tabindex="0
 function boxPlay(){const b=document.getElementById('gbox');if(!b)return;const go=()=>{b.classList.remove('go');void b.offsetWidth;b.classList.add('go')};go();b.onclick=go;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}}
 function thanks(pending){const up=(pending||isPro(sel))?'':upBlock();
  openSheet(pending?'جارٍ إرسال هديتك':'وصلت هديتك','','<div class="thx">'+boxAnim()+'<h3 id="thxH">'+(pending?'جارٍ تعليق الهدية…':'عُلّقت الهدية على الشجرة')+'</h3><p>حان دورك! أنشئ شجرتك ودع أصدقاءك يتركون لك هدايا أيضًا.</p></div>'+up,'<button class="pill" id="tMake">أنشئ شجرتك</button><button class="pill" id="tShare">شارك الفرحة</button><button class="pill ghost" id="tCard">كارت الهدية</button><button class="pill ghost" id="tInv">اعمل شجرة لصديقك</button><button class="pill ghost" id="tSee">شاهد الشجرة</button>');
- $('tShare').onclick=()=>{try{shareCount()}catch(e){}};boxPlay();$('tMake').onclick=()=>formSheet(false);$('tSee').onclick=closeSheet;$('tCard').onclick=()=>{try{giftCard()}catch(e){}};$('tInv').onclick=()=>{try{location.href='https://wa.me/?text='+encodeURIComponent('اعمل شجرتك على giftree ودع أصدقاءك يتركون لك هدايا 🎄\nhttps://giftree.pages.dev/')}catch(e){}};
+ $('tShare').onclick=()=>{try{shareCount()}catch(e){}};boxPlay();$('tMake').onclick=()=>formSheet(false);$('tSee').onclick=closeSheet;$('tCard').onclick=()=>{try{giftCard()}catch(e){}};$('tInv').onclick=()=>{try{location.href='https://wa.me/?text='+encodeURIComponent('اعمل شجرتك على شجرة الأمنيات ودع أصدقاءك يتركون لك هدايا 🎄\nhttps://remoon.is-a.dev/tree/')}catch(e){}};
  if(up){upHit('view');document.querySelectorAll('.upO').forEach(b=>b.onclick=()=>{upSel=b.getAttribute('data-u');document.querySelectorAll('.upO').forEach(x=>x.classList.toggle('on',x.getAttribute('data-u')===upSel));const g=document.getElementById('upGo');if(g)g.textContent='رقّي هديتي — '+upPrice(upSel)});const g=$('upGo');if(g)g.onclick=()=>{upHit('click');paySheet(upSel,1)}}
 }
 let upSel='crystal';
@@ -266,10 +266,10 @@ function upHit(kind){try{fetch(SBc.url+'/rest/v1/rpc/xt_upsell_hit',{method:'POS
 function giftCard(){const cv=document.createElement('canvas');cv.width=cv.height=1080;const x=cv.getContext('2d');
  const g=x.createLinearGradient(0,0,0,1080);g.addColorStop(0,'#0e2a1e');g.addColorStop(1,'#07150f');x.fillStyle=g;x.fillRect(0,0,1080,1080);
  const rg=x.createRadialGradient(540,470,30,540,470,430);rg.addColorStop(0,'#ffd98a30');rg.addColorStop(1,'#00000000');x.fillStyle=rg;x.fillRect(0,0,1080,1080);
- function done(){x.textAlign='center';x.strokeStyle='#ffd98a33';x.lineWidth=3;x.strokeRect(46,46,988,988);x.fillStyle='#ffd98a66';x.font='700 26px Cairo,sans-serif';x.fillText('giftree.pages.dev',540,110);x.fillStyle='#f4e7c8';x.font='700 66px Cairo,serif';x.fillText(((T.emoji?T.emoji+' ':'')+(T.title||'شجرتي')).trim(),540,760);
+ function done(){x.textAlign='center';x.strokeStyle='#ffd98a33';x.lineWidth=3;x.strokeRect(46,46,988,988);x.fillStyle='#ffd98a66';x.font='700 26px Cairo,sans-serif';x.fillText('remoon.is-a.dev/tree',540,110,760);x.fillStyle='#f4e7c8';x.font='700 66px Cairo,serif';x.fillText(((T.emoji?T.emoji+' ':'')+(T.title||'شجرتي')).trim(),540,760);
   x.fillStyle='#b9c9bd';x.font='400 34px Cairo,sans-serif';x.fillText('أهديتُ هدية على هذه الشجرة 🎄',540,825);
-  x.fillStyle='#e9cf93';x.font='700 32px Cairo,sans-serif';x.fillText('giftree.pages.dev/t/'+T.id,540,915);
-  try{cv.toBlob(b=>{const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='giftree-'+T.id+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)},'image/png')}catch(e){}}
+  x.fillStyle='#e9cf93';x.font='700 32px Cairo,sans-serif';x.fillText('remoon.is-a.dev/tree/#/t/'+T.id,540,915,900);
+  try{cv.toBlob(b=>{const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='wish-tree-'+T.id+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)},'image/png')}catch(e){}}
  const im=new Image();im.onload=()=>{try{x.drawImage(im,390,300,300,300)}catch(e){}done()};im.onerror=done;im.src=ORN[sel]||ORN.ball;return cv}
 /* pay */
 function paySheet(o){const USD=C.cur()=='USD',IP=(USD&&C.INTL_PAY&&C.INTL_PAY.enabled&&/^https:\/\//.test(C.INTL_PAY.url||'')&&C.INTL_PAY.label)?C.INTL_PAY:null,pr=PRICE(o),nm=NAME(o),u=url(T.id);const msg=(arguments[1]?'أريد ترقية هدية موجودة إلى زينة ':'أريد تفعيل زينة ')+nm+' ('+pr+' '+C.curLabel()+')\nرمز الشجرة: '+T.id+'\n'+u+'\nأرسلت لك لقطة شاشة التحويل';
