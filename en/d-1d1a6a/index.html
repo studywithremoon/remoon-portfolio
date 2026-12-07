@@ -244,7 +244,7 @@ $("sv").innerHTML=C.services.map(function(s){return "<option>"+esc(s[1])+"</opti
 $("waTop").href=$("waF").href=wa("I want to order a delivery");est()}
 function est(){$("est").textContent="Estimated delivery price: "+C.areas[$("ar").value][1]+" EGP"}
 $("ar").onchange=est;render();
-if(API.indexOf("http")==0)fetch(SB+"/rpc/dm_delivery_config",{method:"POST",headers:HDR,body:"{}"}).then(function(r){return r.json()}).then(function(d){if(!d.ok)return;var t=d.settings;var ok=function(v){return v&&String(v).indexOf("[")<0&&String(v).indexOf("Example")<0};if(ok(t.tel))C.tel=t.tel;if(ok(t.wa))C.wa=t.wa;if(ok(t.hours))C.hours=t.hours;if(d.areas.length&&d.areas.every(function(a){return ok(a[0])}))C.areas=d.areas;render()}).catch(function(){});
+/* remote settings stay Arabic-only, so the English twin uses its own defaults */
 function wa(t){return "https://wa.me/"+C.wa+"?text="+encodeURIComponent(t)}
 $("f").onsubmit=function(e){e.preventDefault();var btn=e.target.querySelector("button");var i=$("ar").value,area=C.areas[i][0];OID=(crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random());
 function go(fee,id){location.href=wa("New order"+(id?" "+id:"")+"\nName: "+$("n").value+"\nPhone: "+$("p").value+"\nArea: "+area+"\nAddress: "+$("a").value+"\nService: "+$("sv").value+"\nOrder: "+$("o").value+"\nDelivery: "+fee+" EGP")}
