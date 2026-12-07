@@ -9,7 +9,6 @@
   var CFG = (window.RAFEEQ_CONFIG && window.RAFEEQ_CONFIG.reviews) || {};
   var API = (CFG.url || '').replace(/\/+$/, '');
   var KEY = CFG.key || '';
-  var API = (CFG.counter || 'https://remoon-counter.pages.dev').replace(/\/+$/, '');
   var SITE = CFG.site || 'rafeeq';
   var COUNTER = (CFG.counter || 'https://remoon-counter.pages.dev').replace(/\/+$/, '');
 
