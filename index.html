@@ -691,7 +691,8 @@ function init(T){
   try{
     renderer=new T.WebGLRenderer({canvas:cv,antialias:!mobile,alpha:true,powerPreference:'high-performance'});
   }catch(e){ dead=true; return; }
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1:1.25));
+  var resHero=Math.min(devicePixelRatio||1,mobile?0.85:0.7), resCards=Math.min(devicePixelRatio||1,mobile?1:1.25), resNow=resCards;
+  renderer.setPixelRatio(resNow);
   renderer.setClearAlpha(0);
   renderer.outputColorSpace=T.SRGBColorSpace;
 
@@ -795,6 +796,7 @@ function init(T){
   function size(){
     if(mobile){ vw=cv.clientWidth||innerWidth; vh=cv.clientHeight||innerHeight; }
     else { vw=innerWidth; vh=innerHeight; }
+    renderer.setPixelRatio(resNow);
     renderer.setSize(vw,vh,false);
     uni.uR.value.set(vw,vh);
     if(cam2){
@@ -829,6 +831,7 @@ function init(T){
       uni.uT.value=t;
       uni.uM.value.set(sx*1.25,sy*.9);
       uni.uS.value=Math.min(1,Math.max(0,(sy-geo.hTop)/Math.max(1,innerHeight)));
+      if(resNow!==resHero){resNow=resHero;renderer.setPixelRatio(resNow);renderer.setSize(vw,vh,false);}
       renderer.render(s1,cam1);
       if(!on){on=true;cv.classList.add('on');document.body.classList.add('has3d');}
     } else if(workIn && !mobile){
@@ -847,6 +850,7 @@ function init(T){
         g.scale.setScalar(sc);
       }
       cam2.position.y=mobile?-1.05:-.12; cam2.lookAt(0,0,0);
+      if(resNow!==resCards){resNow=resCards;renderer.setPixelRatio(resNow);renderer.setSize(vw,vh,false);}
       renderer.render(s2,cam2);
       if(!on){on=true;cv.classList.add('on');document.body.classList.add('has3d');}
     } else if(on){
