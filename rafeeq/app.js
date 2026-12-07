@@ -335,6 +335,40 @@
     return qs;
   }
 
+  /* ---- أسئلة مقالية قصيرة (إجابة نموذجية من نفس المادة) ---- */
+  const WHY_AR = /\s(?:لأن|بسبب|نتيجة لـ|نتيجة ل|يؤدي إلى|يؤدى إلى|يعتمد على|بيسبب|بيؤدي لـ)\s/;
+  const WHY_EN = /\s(?:because|due to|leads to|lead to|results in|result in|depends on|is caused by)\s/i;
+  function essayQs(text, n = 4) {
+    const sents = splitSentences(text).filter(s => { const l = words(s).length; return l >= 10 && l <= 45; });
+    if (sents.length < 3) return [];
+    const why = [], gen = [];
+    for (const s of shuffle(sents)) {
+      const arTxt = isArabic(s);
+      const m = s.match(arTxt ? WHY_AR : WHY_EN);
+      let q = null;
+      if (m) {
+        const head = s.slice(0, m.index).trim().replace(/[،,.;:]$/, '');
+        const tail = s.slice(m.index + m[0].length).trim().replace(/[.]$/, '');
+        if (words(head).length >= 3 && words(tail).length >= 3) {
+          q = arTxt ? `ليه ${head}؟` : `Explain why ${head.charAt(0).toLowerCase() + head.slice(1)}.`;
+        }
+      }
+      if (q) { if (!why.some(o => o.q === q)) why.push({ q, a: s.trim() }); continue; }
+      const w = s.trim().split(/\s+/);
+      const short = w.slice(0, Math.min(12, w.length)).join(' ').replace(/[،,.;:]$/, '');
+      const gq = arTxt ? `اشرح باختصار: ${short}…` : `Explain briefly: ${short}…`;
+      if (!gen.some(o => o.q === gq)) gen.push({ q: gq, a: s.trim() });
+    }
+    return why.concat(gen).slice(0, n);
+  }
+
+  function essayBlock(m) {
+    const list = essayQs(m.text, 4);
+    if (!list.length) return '';
+    return `<div class="card essay"><h3>أسئلة مقالية</h3><p class="muted small">جاوب بنفسك الأول، وبعدين افتح الإجابة النموذجية من مادتك.</p>
+      ${list.map((e, i) => `<details class="esq"><summary><b>${ar(i + 1)}.</b> ${esc(e.q)}</summary><div class="esa">${esc(e.a)}</div></details>`).join('')}</div>`;
+  }
+
   function cards(text, max = 30) {
     const defs = definitions(text).slice(0, max).map(d => ({ front: d.term, back: d.def, kind: 'def' }));
     if (defs.length >= max) return defs;
@@ -361,7 +395,7 @@
 
   const api = {
     sentences, splitSentences, sections, keywords, summarize, summarizeDetailed, coverageText,
-    definitions, questions, cards, isArabic, shuffle, norm, stem, words, contentWords, isStop
+    definitions, questions, cards, essayQs, essayBlock, isArabic, shuffle, norm, stem, words, contentWords, isStop
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.NLP = api;
@@ -814,6 +848,7 @@
   const DAY = 864e5;
   const L = window.RAFEEQ_I18N || { num: n => Number(n || 0).toLocaleString('ar-EG'), locale: () => 'ar-EG', lang: 'ar', pick: (a, e) => a, isArabic: () => true };
   const ar = n => L.num(n);
+  const essayBlock = m => { try { return (window.NLP && window.NLP.essayBlock) ? window.NLP.essayBlock(m) : ''; } catch (e) { return ''; } };
   const today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); };
 
   /* ---------- الحالة ---------- */
@@ -1064,7 +1099,6 @@
   /* ---------- المادة ---------- */
   const MTABS = [['summary', 'الملخص'], ['terms', 'المصطلحات'], ['cards', 'الكروت'], ['quiz', 'اختبار'], ['ask', 'اسأل المادة'], ['exam', 'امتحان'], ['map', 'خريطة ذهنية'], ['sheet', 'ورقة مراجعة'], ['text', 'النص']];
   let quiz = null, fc = null;
-
   const SUM_LEN = { short: 'قصير', med: 'متوسط', long: 'مفصل' };
   function sumCount(m) {
     const n = NLP.sentences(m.text).length;
@@ -1186,11 +1220,11 @@
   }
 
   function viewQuiz(m) {
-    if (!quiz || quiz.id !== m.id) return `<div class="card center"><div class="big">${ic('quiz', 44)}</div><h3>اختبر نفسك</h3><p class="muted">أسئلة بتتعمل من مادتك، وكل مرة مختلفة.</p><button class="btn block" data-a="startQuiz" data-id="${m.id}">ابدأ اختبار ١٠ أسئلة</button></div>`;
+    if (!quiz || quiz.id !== m.id) return `<div class="card center"><div class="big">${ic('quiz', 44)}</div><h3>اختبر نفسك</h3><p class="muted">أسئلة بتتعمل من مادتك، وكل مرة مختلفة.</p><button class="btn block" data-a="startQuiz" data-id="${m.id}">ابدأ اختبار ١٠ أسئلة</button></div>` + essayBlock(m);
     if (!quiz.qs.length) return `<div class="card center"><p>المادة قصيرة أو مش كفاية لأسئلة. ضيف نص أطول.</p></div>`;
     if (quiz.i >= quiz.qs.length) {
       const pct = quiz.ok / quiz.qs.length;
-      return `<div class="card center"><div class="score">${ar(quiz.ok)}/${ar(quiz.qs.length)}</div><p>${pct >= .8 ? 'برافو عليك!' : pct >= .5 ? 'كويس، كمّل مراجعة.' : 'محتاج مراجعة تانية، ولا يهمك.'}</p><button class="btn block" data-a="startQuiz" data-id="${m.id}">اختبار جديد</button></div>`;
+      return `<div class="card center"><div class="score">${ar(quiz.ok)}/${ar(quiz.qs.length)}</div><p>${pct >= .8 ? 'برافو عليك!' : pct >= .5 ? 'كويس، كمّل مراجعة.' : 'محتاج مراجعة تانية، ولا يهمك.'}</p><button class="btn block" data-a="startQuiz" data-id="${m.id}">اختبار جديد</button></div>` + essayBlock(m);
     }
     const q = quiz.qs[quiz.i];
     const opts = q.type === 'mcq' ? q.options : [true, false];
