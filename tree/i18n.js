@@ -29,7 +29,7 @@ function doNode(n){if(n.nodeType===3){var v=n.nodeValue,t=tr(v);if(t!==v)n.nodeV
  if(tg==='META'&&n.getAttribute('content')){var c=n.getAttribute('content'),t3=tr(c);if(t3!==c)n.setAttribute('content',t3)}
  for(var k=n.firstChild;k;k=k.nextSibling)doNode(k)}
 function button(){var f=document.querySelector('.ft'),b=document.createElement('button');b.type='button';b.id='langBtn';
- b.textContent=lang==='en'?'العربية':'English';b.setAttribute('aria-label',lang==='en'?'Switch to Arabic':'Switch to English');
+ b.textContent=lang==='en'?'العربية':'English';b.setAttribute('aria-label',lang==='en'?'Switch to Arabic':'التبديل إلى الإنجليزية');
  b.style.cssText='background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:inherit;border-radius:999px;padding:3px 11px;font:inherit;font-size:.78rem;cursor:pointer;margin:0 8px';
  b.onclick=function(){LS.set('xt_lang',lang==='en'?'ar':'en');try{sessionStorage.removeItem('xt_lg_fix')}catch(e){}location.reload()};
  if(f)f.appendChild(b);else{b.style.cssText+=';position:fixed;bottom:10px;left:10px;z-index:30';document.body.appendChild(b)}}
