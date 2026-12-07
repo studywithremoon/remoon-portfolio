@@ -3,6 +3,8 @@
 var app=document.getElementById('app');
 document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-v','a');document.documentElement.setAttribute('data-p','baby');
 var KEY='remoon-academy-v1';
+function audioSrc(k,n){return (typeof AUDIO_MAP!=='undefined'&&AUDIO_MAP[k+'-'+n])||('audio/aud-'+k+'-'+n+'.mp3')}
+var NUMONLY=/^[\d\u0660-\u0669\s\-\/:.,\u066a%]+$/;
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
 function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
 function done(c,i){var s=load();return !!(s[c]&&s[c][i])}
@@ -32,14 +34,14 @@ function course(k){var c=COURSES[k];if(!c)return home();
   c.lessons.forEach(function(l,i){h+='<a class="les'+(done(k,i)?' done':'')+'" href="#/lesson/'+k+'/'+i+'"><span class="num">'+(done(k,i)?'✓':ar(i+1))+'</span><span><b>'+l.title+'</b><small>'+l.sub+'</small></span></a>'});
   h+='</div>';app.innerHTML=h}
 function lesson(k,i){var c=COURSES[k];i=+i;var l=c&&c.lessons[i];if(!l)return home();
-  var h='<div class="crumb"><a href="#/">الرئيسية</a> › <a href="#/course/'+k+'">'+c.title+'</a> › الدرس '+ar(i+1)+'</div><div class="lhead" style="--g:'+c.grad+'"><span class="lic">'+c.icon+'</span><div><small>الدرس '+ar(i+1)+' من '+ar(c.lessons.length)+'</small><h1 class="t">'+l.title+'</h1></div></div>'+(c.noaud?'':'<div class="aud" id="aud"><div>🎧 اسمع الشرح</div><audio controls preload="metadata" src="audio/aud-'+k+'-'+(i+1)+'.mp3"></audio></div>')+'<div class="article">'+l.html;
-  if(l.quiz){h+='<h2>اختبر نفسك</h2><div class="quiz" id="quiz"><b>'+l.quiz.q+'</b>';l.quiz.o.forEach(function(o,j){h+='<button class="opt" data-j="'+j+'">'+o+'</button>'});h+='<div id="qres"></div></div>'}
+  var h='<div class="crumb"><a href="#/">الرئيسية</a> › <a href="#/course/'+k+'">'+c.title+'</a> › الدرس '+ar(i+1)+'</div><div class="lhead" style="--g:'+c.grad+'"><span class="lic">'+c.icon+'</span><div><small>الدرس '+ar(i+1)+' من '+ar(c.lessons.length)+'</small><h1 class="t">'+l.title+'</h1></div></div>'+(c.noaud?'':'<div class="aud" id="aud"><div>🎧 اسمع الشرح</div><audio controls preload="metadata" src="'+audioSrc(k,i+1)+'"></audio></div>')+'<div class="article">'+l.html;
+  if(l.quiz){h+='<h2>اختبر نفسك</h2><div class="quiz" id="quiz"><b>'+l.quiz.q+'</b>';var qo=l.quiz.o.map(function(o,j){return {t:o,j:j}});for(var z=qo.length-1;z>0;z--){var rr=Math.floor(Math.random()*(z+1)),tp=qo[z];qo[z]=qo[rr];qo[rr]=tp}qo.forEach(function(o){h+='<button class="opt" data-j="'+o.j+'">'+o.t+'</button>'});h+='<div id="qres"></div></div>'}
   h+='</div><div class="nav">';
   h+=(i>0?'<a class="btn alt" href="#/lesson/'+k+'/'+(i-1)+'">→ الدرس السابق</a>':'<span></span>');
   h+='<button class="btn ok" id="fin">'+(done(k,i)?'✓ تم الإنجاز (اضغط للإلغاء)':'تم، خلّصت الدرس')+'</button>';
   h+=(i<c.lessons.length-1?'<a class="btn" href="#/lesson/'+k+'/'+(i+1)+'">الدرس التالي ←</a>':'<a class="btn" href="#/course/'+k+'">رجوع للكورس</a>');
   h+='</div>';app.innerHTML=h;
-  var au=document.querySelector('#aud audio');if(au){var nm='aud-'+k+'-'+(i+1)+'.mp3',tryK=0;au.onerror=function(){tryK++;if(tryK>150){document.getElementById('aud').style.display='none';return}au.src='audio/'+tryK+'-'+nm};}document.getElementById('fin').onclick=function(){mark(k,i,!done(k,i));overall();lesson(k,i)};
+  var au=document.querySelector('#aud audio');if(au){if(typeof AUDIO_MAP!=='undefined'){au.onerror=function(){var e=document.getElementById('aud');if(e)e.style.display='none'}}else{var nm='aud-'+k+'-'+(i+1)+'.mp3',tryK=0;au.onerror=function(){tryK++;if(tryK>150){document.getElementById('aud').style.display='none';return}au.src='audio/'+tryK+'-'+nm};}}document.getElementById('fin').onclick=function(){mark(k,i,!done(k,i));overall();lesson(k,i)};
   var q=document.getElementById('quiz');
   if(q)q.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){var j=+b.dataset.j,ok=j===l.quiz.a;q.querySelectorAll('.opt').forEach(function(x){x.classList.remove('right','wrong')});b.classList.add(ok?'right':'wrong');document.getElementById('qres').innerHTML=ok?'<p>✅ إجابة صح! '+(l.quiz.e||'')+'</p>':'<p>🤔 قرّب، جرّب تاني.</p>'}})}
 function route(){var p=location.hash.replace(/^#\/?/,'').split('/');overall();window.scrollTo(0,0);
@@ -178,7 +180,7 @@ function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function doneN(k){var s=g('remoon-academy-v1',{}),n=0;COURSES[k].lessons.forEach(function(l,i){if(s[k]&&s[k][i])n++});return n}
 var PASS=70,NQ=20,MINS=30,COOL=2;
-function pairs(k){var o=[];COURSES[k].lessons.forEach(function(l,i){var d=document.createElement('div');d.innerHTML=l.html;[].forEach.call(d.querySelectorAll('tr'),function(tr){var c=tr.querySelectorAll('td');if(c.length<2)return;var f=c[0].textContent.trim(),b=c[1].textContent.trim();if(f&&b&&f!==b&&f.length>=3&&b.length>=3&&f.length<60&&b.length<70)o.push({f:f,b:b,i:i})})});return o}
+function pairs(k){var o=[];COURSES[k].lessons.forEach(function(l,i){var d=document.createElement('div');d.innerHTML=l.html;[].forEach.call(d.querySelectorAll('tr'),function(tr){var c=tr.querySelectorAll('td');if(c.length<2)return;var f=c[0].textContent.trim(),b=c[1].textContent.trim();if(f&&b&&f!==b&&f.length>=3&&b.length>=3&&f.length<60&&b.length<70&&!NUMONLY.test(f)&&!NUMONLY.test(b))o.push({f:f,b:b,i:i})})});var bf={},bb={};o.forEach(function(x){(bf[x.f]=bf[x.f]||{})[x.b]=1;(bb[x.b]=bb[x.b]||{})[x.f]=1});return o.filter(function(x){return Object.keys(bf[x.f]).length===1&&Object.keys(bb[x.b]).length===1})}
 function build(k){var L=COURSES[k].lessons,qs=[],pr=pairs(k),hd=(typeof HARD!=='undefined'&&HARD[k]||[]).map(function(h){var o=shuf(h.slice(1).map(function(t,j){return {t:t,r:j===0}}));return {q:h[0],o:o,i:0,hard:1}});hd=shuf(hd).slice(0,8),allQ=L.filter(function(l){return l.quiz});
   allQ.forEach(function(l){var i=L.indexOf(l),q=l.quiz,cor=q.o[q.a],ex=[];allQ.forEach(function(m){if(m!==l){var t=m.quiz.o[m.quiz.a];if(t!==cor&&q.o.indexOf(t)<0&&ex.indexOf(t)<0)ex.push(t)}});var o=q.o.slice();if(ex.length)o.push(shuf(ex)[0]);o=shuf(o.map(function(t){return {t:t,r:t===cor}}));qs.push({q:q.q,o:o,i:i})});
   var backs=pr.map(function(x){return x.b}),fronts=pr.map(function(x){return x.f});
@@ -188,13 +190,14 @@ function build(k){var L=COURSES[k].lessons,qs=[],pr=pairs(k),hd=(typeof HARD!=='
 function stopT(){if(tim){clearInterval(tim);tim=null}}
 function exam(k){stopT();var c=COURSES[k];if(!c||!c.lessons.length)return;
   var ps=g('skl-pass',{}),st=g('skl-exam',{}),last=st[k]||{},wait=last.t?Math.ceil((last.t+COOL*60000-Date.now())/60000):0,all=doneN(k)===c.lessons.length;
-  var h='<div class="crumb"><a href="#/course/'+k+'">'+c.title+'</a> › الامتحان النهائي</div><div class="exm"><h1 class="t">🎓 الامتحان النهائي: '+esc(c.title)+'</h1><ul class="rules"><li>'+ar(NQ)+' سؤال عشوائي، كل سؤال بـ٤ اختيارات.</li><li>الوقت: '+ar(MINS)+' دقيقة.</li><li>درجة النجاح: '+ar(PASS)+'٪.</li><li>مفيش إجابات بتظهر أثناء الامتحان.</li><li>لو رسبت تقدر تعيد بعد '+ar(COOL)+' دقايق وبأسئلة جديدة.</li><li>الشهادة بتطلع للناجحين بس.</li></ul>';
+  var qs0=build(k),QN=qs0.length;
+  var h='<div class="crumb"><a href="#/course/'+k+'">'+c.title+'</a> › الامتحان النهائي</div><div class="exm"><h1 class="t">🎓 الامتحان النهائي: '+esc(c.title)+'</h1><ul class="rules"><li>'+ar(QN)+' سؤال عشوائي، كل سؤال بـ٤ اختيارات.</li><li>الوقت: '+ar(MINS)+' دقيقة.</li><li>درجة النجاح: '+ar(PASS)+'٪.</li><li>مفيش إجابات بتظهر أثناء الامتحان.</li><li>لو رسبت تقدر تعيد بعد '+ar(COOL)+' دقايق وبأسئلة جديدة.</li><li>الشهادة بتطلع للناجحين بس.</li></ul>';
   if(ps[k])h+='<p class="okm">✅ انت ناجح بدرجة '+ar(ps[k].s)+'٪. <a class="btn" href="#/cert/'+k+'">🏆 شهادتك</a></p>';
   if(!all)h+='<p class="no">لازم تخلّص كل دروس الكورس الأول ('+ar(doneN(k))+' من '+ar(c.lessons.length)+').</p><a class="btn" href="#/course/'+k+'">كمّل الدروس</a>';
   else if(wait>0)h+='<p class="no">تقدر تعيد الامتحان بعد '+ar(wait)+' دقيقة.</p>';
   else h+='<p><button class="btn" id="go">ابدأ الامتحان ←</button></p>';
-  app.innerHTML=h+'</div>';var b=document.getElementById('go');if(b)b.onclick=function(){run(k)}}
-function run(k){var c=COURSES[k],qs=build(k),ans=[],n=0,end=Date.now()+MINS*60000;
+  app.innerHTML=h+'</div>';var b=document.getElementById('go');if(b)b.onclick=function(){run(k,qs0)}}
+function run(k,qs0){var c=COURSES[k],qs=qs0||build(k),ans=[],n=0,end=Date.now()+MINS*60000;
   function fin(){stopT();var sc=0,wr=[];qs.forEach(function(q,j){var a=ans[j];if(a!=null&&q.o[a].r)sc++;else if(!q.hard&&wr.indexOf(q.i)<0)wr.push(q.i)});var p=Math.round(sc/qs.length*100),ok=p>=PASS;
     var st=g('skl-exam',{});st[k]={t:Date.now()};sv('skl-exam',st);if(ok){var ps=g('skl-pass',{});if(!ps[k]||ps[k].s<p){ps[k]={s:p,d:Date.now()};sv('skl-pass',ps)}}
     app.innerHTML='<div class="crumb"><a href="#/course/'+k+'">'+c.title+'</a> › نتيجة الامتحان</div><div class="res"><div class="big '+(ok?'okc':'noc')+'">'+ar(p)+'٪</div><p>'+ar(sc)+' من '+ar(qs.length)+' إجابة صح</p><h2>'+(ok?'🎉 مبروك، انت نجحت!':'للأسف مجتزتش. درجة النجاح '+ar(PASS)+'٪')+'</h2>'+(ok?'<p><a class="btn" href="#/cert/'+k+'">🏆 اطبع شهادتك</a></p>':(wr.length?'<p>راجع الدروس دي وبعدين أعد الامتحان:</p><p>'+wr.slice(0,10).map(function(i){return '<a class="btn alt" href="#/lesson/'+k+'/'+i+'">الدرس '+ar(i+1)+'</a>'}).join(' ')+'</p>':''))+'<p><a class="btn alt" href="#/course/'+k+'">رجوع للكورس</a></p></div>'}
@@ -217,8 +220,8 @@ function verifyPage(pre){var a=document.getElementById('app');
     var m=v.match(/verify\/([A-Za-z0-9_\-\.]+)/);if(m)v=m[1];
     function bad(){r.innerHTML='<div class="vbad">❌ مش لاقيين شهادة بالبيانات دي. اتأكد من الكود أو الرابط.</div>'}
     if(v.indexOf('.')>0){var q=v.split('.');if(q.length!==2)return bad();sig(q[0]).then(function(g8){if(g8!==q[1].toUpperCase())return bad();try{var o=b64d(q[0]),d=new Date(o.d),c=COURSES[o.k];if(!c)return bad();
-      r.innerHTML='<div class="vok">✅ شهادة صحيحة وصادرة من Today Skill<table><tr><td>الاسم</td><td><b>'+esc(o.n||'')+'</b></td></tr><tr><td>الكورس</td><td><b>'+esc(c.title)+'</b></td></tr><tr><td>الدرجة</td><td><b>'+ar(o.s)+'٪</b></td></tr><tr><td>التاريخ</td><td><b>'+ar(d.getDate())+'/'+ar(d.getMonth()+1)+'/'+ar(d.getFullYear())+'</b></td></tr><tr><td>رقم الشهادة</td><td dir="ltr"><b>SL-'+String(o.k).slice(0,3).toUpperCase()+'-'+g8+'</b></td></tr></table></div>'}catch(e){bad()}});return}
-    var reg=g('skl-certs',{}),e=reg[v.toUpperCase()];if(e){var c2=COURSES[e.k],d2=new Date(e.d);r.innerHTML='<div class="vok">✅ شهادة صحيحة (متسجلة على الجهاز ده)<table><tr><td>الاسم</td><td><b>'+esc(e.n)+'</b></td></tr><tr><td>الكورس</td><td><b>'+esc(c2.title)+'</b></td></tr><tr><td>الدرجة</td><td><b>'+ar(e.s)+'٪</b></td></tr><tr><td>التاريخ</td><td><b>'+ar(d2.getDate())+'/'+ar(d2.getMonth()+1)+'/'+ar(d2.getFullYear())+'</b></td></tr></table></div>'}
+      r.innerHTML='<div class="vok">✅ الكود مطابق لصيغة شهادات Today Skill ومش متعدّل<table><tr><td>الاسم</td><td><b>'+esc(o.n||'')+'</b></td></tr><tr><td>الكورس</td><td><b>'+esc(c.title)+'</b></td></tr><tr><td>الدرجة</td><td><b>'+ar(o.s)+'٪</b></td></tr><tr><td>التاريخ</td><td><b>'+ar(d.getDate())+'/'+ar(d.getMonth()+1)+'/'+ar(d.getFullYear())+'</b></td></tr><tr><td>رقم الشهادة</td><td dir="ltr"><b>SL-'+String(o.k).slice(0,3).toUpperCase()+'-'+g8+'</b></td></tr></table></div>'}catch(e){bad()}});return}
+    var reg=g('skl-certs',{}),e=reg[v.toUpperCase()];if(e){var c2=COURSES[e.k],d2=new Date(e.d);r.innerHTML='<div class="vok">✅ شهادة متسجلة على الجهاز ده<table><tr><td>الاسم</td><td><b>'+esc(e.n)+'</b></td></tr><tr><td>الكورس</td><td><b>'+esc(c2.title)+'</b></td></tr><tr><td>الدرجة</td><td><b>'+ar(e.s)+'٪</b></td></tr><tr><td>التاريخ</td><td><b>'+ar(d2.getDate())+'/'+ar(d2.getMonth()+1)+'/'+ar(d2.getFullYear())+'</b></td></tr></table></div>'}
     else r.innerHTML='<div class="vbad">الرقم ده مش متسجل على الجهاز ده. استخدم رابط التحقق الكامل المكتوب على الشهادة.</div>'}
   document.getElementById('vb').onclick=chk;if(pre){document.getElementById('vi').value=pre;chk()}}
 
