@@ -1,0 +1,161 @@
+<!doctype html>
+<!-- © 2026 Remoon Esam. All rights reserved. -->
+<html data-page="index" lang="en" dir="ltr">
+<head><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hekaya Cafe | Specialty coffee, drinks and desserts in Zamalek</title>
+<meta name="description" content="Hekaya Cafe: specialty coffee, cold drinks and homemade desserts in Zamalek, with quiet seating and wi-fi">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#9a5b2f">
+<link rel="preload" as="image" href="img/hero.webp">
+<style>:root{--font:"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Kufi Arabic",system-ui,-apple-system,Arial,sans-serif;--hfont:"Noto Naskh Arabic","Amiri","Traditional Arabic",Georgia,"Times New Roman",serif;--bg:#f3ebe0;--ink:#2a1d14;--mut:#5f4c3d;--card:#fbf6ee;--line:#e2d3bf;--alt:#ebdfcf;--accent:#9a5b2f;--accent2:#d8a56a;--onaccent:#fff;--br:999px;--lr:50%;--cr:22px;--pr:24px;--ghostc:#fff;--ghostb:rgba(255,255,255,.65);--foot:#1d130c;--hw:700;--ctabg:#2a1d14;--ctafg:#f3ebe0;--ctabtn:#d8a56a;--ctabtnfg:#2a1d14;--ov:linear-gradient(180deg,rgba(30,18,10,.35),rgba(30,18,10,.85))}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.75;font-size:17px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+h1,h2,h3{font-family:var(--hfont,var(--font));line-height:1.25;font-weight:var(--hw,800)}
+header.top{position:absolute;inset:0 0 auto 0;z-index:5;padding:18px 0}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--logoc,#fff)}
+.logo i{width:38px;height:38px;border-radius:var(--lr,10px);background:var(--accent);color:var(--onaccent,#fff);display:grid;place-items:center;font-style:normal;font-size:19px;font-family:var(--hfont,var(--font))}
+nav.m{display:none;gap:26px;color:var(--navc,#fff);font-size:15px;font-weight:600}
+nav.m a{opacity:.85}nav.m a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:var(--onaccent,#fff);padding:13px 24px;border-radius:var(--br,12px);font-weight:700;font-size:16px;border:2px solid var(--accent);transition:transform .2s,box-shadow .2s;font-family:inherit;cursor:pointer}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -8px var(--accent)}
+.btn.ghost{background:transparent;color:var(--ghostc,#fff);border-color:var(--ghostb,rgba(255,255,255,.55))}
+.btn.sm{padding:9px 18px;font-size:14px}
+.hero{position:relative;color:#fff}
+.eyebrow{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.02em;color:var(--accent2,var(--accent));margin-bottom:14px}
+.hero h1{font-size:clamp(34px,6.4vw,66px);margin-bottom:16px}
+.hero p.lead{font-size:clamp(16px,2.2vw,19px);max-width:560px;opacity:.92;margin-bottom:28px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+/* hero: full */
+.h-full{min-height:min(88vh,720px);display:flex;align-items:flex-end;padding:120px 0 64px;background:#000}
+.h-full .bg{position:absolute;inset:0}
+.h-full .bg img{width:100%;height:100%;object-fit:cover}
+.h-full .bg:after{content:"";position:absolute;inset:0;background:var(--ov,linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.82)))}
+.h-full .wrap{position:relative}
+/* hero: split */
+.h-split{background:var(--herobg);color:var(--herofg,var(--ink));padding:110px 0 56px}
+.h-split .wrap{display:grid;gap:36px;align-items:center}
+.h-split h1{font-size:clamp(32px,5vw,50px)}
+.h-split .pic{position:relative}
+.h-split .pic img{width:100%;aspect-ratio:4/3.4;object-fit:cover;border-radius:var(--pr,28px)}
+.h-split .pic:before{content:"";position:absolute;inset:18px -14px -14px 18px;border-radius:var(--pr,28px);background:var(--accent);opacity:.18;z-index:-1}
+.h-split .pic{z-index:0}
+/* hero: arch */
+.h-arch{background:var(--herobg);color:var(--herofg,var(--ink));padding:110px 0 0;text-align:center;overflow:hidden}
+.h-arch p.lead{margin-inline:auto}
+.h-arch .cta{justify-content:center}
+.h-arch .pic{margin-top:44px}
+.h-arch .pic img{width:min(920px,100%);margin-inline:auto;aspect-ratio:16/8;object-fit:cover;border-radius:420px 420px 0 0}
+section{padding:78px 0}
+.sec-h{margin-bottom:38px}
+.sec-h small{display:block;color:#7a4e1e;font-weight:700;font-size:14px;margin-bottom:8px}
+.sec-h h2{font-size:clamp(26px,4.2vw,42px)}
+.sec-h p{color:var(--mut);max-width:620px;margin-top:10px}
+.about{display:grid;gap:34px;align-items:center}
+.about img{border-radius:var(--pr,20px);width:100%;aspect-ratio:4/3.2;object-fit:cover}
+.about p{color:var(--mut);margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:22px}
+.stats div{background:var(--card);border-radius:var(--cr,16px);padding:16px 18px;border:1px solid var(--line)}
+.stats b{display:block;font-size:30px;color:var(--accent);font-family:var(--hfont,var(--font));line-height:1.2}
+.stats span{font-size:14px;color:var(--mut)}
+.grid{display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--cr,16px);padding:24px;position:relative;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.card .n{font-size:13px;font-weight:800;color:var(--accent);letter-spacing:.08em;display:block;margin-bottom:12px}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p{color:var(--mut);font-size:15.5px}
+.card .pr{margin-top:14px;font-weight:800;color:var(--accent);font-size:15px}
+.alt{background:var(--alt)}
+.gal{display:grid;gap:12px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:var(--pr,16px);min-height:220px}
+.info{display:grid;gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--cr,16px);padding:26px}
+.box h3{display:flex;align-items:center;gap:10px;font-size:19px;margin-bottom:16px;color:var(--accent)}
+.box ul{list-style:none}
+.box li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15.5px}
+.box li:last-child{border:0}
+.box li span:last-child{color:var(--mut);text-align:left}
+.box p{color:var(--mut)}
+.rev{display:grid;gap:16px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:var(--cr,16px);padding:24px}
+.q p{font-size:16px;margin-bottom:14px}
+.q b{font-size:14px;color:var(--accent)}.q span{display:block;font-size:13px;color:var(--mut)}
+.q .st{color:var(--accent2,var(--accent));letter-spacing:3px;margin-bottom:8px;font-size:15px}
+.cta-band{background:var(--ctabg,var(--accent));color:var(--ctafg,#fff);text-align:center;padding:70px 0}
+.cta-band h2{font-size:clamp(26px,4vw,40px);margin-bottom:12px}
+.cta-band p{opacity:.9;margin-bottom:26px}
+.cta-band .btn{background:var(--ctabtn,#fff);color:var(--ctabtnfg,#111);border-color:var(--ctabtn,#fff)}
+footer{background:var(--foot,#0b0b0b);color:#bbb;padding:34px 0 90px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}
+footer b{color:#fff}
+footer .cr{direction:ltr;font-size:13px;opacity:.75}
+.fab{position:fixed;inset-inline-start:16px;bottom:16px;z-index:9;display:flex;align-items:center;gap:8px;background:#0f7a6c;color:#fff;padding:12px 20px;border-radius:50px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.28);font-size:15px}
+.chk{list-style:none;margin:14px 0 4px}
+.chk li{display:flex;gap:10px;align-items:center;color:var(--ink);margin-bottom:8px;font-size:16px}
+.chk svg{color:var(--accent);flex:none}
+@media(min-width:760px){
+ nav.m{display:flex}
+ .h-split .wrap{grid-template-columns:1.05fr .95fr}
+ .about{grid-template-columns:1fr 1fr;gap:56px}
+ .grid.c3{grid-template-columns:repeat(3,1fr)}
+ .grid.c2{grid-template-columns:repeat(2,1fr)}
+ .grid.c4{grid-template-columns:repeat(4,1fr)}
+ .gal{grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr}
+ .gal img:first-child{grid-row:span 2}
+ .info{grid-template-columns:repeat(2,1fr)}
+ .rev{grid-template-columns:repeat(3,1fr)}
+ .stats{grid-template-columns:repeat(4,1fr)}
+ .about.flip>div:first-child{order:2}
+}
+@media(max-width:759px){.fab span{display:inline}header.top .btn{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+.skip:not(:focus){position:absolute!important;left:0!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;padding:0!important;border:0!important;margin:0!important}
+.skip:focus{position:fixed;left:12px;top:12px;width:auto;height:auto;overflow:visible;background:#111;color:#fff;padding:10px 14px;border-radius:6px;z-index:99999;font-size:14px;text-decoration:none;outline:2px solid #fff}
+</style>
+<link rel="stylesheet" href="/premium.css?v=20261206">
+<style>a.legal-links,.legal-links a{color:inherit!important;opacity:.8;text-decoration:none;border-bottom:1px solid currentColor}</style>
+<link rel="alternate" hreflang="ar" href="https://remoon.is-a.dev/cafe-hikaya/"><link rel="alternate" hreflang="en" href="https://remoon.is-a.dev/en/cafe-hikaya/"><link rel="alternate" hreflang="x-default" href="https://remoon.is-a.dev/cafe-hikaya/"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="logo" href="#" data-edit="index.a-1"><i>H</i>Hekaya Cafe</a><nav class="m"><a href="#about" data-edit="index.a-2">Our story</a><a href="#services" data-edit="index.a-3">Menu</a><a href="#gallery" data-edit="index.a-4">The place</a><a href="#contact" data-edit="index.a-5">Hours</a></nav><a class="btn sm" href="https://wa.me/201223352462?text=I%20saw%20the%20Hekaya%20site%20and%20I%20want%20one%20like%20it" target="_blank" rel="noopener" data-edit="index.a-6">Want a site like this</a></div></header>
+<main id="main">
+<section class="hero h-full" style="padding:120px 0 64px"><div class="bg"><img src="img/hero.webp" alt="Hekaya Cafe" fetchpriority="high" width="1600" height="900" data-edit="index.img-1" srcset="img/hero-480.webp 480w, img/hero-800.webp 800w, img/hero.webp 1600w" sizes="(max-width:700px) 100vw, 1200px"></div><div class="wrap"><span class="eyebrow">Zamalek · Specialty coffee</span><h1 data-edit="index.h1-1">A cup of coffee<br>and a story to start your day.</h1><p class="lead" data-edit="index.p-1">Beans roasted here every week, fresh homemade desserts, and a quiet place to sit for an hour without anyone rushing you.</p><div class="cta"><a class="btn" href="https://wa.me/201223352462?text=I%20saw%20the%20Hekaya%20site%20and%20I%20want%20one%20like%20it" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.800 2 6.800L3 29l6.600-1.900c1.900 1 4 1.600 6.300 1.600 7.200 0 13-5.700 13-12.800S23.200 3 16 3zm0 23.300c-2 0-3.900-.6-5.500-1.600l-.4-.2-3.900 1.100 1.100-3.800-.3-.4A10.200 10.200 0 0 1 5.700 15.800C5.700 10.200 10.300 5.600 16 5.600s10.300 4.600 10.300 10.200S21.700 26.300 16 26.300zm5.700-7.600c-.3-.2-1.800-.9-2.100-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7.100c-.3-.2-1.300-.5-2.500-1.500-.9-.8-1.500-1.800-1.700-2.100-.2-.3 0-.5.100-.6l.5-.5c.1-.2.200-.3.300-.5s0-.4 0-.5-.7-1.700-.9-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.500 1.100 2.900 1.200 3.100c.2.200 2.100 3.300 5.200 4.500 3.100 1.200 3.100.8 3.700.8.600-.1 1.800-.7 2-1.400.3-.7.300-1.300.2-1.400 0-.1-.3-.2-.6-.4z"/></svg> <span data-edit="index.a-7">Want a site like this</span></a><a class="btn ghost" href="#services" data-edit="index.a-8">See the menu</a></div></div></section>
+<section id="about"><div class="wrap about">
+<div><div class="sec-h" style="margin-bottom:18px"><small>Our story</small><h2 data-edit="index.h2-1">Coffee we love, as much as you do</h2></div>
+<p data-edit="index.p-2">Hekaya Cafe opened in Zamalek on a simple idea: a place to sit, drink good coffee and get on with your work or your story.</p><p data-edit="index.p-3">We roast the beans in Egypt every week, make the desserts daily in our kitchen, and the drinks are made with care by trained baristas.</p>
+<ul class="chk"><li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>Beans roasted every week</li><li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>Homemade desserts daily</li><li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>Fast Wi-Fi and comfy seats</li><li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>A quiet spot for work and study</li></ul>
+<div class="stats"><div><b>3</b><span>specialty bean types</span></div><div><b>25+</b><span>drinks on the menu</span></div><div><b>40</b><span>indoor seats</span></div><div><b>5</b><span>years of the story</span></div></div></div>
+<img src="img/a.webp" alt="Hekaya Cafe" loading="lazy" width="900" height="675" data-edit="index.img-2" srcset="img/a-480.webp 480w, img/a-800.webp 800w, img/a.webp 900w" sizes="(max-width:700px) 100vw, 900px">
+</div></section>
+<section id="services" class="alt"><div class="wrap">
+<div class="sec-h"><small>Menu</small><h2 data-edit="index.h2-2">Pick your mood</h2><p data-edit="index.p-4">Hot and cold drinks and fresh desserts every day.</p></div>
+<div class="grid c3"><div class="card"><span class="n">01</span><h3 data-edit="index.h3-1">Specialty coffee</h3><p data-edit="index.p-5">Espresso, flat white and V60 from single-origin beans, medium roast.</p></div><div class="card"><span class="n">02</span><h3 data-edit="index.h3-2">Cold drinks</h3><p data-edit="index.p-6">Iced latte, cold brew, mint lemonade and seasonal drinks.</p></div><div class="card"><span class="n">03</span><h3 data-edit="index.h3-3">Homemade desserts</h3><p data-edit="index.p-7">Cheesecake, brownies and filled croissants, made daily.</p></div><div class="card"><span class="n">04</span><h3 data-edit="index.h3-4">Breakfast</h3><p data-edit="index.p-8">Mornings: shakshuka, avocado toast and pancakes, with coffee.</p></div><div class="card"><span class="n">05</span><h3 data-edit="index.h3-5">Tea and herbs</h3><p data-edit="index.p-9">Black and green tea and Egyptian herbs in a pot for two.</p></div><div class="card"><span class="n">06</span><h3 data-edit="index.h3-6">Table bookings</h3><p data-edit="index.p-10">Book a group table or a quiet work session with a seat near the plug.</p></div></div></div></section>
+<section id="gallery"><div class="wrap">
+<div class="sec-h"><small>The place</small><h2 data-edit="index.h2-3">A seat you will like</h2></div>
+<div class="gal"><img src="img/hero.webp" alt="" loading="lazy" width="1600" height="900" data-edit="index.img-3" srcset="img/hero-480.webp 480w, img/hero-800.webp 800w, img/hero.webp 1600w" sizes="(max-width:700px) 100vw, 1200px"><img src="img/a.webp" alt="" loading="lazy" width="900" height="675" data-edit="index.img-4" srcset="img/a-480.webp 480w, img/a-800.webp 800w, img/a.webp 900w" sizes="(max-width:700px) 100vw, 900px"><img src="img/b.webp" alt="" loading="lazy" width="900" height="675" data-edit="index.img-5" srcset="img/b-480.webp 480w, img/b-800.webp 800w, img/b.webp 900w" sizes="(max-width:700px) 100vw, 900px"></div></div></section>
+<section id="reviews" class="alt"><div class="wrap">
+<div class="sec-h"><small>Reviews</small><h2 data-edit="index.h2-4">What our customers say</h2></div>
+<div class="rev"><div class="q"><div class="st">★★★★★</div><p data-edit="index.p-11">The best flat white I have had in Cairo. And the place is quiet enough that I finished two days of work in it.</p><b>Lina Magdy</b><span>Regular customer</span></div><div class="q"><div class="st">★★★★★</div><p data-edit="index.p-12">Their cheesecake sells out early, so book your table and get your slice before noon.</p><b>Ahmed Roshdy</b><span>Here every Friday</span></div><div class="q"><div class="st">★★★★★</div><p data-edit="index.p-13">A session with my friends was better than anywhere else, and the service came with a smile.</p><b>Dina Atef</b><span>New customer</span></div></div></div></section>
+<section id="contact"><div class="wrap">
+<div class="sec-h"><small>Get in touch</small><h2 data-edit="index.h2-5">Cafe hours</h2></div>
+<div class="info">
+<div class="box"><h3><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Opening hours</h3><ul><li><span>Every day of the week</span><span>8 am to 12 midnight</span></li><li><span>Breakfast</span><span>8 am to 12 noon</span></li><li><span>Table bookings</span><span>WhatsApp an hour ahead</span></li></ul></div>
+<div class="box"><h3><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21s7-6.100 7-11.500A7 7 0 0 0 5 9.500C5 14.900 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Address</h3><p data-edit="index.p-14">Zamalek, 26 July Street, next to Gezira Club, Cairo</p><p style="margin-top:12px" data-edit="index.p-15">Ground floor, parking on the side street.</p><p style="margin-top:18px"><a class="btn" href="https://wa.me/201223352462?text=I%20saw%20the%20Hekaya%20site%20and%20I%20want%20one%20like%20it" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.800 2 6.800L3 29l6.600-1.900c1.900 1 4 1.600 6.300 1.600 7.200 0 13-5.700 13-12.800S23.200 3 16 3zm0 23.300c-2 0-3.900-.6-5.500-1.600l-.4-.2-3.900 1.100 1.100-3.800-.3-.4A10.200 10.200 0 0 1 5.700 15.800C5.700 10.200 10.300 5.600 16 5.600s10.300 4.600 10.300 10.200S21.700 26.300 16 26.300zm5.700-7.600c-.3-.2-1.800-.9-2.100-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7.100c-.3-.2-1.300-.5-2.500-1.500-.9-.8-1.500-1.800-1.700-2.100-.2-.3 0-.5.100-.6l.5-.5c.1-.2.200-.3.300-.5s0-.4 0-.5-.7-1.700-.9-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.500 1.100 2.900 1.200 3.100c.2.200 2.100 3.300 5.200 4.500 3.100 1.200 3.100.8 3.700.8.600-.1 1.800-.7 2-1.400.3-.7.300-1.300.2-1.400 0-.1-.3-.2-.6-.4z"/></svg> <span data-edit="index.a-9">Want a site like this</span></a></p><p style="margin-top:12px;font-size:14px" data-edit="index.p-16">WhatsApp:<span dir="ltr">01223352462</span></p></div>
+</div></div></section>
+<section class="cta-band"><div class="wrap"><h2 data-edit="index.h2-6">Want a site like this for your cafe?</h2><p data-edit="index.p-17">Message us on WhatsApp, tell us what your business does, and we will build you a site like this in days.</p><a class="btn" href="https://wa.me/201223352462?text=I%20saw%20the%20Hekaya%20site%20and%20I%20want%20one%20like%20it" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.800 2 6.800L3 29l6.600-1.900c1.900 1 4 1.600 6.300 1.600 7.200 0 13-5.700 13-12.800S23.200 3 16 3zm0 23.300c-2 0-3.900-.6-5.500-1.600l-.4-.2-3.900 1.100 1.100-3.800-.3-.4A10.200 10.200 0 0 1 5.700 15.800C5.700 10.200 10.300 5.600 16 5.600s10.300 4.600 10.300 10.200S21.700 26.300 16 26.300zm5.700-7.600c-.3-.2-1.800-.9-2.100-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7.100c-.3-.2-1.300-.5-2.500-1.500-.9-.8-1.500-1.800-1.700-2.100-.2-.3 0-.5.100-.6l.5-.5c.1-.2.200-.3.300-.5s0-.4 0-.5-.7-1.700-.9-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.500 1.100 2.900 1.200 3.100c.2.200 2.100 3.300 5.200 4.500 3.100 1.200 3.100.8 3.700.8.600-.1 1.800-.7 2-1.400.3-.7.300-1.300.2-1.400 0-.1-.3-.2-.6-.4z"/></svg> <span data-edit="index.a-10">Want a site like this</span></a></div></section>
+</main>
+<footer><div class="wrap"><div><b>Hekaya Cafe</b>· Zamalek, Cairo</div><div class="cr">Website by Remoon Esam · © 2026 Remoon Esam. All rights reserved.</div></div><span class="legal-links"><a href="https://remoon.is-a.dev/cafe-hikaya/" hreflang="ar" lang="ar">العربية</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>
+</footer>
+<a class="fab" href="https://wa.me/201223352462?text=I%20saw%20the%20Hekaya%20site%20and%20I%20want%20one%20like%20it" target="_blank" rel="noopener" aria-label="Order your site"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.800 2 6.800L3 29l6.600-1.900c1.900 1 4 1.600 6.300 1.600 7.200 0 13-5.700 13-12.800S23.200 3 16 3zm0 23.300c-2 0-3.900-.6-5.500-1.600l-.4-.2-3.900 1.100 1.100-3.800-.3-.4A10.200 10.200 0 0 1 5.700 15.800C5.700 10.200 10.300 5.600 16 5.600s10.300 4.600 10.300 10.200S21.700 26.300 16 26.300zm5.700-7.600c-.3-.2-1.800-.9-2.100-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7.100c-.3-.2-1.300-.5-2.500-1.500-.9-.8-1.500-1.800-1.700-2.100-.2-.3 0-.5.100-.6l.5-.5c.1-.2.200-.3.300-.5s0-.4 0-.5-.7-1.700-.9-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.500 1.100 2.900 1.200 3.100c.2.200 2.100 3.300 5.200 4.500 3.100 1.200 3.100.8 3.700.8.600-.1 1.800-.7 2-1.400.3-.7.300-1.300.2-1.400 0-.1-.3-.2-.6-.4z"/></svg><span>Order your site</span></a>
+  <script src="/cafe-hikaya/panel/site.js" data-site="hikaya" data-url="https://iteczyffjacaxernesqf.supabase.co" data-key="sb_publishable__TA8c_Dniz-VLhG1NG-H8A_s89E4Bfk" defer></script>
+<script src="/ig.js" defer></script>
+</body>
+</html>
