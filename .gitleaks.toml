@@ -1,0 +1,13 @@
+title = "remoon sites"
+[extend]
+useDefault = true
+
+[allowlist]
+description = "keys that are public by design in client-side code"
+regexes = [
+  '''sb_publishable_[A-Za-z0-9_\-]+''',
+  '''eyJhbGciOiJIUzI1NiIs[A-Za-z0-9_.\-]+''',
+]
+paths = [
+  '''(^|/)node_modules/''',
+]
