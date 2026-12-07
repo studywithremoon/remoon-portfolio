@@ -39,7 +39,7 @@ function lesson(k,i){var c=COURSES[k];i=+i;var l=c&&c.lessons[i];if(!l)return ho
   h+='</div><div class="nav">';
   h+=(i>0?'<a class="btn alt" href="#/lesson/'+k+'/'+(i-1)+'">→ الدرس السابق</a>':'<span></span>');
   h+='<button class="btn ok" id="fin">'+(done(k,i)?'✓ تم الإنجاز (اضغط للإلغاء)':'تم، خلّصت الدرس')+'</button>';
-  h+=(i<c.lessons.length-1?'<a class="btn" href="#/lesson/'+k+'/'+(i+1)+'">الدرس التالي ←</a>':'<a class="btn" href="#/course/'+k+'">رجوع للكورس</a>');
+  h+=(i<c.lessons.length-1?'<a class="btn" href="#/lesson/'+k+'/'+(i+1)+'">الدرس التالي ←</a>':'<a class="btn ok" href="#/exam/'+k+'">🎓 الامتحان النهائي</a> <a class="btn alt" href="#/course/'+k+'">رجوع للكورس</a>');
   h+='</div>';app.innerHTML=h;
   var au=document.querySelector('#aud audio');if(au){if(typeof AUDIO_MAP!=='undefined'){au.onerror=function(){var e=document.getElementById('aud');if(e)e.style.display='none'}}else{var nm='aud-'+k+'-'+(i+1)+'.mp3',tryK=0;au.onerror=function(){tryK++;if(tryK>150){document.getElementById('aud').style.display='none';return}au.src='audio/'+tryK+'-'+nm};}}document.getElementById('fin').onclick=function(){mark(k,i,!done(k,i));overall();lesson(k,i)};
   var q=document.getElementById('quiz');
@@ -180,6 +180,9 @@ function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function doneN(k){var s=g('remoon-academy-v1',{}),n=0;COURSES[k].lessons.forEach(function(l,i){if(s[k]&&s[k][i])n++});return n}
 var PASS=70,NQ=20,MINS=30,COOL=2;
+/* pairs() below needs this; the earlier copy lives in a different closure,
+   so it has to be declared again here or the exam page throws. */
+var NUMONLY=/^[\d\u0660-\u0669\s\-\/:.,\u066a%]+$/;
 function pairs(k){var o=[];COURSES[k].lessons.forEach(function(l,i){var d=document.createElement('div');d.innerHTML=l.html;[].forEach.call(d.querySelectorAll('tr'),function(tr){var c=tr.querySelectorAll('td');if(c.length<2)return;var f=c[0].textContent.trim(),b=c[1].textContent.trim();if(f&&b&&f!==b&&f.length>=3&&b.length>=3&&f.length<60&&b.length<70&&!NUMONLY.test(f)&&!NUMONLY.test(b))o.push({f:f,b:b,i:i})})});var bf={},bb={};o.forEach(function(x){(bf[x.f]=bf[x.f]||{})[x.b]=1;(bb[x.b]=bb[x.b]||{})[x.f]=1});return o.filter(function(x){return Object.keys(bf[x.f]).length===1&&Object.keys(bb[x.b]).length===1})}
 function build(k){var L=COURSES[k].lessons,qs=[],pr=pairs(k),hd=(typeof HARD!=='undefined'&&HARD[k]||[]).map(function(h){var o=shuf(h.slice(1).map(function(t,j){return {t:t,r:j===0}}));return {q:h[0],o:o,i:0,hard:1}});hd=shuf(hd).slice(0,8),allQ=L.filter(function(l){return l.quiz});
   allQ.forEach(function(l){var i=L.indexOf(l),q=l.quiz,cor=q.o[q.a],ex=[];allQ.forEach(function(m){if(m!==l){var t=m.quiz.o[m.quiz.a];if(t!==cor&&q.o.indexOf(t)<0&&ex.indexOf(t)<0)ex.push(t)}});var o=q.o.slice();if(ex.length)o.push(shuf(ex)[0]);o=shuf(o.map(function(t){return {t:t,r:t===cor}}));qs.push({q:q.q,o:o,i:i})});
