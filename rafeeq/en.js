@@ -379,6 +379,7 @@ window.RAFEEQ_EN = {
     [/^صفحة\s*(\d[\d,]*)\s*من\s*(\d[\d,]*)\s*: بنقراها بالصورة$/, "Page $1 of $2: reading it as an image"],
     [/^([\d\u0660-\u0669][\d\u0660-\u0669,\u066C]*)\s*زيارة$/, "$1 visits"],
     [/^من\s*([\d\u0660-\u0669]+)$/, "out of $1"],
+    [/^([\d\u0660-\u0669]+)\s*من\s*([\d\u0660-\u0669]+)$/, "$1 out of $2"],
     [/^([\d\u0660-\u0669]+)\s*آراء منشورة$/, "$1 reviews"],
     [/^([\d\u0660-\u0669]+)\s*رأي منشور$/, "$1 review"]
   ]
@@ -393,6 +394,13 @@ window.RAFEEQ_EN = {
   P['مثلاً: محمد ع.'] = 'For example: Mohamed A.';
   P['ميزة نفسك تشوفها في الموقع'] = 'A feature you want to see';
   P['الصق الدرس هنا...'] = 'Paste your lesson here…';
+  P['قيّم من ٥'] = 'Rate out of 5';
+  P['اختر تقييمك من ٥'] = 'Choose your rating out of 5';
+  P['نجمة'] = '1 star';
+  P['نجمتان'] = '2 stars';
+  P['٣ نجوم'] = '3 stars';
+  P['٤ نجوم'] = '4 stars';
+  P['٥ نجوم'] = '5 stars';
   P['لسه مفيش آراء منشورة'] = 'No reviews yet';
   P['كن أول واحد يقول رأيه في رفيق'] = 'Be the first to review Rafeeq';
   P['بيتحمّل…'] = 'Loading…';
