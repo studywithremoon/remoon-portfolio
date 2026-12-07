@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<!-- © 2026 Remoon Esam. All rights reserved. -->
+<html lang="en" dir="ltr">
+<head>
+<base href="/demo-barber/"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://remoon.is-a.dev https://remoon-counter.pages.dev https://remoon-counter.remooesam8.workers.dev; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; connect-src 'self' https://giftree.pages.dev https://jwxgewsmiltfhysbtpvn.supabase.co https://remoon-counter.pages.dev">
+
+
+
+
+
+
+<meta name="theme-color" content="#0a0a0c">
+<link rel="preload" href="cairo.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Cairo';font-style:normal;font-weight:400 800;font-display:swap;src:url(cairo.woff2) format('woff2')}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+.skip:not(:focus){position:absolute!important;left:0!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;padding:0!important;border:0!important;margin:0!important}
+.skip:focus{position:fixed;left:12px;top:12px;width:auto;height:auto;overflow:visible;background:#111;color:#fff;padding:10px 14px;border-radius:6px;z-index:99999;font-size:14px;text-decoration:none;outline:2px solid #fff}
+.langlink{margin-inline-start:auto;margin-inline-end:12px;color:inherit;opacity:.75;font-size:14px;text-decoration:none}.langlink:hover{opacity:1}</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HairSalon","name":"King Salon","address":{"@type":"PostalAddress","streetAddress":"8 Taha Hussein Street","addressCountry":"EG"},"telephone":"+20 100 000 0000 (رقم تجريبي — النموذج للعرض)","openingHours":"Mo-Su 10:00-23:00"}
+</script>
+<style>
+:root{
+  --bg:#08080a;--panel:#101014;--card:#14141a;--line:rgba(255,255,255,.10);
+  --cream:#f7efe4;--ink:#f6f1ea;--mut:#a8a29b;
+  --hot:#ff3d68;--amber:#ffb020;--ice:#6ee7ff;
+  --grad:linear-gradient(115deg,#ff3d68,#ff7a3d 50%,#ffb020);
+  --wa:#25D366;--r:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Cairo',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:min(1100px,92vw);margin-inline:auto}
+.grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background:radial-gradient(45vw 45vw at 100% 0%,rgba(255,61,104,.16),transparent 60%),
+             radial-gradient(45vw 45vw at 0% 40%,rgba(255,176,32,.10),transparent 60%)}
+/* top bar */
+header{position:fixed;inset:0 0 auto 0;z-index:60;padding:12px 0;transition:.3s}
+header.solid{background:rgba(8,8,10,.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px}
+.logo .m{width:38px;height:38px;border-radius:12px;background:var(--grad);display:grid;place-items:center;color:#150409;font-weight:900;font-size:18px;box-shadow:0 10px 24px rgba(255,61,104,.35)}
+.logo b{letter-spacing:.5px}
+.logo b span{color:var(--amber)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:12px 20px;font-weight:800;font-size:14.5px;transition:.25s;white-space:nowrap}
+.btn-wa{background:linear-gradient(135deg,#3ee27c,#12a34f);color:#04210f;box-shadow:0 12px 26px rgba(37,211,102,.3)}
+.btn-wa:active{transform:scale(.97)}
+.btn-amber{background:var(--grad);color:#1a0a05;box-shadow:0 14px 30px rgba(255,61,104,.3)}
+.btn-amber:hover{transform:translateY(-2px)}
+.btn-line{border:1px solid rgba(255,255,255,.25);color:#f0e9e0;background:rgba(255,255,255,.05)}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:120px 0 40px;overflow:hidden}
+.hero .bg{position:absolute;inset:0;z-index:-1}
+.hero .bg img{width:100%;height:100%;object-fit:cover;animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.12)}}
+.hero .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,10,.55) 0%,rgba(8,8,10,.25) 35%,rgba(8,8,10,.94) 92%)}
+.tagline{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)}
+.dot{width:8px;height:8px;border-radius:50%;background:#5ef2a8;animation:pulse 2s infinite}
+.dot.off{background:#ffab6b;animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(94,242,168,.6)}70%{box-shadow:0 0 0 11px rgba(94,242,168,0)}100%{box-shadow:0 0 0 0 rgba(94,242,168,0)}}
+.hero h1{font-size:clamp(40px,12vw,92px);line-height:1.06;font-weight:900;letter-spacing:-1.5px;margin:14px 0 14px}
+.hero h1 em{font-style:normal;display:inline-block;line-height:1.14;padding:.02em .04em .24em;margin-bottom:-.2em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#d9d2c9;font-size:15px;max-width:36ch;margin-bottom:22px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.marquee{margin-top:26px;overflow:hidden;border-block:1px solid var(--line);padding:10px 0;background:rgba(255,255,255,.03)}
+.marquee div{display:flex;gap:28px;width:max-content;animation:mv 22s linear infinite;font-size:12.5px;font-weight:800;color:#cfc7bd;letter-spacing:1px}
+.marquee span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.marquee span:before{content:"";display:inline-block;width:7px;height:7px;background:var(--amber);transform:rotate(45deg);margin-inline:2px;color:var(--amber)}
+@keyframes mv{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* sections */
+section{position:relative;z-index:1;padding:64px 0}
+.eyebrow{font-size:11.5px;font-weight:900;letter-spacing:3px;color:var(--amber);display:inline-block;margin-bottom:8px}
+h2{font-size:clamp(26px,7vw,46px);font-weight:900;line-height:1.15;letter-spacing:-.5px}
+.sub{color:var(--mut);font-size:14px;margin-top:8px;max-width:48ch}
+.head{margin-bottom:24px}
+/* price list */
+.plist{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,#121217,#0d0d11)}
+.prow{display:flex;align-items:center;gap:12px;padding:15px 16px;border-bottom:1px solid rgba(255,255,255,.06);transition:.25s;cursor:pointer}
+.prow:last-child{border:0}
+.prow:hover{background:rgba(255,61,104,.07)}
+.prow .n{font-weight:800;font-size:15px}
+.prow .d{font-size:11.5px;color:var(--mut);display:block;font-weight:600}
+.prow .dots{flex:1;border-bottom:1px dashed rgba(255,255,255,.18);margin-bottom:6px}
+.prow .p{font-weight:900;font-size:15px;color:var(--amber);white-space:nowrap}
+.prow .ck{width:26px;height:26px;border-radius:9px;border:1.5px solid rgba(255,255,255,.22);display:grid;place-items:center;font-size:14px;font-weight:900;color:transparent;transition:.2s;flex:0 0 26px}
+.prow.on .ck{background:var(--grad);border-color:transparent;color:#1a0a05}
+/* team */
+.team{display:grid;grid-template-columns:1fr;gap:14px}
+.mem{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#101014}
+.mem img{height:300px;width:100%;object-fit:cover;object-position:center 20%;transition:transform .7s}
+.mem:hover img{transform:scale(1.06)}
+.mem:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(8,8,10,.94))}
+.mem .txt{position:absolute;inset:auto 0 0 0;padding:16px;z-index:2}
+.mem h3{font-size:16px;font-weight:900}
+.mem small{font-size:12px;color:#c9c2b8;display:block}
+.mem .badge{display:inline-block;margin-top:7px;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(255,176,32,.16);color:var(--amber);border:1px solid rgba(255,176,32,.3)}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.gal figure{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;border:1px solid var(--line)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.gal figure:hover img{transform:scale(1.08)}
+.gal figcaption{position:absolute;inset:auto 0 0 0;padding:10px 12px;font-size:11.5px;font-weight:800;background:linear-gradient(180deg,transparent,rgba(8,8,10,.9))}
+/* booking */
+.booking{border-radius:26px;border:1px solid rgba(255,176,32,.25);background:linear-gradient(160deg,rgba(255,61,104,.12),rgba(255,176,32,.06) 60%,rgba(255,255,255,.02));padding:22px 18px;box-shadow:0 26px 60px rgba(0,0,0,.5)}
+.booking h3{font-size:18px;font-weight:900;margin-bottom:4px}
+.booking .hint{font-size:12.5px;color:var(--mut);margin-bottom:16px}
+.lbl{font-size:11.5px;font-weight:800;color:#d6cec4;letter-spacing:.5px;margin-bottom:7px;display:block}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.chip{padding:9px 14px;border-radius:12px;font-size:13px;font-weight:700;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#cfc7bd;transition:.2s}
+.chip.on{background:var(--grad);color:#1a0a05;border-color:transparent;box-shadow:0 8px 18px rgba(255,61,104,.3)}
+/* reviews */
+.rev{display:grid;gap:12px}
+.quote{padding:18px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.quote .stars{color:var(--amber);letter-spacing:2px;font-size:13px;margin-bottom:6px}
+.quote p{font-size:13.5px;color:#e9e2d8}
+.quote b{display:block;margin-top:10px;font-size:12px;color:var(--mut)}
+/* info */
+.info3{display:grid;gap:12px}
+.icard{padding:18px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.icard h3{font-size:11.5px;letter-spacing:2px;color:var(--amber);margin-bottom:6px}
+.icard p{font-weight:800;font-size:15px}
+.icard small{color:var(--mut);font-size:12.5px}
+/* sticky book bar */
+.bookbar{position:fixed;inset-inline:12px;bottom:12px;z-index:70;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:18px;background:rgba(14,14,18,.95);border:1px solid rgba(255,176,32,.3);box-shadow:0 20px 44px rgba(0,0,0,.6);backdrop-filter:blur(14px);transform:translateY(150%);transition:transform .4s cubic-bezier(.2,.9,.25,1)}
+.bookbar.show{transform:none}
+.bookbar .t{font-size:12px;color:var(--mut)}
+.bookbar .t b{display:block;color:var(--ink);font-size:14px}
+footer{padding:40px 0 100px;text-align:center;border-top:1px solid var(--line);color:var(--mut);font-size:12px;margin-top:20px}
+footer b{display:block;color:var(--ink);font-size:15px;margin-bottom:6px}
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media(min-width:760px){
+  .team{grid-template-columns:repeat(3,1fr)}
+  .gal{grid-template-columns:repeat(4,1fr)}
+  .info3{grid-template-columns:repeat(3,1fr)}
+  .rev{grid-template-columns:repeat(3,1fr)}
+  .bookbar{inset-inline:auto;left:50%;transform:translate(-50%,150%);width:min(560px,90vw)}
+  .bookbar.show{transform:translate(-50%,0)}
+  .hero{padding-bottom:60px}
+  .prow{padding:17px 22px}
+}
+</style>
+<link rel="icon" href="https://remoon.is-a.dev/icon.svg" type="image/svg+xml"><meta name="copyright" content="© 2026 Remoon Esam. All rights reserved."><title>King Salon - demo website</title><meta name="description" content="موقع صالون: خدمات وأسعار وحجز دور على واتساب، جاهز للتخصيص لأي صالون."><meta name="robots" content="index,follow"><link rel="canonical" href="https://remoon.is-a.dev/demo-barber/"><link rel="preconnect" href="https://remoon-counter.pages.dev" crossorigin><link rel="preconnect" href="https://jwxgewsmiltfhysbtpvn.supabase.co" crossorigin><meta property="og:type" content="website"><meta property="og:site_name" content="King Salon - demo website"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="King Salon - demo website"><meta property="og:description" content="موقع صالون: خدمات وأسعار وحجز دور على واتساب، جاهز للتخصيص لأي صالون."><meta property="og:url" content="https://remoon.is-a.dev/demo-barber/"><meta property="og:image" content="https://remoon.is-a.dev/og-sites.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="King Salon - demo website"><meta name="twitter:description" content="موقع صالون: خدمات وأسعار وحجز دور على واتساب، جاهز للتخصيص لأي صالون."><meta name="twitter:image" content="https://remoon.is-a.dev/og-sites.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "name": "Remoon Esam", "alternateName": "ريمون عصام", "url": "https://remoon.is-a.dev/", "jobTitle": "Web designer and developer", "address": {"@type": "PostalAddress", "addressCountry": "EG"}, "sameAs": [ "https://remoon.is-a.dev/", "https://remoon.is-a.dev/cv/", "https://remoon.is-a.dev/sites/", "https://remoon.is-a.dev/codewithremoon/"]}, {"@type": "WebPage", "@id": "https://remoon.is-a.dev/demo-barber/#webpage", "url": "https://remoon.is-a.dev/demo-barber/", "name": "موقع صالون حلاقة", "description": "موقع صالون: خدمات وأسعار وحجز دور على واتساب، جاهز للتخصيص لأي صالون.", "inLanguage": "ar", "isPartOf": {"@type": "WebSite", "@id": "https://remoon.is-a.dev/demo-barber/#website", "url": "https://remoon.is-a.dev/demo-barber/", "name": "موقع صالون", "publisher": {"@type": "Person", "name": "Remoon Esam", "alternateName": "ريمون عصام"}}, "author": {"@type": "Person", "name": "Remoon Esam", "alternateName": "ريمون عصام"}, "copyrightHolder": {"@type": "Person", "name": "Remoon Esam"}, "copyrightYear": 2026}]}</script><style>.sv{display:inline-block;vertical-align:-.14em}.ck .sv{width:.9em;height:.9em}</style>
+<link rel="stylesheet" href="ds.css">
+<link rel="stylesheet" href="/premium.css?v=20261206">
+<style>a.legal-links,.legal-links a{color:inherit!important;opacity:.8;text-decoration:none;border-bottom:1px solid currentColor}</style>
+<link rel="alternate" hreflang="ar" href="https://remoon.is-a.dev/demo-barber/">
+<link rel="alternate" hreflang="en" href="https://remoon.is-a.dev/en/demo-barber/">
+<link rel="alternate" hreflang="x-default" href="https://remoon.is-a.dev/demo-barber/">
+<link rel="canonical" href="https://remoon.is-a.dev/en/demo-barber/">
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<div class="grain"></div>
+
+<header id="hd">
+  <div class="wrap hd">
+    <a class="logo" href="#top"><span class="m">K</span><b>King <span>Salon</span></b></a>
+    <a class="btn btn-wa" href="https://wa.me/201223352462?text=I%20would%20like%20to%20book%20a%20slot" target="_blank" rel="noopener">Book on WhatsApp</a>
+    <a class="langlink" href="/demo-barber/" hreflang="ar" lang="ar">العربية</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="bg"><img src="hero.webp" alt="King Salon" fetchpriority="high" width="1000" height="667" srcset="hero-480.webp 480w, hero-800.webp 800w, hero.webp 1000w" sizes="(max-width:700px) 100vw, 1000px"></div>
+  <div class="wrap">
+    <span class="tagline"><span class="dot" id="dot"></span><span id="st">Open now - until 11 PM</span></span>
+    <h1>Your look<br><em>deserves the best</em></h1>
+    <p>Modern cuts, sharp beards and full care. Book your slot from your phone - no queue.</p>
+    <div class="cta">
+      <a class="btn btn-amber" href="#booking">Book your slot now</a>
+      <a class="btn btn-line" href="#prices">See prices</a>
+    </div>
+    <div class="marquee"><div>
+      <span>Modern cuts</span><span>Pro fades</span><span>Razor beard</span><span>Skincare</span><span>Kids cuts</span>
+      <span>Modern cuts</span><span>Pro fades</span><span>Razor beard</span><span>Skincare</span><span>Kids cuts</span>
+    </div></div>
+  </div>
+</section>
+
+<section id="prices">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">Services and prices</span>
+      <h2>Pick your services</h2>
+      <p class="sub">Tap a service to add it to your booking; the total adds up in the WhatsApp message.</p>
+    </div>
+    <div class="plist rv" id="plist"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">Our work</span><h2>A look inside the salon</h2></div>
+    <div class="gal">
+      <figure class="rv"><img loading="lazy" src="tools.webp" alt="Barber tools" width="600" height="399"><figcaption>Sterilised tools</figcaption></figure>
+      <figure class="rv"><img loading="lazy" src="cut.webp" alt="Haircut" width="600" height="798"><figcaption>Cuts and fades</figcaption></figure>
+      <figure class="rv"><img loading="lazy" src="beard.webp" alt="Beard trims" width="600" height="400"><figcaption>Beard trims</figcaption></figure>
+      <figure class="rv"><img loading="lazy" src="inside.webp" alt="Inside the salon" width="600" height="401"><figcaption>A clean space</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="booking">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">Booking</span><h2>Pick your day and time</h2></div>
+    <div class="booking rv">
+      <h3>Book in 30 seconds</h3>
+      <p class="hint">Choose the day and time, then hit send - the booking goes straight to WhatsApp.</p>
+      <span class="lbl">Day</span>
+      <div class="chips" id="days"></div>
+      <span class="lbl">Time</span>
+      <div class="chips" id="times"></div>
+      <a class="btn btn-wa" id="send" href="#" target="_blank" rel="noopener" style="width:100%">Send booking on WhatsApp</a>
+      <p style="font-size:11.5px;color:var(--mut);text-align:center;margin-top:10px" id="sum">No services selected - pick above</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">Customer reviews</span><h2>What they say</h2></div>
+    <div class="rev">
+      
+      
+      
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">Where we are and when</span><h2>Come at your time</h2></div>
+    <div class="info3">
+      <div class="icard rv"><h3>Hours</h3><p>Daily 10 AM - 11 PM</p><small>Friday 2 PM - 11 PM</small></div>
+      <div class="icard rv"><h3>Address</h3><p>8 Taha Hussein Street</p><small>By the square</small></div>
+      <div class="icard rv"><h3>To book</h3><p>0100 000 0000</p><small>WhatsApp or phone</small></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div data-reviews></div>
+<script src="https://remoon.is-a.dev/reviews.js" data-site="demo-barber" defer></script>
+<footer>
+  <b>صالون كينج</b>
+  <p>8 Taha Hussein Street · <a href="https://wa.me/201223352462" target="_blank" rel="noopener" style="color:var(--amber)">0100 000 0000</a></p>
+  <p style="margin-top:8px">© 2026 - demo site; the name, colours and services change with each client request</p>
+<div class="rc-copy" dir="ltr" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate">© 2026 Remoon Esam. All rights reserved.</div><div style="font-size:12.5px;opacity:.72;margin-top:8px">No tracking, and no visit data sent to a third party.</div><span class="legal-links"><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>
+</footer>
+
+<div class="bookbar" id="bookbar">
+  <div class="t"><b id="barSum">Pick your services</b><span id="barPrice">From the price list</span></div>
+  <a class="btn btn-amber" href="#booking" id="barGo" style="padding:10px 16px;font-size:13px">Book</a>
+</div>
+
+<script>
+(function(){
+  var WA='201223352462';
+  var hd=document.getElementById('hd');
+  addEventListener('scroll',function(){hd.classList.toggle('solid',scrollY>30)},{passive:true});
+  /* status: daily 10-23, Friday from 14 */
+  (function(){
+    var d=new Date(),day=d.getDay(),h=d.getHours();
+    var open=(day===5)?(h>=14&&h<23):(h>=10&&h<23);
+    var t=document.getElementById('st'),dot=document.getElementById('dot');
+    if(open)t.textContent='Open now - until 11 PM';
+    else{t.textContent=(day===5&&h<14)?'Friday: we open at 2 PM':'Closed now - we open at 10 AM';dot.classList.add('off')}
+  })();
+  function ar(n){return String(n)}
+  /* services */
+  var S=[
+    {n:'Haircut',d:'A full cut, your way',p:60},
+    {n:'Beard trims',d:'موس + تحديد',p:35},
+    {n:'Hair + beard',d:'The full package',p:80},
+    {n:'Kids cuts',d:'لحد ١٢ سنة',p:40},
+    {n:'Hair colour',d:'Natural shade',p:120},
+    {n:'Facial',d:'Mask and scrub',p:90}
+  ];
+  var chosen={},plist=document.getElementById('plist');
+  S.forEach(function(s){
+    var row=document.createElement('div');
+    row.className='prow';
+    row.innerHTML='<span class="ck"><svg class="sv" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><span class="n">'+s.n+'</span><span class="d">'+s.d+'</span></div><span class="dots"></span><span class="p">'+ar(s.p)+' EGP</span>';
+    row.onclick=function(){chosen[s.n]=!chosen[s.n];row.classList.toggle('on',!!chosen[s.n]);paint()};
+    plist.appendChild(row);
+  });
+  /* days + times */
+  var days=['Sat','Sun','Mon','Tue','Wed','Thu','Fri'],dSel=days[(new Date().getDay()+1)%7];
+  var times=['10 AM','12 PM','2 PM','4 PM','6 PM','8 PM','10 PM'],tSel=times[2];
+  function build(id,arr,cur,set){
+    var box=document.getElementById(id);box.innerHTML='';
+    arr.forEach(function(v){
+      var b=document.createElement('button');b.className='chip'+(v===cur?' on':'');b.textContent=v;
+      b.onclick=function(){set(v);[].forEach.call(box.children,function(x){x.classList.remove('on')});b.classList.add('on');paint()};
+      box.appendChild(b);
+    });
+  }
+  build('days',days,dSel,function(v){dSel=v});
+  build('times',times,tSel,function(v){tSel=v});
+  function paint(){
+    var names=Object.keys(chosen).filter(function(k){return chosen[k]});
+    var total=names.reduce(function(a,k){return a+S.filter(function(s){return s.n===k})[0].p},0);
+    var msg='I would like to book at King Salon:\n'+
+      (names.length?('Services: '+names.join(' + ')+'\nTotal: '+ar(total)+' EGP\n'):'')+
+      'Day: '+dSel+'\nTime: '+tSel;
+    document.getElementById('send').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+    document.getElementById('sum').textContent=names.length?(names.join(' + ')+' - '+ar(total)+' EGP'):'No services selected - pick above';
+    document.getElementById('barSum').textContent=names.length?names.join(' + '):'Pick your services';
+    document.getElementById('barPrice').textContent=names.length?ar(total)+' EGP · '+dSel+' '+tSel:'From the price list';
+    document.getElementById('bookbar').classList.toggle('show',names.length>0);
+  }
+  paint();
+  /* reveal */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+})();
+</script>
+<script src="https://remoon.is-a.dev/demo-badge.js" defer></script><div class="rs-credit" dir="rtl" style="max-width:760px;margin:22px auto 26px;padding:14px 18px 0;border-top:1px solid rgba(128,128,128,.3);font-size:13.5px;line-height:1.9;text-align:center;color:inherit;opacity:.9;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif">Built by <i aria-hidden="true" style="display:inline-block;width:8px;height:8px;background:#C9A961;transform:rotate(45deg);vertical-align:1px;margin:0 3px"></i> <b dir="ltr">Remoon Esam</b> <i aria-hidden="true" style="display:inline-block;width:8px;height:8px;background:#C9A961;transform:rotate(45deg);vertical-align:1px;margin:0 3px"></i></div><div class="rs-more" dir="rtl" style="max-width:760px;margin:-14px auto 26px;text-align:center;font-size:13.5px"><a href="https://remoon.is-a.dev/sites/" style="color:inherit;text-decoration:underline">See all sites</a></div>
+<script>
+(function(){
+  var r=0,box=document.getElementById('rvw');if(!box)return;
+  var st=document.querySelectorAll('#rvw .st');
+  for(var i=0;i<st.length;i++){st[i].addEventListener('click',function(){
+    r=+this.getAttribute('data-v');
+    for(var j=0;j<st.length;j++){st[j].classList.toggle('on',+st[j].getAttribute('data-v')<=r)}
+  })}
+  function stars(n){var s='';for(var i=1;i<=5;i++){s+=i<=n?'★':'☆'}return s}
+  // one place to change when the Sheet endpoint goes live
+  function submit(data){
+    var t='رأي على الموقع: '+location.hostname+location.pathname+'\n'
+      +'الاسم: '+data.name+'\n'
+      +(data.business?'النشاط: '+data.business+'\n':'')
+      +'التقييم: '+stars(data.rating)+' ('+data.rating+'/5)\n'
+      +'الرأي: '+data.text;
+    window.open('https://wa.me/201223352462?text='+encodeURIComponent(t),'_blank');
+  }
+  document.getElementById('rvSend').addEventListener('click',function(){
+    var n=document.getElementById('rvName').value.trim();
+    var b=document.getElementById('rvBiz').value.trim();
+    var x=document.getElementById('rvText').value.trim();
+    if(!n){document.getElementById('rvName').focus();return}
+    if(!r){document.getElementById('rvStars').scrollIntoView({block:'center'});return}
+    if(x.length<8){document.getElementById('rvText').focus();return}
+    submit({name:n,business:b,rating:r,text:x});
+  });
+})();
+</script>
+
+<style id="minfont-mobile">@media (max-width:600px){
+  .tagline{font-size:14px;line-height:1.45}
+  .marquee div{font-size:14px;line-height:1.45}
+  .eyebrow{font-size:14px;line-height:1.45}
+  .prow .d{font-size:14px;line-height:1.45}
+  .mem small{font-size:14px;line-height:1.45}
+  .mem .badge{font-size:14px;line-height:1.45}
+  .gal figcaption{font-size:14px;line-height:1.45}
+  .booking .hint{font-size:14px;line-height:1.45}
+  .lbl{font-size:14px;line-height:1.45}
+  .chip{font-size:14px;line-height:1.45}
+  .quote .stars{font-size:14px;line-height:1.45}
+  .quote p{font-size:14px;line-height:1.45}
+  .quote b{font-size:14px;line-height:1.45}
+  .icard h3{font-size:14px;line-height:1.45}
+  .icard small{font-size:14px;line-height:1.45}
+  .bookbar .t{font-size:14px;line-height:1.45}
+  footer{font-size:14px;line-height:1.45}
+  #rvw .sub{font-size:14px;line-height:1.45}
+  #rvw .hint{font-size:14px;line-height:1.45}
+  #rvList .biz{font-size:14px;line-height:1.45}
+  #rvList .tx{font-size:14px;line-height:1.45}
+  #rvList .str{font-size:14px;line-height:1.45}
+}
+</style>
+<style id="touch-mobile">@media (max-width:600px){
+button,.btn,.chip,.add,.st,.fav,.go,.dmb,input[type=search],input[type=submit],select{min-height:44px}
+button,.st,.fav,.add,.chip{min-width:44px}
+a.logo{min-height:44px;display:inline-flex;align-items:center}
+}
+</style>
+<script src="https://remoon.is-a.dev/contact-cta.js" data-site="demo-barber" defer></script>
+<script src="https://remoon-counter.pages.dev/counter.js" defer></script>
+<script src="/demo-order.js" defer></script>
+<script src="/ig.js" defer></script>
+</body>
+</html>
