@@ -44,7 +44,7 @@
   const sentences = text => splitSentences(text);
 
   /* ---- عناوين وأقسام ---- */
-  const HEAD_HINT = /^(?:الفصل|الباب|الوحدة|الدرس|المقدمة|مقدمة|الخاتمة|الخلاصة|الملخص|ملخص|أولا|أولاً|اولا|ثانيا|ثانياً|ثالثا|ثالثاً|رابعا|رابعاً|خامسا|خامساً|سادسا|سابعا|ثامنا|تاسعا|عاشرا|ملاحظة|تعريف|قاعدة|قواعد|شروط|خطوات|أنواع|انواع|أعراض|اعراض|أسباب|اسباب|علاج|تشخيص|تمرين|تمارين|أسئلة|اسئلة|المراجع|المصادر|Chapter|Section|Unit|Lesson|Introduction|Summary|Conclusion|Definition|Types|Causes|Symptoms|Treatment|Diagnosis)(?=[\s:：\-–]|$)/i;
+  const HEAD_HINT = /^(?:الفصل|الباب|الوحدة|الدرس|المقدمة|مقدمة|الخاتمة|الخلاصة|الملخص|ملخص|أولا|أولاً|اولا|ثانيا|ثانياً|ثالثا|ثالثاً|رابعا|رابعاً|خامسا|خامساً|سادسا|سابعا|ثامنا|تاسعا|عاشرا|ملاحظة|تعريف|قاعدة|قواعد|شروط|خطوات|أنواع|انواع|أعراض|اعراض|أسباب|اسباب|علاج|تشخيص|تمرين|تمارين|أسئلة|اسئلة|المراجع|المصادر|Chapter|Section|Unit|Lesson|Introduction|Summary|Conclusion|Definition|Types|Causes|Symptoms|Treatment|Diagnosis|Module|Topic|Part|Exercise|Exercises|Activity|Activities|Vocabulary|Grammar|Reading|Writing|Listening|Speaking|Objectives|Key terms|Key words|Review|Revision|Appendix|Glossary|Assessment|Worksheet|Practice|Notes|Example|Examples)(?=[\s:：\-–]|$)/i;
 
   function isHeading(line, nextLine) {
     const t = String(line || '').trim();
@@ -55,6 +55,9 @@
     if (HEAD_HINT.test(t)) return true;
     if (/^[\(\[]?(?:[0-9\u0660-\u0669]{1,2}|[IVXLC]{1,5})[\.\)\-–:]\s*\S/.test(t)) return true;
     if (/[:：]$/.test(t) && w <= 8) return true;
+    // عناوين إنجليزي بحروف كابيتال (مناهج برّه مصر)
+    if (/^[A-Z0-9][A-Z0-9 &'’\-–:,.()\/]{3,}$/.test(t) && /[A-Z]{3,}/.test(t) && w <= 9) return true;
+    if (/^(chapter|unit|module|lesson|topic|part|section)\s+[0-9ivxlc]+\b/i.test(t)) return true;
     if (w <= 6 && nextLine && words(nextLine).length >= 10) return true;
     return false;
   }
@@ -809,7 +812,8 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const DAY = 864e5;
-  const ar = n => Number(n || 0).toLocaleString('ar-EG');
+  const L = window.RAFEEQ_I18N || { num: n => Number(n || 0).toLocaleString('ar-EG'), locale: () => 'ar-EG', lang: 'ar', pick: (a, e) => a, isArabic: () => true };
+  const ar = n => L.num(n);
   const today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); };
 
   /* ---------- الحالة ---------- */
@@ -883,7 +887,7 @@
   /* ---------- التخطيط ---------- */
   const TABS = [['', 'home', 'الرئيسية'], ['lib', 'lib', 'مكتبتي'], ['reviews', 'heart', 'الآراء'], ['games', 'game', 'ألعاب'], ['me', 'user', 'حسابي']];
   const nav = cur => `<nav class="nav" aria-label="التنقل">${TABS.map(([r, i, t]) => `<a href="#/${r}" class="${cur === r ? 'on' : ''}"><i>${ic(i, 22)}</i><span>${t}</span></a>`).join('')}</nav>`;
-  const hero = (title, sub, back) => `<header class="hero"><div class="wrap"><div class="row">${back ? `<button class="back" data-a="back" aria-label="رجوع">${ic('chev', 20)}</button>` : `<div class="logo" aria-hidden="true">ر</div>`}<div class="htx"><h1>${esc(title)}</h1>${sub ? `<p>${esc(sub)}</p>` : ''}</div></div></div></header>`;
+  const hero = (title, sub, back) => `<header class="hero"><div class="wrap"><div class="row">${back ? `<button class="back" data-a="back" aria-label="رجوع">${ic('chev', 20)}</button>` : `<div class="logo" aria-hidden="true">${L.pick('ر', 'R')}</div>`}<div class="htx"><h1>${esc(title)}</h1>${sub ? `<p>${esc(sub)}</p>` : ''}</div></div></div></header>`;
   const page = (h, body, cur) => { $app.innerHTML = h + `<main class="wrap">${body}</main>` + nav(cur); window.scrollTo(0, 0); };
 
   const TOOLS = [
@@ -937,7 +941,7 @@
       const t = q.trim().toLowerCase();
       list = list.filter(m => (m.title + ' ' + m.text.slice(0, 2000)).toLowerCase().includes(t));
     }
-    list = sort === 'name' ? list.sort((a, b) => a.title.localeCompare(b.title, 'ar')) : list.sort((a, b) => (b.created || 0) - (a.created || 0));
+    list = sort === 'name' ? list.sort((a, b) => a.title.localeCompare(b.title, L.locale())) : list.sort((a, b) => (b.created || 0) - (a.created || 0));
     const body = db.materials.length
       ? `<div class="searchbar"><span class="sic">${ic('search', 18)}</span><input id="libq" type="search" value="${esc(q)}" placeholder="دوّر في موادك..." aria-label="بحث في المكتبة"><button class="chipbtn ${sort === 'name' ? 'on' : ''}" data-a="sortLib">${sort === 'name' ? 'أبجدي' : 'الأحدث'}</button></div>
         ${list.length ? list.map(itemM).join('') : empty('search', 'مفيش نتايج', 'جرّب كلمة تانية')}
@@ -1205,7 +1209,7 @@
       const done = p.days.reduce((a, d) => a + d.tasks.filter(t => t.done).length, 0);
       const all = p.days.reduce((a, d) => a + d.tasks.length, 0);
       list = `<div class="card"><div class="cardhead"><h3>خطتك</h3><small class="muted">${ar(done)} من ${ar(all)} خلصت</small></div><div class="prog"><i style="width:${all ? done / all * 100 : 0}%"></i></div>
-        ${p.days.map((d, di) => `<div class="dayblock"><b>اليوم ${ar(di + 1)}</b> <span class="muted">${new Date(d.date).toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' })}</span>
+        ${p.days.map((d, di) => `<div class="dayblock"><b>اليوم ${ar(di + 1)}</b> <span class="muted">${new Date(d.date).toLocaleDateString(L.locale(), { weekday: 'long', day: 'numeric', month: 'long' })}</span>
         ${d.tasks.map((t, ti) => `<label class="day ${t.done ? 'dn' : ''}"><input type="checkbox" data-a="tick" data-d="${di}" data-t="${ti}" ${t.done ? 'checked' : ''}><span class="t">${esc(t.text)}</span></label>`).join('')}</div>`).join('')}</div>`;
     }
     page(hero('خطة المذاكرة', 'جدول يومي لحد الامتحان', true), list + form, '');
@@ -1464,7 +1468,7 @@
       : { root: 'var(--p2)', br: 'var(--p3)', ktxt: '#ede9fe', txt: '#ffffff', ln: 'var(--p4)', bg: 'none' };
     const bx = 8, bw = 230, rx = bx + bw + 70, rw = 120, VW = rx + rw / 2 + 8;
     const cut = (t, n) => t.length > n ? t.slice(0, n - 1) + '…' : t;
-    let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${VW} ${H}" width="100%" direction="rtl" font-family="system-ui,Tahoma,sans-serif" role="img" aria-label="خريطة ذهنية: ${esc(d.title)}">`;
+    let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${VW} ${H}" width="100%" direction="${L.dir()}" font-family="system-ui,Tahoma,sans-serif" role="img" aria-label="خريطة ذهنية: ${esc(d.title)}">`;
     if (plain) s += `<rect width="100%" height="100%" fill="${C.bg}"/>`;
     s += `<rect x="${rx - rw / 2}" y="${rootY - 28}" width="${rw}" height="56" rx="14" fill="${C.root}"/><text x="${rx}" y="${rootY + 5}" text-anchor="middle" font-size="14" font-weight="700" fill="${C.txt}">${esc(cut(d.title, 14))}</text>`;
     rows.forEach(r => {
@@ -1719,9 +1723,12 @@
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(t.slice(0, 4000));
       const vs = speechSynthesis.getVoices() || [];
-      const arv = vs.find(v => /^ar/i.test(v.lang)) || vs.find(v => /arabic/i.test(v.name));
-      if (arv) u.voice = arv;
-      u.lang = arv ? arv.lang : 'ar-EG'; u.rate = 0.95;
+      const wantAr = L.isArabic(t);
+      const v = wantAr
+        ? (vs.find(x => /^ar/i.test(x.lang)) || vs.find(x => /arabic/i.test(x.name)))
+        : (vs.find(x => /^en[-_]/i.test(x.lang)) || vs.find(x => /english/i.test(x.name)));
+      if (v) u.voice = v;
+      u.lang = v ? v.lang : (wantAr ? 'ar-EG' : 'en-US'); u.rate = wantAr ? 0.95 : 1;
       speechSynthesis.speak(u);
       toast('بيقرا... اضغط تاني عشان توقف');
     } catch (e) { toast('مش قادرين نشغل الصوت'); }
@@ -1730,7 +1737,8 @@
   /* ---------- تصدير Word ---------- */
   function exportWord(m) {
     const lines = summaryText(m).split('\n').map(l => `<p>${esc(l)}</p>`).join('');
-    const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(m.title)}</title></head><body dir="rtl" style="font-family:Arial,serif;direction:rtl">${lines}</body></html>`;
+    const dw = L.isArabic(m.text) ? 'rtl' : 'ltr';
+    const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(m.title)}</title></head><body dir="${dw}" style="font-family:Arial,serif;direction:${dw}">${lines}</body></html>`;
     const b = new Blob(['\ufeff' + html], { type: 'application/msword' });
     const u = document.createElement('a'); u.href = URL.createObjectURL(b);
     u.download = (m.title || 'ملخص').replace(/[\\/:*?"<>|]/g, '-') + ' - ملخص.doc';
