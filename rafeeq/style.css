@@ -526,3 +526,6 @@ html[dir="ltr"] .nav a span{letter-spacing:.1px}
 .qleft.out{color:var(--mut); font-weight:600; font-size:12px}
 /* الزرار العائم بتاع المشاركة بيغطي المحتوى على الموبايل */
 @media (max-width:640px){ .rsn-share{display:none !important} }
+
+/* شيب الزيارات: ما يبانش فاضي وهو بيحمّل أو لو النداء فشل */
+.vchip[hidden]{display:none !important}
