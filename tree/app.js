@@ -25,9 +25,11 @@ const ABASE=(function(){try{const s=[...document.querySelectorAll('script')].map
 function asset(p){if(!p||/^(https?:|data:|blob:)/.test(p))return p;const b=ABASE.replace(/\/$/,'');if(!b)return p;let q=p;while(q.indexOf(b+'/')===0)q=q.slice(b.length);return b+q}
 if(ABASE!=='/'){for(const k in ORN)ORN[k]=asset(ORN[k])}
 const FREE=[['ball','كرة'],['star','نجمة'],['bell','جرس'],['flake','ندفة'],['gift','هدية'],['candle','شمعة'],['heart','قلب'],['candy','كاندي'],['santa','بابا نويل'],['medal','ميدالية'],['angel','ملاك'],['gem','جوهرة']];
-const PRO=[['crown2','شجرة مرصعة'],['crystal','ندفة كريستال'],['wreath','لؤلؤ ذهبي'],['ruby','ياقوت أحمر'],['emerald','زمرد'],['sapphire','ياقوت أزرق']];
-const PRICE=id=>(C.PRICES[C.cur()]||C.PRICES.EGP)[id]||(C.cur()=='USD'?10:200);
-const isPro=id=>PRO.some(p=>p[0]==id);
+const TIERS=[['crystal','كريستال',1,50,[['crystal','ندفة كريستال'],['emerald','زمرد'],['pinkpearl','لؤلؤ وردي']]],['gold','ذهبي',1.99,100,[['wreath','لؤلؤ ذهبي'],['goldball','كرة ذهبية'],['sapphire','ياقوت أزرق']]],['jewel','مرصع بالجواهر',2.99,150,[['ruby','ياقوت أحمر'],['amethyst','جمشت']]],['royal','ملكي',4.99,250,[['crown2','شجرة مرصعة']]]];
+const PRO=TIERS.reduce((a,t)=>a.concat(t[4]),[]);
+const TIER_OF=id=>TIERS.find(t=>t[4].some(p=>p[0]==id))||null;
+const PRICE=id=>{const t=TIER_OF(id);if(!t)return C.cur()=='USD'?10:200;return C.cur()=='USD'?t[2]:t[3]};
+const isPro=id=>!!TIER_OF(id);
 const NAME=id=>([...FREE,...PRO].find(p=>p[0]==id)||[0,''])[1];
 const EMO=['🎄','⭐','❄️','🎁','❤️','🔔','☃️','✨'];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -197,7 +199,8 @@ function showPage(h,foot){const g=gp();g.innerHTML='<div class="gin">'+h+'</div>
 function hidePage(){gp().classList.remove('on');document.body.style.overflow='';stopRec(true)}
 function giftSheet(){location.hash='#/g/'+T.id}
 function picker(){sel=null;
- showPage(gHead('اختر زينة')+'<p class="hint" style="text-align:center;margin:2px 0 18px">اختر الزينة التي تعبّر عنك</p><div class="og">'+FREE.map(p=>oc(p,0)).join('')+'</div><div class="proh"><span class="probadge">برو</span></div><div class="og">'+PRO.map(p=>oc(p,1)).join('')+'</div>');
+ const th=t=>'<div class="th"><span class="tname">'+t[1]+'</span><span class="tprice">'+(C.cur()=='USD'?'$'+t[2]:t[3]+' '+C.curLabel())+'</span></div>';
+ showPage(gHead('اختر زينة')+'<p class="hint" style="text-align:center;margin:2px 0 14px">اختر الزينة التي تعبّر عنك</p><div class="og">'+FREE.map(p=>oc(p,0)).join('')+'</div><div class="proh"><span class="probadge">برو</span></div>'+TIERS.map(t=>th(t)+'<div class="og">'+t[4].map(p=>oc(p,1)).join('')+'</div>').join(''));
  $('gBack').onclick=()=>{navTree(T.id)};
  gp().querySelector('.gin').onclick=e=>{const b=e.target.closest('.oc');if(!b)return;const o=b.dataset.o;if(isPro(o)&&!unl(o)){upHit('payopen');paySheet(o);return}sel=o;location.hash='#/g/'+T.id+'/w'}}
 async function shrinkImg(f){let bm;try{bm=await createImageBitmap(f)}catch(e){bm=await new Promise((res,rej)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u})}
@@ -310,7 +313,15 @@ function pump(){if(!on)return;while(nextT<au.currentTime+1.5){const n=SN[idx%SN.
 async function musicOn(){au=au||new (window.AudioContext||window.webkitAudioContext)();try{await au.resume()}catch(e){}
  try{const b=au.createBuffer(1,1,22050),s=au.createBufferSource();s.buffer=b;s.connect(au.destination);s.start(0)}catch(e){}
  if(!bus)bus=mkBus();nextT=au.currentTime+.15;idx=0;pump()}
-$('bMusic').onclick=()=>{on=!on;$('bMusic').style.opacity=on?1:.6;$('bMusic').style.borderColor=on?'#e9cf93':'';if(on)musicOn();else{clearTimeout(mt);if(au)au.suspend()}};$('bMusic').style.opacity=.6;
+const MKEY='xt_music';let mPref=null;try{mPref=localStorage.getItem(MKEY)}catch(e){}
+function mUI(v){const b=$('bMusic');if(!b)return;b.style.opacity=v?1:.6;b.style.borderColor=v?'#e9cf93':'';b.setAttribute('aria-pressed',v?'true':'false');b.title=v?'إيقاف الموسيقى':'تشغيل الموسيقى'}
+function mStart(){if(on)return;on=true;mUI(1);musicOn()}
+function mStop(){on=false;mUI(0);clearTimeout(mt);if(au){try{au.suspend()}catch(e){}}}
+function mTry(){if(mPref==='off')return;if(!on){try{mStart()}catch(e){}}else if(au&&au.state!=='running'){au.resume().then(()=>{nextT=Math.max(nextT,au.currentTime+.1);pump()}).catch(()=>{})}}
+mUI(false);
+$('bMusic').onclick=()=>{if(on){mStop();mPref='off';try{localStorage.setItem(MKEY,'off')}catch(e){}}else{mPref='on';try{localStorage.setItem(MKEY,'on')}catch(e){}mStart()}};
+try{mTry()}catch(e){}
+(function(){const evs=['pointerdown','touchstart','keydown','wheel','scroll'];const go=()=>{mTry();if(on&&au&&au.state==='running')evs.forEach(e=>window.removeEventListener(e,go,true))};evs.forEach(e=>window.addEventListener(e,go,{passive:true,capture:true}));setTimeout(()=>{if(on&&au&&au.state==='running')evs.forEach(e=>window.removeEventListener(e,go,true))},12000)})();
 document.addEventListener('visibilitychange',()=>{if(!au||!on)return;if(document.hidden){au.suspend()}else{au.resume().then(()=>{nextT=Math.max(nextT,au.currentTime+.1)})}});
 /* dust */
 (function(){const cv=$('fx');if(reduce)return;const x=cv.getContext('2d');let w,h,P=[];function rs(){w=cv.width=innerWidth;h=cv.height=innerHeight}rs();addEventListener('resize',rs);for(let i=0;i<34;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.4,v:Math.random()*.0004+.0001,p:Math.random()*6});
