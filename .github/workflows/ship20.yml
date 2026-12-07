@@ -1,0 +1,31 @@
+name: copy-fix
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: apply
+      run: |
+        set -e
+        B=https://remoon-ship.remooesam8.workers.dev
+        mkdir -p new work w
+        curl -sf $B/pf-ar.gz -o /tmp/a.gz && gunzip -c /tmp/a.gz > portfolio/index.html
+        curl -sf $B/pf-en.gz -o /tmp/e.gz && gunzip -c /tmp/e.gz > en/portfolio/index.html
+        curl -sf $B/new.gz -o /tmp/n.gz && gunzip -c /tmp/n.gz > new/index.html
+        curl -sf $B/work.gz -o /tmp/k.gz && gunzip -c /tmp/k.gz > work/index.html
+        curl -sf $B/w.gz -o /tmp/x.gz && gunzip -c /tmp/x.gz > w/index.html
+        git config user.name "Remoon Esam"
+        git config user.email "remoon@users.noreply.github.com"
+        git add portfolio/index.html en/portfolio/index.html new/index.html work/index.html w/index.html
+        git commit -m "copy: design and build professional work, no looks [skip ci]" || true
+        for i in 1 2 3 4; do git pull --rebase --autostash origin main && git push && break || sleep 8; done
+    - name: cleanup
+      run: |
+        git rm -q --ignore-unmatch .github/workflows/ship20.yml
+        git commit -m "chore: remove temp workflow [skip ci]" || true
+        for i in 1 2 3; do git pull --rebase --autostash origin main && git push && break || sleep 8; done
