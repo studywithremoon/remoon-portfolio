@@ -724,24 +724,24 @@ Product rank = RANKX ( ALLSELECTED ( Products[product] ), [Revenue], , DESC, DEN
 <label><input type="radio" name="q1" value="1"> A measure, because it is calculated in the current filter context</label>
 <label><input type="radio" name="q1" value="2"> Either, they always give the same result</label>
 <p class="why">A measure is calculated when the report is drawn, using whatever filters are active. A calculated column is stored per row at refresh and cannot react to a slicer.</p></div>
-<div class="q" data-correct="1"><p class="qt"><b>2.</b> In a star model, which way does a filter travel by default across a one-to-many relationship?</p>
-<label><input type="radio" name="q2" value="0"> From the many side to the one side</label>
-<label><input type="radio" name="q2" value="1"> From the one side (lookup) to the many side (fact)</label>
+<div class="q" data-correct="0"><p class="qt"><b>2.</b> In a star model, which way does a filter travel by default across a one-to-many relationship?</p>
+<label><input type="radio" name="q2" value="0"> From the one side (lookup) to the many side (fact)</label>
+<label><input type="radio" name="q2" value="1"> From the many side to the one side</label>
 <label><input type="radio" name="q2" value="2"> In both directions always</label>
 <p class="why">A filter on a lookup table such as Product flows to the fact table, which is why a Product slicer changes the sales total.</p></div>
-<div class="q" data-correct="1"><p class="qt"><b>3.</b> What does DIVIDE(a, b) do when b is 0?</p>
+<div class="q" data-correct="2"><p class="qt"><b>3.</b> What does DIVIDE(a, b) do when b is 0?</p>
 <label><input type="radio" name="q3" value="0"> Returns an error</label>
-<label><input type="radio" name="q3" value="1"> Returns blank, or the alternate result you give it</label>
-<label><input type="radio" name="q3" value="2"> Returns 0 always</label>
+<label><input type="radio" name="q3" value="1"> Returns 0 always</label>
+<label><input type="radio" name="q3" value="2"> Returns blank, or the alternate result you give it</label>
 <p class="why">DIVIDE handles the zero case: it returns blank unless you pass a third argument. The / operator raises an error instead.</p></div>
-<div class="q" data-correct="0"><p class="qt"><b>4.</b> What does CALCULATE do?</p>
-<label><input type="radio" name="q4" value="0"> Changes the filter context a measure is evaluated in</label>
-<label><input type="radio" name="q4" value="1"> Deletes rows from a table</label>
-<label><input type="radio" name="q4" value="2"> Refreshes the dataset</label>
+<div class="q" data-correct="2"><p class="qt"><b>4.</b> What does CALCULATE do?</p>
+<label><input type="radio" name="q4" value="0"> Deletes rows from a table</label>
+<label><input type="radio" name="q4" value="1"> Refreshes the dataset</label>
+<label><input type="radio" name="q4" value="2"> Changes the filter context a measure is evaluated in</label>
 <p class="why">CALCULATE evaluates an expression after applying the filters you give it, which is the core idea behind most DAX.</p></div>
-<div class="q" data-correct="0"><p class="qt"><b>5.</b> Which shape is a star schema?</p>
-<label><input type="radio" name="q5" value="0"> One fact table in the middle with lookup tables around it</label>
-<label><input type="radio" name="q5" value="1"> Many fact tables joined in a chain</label>
+<div class="q" data-correct="1"><p class="qt"><b>5.</b> Which shape is a star schema?</p>
+<label><input type="radio" name="q5" value="0"> Many fact tables joined in a chain</label>
+<label><input type="radio" name="q5" value="1"> One fact table in the middle with lookup tables around it</label>
 <label><input type="radio" name="q5" value="2"> A single wide table with no relationships</label>
 <p class="why">A star has a central fact table (events, sales) joined to small lookup tables (date, product, customer).</p></div>
 <div class="q" data-correct="0"><p class="qt"><b>6.</b> Year-to-date and last-month measures need which table to work reliably?</p>
@@ -749,14 +749,14 @@ Product rank = RANKX ( ALLSELECTED ( Products[product] ), [Revenue], , DESC, DEN
 <label><input type="radio" name="q6" value="1"> A table of customers</label>
 <label><input type="radio" name="q6" value="2"> No special table</label>
 <p class="why">Time intelligence functions need a continuous date table. Without it, gaps and the wrong grain give wrong totals.</p></div>
-<div class="q" data-correct="0"><p class="qt"><b>7.</b> A slicer should not filter one card on the page. Where do you change that?</p>
-<label><input type="radio" name="q7" value="0"> Format, Edit interactions</label>
-<label><input type="radio" name="q7" value="1"> Power Query</label>
-<label><input type="radio" name="q7" value="2"> The relationship view</label>
+<div class="q" data-correct="2"><p class="qt"><b>7.</b> A slicer should not filter one card on the page. Where do you change that?</p>
+<label><input type="radio" name="q7" value="0"> Power Query</label>
+<label><input type="radio" name="q7" value="1"> The relationship view</label>
+<label><input type="radio" name="q7" value="2"> Format, Edit interactions</label>
 <p class="why">Edit interactions lets you choose, visual by visual, whether a slicer or chart filters another visual.</p></div>
-<div class="q" data-correct="0"><p class="qt"><b>8.</b> You change a column type in Power Query. Where is that recorded?</p>
-<label><input type="radio" name="q8" value="0"> As a step in Applied Steps</label>
-<label><input type="radio" name="q8" value="1"> Nowhere, it is a one-time change</label>
+<div class="q" data-correct="1"><p class="qt"><b>8.</b> You change a column type in Power Query. Where is that recorded?</p>
+<label><input type="radio" name="q8" value="0"> Nowhere, it is a one-time change</label>
+<label><input type="radio" name="q8" value="1"> As a step in Applied Steps</label>
 <label><input type="radio" name="q8" value="2"> In the report title</label>
 <p class="why">Each action becomes a step in Applied Steps and is replayed on every refresh.</p></div>
 <div class="q" data-correct="0"><p class="qt"><b>9.</b> Which visual fits sales for each month of one year?</p>
