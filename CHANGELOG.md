@@ -186,6 +186,7 @@
 | 2026-12-07 | /lang.js/ | lang: the language button reads AR on English pages so the English version carries no Arabic text | `d96e5db` |
 | 2026-12-07 | /portfolio/, /en/portfolio/ | portfolio: rebuild — 6 real projects with real screenshots plus 10 design samples, live visit numbers from our own counter, and 2x2 stats on phones | `6bc2abe` |
 | 2026-12-07 | /about/, /all-work/, /awwal-fani/, /changelog/ +30 | portfolio: remove all prices from /portfolio/ and /en/portfolio/, finish English swap coverage, point every counter at the live host | `1c6e3fc` |
+| 2026-12-07 | /_backup/2026-12-04/demo-dental-alt/ | backup: the dental-alt README said it was live, but it is parked under _backup so Pages never served it; the line now says so and points at /demo-dental/ | `0c54049` |
 
 عدد بنود الإضافات: **134**
 
