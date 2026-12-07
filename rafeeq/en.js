@@ -377,7 +377,10 @@ window.RAFEEQ_EN = {
     [/^اعمل اختبار في «(.+)»$/, "Take a quiz on \u201C$1\u201D"],
     [/^(\d[\d,]*)\s*مادة على جهازك$/, "$1 subjects on your device"],
     [/^صفحة\s*(\d[\d,]*)\s*من\s*(\d[\d,]*)\s*: بنقراها بالصورة$/, "Page $1 of $2: reading it as an image"],
-    [/^([\d\u0660-\u0669][\d\u0660-\u0669,\u066C]*)\s*زيارة$/, "$1 visits"]
+    [/^([\d\u0660-\u0669][\d\u0660-\u0669,\u066C]*)\s*زيارة$/, "$1 visits"],
+    [/^من\s*([\d\u0660-\u0669]+)$/, "out of $1"],
+    [/^([\d\u0660-\u0669]+)\s*آراء منشورة$/, "$1 reviews"],
+    [/^([\d\u0660-\u0669]+)\s*رأي منشور$/, "$1 review"]
   ]
 };
 
@@ -385,6 +388,8 @@ window.RAFEEQ_EN = {
 (function () {
   var P = window.RAFEEQ_EN && window.RAFEEQ_EN.phrases;
   if (!P) return;
+  P['لسه مفيش آراء منشورة'] = 'No reviews yet';
+  P['كن أول واحد يقول رأيه في رفيق'] = 'Be the first to review Rafeeq';
   P['بيتحمّل…'] = 'Loading…';
   P['بيتحمّل...'] = 'Loading…';
   P['بيبعت…'] = 'Sending…';

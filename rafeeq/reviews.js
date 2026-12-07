@@ -12,7 +12,7 @@
   var SITE = CFG.site || 'rafeeq';
   var COUNTER = (CFG.counter || 'https://remoon-counter.pages.dev').replace(/\/+$/, '');
 
-  function ar(n) { try { return Number(n || 0).toLocaleString('ar-EG'); } catch (e) { return String(n || 0); } }
+  function ar(n) { var L = window.RAFEEQ_I18N; var loc = (L && L.locale) ? L.locale() : 'ar-EG'; try { return Number(n || 0).toLocaleString(loc); } catch (e) { return String(n || 0); } }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -32,7 +32,8 @@
   function day(iso) {
     try {
       var d = new Date(iso);
-      return d.toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+      var L = window.RAFEEQ_I18N; var loc = (L && L.locale) ? L.locale() : 'ar-EG';
+      return d.toLocaleDateString(loc, { year: 'numeric', month: 'long', day: 'numeric' });
     } catch (e) { return ''; }
   }
   function rpc(name, body) {

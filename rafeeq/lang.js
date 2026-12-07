@@ -78,13 +78,13 @@
   function toLatinDigits(s) {
     return String(s).replace(/[\u0660-\u0669]/g, function (c) { return String(c.charCodeAt(0) - 0x0660); })
                     .replace(/[\u06F0-\u06F9]/g, function (c) { return String(c.charCodeAt(0) - 0x06F0); })
-                    .replace(/\u066C/g, ',');
+                    .replace(/\u066C/g, ',').replace(/\u066B/g, '.');
   }
 
   function tr(text) {
     var s = String(text);
     var t = s.trim();
-    if (t && AR_DIGITS.test(t) && !/[\u0600-\u06FF]/.test(t.replace(/[\u0660-\u0669\u06F0-\u06F9]/g, ''))) {
+    if (t && AR_DIGITS.test(t) && !/[\u0600-\u06FF]/.test(t.replace(/[\u0660-\u0669\u06F0-\u06F9\u066B\u066C]/g, ''))) {
       return s.replace(t, toLatinDigits(t));
     }
     if (!t || !AR.test(t)) return s;
