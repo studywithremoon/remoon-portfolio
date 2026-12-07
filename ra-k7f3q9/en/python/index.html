@@ -1010,51 +1010,61 @@ Does not handle: duplicate rows, refunds, or files with a different header.</pre
 <label><input type="radio" name="q1" value="0"> 3.5</label>
 <label><input type="radio" name="q1" value="1"> 3</label>
 <label><input type="radio" name="q1" value="2"> 4</label>
+<label><input type="radio" name="q1" value="3"> 3.0, because // keeps the result a float</label>
 <p class="why">// is floor division: it gives the whole-number part of the quotient, 3. 7 / 2 gives 3.5.</p></div>
 <div class="q" data-correct="0"><p class="qt"><b>2.</b> nums = [10, 20, 30]. What is nums[-1]?</p>
 <label><input type="radio" name="q2" value="0"> 30</label>
 <label><input type="radio" name="q2" value="1"> 10</label>
 <label><input type="radio" name="q2" value="2"> An error</label>
+<label><input type="radio" name="q2" value="3"> 20, because -1 means the item before the last</label>
 <p class="why">A negative index counts from the end, so -1 is the last item, 30.</p></div>
 <div class="q" data-correct="2"><p class="qt"><b>3.</b> What numbers does range(3) produce?</p>
 <label><input type="radio" name="q3" value="0"> 1, 2, 3</label>
 <label><input type="radio" name="q3" value="1"> 0, 1, 2, 3</label>
 <label><input type="radio" name="q3" value="2"> 0, 1, 2</label>
+<label><input type="radio" name="q3" value="3"> 1, 2</label>
 <p class="why">range(3) starts at 0 and stops before 3, so it gives 0, 1, 2.</p></div>
 <div class="q" data-correct="2"><p class="qt"><b>4.</b> A function has no return statement. What does it give back?</p>
 <label><input type="radio" name="q4" value="0"> 0</label>
 <label><input type="radio" name="q4" value="1"> An empty string</label>
 <label><input type="radio" name="q4" value="2"> None</label>
+<label><input type="radio" name="q4" value="3"> The last value it computed</label>
 <p class="why">A function without return gives back None. Use return to hand a value to the caller.</p></div>
 <div class="q" data-correct="1"><p class="qt"><b>5.</b> d = {'a': 1}. What happens with d['b']?</p>
 <label><input type="radio" name="q5" value="0"> Returns None</label>
 <label><input type="radio" name="q5" value="1"> Raises a KeyError</label>
 <label><input type="radio" name="q5" value="2"> Returns 0</label>
+<label><input type="radio" name="q5" value="3"> Creates the key with a value of None</label>
 <p class="why">Reading a missing key raises KeyError. d.get('b', 0) returns 0 instead.</p></div>
 <div class="q" data-correct="0"><p class="qt"><b>6.</b> What does 0.1 + 0.2 == 0.3 evaluate to?</p>
 <label><input type="radio" name="q6" value="0"> False</label>
 <label><input type="radio" name="q6" value="1"> True</label>
 <label><input type="radio" name="q6" value="2"> An error</label>
+<label><input type="radio" name="q6" value="3"> False on some machines and True on others, depending on the version</label>
 <p class="why">Decimal fractions like 0.1 are stored approximately in binary floating point, so the sum is slightly off 0.3. Round before you compare, or compare with a small tolerance.</p></div>
 <div class="q" data-correct="2"><p class="qt"><b>7.</b> In pandas, which expression keeps the rows where sales is above 100?</p>
 <label><input type="radio" name="q7" value="0"> df.sales &gt; 100 = True</label>
 <label><input type="radio" name="q7" value="1"> df.drop('sales')</label>
 <label><input type="radio" name="q7" value="2"> df[df['sales'] &gt; 100]</label>
+<label><input type="radio" name="q7" value="3"> df.filter(sales > 100)</label>
 <p class="why">A boolean condition inside the square brackets selects the matching rows.</p></div>
 <div class="q" data-correct="1"><p class="qt"><b>8.</b> You merge orders with order_items and sum the order total. Why is it too large?</p>
 <label><input type="radio" name="q8" value="0"> pandas adds tax</label>
 <label><input type="radio" name="q8" value="1"> Each order row repeats once per item row</label>
 <label><input type="radio" name="q8" value="2"> The merge sorted the data</label>
+<label><input type="radio" name="q8" value="3"> The merge drops the order id, so the sums are grouped wrongly</label>
 <p class="why">A one-to-many merge repeats the order row for every item. Sum the order total before merging, or sum at the right grain.</p></div>
 <div class="q" data-correct="0"><p class="qt"><b>9.</b> What does df.groupby('city')['sales'].sum() return?</p>
 <label><input type="radio" name="q9" value="0"> One total per city</label>
 <label><input type="radio" name="q9" value="1"> The total of all sales only</label>
 <label><input type="radio" name="q9" value="2"> The first row of each city</label>
+<label><input type="radio" name="q9" value="3"> One row per city, with every column kept</label>
 <p class="why">groupby splits the rows by city and sum adds sales inside each group, giving one row per city.</p></div>
 <div class="q" data-correct="1"><p class="qt"><b>10.</b> What does assert total &gt;= 0 do when total is -5?</p>
 <label><input type="radio" name="q10" value="0"> Nothing</label>
 <label><input type="radio" name="q10" value="1"> Raises an AssertionError and stops the script</label>
 <label><input type="radio" name="q10" value="2"> Changes total to 0</label>
+<label><input type="radio" name="q10" value="3"> Prints a warning and carries on</label>
 <p class="why">assert checks a condition you believe is true. A false condition raises AssertionError, which stops a bad number reaching the report.</p></div>
 <div class="row"><button type="button" id="quizcheck">Check my answers</button><button type="button" class="ghost" id="quizreset">Clear</button><p class="score" id="quizscore" aria-live="polite"></p></div>
 </div>
