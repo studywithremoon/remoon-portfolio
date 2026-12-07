@@ -15,13 +15,28 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Blocking guard - Supabase service_role in history
+      - name: Blocking guard - service_role JWT in history
         run: |
-          if git log -p --all | grep -q 'service_role'; then
-            echo "::error::service_role key found in git history"
-            exit 1
-          fi
-          echo "no service_role in history"
+          git log -p --all \
+            | grep -oE 'eyJ[A-Za-z0-9_-]+\.eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+' \
+            | sort -u > /tmp/jwts.txt || true
+          python3 - <<'PY'
+          import base64, json, sys
+          bad = []
+          for tok in open('/tmp/jwts.txt').read().split():
+              try:
+                  p = tok.split('.')[1]
+                  p += '=' * (-len(p) % 4)
+                  d = json.loads(base64.urlsafe_b64decode(p))
+              except Exception:
+                  continue
+              if d.get('role') == 'service_role':
+                  bad.append(d.get('ref', 'unknown'))
+          if bad:
+              print('::error::service_role key found in git history')
+              sys.exit(1)
+          print('no service_role key in history')
+          PY
 
       - name: Gitleaks (full git history, blocking)
         run: |
