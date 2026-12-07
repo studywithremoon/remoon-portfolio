@@ -379,3 +379,11 @@ window.RAFEEQ_EN = {
     [/^صفحة\s*(\d[\d,]*)\s*من\s*(\d[\d,]*)\s*: بنقراها بالصورة$/, "Page $1 of $2: reading it as an image"]
   ]
 };
+
+/* essay block labels: keep them in the dictionary so the interface language wins */
+(function () {
+  var P = window.RAFEEQ_EN && window.RAFEEQ_EN.phrases;
+  if (!P) return;
+  P['أسئلة مقالية'] = 'Essay questions';
+  P['جاوب بنفسك الأول، وبعدين افتح الإجابة النموذجية من مادتك.'] = 'Answer it yourself first, then open the model answer from your material.';
+})();
