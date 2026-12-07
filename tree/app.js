@@ -194,7 +194,7 @@ function giftSheet(){location.hash='#/g/'+T.id}
 function picker(){sel=null;
  showPage(gHead('اختر زينة')+'<p class="hint" style="text-align:center;margin:2px 0 18px">اختر الزينة التي تعبّر عنك</p><div class="og">'+FREE.map(p=>oc(p,0)).join('')+'</div><div class="proh"><h3>زينة مميزة</h3></div><div class="og">'+PRO.map(p=>oc(p,1)).join('')+'</div>');
  $('gBack').onclick=()=>{navTree(T.id)};
- gp().querySelector('.gin').onclick=e=>{const b=e.target.closest('.oc');if(!b)return;const o=b.dataset.o;if(isPro(o)&&!unl(o)){paySheet(o);return}sel=o;location.hash='#/g/'+T.id+'/w'}}
+ gp().querySelector('.gin').onclick=e=>{const b=e.target.closest('.oc');if(!b)return;const o=b.dataset.o;if(isPro(o)&&!unl(o)){upHit('payopen');paySheet(o);return}sel=o;location.hash='#/g/'+T.id+'/w'}}
 async function shrinkImg(f){let bm;try{bm=await createImageBitmap(f)}catch(e){bm=await new Promise((res,rej)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u})}
  const W0=bm.width||bm.naturalWidth,H0=bm.height||bm.naturalHeight;if(!W0||!H0)return null;let side=1200,q=.8;
  for(let k=0;k<8;k++){const sc=Math.min(1,side/Math.max(W0,H0)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(W0*sc));c.height=Math.max(1,Math.round(H0*sc));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0,c.width,c.height);
