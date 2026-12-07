@@ -38,17 +38,17 @@
   </url>
   <url>
     <loc>https://remoon.is-a.dev/ra-k7f3q9/en/data/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://remoon.is-a.dev/ra-k7f3q9/en/stats/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://remoon.is-a.dev/ra-k7f3q9/en/word/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
@@ -105,7 +105,7 @@
   </url>
   <url>
     <loc>https://remoon.is-a.dev/ra-k7f3q9/en/ppt/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
   </url>
 
@@ -113,5 +113,5 @@
   <url><loc>https://remoon.is-a.dev/ra-k7f3q9/en/safety/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://remoon.is-a.dev/ra-k7f3q9/en/freelance/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://remoon.is-a.dev/ra-k7f3q9/en/canva/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://remoon.is-a.dev/ra-k7f3q9/en/jobs/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://remoon.is-a.dev/ra-k7f3q9/en/jobs/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
