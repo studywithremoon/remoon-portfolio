@@ -1,0 +1,22 @@
+name: og3
+on: push
+permissions:
+  contents: write
+jobs:
+  fix:
+    if: github.event.head_commit.message != 'Social preview image from the new portfolio design'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: build
+        run: |
+          curl -fsSL 'https://remoon-counter.remooesam8.workers.dev/og.jpg' -o og-portfolio.jpg
+          ls -la og-portfolio.jpg
+          git rm -r -q --ignore-unmatch .github/workflows/og2.yml .github/workflows/1-og2.yml .github/workflows/og3.yml || true
+      - name: commit
+        run: |
+          git config user.name "Remoon Esam"
+          git config user.email "remooesam8+studywithremoon@gmail.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Social preview image from the new portfolio design"
+          git push
