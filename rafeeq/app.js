@@ -1847,3 +1847,40 @@
     } catch (e) { return ''; }
   };
 })();
+
+/* large documents: fill the summary budget so every section is represented */
+(function () {
+  var N = window.NLP || (typeof NLP !== 'undefined' ? NLP : null);
+  if (!N || !N.summarizeDetailed || N.__covPatched) return;
+  N.__covPatched = 1;
+  var orig = N.summarizeDetailed;
+  N.summarizeDetailed = function (text, count) {
+    var r = orig.call(N, text, count);
+    try {
+      var want = Math.max(4, count || 14);
+      if (!r || !r.points || r.points.length >= want) return r;
+      var secs = N.sections(text) || [];
+      if (secs.length <= 1) return r;
+      var have = {}; r.points.forEach(function (p) { have[p] = 1; });
+      var extra = [], usedSecs = {};
+      for (var i = 0; i < secs.length && r.points.length + extra.length < want; i++) {
+        var list = (secs[i] && secs[i].sentences) || [];
+        for (var j = 0; j < list.length; j++) {
+          var s = list[j];
+          if (have[s]) continue;
+          if (N.words(s).length < 6) continue;
+          extra.push(s); have[s] = 1; usedSecs[i] = 1; break;
+        }
+      }
+      if (!extra.length) return r;
+      r.points = r.points.concat(extra);
+      if (r.info) {
+        r.info.selected = r.points.length;
+        r.info.sectionsUsed = Math.min(r.info.sectionsTotal || secs.length, (r.info.sectionsUsed || 0) + Object.keys(usedSecs).length);
+        r.info.leftOut = Math.max(0, (r.info.total || 0) - r.info.selected);
+        r.info.partial = (r.info.sectionsUsed < (r.info.sectionsTotal || secs.length));
+      }
+      return r;
+    } catch (e) { return r; }
+  };
+})();
