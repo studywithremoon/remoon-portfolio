@@ -681,8 +681,9 @@ var started=false, dead=false, force=location.search.indexOf('force3d')>=0;
 function boot(){ if(started||dead||rm) return; started=true;
   import('./vendor/three.module.min.js').then(function(T){ init(T); }).catch(function(){ dead=true; });
 }
-if(document.readyState==='complete') setTimeout(boot,120);
-else addEventListener('load',function(){setTimeout(boot,120)});
+function bootLater(){ if(window.requestIdleCallback) window.requestIdleCallback(boot,{timeout:1800}); else setTimeout(boot,600); }
+if(document.readyState==='complete') bootLater();
+else addEventListener('load',bootLater);
 
 function init(T){
   var cv=document.getElementById('gl');
@@ -690,7 +691,7 @@ function init(T){
   try{
     renderer=new T.WebGLRenderer({canvas:cv,antialias:!mobile,alpha:true,powerPreference:'high-performance'});
   }catch(e){ dead=true; return; }
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.5:1.75));
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1:1.25));
   renderer.setClearAlpha(0);
   renderer.outputColorSpace=T.SRGBColorSpace;
 
@@ -719,8 +720,13 @@ function init(T){
     t.colorSpace=T.SRGBColorSpace;
     return t;
   }
-  var pmrem=new T.PMREMGenerator(renderer);
-  var env=pmrem.fromEquirectangular(envTexture()).texture;
+  var pmrem=null, env=null;
+  function buildEnv(){
+    if(env) return env;
+    pmrem=pmrem||new T.PMREMGenerator(renderer);
+    env=pmrem.fromEquirectangular(envTexture()).texture;
+    return env;
+  }
 
   /* hero scene: liquid gold light field (fragment shader, no geometry) */
   var s1=new T.Scene();
@@ -762,23 +768,28 @@ function init(T){
   var quad=new T.Mesh(new T.PlaneGeometry(2,2),smat);
   quad.frustumCulled=false; s1.add(quad);
 
-  /* work scene: 3D coverflow */
-  var s2=new T.Scene(); s2.environment=env;
-  var cam2=new T.PerspectiveCamera(38,1,.1,100); cam2.position.set(0,0,6); cam2.lookAt(0,0,0);
+  /* work scene: 3D coverflow, built only when the work section gets close */
   var CW=2.4, CH=1.5, R=3.4, STEP=0.52, LX=1, CY=0;
-  var loader=new T.TextureLoader();
-  var cards=P.map(function(p,i){
-    var g=new T.Group();
-    var frame=new T.Mesh(new T.PlaneGeometry(CW+.05,CH+.05),
-      new T.MeshStandardMaterial({color:0x0e0c0a,metalness:.95,roughness:.3,envMapIntensity:.9}));
-    g.add(frame);
-    var mat=new T.MeshBasicMaterial({color:0xffffff});
-    var img=new T.Mesh(new T.PlaneGeometry(CW,CH),mat);
-    img.position.z=.012; g.add(img);
-    loader.load(p.img,function(t){t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;mat.map=t;mat.needsUpdate=true;});
-    s2.add(g);
-    return g;
-  });
+  var s2=null, cam2=null, cards=[], built=false;
+  function buildCards(){
+    if(built) return; built=true;
+    s2=new T.Scene(); s2.environment=buildEnv();
+    cam2=new T.PerspectiveCamera(38,1,.1,100); cam2.position.set(0,0,6); cam2.lookAt(0,0,0);
+    var loader=new T.TextureLoader();
+    cards=P.map(function(p,i){
+      var g=new T.Group();
+      var frame=new T.Mesh(new T.PlaneGeometry(CW+.05,CH+.05),
+        new T.MeshStandardMaterial({color:0x0e0c0a,metalness:.95,roughness:.3,envMapIntensity:.9}));
+      g.add(frame);
+      var mat=new T.MeshBasicMaterial({color:0xffffff});
+      var img=new T.Mesh(new T.PlaneGeometry(CW,CH),mat);
+      img.position.z=.012; g.add(img);
+      loader.load(p.img,function(t){t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;mat.map=t;mat.needsUpdate=true;});
+      s2.add(g);
+      return g;
+    });
+    size();
+  }
 
   var vw=0,vh=0;
   function size(){
@@ -786,11 +797,13 @@ function init(T){
     else { vw=innerWidth; vh=innerHeight; }
     renderer.setSize(vw,vh,false);
     uni.uR.value.set(vw,vh);
-    cam2.aspect=vw/vh; cam2.updateProjectionMatrix();
-    var halfTan=Math.tan(cam2.fov*Math.PI/360);
-    var fill=mobile?0.9:0.5;
-    cam2.position.z=(CW/(fill*2))/(halfTan*cam2.aspect);
-    cam2.position.z=Math.max(3.2,Math.min(14,cam2.position.z));
+    if(cam2){
+      cam2.aspect=vw/vh; cam2.updateProjectionMatrix();
+      var halfTan=Math.tan(cam2.fov*Math.PI/360);
+      var fill=mobile?0.9:0.5;
+      cam2.position.z=(CW/(fill*2))/(halfTan*cam2.aspect);
+      cam2.position.z=Math.max(3.2,Math.min(14,cam2.position.z));
+    }
     R=mobile?2.9:3.4; STEP=mobile?0.66:0.5; LX=mobile?0.42:1; CY=mobile?1.15:0;
   }
   size(); addEventListener('resize',size,{passive:true});
@@ -819,6 +832,7 @@ function init(T){
       renderer.render(s1,cam1);
       if(!on){on=true;cv.classList.add('on');document.body.classList.add('has3d');}
     } else if(workIn && !mobile){
+      buildCards();
       var raw=wp*(P.length-1), ri=Math.round(raw), df=raw-ri;
       var idx=ri+Math.sign(df)*Math.pow(Math.abs(df),2.4);
       for(var i=0;i<cards.length;i++){
@@ -839,7 +853,7 @@ function init(T){
       on=false; cv.classList.remove('on');
     }
     frames++;
-    if(frames===70){
+    if(frames===45){
       var fps=70000/(performance.now()-t0)*(mobile?2:1);
       if(!force && fps<(mobile?40:30)) fail();
     }
