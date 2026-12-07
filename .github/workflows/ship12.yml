@@ -1,0 +1,29 @@
+name: new-and-work
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: apply
+      run: |
+        set -e
+        B=https://remoon-ship.remooesam8.workers.dev
+        mkdir -p new work w
+        curl -sf $B/new.gz -o /tmp/a.gz && gunzip -c /tmp/a.gz > new/index.html
+        curl -sf $B/work.gz -o /tmp/b.gz && gunzip -c /tmp/b.gz > work/index.html
+        curl -sf $B/w.gz -o /tmp/c.gz && gunzip -c /tmp/c.gz > w/index.html
+        git config user.name "Remoon Esam"
+        git config user.email "remoon@users.noreply.github.com"
+        git add new/index.html work/index.html w/index.html
+        git commit -m "new + work: wider copy, no field or language, button fit [skip ci]" || true
+        for i in 1 2 3 4; do git pull --rebase --autostash origin main && git push && break || sleep 8; done
+    - name: cleanup
+      run: |
+        git rm -q --ignore-unmatch .github/workflows/ship12.yml
+        git commit -m "chore: remove temp workflow [skip ci]" || true
+        for i in 1 2 3; do git pull --rebase --autostash origin main && git push && break || sleep 8; done
