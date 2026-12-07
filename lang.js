@@ -121,6 +121,7 @@
     }
     if (lang === 'en') { h.lang = 'en'; h.dir = 'ltr'; }
     swapped = lang === 'en';
+    try { d.dispatchEvent(new CustomEvent('remoon:lang', { detail: { lang: lang } })); } catch (e) {}
     return true;
   }
   function applySwap(lang) {
@@ -186,6 +187,18 @@
       }
     }
   }
+
+  // ---- widgets that render their own strings follow the page language ----------
+  d.addEventListener('remoon:lang', function (e) {
+    var sc = d.querySelector('script[src*="reviews.js"]');
+    if (!sc || !sc.parentNode) return;
+    var root = d.querySelector('[data-reviews]');
+    if (root) root.innerHTML = '';
+    var n = sc.cloneNode(false);
+    n.setAttribute('data-lang', e.detail && e.detail.lang === 'en' ? 'en' : 'ar');
+    sc.parentNode.insertBefore(n, sc.nextSibling);
+    sc.parentNode.removeChild(sc);
+  });
 
   // ---- switcher pill ---------------------------------------------------------
   function pill() {
