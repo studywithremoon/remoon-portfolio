@@ -197,7 +197,7 @@
     var a = d.createElement('a');
     a.id = 'lgpill';
     var toEN = cur() === 'ar';
-    a.textContent = toEN ? 'English' : 'العربية';
+    a.textContent = toEN ? 'English' : 'AR';
     if (!sameUrl) {
       a.href = t;
       a.setAttribute('hreflang', other());
@@ -206,7 +206,7 @@
       a.href = '#';
       a.setAttribute('role', 'button');
     }
-    a.setAttribute('aria-label', toEN ? 'Read this page in English' : 'اقرأ هذه الصفحة بالعربية');
+    a.setAttribute('aria-label', toEN ? 'Read this page in English' : 'Switch to Arabic');
     a.className = 'lgpill-inline';
     var INLINE = 'font:600 13px/1 system-ui,Tahoma,sans-serif;padding:8px 13px;border-radius:999px;'
       + 'background:rgba(230,205,134,.10);color:#e6cd86;border:1px solid rgba(230,205,134,.45);'
@@ -228,8 +228,8 @@
       if (sameUrl) {
         e.preventDefault();
         applySwap(target);
-        a.textContent = target === 'ar' ? 'English' : 'العربية';
-        a.setAttribute('aria-label', target === 'ar' ? 'Read this page in English' : 'اقرأ هذه الصفحة بالعربية');
+        a.textContent = target === 'ar' ? 'English' : 'AR';
+        a.setAttribute('aria-label', target === 'ar' ? 'Read this page in English' : 'Switch to Arabic');
       }
     });
     if (!host) { d.body.appendChild(a); return; }
