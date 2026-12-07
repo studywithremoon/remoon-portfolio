@@ -1,0 +1,268 @@
+<!DOCTYPE html><!-- © 2026 Remoon Esam. All rights reserved. -->
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
+<base href="/demo-clothing/"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://remoon.is-a.dev https://remoon-counter.pages.dev https://remoon-counter.remooesam8.workers.dev; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://remoon.is-a.dev; connect-src 'self' https://giftree.pages.dev https://jwxgewsmiltfhysbtpvn.supabase.co https://remoon-counter.pages.dev; media-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+:root{--gold:#f5c451;--gold2:#e09b2d;--bg:#0a0a10;--card:#15151f;--line:#26263a;--mut:#9b98b3}
+body{background:var(--bg);color:#f4f3fa;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(600px 300px at 85% -60px,rgba(245,196,81,.13),transparent 65%),radial-gradient(500px 300px at 0% 20%,rgba(124,58,237,.14),transparent 60%);pointer-events:none}
+.wrap{max-width:520px;margin:0 auto;padding:0 14px 90px;position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 4px 0;position:sticky;top:0;z-index:20;background:linear-gradient(to bottom,rgba(10,10,16,.95),rgba(10,10,16,.75) 80%,transparent);backdrop-filter:blur(6px)}
+.brand{font-size:19px;font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,var(--gold),#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cart{position:relative;width:40px;height:40px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:17px;cursor:pointer}
+.cart i{position:absolute;top:-5px;left:-5px;background:var(--gold);color:#111;font-style:normal;font-size:10px;font-weight:900;min-width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0 3px}
+.hero{margin-top:16px;border-radius:22px;overflow:hidden;position:relative;border:1px solid rgba(245,196,81,.25);box-shadow:0 14px 44px rgba(0,0,0,.5)}
+.hero img{width:100%;height:190px;object-fit:cover;display:block}
+.hero .ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,5,10,.93) 8%,rgba(5,5,10,.25) 55%,transparent);display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
+.hero .tag{align-self:flex-start;background:linear-gradient(90deg,var(--gold),var(--gold2));color:#1a1206;font-size:11px;font-weight:900;padding:5px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(245,196,81,.4)}
+.hero h1{font-size:23px;margin-top:9px;line-height:1.35}
+.hero p{font-size:12.5px;color:#d8d5e8;margin-top:4px}
+.search{margin-top:14px;display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.search input{flex:1;border:0;background:none;padding:13px 14px;font-size:14px;font-family:inherit;color:#fff;outline:none}
+.search input::placeholder{color:var(--mut)}
+.search button{border:0;background:linear-gradient(135deg,var(--gold),var(--gold2));padding:0 17px;font-size:15px;cursor:pointer}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:15px 2px 2px;scrollbar-width:none}
+.cats span{flex:none;background:var(--card);border:1px solid var(--line);color:var(--mut);font-weight:700;font-size:12.5px;padding:8px 15px;border-radius:999px;cursor:pointer;transition:.15s}
+.cats span.on{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1206;border-color:transparent}
+.sec{margin-top:22px;display:flex;align-items:center;justify-content:space-between}
+.sec b{font-size:17px}
+.sec span{font-size:11.5px;color:var(--gold);font-weight:700}
+.flash{margin-top:12px;background:linear-gradient(135deg,#1c1030,#2a0f1e);border:1px solid #3d2b52;border-radius:18px;padding:13px 14px;display:flex;align-items:center;gap:12px}
+.flash .ic{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#f43f5e,#a855f7);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none;box-shadow:0 6px 18px rgba(168,85,247,.35)}
+.flash b{font-size:14px;display:block}
+.flash .mut{font-size:11.5px;color:var(--mut);margin-top:2px}
+.flash .timer{margin-right:auto;direction:ltr;display:flex;gap:4px;flex:none}
+.flash .timer i{font-style:normal;background:#0c0c14;border:1px solid #3d2b52;color:var(--gold);font-weight:900;font-size:13px;border-radius:8px;padding:6px 7px;min-width:30px;text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;position:relative}
+.prod .ph{position:relative;height:130px;overflow:hidden}
+.prod .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.prod .ph::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,16,.55),transparent 45%)}
+.off-tag{position:absolute;top:9px;right:9px;background:linear-gradient(90deg,#f43f5e,#fb7185);color:#fff;font-size:10.5px;font-weight:900;padding:4px 9px;border-radius:999px;z-index:2;box-shadow:0 4px 12px rgba(244,63,94,.45)}
+.fav{position:absolute;top:9px;left:9px;width:28px;height:28px;border-radius:50%;background:rgba(10,10,16,.55);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;font-size:13px;z-index:2;cursor:pointer;border:0}
+.prod .info{padding:11px 12px 12px}
+.prod .cat{font-size:10.5px;color:var(--mut);font-weight:700}
+.prod b{font-size:13.5px;display:block;margin-top:3px;line-height:1.5}
+.rate{margin-top:5px;font-size:11px;color:var(--gold)}
+.rate span{color:var(--mut)}
+.prod .pr{margin-top:6px;display:flex;align-items:baseline;gap:7px}
+.prod .pr b{color:var(--gold);font-size:15px}
+.prod .pr s{color:#6b6880;font-size:11.5px}
+.prod button.add{width:100%;margin-top:9px;border:0;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1206;border-radius:11px;padding:9px;font-size:12.5px;font-weight:900;box-shadow:0 5px 16px rgba(245,196,81,.25);cursor:pointer;transition:.12s}
+.prod button.add:active{transform:scale(.96)}
+.empty{margin-top:26px;text-align:center;color:var(--mut);font-size:13px;padding:30px 0;display:none}
+.banner{margin-top:22px;border-radius:20px;position:relative;overflow:hidden;border:1px solid rgba(245,196,81,.35);background:linear-gradient(135deg,#191024,#0d0d14);padding:20px 18px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.banner::before{content:'';position:absolute;top:-60px;left:-40px;width:200px;height:200px;background:radial-gradient(circle,rgba(245,196,81,.22),transparent 65%)}
+.banner .big{font-size:20px;font-weight:900}
+.banner .big em{font-style:normal;color:var(--gold)}
+.banner p{font-size:12.5px;color:var(--mut);margin-top:6px}
+.code{margin-top:12px;display:inline-block;border:1.5px dashed var(--gold);color:var(--gold);font-weight:900;font-size:14px;letter-spacing:2px;border-radius:10px;padding:8px 18px;cursor:pointer}
+.req{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.req b{font-size:15px}
+.req p{font-size:12px;color:var(--mut);margin-top:5px;line-height:1.8}
+.req textarea{width:100%;margin-top:11px;background:#0d0d16;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font-size:13.5px;font-family:inherit;color:#fff;resize:vertical;min-height:64px;outline:none}
+.req textarea:focus{border-color:var(--gold)}
+.req button{margin-top:10px;border:0;background:#fff;color:#0d0d14;font-weight:900;font-size:13.5px;border-radius:11px;padding:11px 24px;cursor:pointer}
+.trust{display:flex;justify-content:space-around;margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 8px}
+.trust div{text-align:center;font-size:10.5px;color:var(--mut);font-weight:700}
+.trust b{display:block;font-size:19px;margin-bottom:3px}
+.foot{margin-top:24px;text-align:center;color:#9a97b5;font-size:12px}
+/* cart drawer */
+.overlay{position:fixed;inset:0;background:rgba(4,4,8,.7);backdrop-filter:blur(3px);z-index:40;opacity:0;pointer-events:none;transition:.25s}
+.overlay.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(380px,88vw);background:#0f0f18;border-left:1px solid var(--line);z-index:50;transform:translateX(-105%);transition:.3s cubic-bezier(.2,.8,.25,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer .dh{display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid var(--line)}
+.drawer .dh b{font-size:16px}
+.drawer .dh button{background:var(--card);border:1px solid var(--line);color:#fff;width:34px;height:34px;border-radius:10px;cursor:pointer;font-size:14px}
+.ditems{flex:1;overflow-y:auto;padding:12px 14px}
+.ditem{display:flex;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:10px;margin-bottom:10px;align-items:center}
+.ditem img{width:56px;height:56px;border-radius:11px;object-fit:cover;flex:none}
+.ditem .di{flex:1;min-width:0}
+.ditem b{font-size:12.5px;display:block;line-height:1.5}
+.ditem .p{color:var(--gold);font-size:12.5px;font-weight:800;margin-top:3px}
+.qty{display:flex;align-items:center;gap:8px;flex:none}
+.qty button{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:#0d0d16;color:var(--gold);font-weight:900;cursor:pointer;font-size:14px}
+.qty span{font-size:13px;font-weight:800;min-width:16px;text-align:center}
+.dempty{text-align:center;color:var(--mut);font-size:13px;padding:44px 10px}
+.dfoot{border-top:1px solid var(--line);padding:14px}
+.drow{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:6px}
+.drow.tot{color:#fff;font-size:15px;font-weight:900;margin:9px 0 12px}
+.drow.tot span:last-child{color:var(--gold)}
+.form label{display:block;font-size:11.5px;font-weight:700;color:var(--mut);margin:9px 0 4px}
+.form input,.form textarea{width:100%;background:#0d0d16;border:1.5px solid var(--line);border-radius:11px;padding:11px 12px;font-size:13.5px;font-family:inherit;color:#fff;outline:none}
+.form input:focus,.form textarea:focus{border-color:var(--gold)}
+.wabtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:13px;border:0;background:#22c55e;color:#062b14;font-weight:900;font-size:14.5px;border-radius:13px;padding:14px;cursor:pointer;box-shadow:0 8px 24px rgba(34,197,94,.3)}
+.note{font-size:10.5px;color:var(--mut);text-align:center;margin-top:9px;line-height:1.7}
+.toast{position:fixed;bottom:22px;right:50%;transform:translateX(50%) translateY(80px);background:#1c1c2b;border:1px solid var(--gold);color:#fff;font-size:13px;font-weight:700;padding:12px 22px;border-radius:999px;z-index:60;transition:.3s;box-shadow:0 10px 30px rgba(0,0,0,.5);white-space:nowrap}
+.toast.on{transform:translateX(50%) translateY(0)}
+
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+</style><meta name="theme-color" content="#0a0a10"><title>Style Mode - clothing store demo</title><meta name="description" content="Clothing store demo: product grid, cart and WhatsApp checkout, ready to customise for any shop."><meta name="robots" content="index,follow"><meta name="copyright" content="© 2026 Remoon Esam. All rights reserved."><link rel="canonical" href="https://remoon.is-a.dev/en/demo-clothing/"><link rel="preconnect" href="https://remoon-counter.pages.dev" crossorigin><link rel="preconnect" href="https://jwxgewsmiltfhysbtpvn.supabase.co" crossorigin><meta property="og:type" content="website"><meta property="og:site_name" content="Style Mode - clothing store demo"><meta property="og:locale" content="en_US"><meta property="og:title" content="Style Mode - clothing store demo"><meta property="og:description" content="Clothing store demo: product grid, cart and WhatsApp checkout, ready to customise for any shop."><meta property="og:url" content="https://remoon.is-a.dev/en/demo-clothing/"><meta property="og:image" content="https://remoon.is-a.dev/og-sites.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Style Mode - clothing store demo"><meta name="twitter:description" content="Clothing store demo: product grid, cart and WhatsApp checkout, ready to customise for any shop."><meta name="twitter:image" content="https://remoon.is-a.dev/og-sites.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "name": "Remoon Esam", "alternateName": "ريمون عصام", "url": "https://remoon.is-a.dev/", "jobTitle": "Web designer and developer", "address": {"@type": "PostalAddress", "addressCountry": "EG"}, "sameAs": [ "https://remoon.is-a.dev/", "https://remoon.is-a.dev/cv/", "https://remoon.is-a.dev/sites/", "https://remoon.is-a.dev/codewithremoon/"]}, {"@type": "WebPage", "@id": "https://remoon.is-a.dev/en/demo-clothing/#webpage", "url": "https://remoon.is-a.dev/en/demo-clothing/", "name": "Style Mode - clothing store demo", "description": "Clothing store demo: product grid, cart and WhatsApp checkout, ready to customise for any shop.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "@id": "https://remoon.is-a.dev/#website", "url": "https://remoon.is-a.dev/", "name": "Remoon Esam", "publisher": {"@type": "Person", "name": "Remoon Esam", "alternateName": "ريمون عصام"}}, "author": {"@type": "Person", "name": "Remoon Esam", "alternateName": "ريمون عصام"}, "copyrightHolder": {"@type": "Person", "name": "Remoon Esam"}, "copyrightYear": 2026}]}</script><style>.sv{display:inline-block;vertical-align:-.14em;flex:none}.fav .sv,.cart .sv{width:18px;height:18px}.sec .sv{width:1.05em;height:1.05em}</style>
+<link rel="stylesheet" href="ds.css">
+<link rel="stylesheet" href="/premium.css?v=20261206">
+<style>a.legal-links,.legal-links a{color:inherit!important;opacity:.8;text-decoration:none;border-bottom:1px solid currentColor}</style>
+<link rel="alternate" hreflang="ar" href="https://remoon.is-a.dev/demo-clothing/">
+<link rel="alternate" hreflang="en" href="https://remoon.is-a.dev/en/demo-clothing/">
+<link rel="alternate" hreflang="x-default" href="https://remoon.is-a.dev/demo-clothing/">
+</head><body><div class="wrap">
+<div class="top"><div class="brand">◆ STYLE MODE</div><a class="langlink" href="/demo-clothing/" style="font-size:13px;font-weight:800;color:inherit;text-decoration:none;border:1px solid rgba(128,128,128,.45);border-radius:10px;padding:8px 12px;margin-left:auto;margin-right:8px;flex:none">العربية</a><div class="cart" onclick="openCart()"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H6"/></svg><i id="cart-n">0</i></div></div>
+<div class="hero"><img id="hero-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Clothing store hero" fetchpriority="high" decoding="async"><div class="ov"><span class="tag">New in</span><h1>A new collection of clothes and shoes</h1><p>Free shipping on orders over EGP 1,000 · cash on delivery</p></div></div>
+<div class="search"><input id="q" placeholder="Search a brand or a model..." oninput="render()"><button onclick="render()"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" style="vertical-align:-.12em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button></div>
+<div class="cats" id="cats"></div>
+<div class="sec"><b><svg class="sv" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg> Flash offers</b><span>Limited time</span></div>
+<div class="flash"><div class="ic"><svg class="sv" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9"/></svg></div><div><b>Up to 40% off sneakers</b><div class="mut">Offer ends in:</div></div><div class="timer" id="timer"><i>05</i><i>:</i><i>42</i><i>:</i><i>18</i></div></div>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty">No matching results - try another word</div>
+<div class="banner"><div class="big">Extra <em>20%</em> off your first order</div><p>For new customers - tap the code to copy it, and we apply it when we confirm</p><span class="code" onclick="copyCode(this)">AHLAN20</span></div>
+<div class="req"><b>Can't find what you're after?</b><p>Describe any product you have in mind - brand, model, size, colour - and we will source it at the best price and reply on WhatsApp.</p><textarea id="req-t" placeholder="e.g. white Adidas sneakers, size 43..."></textarea><button onclick="sendReq()">Send the request on WhatsApp</button></div>
+<div class="trust"><div><b><svg viewBox="0 0 24 24" aria-hidden="true" width="1em" height="1em" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V7h11v9M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.5"/><circle cx="17" cy="18" r="1.5"/></svg></b>Fast shipping<br>2-4 days</div><div><b><svg class="sv" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7 4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12"/></svg></b>Free returns<br>within 14 days</div><div><b></b>Cash on<br>delivery</div><div><b></b>Secure<br>payment</div></div>
+<div class="foot">Remoon Esam</div>
+</div>
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="drawer" id="drawer">
+<div class="dh"><b>Your cart</b><button onclick="closeCart()" aria-label="Close"><svg class="sv" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="ditems" id="ditems"></div>
+<div class="dfoot" id="dfoot">
+<div class="drow"><span>Subtotal</span><span id="d-sub"></span></div>
+<div class="drow"><span>Shipping</span><span id="d-ship"></span></div>
+<div class="drow tot"><span>Total</span><span id="d-tot"></span></div>
+<div class="form">
+<label>Name</label><input id="o-name" placeholder="Your full name">
+<label>Mobile number</label><input id="o-phone" inputmode="tel" placeholder="01xxxxxxxxx">
+<label>Address</label><input id="o-addr" placeholder="Governorate - area - street">
+<label>Notes (optional)</label><input id="o-notes" placeholder="Specific size, colour, delivery date...">
+</div>
+<button class="wabtn" onclick="checkout()">Confirm the order on WhatsApp</button>
+<div class="note">Your order becomes a WhatsApp message with every detail - payment on delivery.</div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const WA='201223352462';
+const P=[
+ {id:1,n:'Nike Air Max classic red',c:'Sneakers',p:3150,o:3990,r:5,rc:212,img:'photo-1542291026-7eec264c27ff'},
+ {id:2,n:'Yellow sport sneakers, light',c:'Sneakers',p:2790,o:3450,r:4,rc:87,img:'photo-1560769629-975ec94e6a86'},
+ {id:3,n:'Nike Air in bold colours',c:'Sneakers',p:3350,o:3900,r:5,rc:154,img:'photo-1549298916-b41d501d3772'},
+ {id:4,n:'White leather sneakers, premium',c:'Sneakers',p:2990,o:3600,r:4,rc:66,img:'photo-1595950653106-6c9ebd614d3a'},
+ {id:5,n:'Basic 100% cotton tee',c:'T-shirts',p:349,o:499,r:4,rc:98,img:'photo-1521572163474-6864f9cf17ab'},
+ {id:6,n:'Oversized printed tee',c:'T-shirts',p:425,o:550,r:5,rc:143,img:'photo-1576566588028-4147f3842f27'},
+ {id:7,n:'Slim fit jeans',c:'Jeans',p:650,o:850,r:5,rc:143,img:'p-jeans'},
+ {id:8,n:'Elegant summer dress',c:'Dresses',p:899,o:1200,r:4,rc:121,img:'p-dress'},
+ {id:9,n:'Genuine leather handbag',c:'Bags',p:1150,o:1700,r:4,rc:64,img:'photo-1548036328-c9fa89d128fa'},
+ {id:10,n:'Embroidered cotton cap',c:'Accessories',p:150,o:200,r:4,rc:41,img:'photo-1588850561407-ed78c282e89b'},
+];
+const CATS=['All','Sneakers','T-shirts','Jeans','Dresses','Bags','Accessories'];
+let cat='All',cart={},favs={};
+try{cart=JSON.parse(localStorage.getItem('stylemode_cart')||'{}');favs=JSON.parse(localStorage.getItem('stylemode_fav')||'{}')}catch(e){}
+const $=s=>document.querySelector(s);
+const IMGS={'p-jeans':'img/p-jeans.jpg','p-dress':'img/p-dress.jpg','photo-1523275335684-37898b6baf30':'img/photo-1523275335684-37898b6baf30.webp','photo-1542291026-7eec264c27ff':'img/photo-1542291026-7eec264c27ff.webp','photo-1576566588028-4147f3842f27':'img/photo-1576566588028-4147f3842f27.webp','photo-1521572163474-6864f9cf17ab':'img/photo-1521572163474-6864f9cf17ab.webp','photo-1549298916-b41d501d3772':'img/photo-1549298916-b41d501d3772.webp','photo-1595950653106-6c9ebd614d3a':'img/photo-1595950653106-6c9ebd614d3a.webp','photo-1560769629-975ec94e6a86':'img/photo-1560769629-975ec94e6a86.webp','photo-1579586337278-3befd40fd17a':'img/photo-1579586337278-3befd40fd17a.webp','photo-1588850561407-ed78c282e89b':'img/photo-1588850561407-ed78c282e89b.webp','photo-1548036328-c9fa89d128fa':'img/photo-1548036328-c9fa89d128fa.webp'};
+const im=u=>IMGS[u]||'';
+const fmt=n=>'EGP '+n.toLocaleString('en-US');
+function stars(r){return '★'.repeat(r)+'☆'.repeat(5-r)}
+function save(){localStorage.setItem('stylemode_cart',JSON.stringify(cart));localStorage.setItem('stylemode_fav',JSON.stringify(favs))}
+function render(){
+ setTimeout(()=>{window.twemoji&&twemoji.parse(document.body)},50);
+ $('#cats').innerHTML=CATS.map(c=>`<span class="${c===cat?'on':''}" onclick="cat='${c}';render()">${c}</span>`).join('');
+ const q=$('#q').value.trim();
+ const list=P.filter(x=>(cat==='All'||x.c===cat)&&(!q||x.n.includes(q)||x.c.includes(q)));
+ $('#grid').innerHTML=list.map(x=>`<div class="prod"><div class="ph"><span class="off-tag">-${Math.round((1-x.p/x.o)*100)}%</span><button class="fav" onclick="fav(${x.id})">${favs[x.id]?'<svg class="sv" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>':'<svg class="sv" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>'}</button><img src="${im(x.img)}" alt="${x.n}" loading="lazy" decoding="async"></div><div class="info"><div class="cat">${x.c}</div><b>${x.n}</b><div class="rate">${stars(x.r)} <span>(${x.rc})</span></div><div class="pr"><b>${fmt(x.p)}</b><s>${x.o.toLocaleString('en-US')}</s></div><button class="add" onclick="add(${x.id})">Add to cart</button></div></div>`).join('');
+ $('#empty').style.display=list.length?'none':'block';
+ const n=Object.values(cart).reduce((a,b)=>a+b,0);$('#cart-n').textContent=n;
+ renderCart();
+}
+function fav(id){favs[id]=!favs[id];if(!favs[id])delete favs[id];save();render()}
+function add(id){cart[id]=(cart[id]||0)+1;save();render();toast('Added to cart')}
+function setQ(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];save();render()}
+function totals(){let s=0;for(const id in cart){const p=P.find(x=>x.id==id);s+=p.p*cart[id]}const ship=s>=1000||s===0?0:60;return{s,ship,t:s+ship}}
+function renderCart(){
+ const ids=Object.keys(cart);
+ if(!ids.length){$('#ditems').innerHTML='<div class="dempty">Your cart is empty<br>Add products and come back</div>';$('#dfoot').style.display='none';return}
+ $('#dfoot').style.display='block';
+ $('#ditems').innerHTML=ids.map(id=>{const p=P.find(x=>x.id==id);return `<div class="ditem"><img src="${im(p.img)}" alt="${p.n}" loading="lazy" decoding="async"><div class="di"><b>${p.n}</b><div class="p">${fmt(p.p)}</div></div><div class="qty"><button onclick="setQ(${id},1)">+</button><span>${cart[id]}</span><button onclick="setQ(${id},-1)">−</button></div></div>`}).join('');
+ const t=totals();
+ $('#d-sub').textContent=fmt(t.s);$('#d-ship').textContent=t.ship?'EGP '+t.ship:'Free';$('#d-tot').textContent=fmt(t.t);
+}
+function openCart(){$('#overlay').classList.add('on');$('#drawer').classList.add('on')}
+function closeCart(){$('#overlay').classList.remove('on');$('#drawer').classList.remove('on')}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(window._t);window._t=setTimeout(()=>t.classList.remove('on'),2200)}
+function copyCode(el){navigator.clipboard&&navigator.clipboard.writeText('AHLAN20');toast('Code copied: AHLAN20')}
+function checkout(){
+ const name=$('#o-name').value.trim(),phone=$('#o-phone').value.trim(),addr=$('#o-addr').value.trim(),notes=$('#o-notes').value.trim();
+ if(!name||!phone||!addr)return toast('Fill in your name, mobile and address');
+ if(!Object.keys(cart).length)return toast('Your cart is empty');
+ const lines=Object.keys(cart).map(id=>{const p=P.find(x=>x.id==id);return `• ${p.n} x ${cart[id]} = EGP ${(p.p*cart[id]).toLocaleString('en-US')}`});
+ const t=totals();
+ const msg=`New order from Style Mode\n\n${lines.join('\n')}\n\nShipping: ${t.ship?'EGP '+t.ship:'Free'}\nTotal: EGP ${t.t.toLocaleString('en-US')}\n\n Name: ${name}\n Mobile: ${phone}\n Address: ${addr}${notes?'\n Notes: '+notes:''}`;
+ window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');
+ toast('Opening WhatsApp to confirm the order');
+}
+function sendReq(){
+ const t=$('#req-t').value.trim();if(!t)return toast('Type what you are looking for first');
+ window.open('https://wa.me/'+WA+'?text='+encodeURIComponent('Custom product request from Style Mode:\n\n'+t),'_blank');
+ toast('Opening WhatsApp for your request');$('#req-t').value='';
+}
+// countdown
+let end=Date.now()+(5*3600+42*60+18)*1000;
+setInterval(()=>{let d=Math.max(0,end-Date.now());const h=Math.floor(d/3.6e6),m=Math.floor(d%3.6e6/6e4),s=Math.floor(d%6e4/1e3);const e=$('#timer');if(e)e.innerHTML=`<i>${String(h).padStart(2,'0')}</i><i>:</i><i>${String(m).padStart(2,'0')}</i><i>:</i><i>${String(s).padStart(2,'0')}</i>`},1000);
+render();document.getElementById('hero-img').src=IMGS['photo-1549298916-b41d501d3772'];
+</script>
+
+<script src="https://remoon.is-a.dev/demo-badge.js" defer></script><script src="/reviews.js" data-site="demo-clothing" defer></script>
+<div class="rs-credit" dir="ltr" style="max-width:760px;margin:22px auto 26px;padding:14px 18px 0;border-top:1px solid rgba(128,128,128,.3);font-size:13.5px;line-height:1.9;text-align:center;color:inherit;opacity:.9;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif">Built by <svg class="spk" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.12em;fill:currentColor"><path d="M12 1.6l2.3 6.9 7.2 2.1-7.2 2.1L12 19.6l-2.3-6.9L2.5 10.6l7.2-2.1z"/></svg> <b dir="ltr">Remoon Esam</b> <svg class="spk" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.12em;fill:currentColor"><path d="M12 1.6l2.3 6.9 7.2 2.1-7.2 2.1L12 19.6l-2.3-6.9L2.5 10.6l7.2-2.1z"/></svg></div>
+
+<style>#rvw .strow{justify-content:flex-start!important}#rvw .st{flex:0 0 auto!important}</style>
+
+<style id="minfont-mobile">@media (max-width:600px){
+  .cart i{font-size:14px;line-height:1.45}
+  .hero .tag{font-size:14px;line-height:1.45}
+  .hero p{font-size:14px;line-height:1.45}
+  .cats span{font-size:14px;line-height:1.45}
+  .sec span{font-size:14px;line-height:1.45}
+  .flash .mut{font-size:14px;line-height:1.45}
+  .flash .timer i{font-size:14px;line-height:1.45}
+  .off-tag{font-size:14px;line-height:1.45}
+  .fav{font-size:14px;line-height:1.45}
+  .prod .cat{font-size:14px;line-height:1.45}
+  .prod b{font-size:14px;line-height:1.45}
+  .rate{font-size:14px;line-height:1.45}
+  .prod .pr s{font-size:14px;line-height:1.45}
+  .prod button.add{font-size:14px;line-height:1.45}
+  .empty{font-size:14px;line-height:1.45}
+  .banner p{font-size:14px;line-height:1.45}
+  .req p{font-size:14px;line-height:1.45}
+  .req textarea{font-size:14px;line-height:1.45}
+  .req button{font-size:14px;line-height:1.45}
+  .trust div{font-size:14px;line-height:1.45}
+  .foot{font-size:14px;line-height:1.45}
+  .ditem b{font-size:14px;line-height:1.45}
+  .ditem .p{font-size:14px;line-height:1.45}
+  .qty span{font-size:14px;line-height:1.45}
+  .dempty{font-size:14px;line-height:1.45}
+  .drow{font-size:14px;line-height:1.45}
+  .form label{font-size:14px;line-height:1.45}
+  .form input,.form textarea{font-size:14px;line-height:1.45}
+  .note{font-size:14px;line-height:1.45}
+  .toast{font-size:14px;line-height:1.45}
+  #rvw .sub{font-size:14px;line-height:1.45}
+  #rvw .hint{font-size:14px;line-height:1.45}
+  #rvList .biz{font-size:14px;line-height:1.45}
+  #rvList .tx{font-size:14px;line-height:1.45}
+  #rvList .str{font-size:14px;line-height:1.45}
+}
+</style>
+<style id="touch-mobile">@media (max-width:600px){
+button,.btn,.chip,.add,.st,.fav,.go,.dmb,input[type=search],input[type=submit],select{min-height:44px}
+button,.st,.fav,.add,.chip{min-width:44px}
+a.logo{min-height:44px;display:inline-flex;align-items:center}
+}
+</style>
+<script src="/contact-cta.js" data-site="demo-clothing" defer></script>
+<div style="text-align:center;padding:14px 0 22px"><div class="rc-copy" dir="ltr" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate">© 2026 Remoon Esam. All rights reserved.</div></div><script src="https://remoon-counter.pages.dev/counter.js" defer></script>
+<script src="/demo-order.js" defer></script>
+<script src="/ig.js" defer></script>
+<footer style="padding:16px;text-align:center;font-size:12px;opacity:.75"><span class="legal-links"><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span></footer>
+</body></html>
