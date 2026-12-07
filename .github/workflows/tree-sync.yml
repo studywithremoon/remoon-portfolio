@@ -15,14 +15,17 @@ jobs:
     - name: fetch tree app
       run: |
         set -e
-        mkdir -p tree/f
+        mkdir -p tree/f tree/o
         for f in index.html app.js i18n.js sb.js config.js vc.js 2-hero.webp favicon.png; do
           curl -sfL "https://giftree.pages.dev/$f" -o "tree/$f"
         done
         for f in b2ed8126498d.woff2 f8c8bb314ff3.woff2; do
           curl -sfL "https://giftree.pages.dev/f/$f" -o "tree/f/$f"
         done
-        ls -l tree | head
+        for n in $(grep -o '/o/[a-z0-9_-]*\.webp' tree/app.js | sort -u | sed 's#^/o/##'); do
+          curl -sfL "https://giftree.pages.dev/o/$n" -o "tree/o/$n" || echo "missing $n"
+        done
+        echo "ornaments: $(ls tree/o | wc -l)"
     - name: rewrite for remoon.is-a.dev/tree
       run: python3 .github/treefix.py
     - name: commit
