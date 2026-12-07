@@ -1,0 +1,180 @@
+# سجل التغييرات — remoon.is-a.dev
+
+كل تعديل بيتنشر على المواقع بيتسجل هنا: التاريخ، الصفحة، الغلطة، الإصلاح، والكوميت. 
+الملف ده هو المصدر الوحيد للعدّ، فأي رقم بيتقال عن شغلنا لازم يطلع منه.
+
+قاعدة: أي تعديل يتنشر لازم يتضاف هنا في نفس الكوميت أو الكوميت اللي بعده، بسطر واحد بس: التاريخ والصفحة والغلطة والإصلاح والهاش.
+
+## ١) أخطاء اتصلحت
+
+| التاريخ | الصفحة | الغلطة | الإصلاح | الكوميت |
+|---|---|---|---|---|
+| 2026-12-07 | صفحات الديمو | ٥٣ صورة ديمو بحجم ٤.٢MB | بقت webp بـ٢.٤MB | `fef943e` |
+| 2026-12-07 | /rafeeq/ | أرقام التقييمات وتواريخها مش بتتبع لغة الواجهة | ظبطتها | `f5b41a5` |
+| 2026-12-07 | /rafeeq/ | «بيحمّل» و«بيبعت» بالعربي في الوضع الإنجليزي | اتترجموا | `eb8d1fa` |
+| 2026-12-07 | /demos/ | هيرو ds.css بيشاور على PNG | بقى webp | `c62a649` |
+| 2026-12-07 | /rafeeq/ | الوضع الإنجليزي مش بيحترم data-en، وشيب الزيارات ولينكات الفوتر عربي | خليتهم يتبعوا لغة الواجهة | `c4a5e3e` |
+| 2026-12-07 | /rafeeq/ | أسماء النجوم مش مفهومة لقارئ الشاشة بالإنجليزي | ضفت تسميات إنجليزية | `c326e31` |
+| 2026-12-07 | ٢٠ صفحة /en/ | ٨٣ لينك داخلي بيخرج من /en/ للنسخة العربية (منها كروت codewithremoon وd-1d1a6a) | اتوجهوا للنسخ الإنجليزية، وسويتش اللغة والـCTA المقصود سايبهم زي ما هم | `be8597e` |
+| 2026-12-07 | ٣٢ صفحة | رقمه الشخصي ظاهر في نص زرار واتساب | شلته من النص الظاهر، ولينك wa.me زي ما هو | `afa8544` |
+| 2026-12-07 | premium.css (كل الصفحات) | لينكات الفوتر القانونية لازقة في حرف الشاشة على الموبايل | ضفت مساحة أمان | `9652fdd` |
+| 2026-12-07 | صفحات الأغلفة | ٥ أغلفة og بحجم ١.٨MB PNG | بقت JPEG بـ١٨٧KB | `82db040` |
+| 2026-12-07 | /en/codewithremoon/ · /portfolio/ | العنوان الطويل بيتقطع على الموبايل، ولينك PDF بيخرج بره شاشة ٣٢٠px | كسّرته وظبطت اللينك | `73d7964` |
+| 2026-12-07 | ٦ صفحات عربية | hreflang مش متبادل، وعنوان /en/awwal-fani/ مكرر، وog:image ناقص في ٥ صفحات | اتصلحوا | `65c7450` |
+| 2026-12-07 | /offer/ | صور المعرض كانت مقطوعة، مش الموقع كله ظاهر | الإطار بقى ١٦/١٠ (٢٩٨×١٨٦ ديسكتوب، ٤٥٤×٢٨٤ موبايل) والصورة كاملة | `6586599` |
+| 2026-12-07 | ٢٤ صفحة | جملة «Website by Remoon» مش لينك | بقت لينك على /portfolio/ | `587fd60` |
+| 2026-12-07 | /reviews/ | بلوك تقييمات ثابت مكرر مع اللي بيجي من قاعدة البيانات | شلت المكرر | `57e521f` |
+| 2026-12-07 | /offer/ · كل الصفحات | بادج اللغة على الموبايل كان فوق المحتوى، وزرار واتساب في نافبار /offer/ بارتفاع مختلف عن باقي الأزرار | البادج بقى جزء من الهيدر مع مساحة محجوزة، وزرار واتساب بقى لينك نصي فكل الأزرار ٥٢px | `56840fd` |
+| 2026-12-07 | /portfolio/ · /offer/ · / | شريط التنقل أطول من اللازم، صف الإحصائيات واقف غلط، أزرار الهيرو بارتفاعات مختلفة، مسافة زايدة حوالين إنستجرام، أزرار /offer/ مختلفة الارتفاع، لون الباليت مش مقروء، وبادج اللغة على / غامق وفوق المحتوى | ظبطت الارتفاعات والمسافات واللون، والباكدج دخل هيدر الصفحة | `4dc1b66` |
+| 2026-12-07 | /tree/ | ver.txt كان لسه على 20261208BI-1 | رفعت ver.txt لآخر بناء بعد التزامن | `498f164` |
+| 2026-12-07 | /changelog/ | hreflang عربي ناقص | ضفته | `4696139` |
+| 2026-12-07 | /sitemap/ | كل اللينكات بنفس الاسم «Remoon Esam» | كل لينك بقى باسم صفحته الحقيقي | `297a19c` |
+| 2026-12-07 | /rafeeq/ | placeholders نموذج الرأي بالعربي في الوضع الإنجليزي | بقت إنجليزي | `2758d62` |
+| 2026-12-07 | /rafeeq/ | service worker قديم بيمنع التعديلات الإنجليزية توصّل للزائر الراجع | نسخة كاش جديدة | `1e50f0e` |
+| 2026-12-07 | /en/codewithremoon/ | العنوان والوصف أطول من حدود جوجل | قصّرتهم | `0dd0f0b` |
+| 2026-12-07 | /contact/ | مفيش خانة ميزانية اختيارية في الرسالة | ضفتها وبتوصل في رسالة واتساب | `0bd2ab1` |
+| 2026-12-07 | /faq/ | ترتيب العناوين بيقفز من h1 لـh3 | الأسئلة بقت h2 بنفس الشكل | `0b9eb72` |
+| 2026-12-07 | /en/sites/ · /changelog/ · /status/ · /thanks/ | JSON-LD مكسور على /en/sites/، وhreflang بـ?lang= غلط | صلحت الـJSON-LD وشلت الـhreflang الغلط وشلت /gallery/ من السايت ماب | `00b43bc` |
+
+عدد الأخطاء المسجلة: **26**
+
+## ٢) إضافات وتحسينات
+
+| التاريخ | الصفحة | اللي اتعمل | الكوميت |
+|---|---|---|---|
+| 2026-12-07 | /.github/ | Enhance security scan for service_role JWT detection | `7744f19` |
+| 2026-12-07 | /.github/ | Update security scan workflow with service_role check | `f1dcab7` |
+| 2026-12-07 | /portfolio-v2/ | portfolio v2: number sits above the project title | `a54c481` |
+| 2026-12-07 | /portfolio-v2/ | portfolio v2: project numbers sit next to the title on mobile | `8d472e4` |
+| 2026-12-07 | /portfolio-v2/ | portfolio v2 draft: 6 real projects + separate design samples, noindex preview | `60f3394` |
+| 2026-12-07 | /sitemap/, /sites/ | add an HTML sitemap page listing all 69 pages | `fd48553` |
+| 2026-12-07 | /reviews/ | reviews page: show the 3 real published rafeeq reviews as static cards | `e49242e` |
+| 2026-12-07 | /codewithremoon/, /demo-premium/, /offer/, /sites/ +1 | hide personal number in visible text on /thanks/ and salon demo, FAQPage schema, reviews links in offer/sites footers, free-courses line | `66df543` |
+| 2026-12-07 | /en/ | en/codewithremoon: English CTA label | `ba1bf2d` |
+| 2026-12-07 | /en/ | en/codewithremoon: make the WhatsApp line look like a link | `9e24fa9` |
+| 2026-12-07 | /changelog/, /cv/, /en/, /faq/ +4 | CSP: allow remoon-geo.pages.dev in connect-src on 9 pages | `aa9bb37` |
+| 2026-12-07 | /en/, /index.html/, /portfolio/, /sitemap.xml/ | en/codewithremoon: English intro page; portfolio ItemList JSON-LD; home link to /portfolio/ | `d7b08b1` |
+| 2026-12-07 | /en/ | en/awwal-fani: section grid override only on wide screens | `dcbd83a` |
+| 2026-12-07 | /en/ | en/awwal-fani: gold CTA button and a 28/72 section grid | `2199529` |
+| 2026-12-07 | /en/ | en/awwal-fani: wrap the section body so the two-column layout holds | `66b1d73` |
+| 2026-12-07 | /en/ | en/awwal-fani: visible section and gold CTA | `2e680ff` |
+| 2026-12-07 | /en/ | en/awwal-fani: drop lang.js so the English page does not redirect | `a2e9f30` |
+| 2026-12-07 | /en/ | en/awwal-fani: rebuild on the /en/ template (nav, hero, section, full footer) | `269f9b1` |
+| 2026-12-07 | /en/ | en/awwal-fani: footer links follow the page style | `bce1d55` |
+| 2026-12-07 | /en/ | en/awwal-fani: english meta and no login script | `e8c937a` |
+| 2026-12-07 | /en/ | en/awwal-fani: keep the page's own styling, drop the login script | `a6f559f` |
+| 2026-12-07 | /awwal-fani/, /en/ | en/awwal-fani: English intro page for the gated study app | `0ed343a` |
+| 2026-12-07 | /en/ | en/d-1d1a6a: keep English defaults (remote config is Arabic-only) | `a2c97a9` |
+| 2026-12-07 | /d-1d1a6a/, /en/ | en/d-1d1a6a: English twin of the delivery demo + hreflang | `0fb0f6b` |
+| 2026-12-07 | /en/ | en/gallery: drop lang.js so the English twin does not redirect to Arabic | `9bf863c` |
+| 2026-12-07 | /en/, /gallery/ | en/gallery: English twin + hreflang | `db1b84c` |
+| 2026-12-07 | /changelog/, /en/, /sitemap.xml/ | en/changelog: English twin + hreflang + sitemap | `4559bbb` |
+| 2026-12-07 | /ra-k7f3q9/ | ra-k7f3q9: 101-question lesson set (4 options each), new index, cache-bust ?v=20261207e | `8f295ad` |
+| 2026-12-07 | /ra-k7f3q9/ | ra-k7f3q9: fix final exam ReferenceError (app.js md5 6f6ccfe7) | `55093f7` |
+| 2026-12-07 | /en/ | en: footer links to /en/sites/, /en/cv/, /en/remoon-esam/ (Arabic switch untouched) | `94a54d0` |
+| 2026-12-07 | /en/ | en: footer Terms/Privacy links point to the English pages (20 pages) | `1c362c8` |
+| 2026-12-07 | /ra-k7f3q9/ | ra-k7f3q9: watermark T no longer fixed over lesson text (absolute, top-right, smaller) | `3858924` |
+| 2026-12-07 | /ra-k7f3q9/ | ra-k7f3q9/en: 10 English course pages (batch 3, balanced answer positions) | `7eda5dd` |
+| 2026-12-07 | /ra-k7f3q9/ | ra-k7f3q9: version the app, lessons, audio map and stylesheet URLs; drop three duplicate audio files | `573b5cd` |
+| 2026-12-07 | /en/, /ra-k7f3q9/ | Descriptions under 160 chars on 11 pages so Google stops truncating them | `5e32a3d` |
+| 2026-12-07 | /ra-k7f3q9/ | ra-k7f3q9 batch 2: replace the six PowerPoint audio files and remove the Arabic strings from the English pages | `e3fcdaf` |
+| 2026-12-07 | /ra-k7f3q9/ | ra-k7f3q9: platform fixes (app, lessons, audio map, index) and remove the 87 legacy mp3 copies at the site root | `26360ef` |
+| 2026-12-07 | /en/ | EN CV page: stats match the live site | `2fff4e7` |
+| 2026-12-07 | /cv/ | CV page: stats match the live site (24 business sites, 11 demos) | `d54fd54` |
+| 2026-12-07 | /en/, /guides/, /reviews/, /terms/ | language links between the Arabic pages and their English twins | `596b21d` |
+| 2026-12-07 | /en/ | English demo pages: point their stylesheet, font and image refs at the Arabic demo folders (50 refs, all 404 before) | `f83bf44` |
+| 2026-12-07 | /cv/ | CV: new Arabic and English PDFs | `fcf96eb` |
+| 2026-12-07 | /en/, /reviews/, /sitemap.xml/ | en: English twin for the reviews page (translated UI and site names) | `7c11fa4` |
+| 2026-12-07 | /en/, /guides/, /sitemap.xml/, /terms/ | en: English twins for the guides index, the shop-site guide and the terms page; hreflang on both sides and sitemap entries | `bb9caaa` |
+| 2026-12-07 | /d-1d1a6a/, /demo-barber/, /demo-cafe/, /demo-clinic/ +6 | Demo sites: personal number back to the placeholder in visible text, tel: links and JSON-LD telephone (20 files) | `4b47569` |
+| 2026-12-07 | /codewithremoon/, /demo-barber/, /demo-clinic/, /demo-clothing/ +7 | a11y+SEO: real width/height on 28 images, page-specific descriptions on 5 indexable pages, shorter course titles, aria-label on icon buttons | `a9f3de6` |
+| 2026-12-07 | /rafeeq/ | rafeeq: let the hero subtitle use two lines on phones so it is not cut off at 320px | `2fc7418` |
+| 2026-12-07 | /changelog/, /faq/, /gallery/, /status/ | gallery: add the missing description and social tags; clearer titles on faq, status and changelog | `897679a` |
+| 2026-12-07 | /en/ | en/portfolio and en/all-work: point every link that has an English twin at its /en/ page | `72ff8fe` |
+| 2026-12-07 | /index.html/ | home: pull the portfolio link back out, it landed on top of the work section head | `0821b77` |
+| 2026-12-07 | /index.html/ | home: put the portfolio link on its own line under the Selected work head instead of inside the flex row | `cf7dc68` |
+| 2026-12-07 | /index.html/, /work/ | internal links to /portfolio/ from the home Selected work head and from /work/ | `41a6a7b` |
+| 2026-12-07 | /about/, /ar/, /cv/, /en/ +1 | SEO: drop kafiil from every about graph, shared person id and knowsAbout, portfolio link in six footers, cv title wording back | `371d626` |
+| 2026-12-07 | /en/, /index.html/ | SEO follow-up: spec JSON-LD on home, shared person @id + knowsAbout on about, en/ title and description, portfolio link in the footer of six pages | `344f933` |
+| 2026-12-07 | /about/, /all-work/, /ar/, /cv/ +4 | SEO: new titles and descriptions for the 8 main pages, Person+WebSite+ProfilePage on home, Person on portfolio, drop kafiil from sameAs | `6e00960` |
+| 2026-12-07 | /demo-accessories/, /demo-clothing/, /en/, /status/ | add a static WhatsApp contact button with the prefilled message to /status/ and the four accessories and clothing demo pages | `9eeacf3` |
+| 2026-12-07 | /index.html/ | home: render the soft hero light field at a lower backing resolution (it is a blur, no visible change) and full resolution only for the card scene | `663d8fe` |
+| 2026-12-07 | /index.html/ | home: start the 3D when idle, build the card scene only when the work section is near, lighter pixel ratio, leave a weak GPU sooner | `89315f8` |
+| 2026-12-07 | /rafeeq/ | rafeeq: reserve the app height inline so the shell filling in cannot shift the page | `582277b` |
+| 2026-12-07 | /about/, /all-work/, /ar/, /changelog/ +15 | perf: stop per-frame layout reads on home (marquee, progress bar, 3D loop), reserve rafeeq app height, keep the language pill from growing the header | `dd416f4` |
+| 2026-12-07 | /ra-k7f3q9/ | Today Skill English page: the last three Arabic strings (switcher label, Arabic-version link, tracking note) | `e2f1382` |
+| 2026-12-07 | /rafeeq/ | rafeeq: English twin for the shell strings, hreflang, lang.js cache bump | `f875e67` |
+| 2026-12-07 | /en/ | en/demo-realestate: English prefilled WhatsApp messages instead of Arabic ones | `0c48a3e` |
+| 2026-12-07 | /contact/, /cv/, /demo-barber/, /demo-cafe/ +6 | restore the prefilled WhatsApp text on the CTA blocks (Arabic pages in Arabic, /en/ pages in English) | `aee49e8` |
+| 2026-12-07 | /cv/ | cv: the page's own switcher also swaps image alt text | `4c2d8cb` |
+| 2026-12-07 | /cv/ | cv: English alt text for the six project screenshots | `5b3cbc0` |
+| 2026-12-07 | /cv/ | cv: the page's own language script re-reads the DOM so the credit block and the name link switch too | `89986ff` |
+| 2026-12-07 | /about/, /all-work/, /ar/, /changelog/ +14 | lang.js v11: alt-only elements are part of the swap and the late sweep | `76cf67b` |
+| 2026-12-07 | /gallery/ | gallery: the percentage stat follows the page language too | `2aa28b0` |
+| 2026-12-07 | /about/, /all-work/, /ar/, /changelog/ +14 | lang.js v10: alt text swaps and a mutation sweep for blocks built after load; gallery: English alts and Latin counter placeholders | `aa39914` |
+| 2026-12-07 | /gallery/ | gallery: counters use Latin digits when the page is English | `f078c12` |
+| 2026-12-07 | /gallery/, /sitemap.xml/ | gallery: full English twin in place (86 data-en strings), lang.js, hreflang, sitemap, and the stat counters stop printing Arabic-Indic digits in English | `9ec9ea0` |
+| 2026-12-07 | /about/, /all-work/, /ar/, /changelog/ +13 | lang.js: sweep for blocks that appear after the first swap (v9) | `352f578` |
+| 2026-12-07 | /all-work/, /en/ | all-work: thumbnails show the full screenshot at their own height, no crop and no empty band | `f13d82d` |
+| 2026-12-07 | /all-work/, /en/ | all-work: thumbnails show the whole screenshot instead of cropping the site name off the edge | `9276c8c` |
+| 2026-12-07 | /all-work/, /awwal-fani/, /codewithremoon/, /contact/ +19 | remove the floating WhatsApp bar from every page (it covered text while scrolling); all-work: the featured-work link sits in a flex row with a real gap from the button | `b3f7121` |
+| 2026-12-07 | /all-work/, /en/ | all-work: featured-work link takes its own line under the WhatsApp button | `c49a653` |
+| 2026-12-07 | /all-work/, /en/ | all-work: the featured-work link sits on its own line instead of touching the WhatsApp button | `be64dce` |
+| 2026-12-07 | /sites/ | sites: drop the breadcrumb arrow that renders as a dash on the English page | `9d57f99` |
+| 2026-12-07 | /cv/ | cv: the visitor counter stops printing Arabic-Indic digits on the English page | `dbdab2e` |
+| 2026-12-07 | /all-work/, /cv/, /en/, /offer/ +1 | fix visible defects on the four priority pages: offer floating bar over the hero buttons, duplicated name on the CV, breadcrumb arrows that render as a dash, all-work grid overflow and the featured link touching the WhatsApp button | `b504399` |
+| 2026-12-07 | /awwal-fani/, /changelog/, /codewithremoon/, /contact/ +25 | reviews: English labels also when the page itself is English (no data-lang needed) | `85b6ca8` |
+| 2026-12-07 | /all-work/ | all-work: footer credit carries an English twin | `7ac3b97` |
+| 2026-12-07 | /all-work/ | all-work: English twin for all 142 strings | `de40b2f` |
+| 2026-12-07 | /sites/ | sites: English twin for all 107 strings | `3b71bc7` |
+| 2026-12-07 | /cv/ | cv: English twin for every remaining string (project cards, credits, title) | `821f367` |
+| 2026-12-07 | /about/, /all-work/, /ar/, /changelog/ +13 | offer: full English twin (123 data-en strings), title/meta follow the language; lang.js swaps title and meta | `22b5fcc` |
+| 2026-12-07 | /status/ | status: restore the month lookup in the date render (regression from the language hook) | `1a907c2` |
+| 2026-12-07 | /contact-cta.js/, /status/ | English pages: Rafeeq + author name carry data-en, and the WhatsApp CTA follows a language switch | `48ef76b` |
+| 2026-12-07 | /changelog/, /lang.js/, /status/, /thanks/ | lang.js: register the widget-language hook before the routing early-returns; status re-renders dates when the language changes | `7a73bfc` |
+| 2026-12-07 | /ra-k7f3q9/ | ra-k7f3q9: publish English job-search course with hub card and sitemap line; fix wrong Word JSON-LD on freelance, safety and canva and move it into head | `f94e0bf` |
+| 2026-12-07 | /changelog/, /status/, /thanks/ | lang.js: v6 for the widget-language hook | `7980a3d` |
+| 2026-12-07 | /changelog/, /status/, /thanks/ | lang.js: bump to v5 so the widget-language hook reaches browsers | `9001ef8` |
+| 2026-12-07 | /lang.js/, /status/ | en: status lead and month names in English; lang.js tells widgets the language changed and reloads the reviews block | `5095d15` |
+| 2026-12-07 | /changelog/, /status/, /thanks/ | en: thanks, status and changelog get real English text (data-en), language pill, hreflang | `45c63ec` |
+| 2026-12-07 | /en/ | en: share card on the /en/ redirect page | `b6f0a46` |
+| 2026-12-07 | /og-portfolio.jpg/ | og: new designed portfolio cover replaces the homepage screenshot | `313e98c` |
+| 2026-12-07 | /og-portfolio.html/ | og: portfolio cover subtitle fits in two balanced lines | `33db659` |
+| 2026-12-07 | /codewithremoon/, /og-portfolio.html/, /rafeeq/, /youth-meeting/ | og: portfolio cover source; point codewithremoon, rafeeq and youth-meeting at their new covers | `10a8423` |
+| 2026-12-07 | /awwal-fani/, /codewithremoon/, /rafeeq/, /youth-meeting/ | og: new 1200x630 covers for awwal-fani (badge clearance fixed), codewithremoon, rafeeq, youth-meeting | `f058243` |
+| 2026-12-07 | /awwal-fani/, /codewithremoon/, /rafeeq/, /youth-meeting/ | og: fix awwal-fani badge clearance and add 1200x630 cover sources for codewithremoon, rafeeq, youth-meeting | `b9803a4` |
+| 2026-12-07 | /404.html/, /404/, /about/, /accounting-tawazon/ +76 | seo: keep the github.io copy out of search (noindex+nofollow and canonical to the real domain, applied only when host ends with github.io) | `d415176` |
+| 2026-12-07 | /ar/, /awwal-fani/, /gallery/, /index.html/ +2 | og: own cover for awwal-fani, Today Skill cover on the Arabic home, portfolio cover for home/ar/gallery/offer | `c9a8352` |
+| 2026-12-07 | /awwal-fani/ | awwal-fani: og cover typography pass | `93d918c` |
+| 2026-12-07 | /awwal-fani/ | awwal-fani: add 1200x630 og cover source page | `a264a8a` |
+| 2026-12-07 | /accounting-tawazon/, /cafe-hikaya/, /cargo-sprint/, /demo-accessories/ +17 | a46 demos: version the shared mobile script (?v=45) so browsers pick up the fix immediately | `fff1dbe` |
+| 2026-12-07 | /demo-mobile.js/ | a45 demos: legal links get WCAG-AA contrast on any footer background (computed at runtime), kept at all widths | `7bdb81f` |
+| 2026-12-07 | /demo-mobile.js/ | a44 demos: mobile footer bottom padding no longer reserves space for hidden floats; legal links full contrast and underlined | `34c813c` |
+| 2026-12-07 | /demo-mobile.js/ | a43c mobile: robust visibility check + self-contained footer WhatsApp fallback styles | `363c86a` |
+| 2026-12-07 | /app.css/, /demo-mobile.js/ | a43b mobile footer WhatsApp fallback for demo pages without a header/footer CTA | `cfb46b7` |
+| 2026-12-07 | /accounting-tawazon/, /cafe-hikaya/, /cargo-sprint/, /demo-accessories/ +18 | a43 mobile: no floating UI over content on any demo page (<=560px); demo-mobile.js hides fixed WhatsApp bubbles, back-to-top and live-site badge, WhatsApp stays in header/footer | `05cb9e9` |
+| 2026-12-07 | /demo-restaurant/, /en/ | a42: restaurant demo - solid header, no floating buttons over content on phones | `e145a6f` |
+| 2026-12-07 | /demo-restaurant/, /en/ | a41: restaurant demo - badge clears the dish name, floats clear the last card | `e6aaf53` |
+| 2026-12-07 | /en/ | a40: en/demo-restaurant cairo font absolute path (404 fix) | `32de5ed` |
+| 2026-12-07 | /ar/, /index.html/ | a39: home page links to /all-work/ in both languages | `f73fb3b` |
+| 2026-12-07 | /contact/, /en/ | a38: contact form errors visible - red text, red field border, exclamation mark | `327d0dd` |
+| 2026-12-07 | /.github/, /en/, /tree/ | a37: en/contact reviews widget in English, tree version check points at giftree | `0f42f10` |
+| 2026-12-07 | /all-work/, /cv/, /en/, /new/ +3 | a36: cache /stats reads in sessionStorage for 60s (cuts D1 row reads, counting untouched) | `991f5f1` |
+| 2026-12-07 | /en/, /portfolio/ | a35: mobile nav row inside 12px margins, chips centered | `ce0b6db` |
+| 2026-12-07 | /en/, /portfolio/ | a34: mobile chips extra horizontal slack so Arabic labels never clip | `e99c777` |
+| 2026-12-07 | /en/, /portfolio/ | a33: mobile chips - remove glow sweep overlap, roomier labels | `c996038` |
+| 2026-12-07 | /en/, /portfolio/ | a32: force mobile nav wrap + no x-overflow, chips full text | `1bdcaac` |
+| 2026-12-07 | /en/, /portfolio/ | a31: mobile nav wraps, chips full width row, 44px targets | `42157cf` |
+| 2026-12-07 | /en/, /portfolio/ | portfolio: force the nav chips to keep their full width on the Arabic page too | `bfe7d17` |
+| 2026-12-07 | /en/, /portfolio/ | portfolio: nav chips keep their full text instead of shrinking and clipping (the row scrolls) | `f66b71f` |
+| 2026-12-07 | /en/, /portfolio/ | portfolio: stop the nav chip clipping the last letter, and keep the language button out of the way on phones | `d0d5cf9` |
+| 2026-12-07 | /all-work/ | all-work: real per-project detail (sections on each page, RTL, mobile-ready) so the page is not a thin copy of the portfolio | `2136816` |
+| 2026-12-07 | /en/, /portfolio/ | portfolio: leave room at the bottom on phones so the language button stops covering the buttons | `fe9042c` |
+| 2026-12-07 | /en/ | en: the language switcher reads AR on every English page (no Arabic text left in the English version) | `63e4db5` |
+| 2026-12-07 | /demo-clothing/, /en/ | demo-clothing: let the announcement bar wrap on narrow screens (4px horizontal scroll at 320) | `3d9d5c9` |
+| 2026-12-07 | /.github/, /demo-cafe/, /en/, /fonts/ +1 | fix: en/contact form script, en/demo-restaurant assets and menu key, rafeeq country CORS, /new Arabic font, tree API endpoints absolute, demo-cafe/en stub | `40dba68` |
+| 2026-12-07 | /lang.js/ | lang: the language button reads AR on English pages so the English version carries no Arabic text | `d96e5db` |
+| 2026-12-07 | /about/, /all-work/, /awwal-fani/, /changelog/ +30 | portfolio: remove all prices from /portfolio/ and /en/portfolio/, finish English swap coverage, point every counter at the live host | `1c6e3fc` |
+
+عدد بنود الإضافات: **133**
+
