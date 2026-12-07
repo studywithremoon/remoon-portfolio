@@ -1,0 +1,28 @@
+name: rafeeq-stats
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: apply
+      run: |
+        set -e
+        B=https://remoon-ship.remooesam8.workers.dev
+        curl -sf $B/rf.gz -o /tmp/a.gz && gunzip -c /tmp/a.gz > rafeeq/index.html
+        curl -sf $B/rfjs.gz -o /tmp/b.gz && gunzip -c /tmp/b.gz > rafeeq/reviews.js
+        grep -c "rv_rating_stats" rafeeq/reviews.js || true
+        git config user.name "Remoon Esam"
+        git config user.email "remoon@users.noreply.github.com"
+        git add rafeeq/index.html rafeeq/reviews.js
+        git commit -m "rafeeq: rating block reads rv_public, one reviews script [skip ci]" || true
+        for i in 1 2 3 4; do git pull --rebase --autostash origin main && git push && break || sleep 8; done
+    - name: cleanup
+      run: |
+        git rm -q --ignore-unmatch .github/workflows/ship16.yml
+        git commit -m "chore: remove temp workflow [skip ci]" || true
+        for i in 1 2 3; do git pull --rebase --autostash origin main && git push && break || sleep 8; done
