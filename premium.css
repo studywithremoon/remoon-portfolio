@@ -10,3 +10,5 @@ a.btn:hover,.btn:hover,.btn-primary:hover,.btn-solid:hover,.btn-ghost:hover,.cta
 @media (max-width:820px){
   a.btn,.btn,.btn-primary,.btn-secondary,.btn-ghost,.btn-solid,.btn-outline,.cta,a.cta,button.btn{border-radius:13px!important}
 }
+/* footer legal links were flush against the screen edge on phones */
+footer .legal-links{display:inline-block;padding-inline:16px 16px;padding-block:6px 10px;font-size:13px}
