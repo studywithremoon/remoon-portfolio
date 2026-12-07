@@ -294,6 +294,8 @@
       }
     });
     if (!host) { d.body.appendChild(a); return; }
+    var hBefore = 0;
+    try { hBefore = host.getBoundingClientRect().height; } catch (e) {}
     var hd = host.tagName === 'HEADER' && host.children.length > 1
       && (getComputedStyle(host).display || '').indexOf('flex') === 0;
     if (hd) {
@@ -303,6 +305,13 @@
     } else {
       host.appendChild(a);
     }
+    // a taller pill must not push the page down: trim its own box back to the old header height
+    try {
+      var hAfter = host.getBoundingClientRect().height;
+      if (hBefore && hAfter > hBefore + 0.5) {
+        a.style.marginBlock = '-' + Math.ceil((hAfter - hBefore) / 2) + 'px';
+      }
+    } catch (e) {}
     // if the header is too tight the pill would be clipped at the edge: float it clear instead
     try {
       var r = a.getBoundingClientRect();
