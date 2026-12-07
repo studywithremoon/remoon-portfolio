@@ -176,7 +176,7 @@
     }
     var mine = 0;
     try { mine = parseInt(localStorage.getItem('rvMyRate') || '0', 10) || 0; } catch (e0) {}
-    rpc('rv_rating_stats', { p_site: SITE }).then(function (st) { paintRate(st, mine); }).catch(function () { rateStat.textContent = ''; });
+    rpc('rv_public', { p_limit: 1, p_site: SITE }).then(function (st) { paintRate(st ? { count: st.total, avg: st.avg } : null, mine); }).catch(function () { rateStat.textContent = ''; });
     ratePick.addEventListener('click', function (e) {
       var b = e.target.closest('.rv-rp');
       if (!b) return;
