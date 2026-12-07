@@ -223,6 +223,8 @@ var o=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersec
 header{padding-top:6px!important;padding-bottom:6px!important}
 /* nav whatsapp is a link, not a button: one button height on the page */
 .k.btn.sm{background:transparent!important;color:var(--gold2)!important;box-shadow:none!important;border:0!important;height:auto!important;min-height:0!important;padding:6px 0!important;font-size:14px!important;border-radius:0!important}
+/* gallery thumbs show the whole screenshot: 16/10, no crop */
+.ex img{height:auto!important;aspect-ratio:16/10!important;object-fit:cover!important;object-position:top center!important}
 @media(max-width:620px){header{padding-left:96px!important}}
 @media(max-width:420px){.btn{font-size:15px!important;padding-inline:14px!important}}
 </style></body>
