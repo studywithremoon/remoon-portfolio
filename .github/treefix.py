@@ -11,6 +11,10 @@ idx = idx.replace('https://giftree.pages.dev/', 'https://remoon.is-a.dev/tree/')
 idx = re.sub(r'<meta property="og:image" content="[^"]*">', '', idx)
 badge = '<meta name="version" content="%s">' % ver
 idx = idx.replace('</head>', badge + '</head>', 1)
+# allow the visit counter to read the stats endpoint on giftree
+if 'giftree.pages.dev' not in idx:
+    idx = idx.replace("connect-src 'self'", "connect-src 'self' https://giftree.pages.dev", 1)
+    print('csp: giftree stats allowed')
 (OUT / 'index.html').write_text(idx, encoding='utf-8')
 # let the copy run on our own domain: the app refuses to start anywhere but giftree
 ajs = (OUT / 'app.js').read_text(encoding='utf-8')
