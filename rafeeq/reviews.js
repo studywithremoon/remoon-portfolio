@@ -141,7 +141,7 @@
         '</div>' +
         '<label class="rv-lbl" for="rvBody">رأيك في الموقع</label>' +
         '<textarea id="rvBody" class="rv-in rv-ta" maxlength="600" placeholder="إيه اللي عجبك في الموقع؟ وإيه اللي محتاج تعديل؟" required></textarea>' +
-        '<div class="rv-count"><span id="rvCount">٠</span>/٦٠٠</div>' +
+        '<div class="rv-count"><span id="rvCount">٠</span> / ٦٠٠</div>' +
         '<label class="rv-lbl" for="rvMiss">إيه اللي ناقص؟ <span class="rv-opt">(اختياري)</span></label>' +
         '<input id="rvMiss" class="rv-in" type="text" maxlength="120" placeholder="ميزة نفسك تشوفها في الموقع">' +
         '<label class="rv-lbl" for="rvFix">إيه اللي محتاج تعديل؟ <span class="rv-opt">(اختياري)</span></label>' +
