@@ -1816,3 +1816,17 @@
   route();
   if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 })();
+
+/* أسئلة مقالية: بناء العرض هنا لأن دوال الواجهة مش متاحة جوه المحرك */
+(function () {
+  var N = window.NLP; if (!N || !N.essayQs) return;
+  N.essayBlock = function (m) {
+    try {
+      var list = N.essayQs(m.text, 4); if (!list.length) return '';
+      var num = function (n) { return (window.RAFEEQ_I18N && window.RAFEEQ_I18N.num) ? window.RAFEEQ_I18N.num(n) : String(n); };
+      var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
+      return '<div class="card essay"><h3>أسئلة مقالية</h3><p class="muted small">جاوب بنفسك الأول، وبعدين افتح الإجابة النموذجية من مادتك.</p>' +
+        list.map(function (e, i) { return '<details class="esq"><summary><b>' + num(i + 1) + '.</b> ' + esc(e.q) + '</summary><div class="esa">' + esc(e.a) + '</div></details>'; }).join('') + '</div>';
+    } catch (e) { return ''; }
+  };
+})();
