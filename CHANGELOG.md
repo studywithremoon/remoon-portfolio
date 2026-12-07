@@ -187,6 +187,13 @@
 | 2026-12-07 | /portfolio/, /en/portfolio/ | portfolio: rebuild — 6 real projects with real screenshots plus 10 design samples, live visit numbers from our own counter, and 2x2 stats on phones | `6bc2abe` |
 | 2026-12-07 | /about/, /all-work/, /awwal-fani/, /changelog/ +30 | portfolio: remove all prices from /portfolio/ and /en/portfolio/, finish English swap coverage, point every counter at the live host | `1c6e3fc` |
 | 2026-12-07 | /_backup/2026-12-04/demo-dental-alt/ | backup: the dental-alt README said it was live, but it is parked under _backup so Pages never served it; the line now says so and points at /demo-dental/ | `0c54049` |
+| 2026-12-07 | /demo-accessories/, /demo-clothing/, /en/demo-accessories/, /en/demo-clothing/ | demo: the two storefront demos were a phone-width strip on desktop; they now fill a 1180px storefront with a four-up product grid | `a1c8fc1` |
+| 2026-12-07 | /demo-pharmacy/, /en/demo-pharmacy/, /new/ | fix: a second title and description tag on the pharmacy demos and /new/ (duplicates the browser ignores) | `a1c8fc1` |
+| 2026-12-07 | /portfolio/, /en/portfolio/ | portfolio: the nav shipped its own English link while the script added a second chip beside it; the page link now counts as the switcher | `f3b870d` |
+| 2026-12-07 | /terms/, /privacy/ | readability: links inside the legal pages were the browser's default blue on a dark page (2:1 contrast) | `6e79fcc` |
+| 2026-12-07 | /, /ar/, /accounting-tawazon/, /demo-clinic/ | readability: small section labels on the homepage, the orange section labels on the accounting page (1.75:1 on white), and a soft edge on the clinic portrait so the studio backdrop stops fighting the dark theme | `6e79fcc` |
+| 2026-12-07 | /sites/, /en/sites/, /work/ | sites: a three-up gallery on desktop instead of a 248px column; /work/ takes the site's gold accent instead of its old teal | `e87f087` |
+| 2026-12-07 | /demo-cafe/, /en/demo-cafe/ | demo-cafe: the smallest labels step up a size on desktop | `78bb7df` |
 
 عدد بنود الإضافات: **134**
 
