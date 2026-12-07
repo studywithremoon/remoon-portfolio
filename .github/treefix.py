@@ -3,6 +3,54 @@ OUT = pathlib.Path('tree')
 idx = (OUT / 'index.html').read_text(encoding='utf-8')
 if 'شجرة الأمنيات' not in idx: sys.exit('index.html does not look like the tree app')
 if (OUT / 'app.js').stat().st_size < 50000: sys.exit('app.js too small')
+# giftree publishes ver.txt and index.html as separate files, so a sync that lands
+# mid-deploy sees two versions. re-pull the whole copy until they agree.
+import urllib.request, time
+BASE = 'https://giftree.pages.dev'
+import urllib.error, urllib.parse
+def _get(path):
+    # giftree redirects /index.html to / and Cloudflare caches ver.txt, so ask for the
+    # canonical path with a cache-busting query and follow the redirect ourselves.
+    if path == '/index.html': path = '/'
+    url = BASE + path + ('&' if '?' in path else '?') + 'sync=%d' % int(time.time()*1000)
+    for _ in range(4):
+        req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (compatible; remoon-tree-sync)'})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code in (301, 302, 303, 307, 308) and e.headers.get('Location'):
+                url = urllib.parse.urljoin(url, e.headers['Location'])
+                if '?' not in url:
+                    url += '?sync=%d' % int(time.time()*1000)
+                continue
+            raise
+    raise RuntimeError('too many redirects: ' + path)
+def _refetch():
+    for f in ('index.html','app.js','i18n.js','sb.js','config.js','vc.js','2-hero.webp','favicon.png','ver.txt'):
+        (OUT / f).write_bytes(_get('/' + f))
+    for f in ('b2ed8126498d.woff2','f8c8bb314ff3.woff2'):
+        d = OUT / 'f'; d.mkdir(parents=True, exist_ok=True)
+        (d / f).write_bytes(_get('/f/' + f))
+    d = OUT / 'o'; d.mkdir(exist_ok=True)
+    for n in sorted(set(re.findall(r'/o/([a-z0-9_-]+\.webp)', (OUT / 'app.js').read_text(encoding='utf-8')))):
+        try: (d / n).write_bytes(_get('/o/' + n))
+        except Exception: pass
+
+def _ver():
+    _i = (OUT / 'index.html').read_text(encoding='utf-8')
+    _m = re.search(r'v=(\d{8}[A-Za-z]{0,2})', _i)
+    _v = (OUT / 'ver.txt').read_text(encoding='utf-8').strip() if (OUT / 'ver.txt').exists() else ''
+    return (_m.group(1) if _m else ''), _v
+
+for _attempt in range(3):
+    _a, _b = _ver()
+    if _a and _a == _b: break
+    print('sync attempt %d: index says %r, ver.txt says %r - refetching' % (_attempt + 1, _a, _b))
+    try: _refetch()
+    except Exception as e: print('refetch failed:', e)
+    time.sleep(6)
+idx = (OUT / 'index.html').read_text(encoding='utf-8')
 m = re.search(r'v=(\d{8}[A-Za-z]{0,2})', idx)
 ver = m.group(1) if m else datetime.datetime.utcnow().strftime('%Y%m%d%H')
 # the fetch pulls file by file, so a deploy landing mid-fetch leaves the copy with
