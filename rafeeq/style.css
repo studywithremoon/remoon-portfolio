@@ -542,3 +542,14 @@ html[dir="ltr"] .nav a span{letter-spacing:.1px}
 .esq summary:before{content:"＋"; display:inline-block; margin-inline-end:6px; color:var(--p2); font-weight:800}
 .esq[open] summary:before{content:"－"}
 .esa{margin:8px 0 4px; padding:10px 12px; border-radius:12px; background:var(--bg2); font-size:13.5px; line-height:1.8; color:var(--ink)}
+
+/* ---------- أسئلة مقالية ---------- */
+.essay{margin-top:14px}
+.essay h3{margin:0 0 4px}
+.esq{border-top:1px solid var(--line); padding:10px 0 2px}
+.esq:first-of-type{border-top:0}
+.esq summary{cursor:pointer; font-weight:600; font-size:14px; line-height:1.6; list-style:none}
+.esq summary::-webkit-details-marker{display:none}
+.esq summary:before{content:"＋"; display:inline-block; margin-inline-end:6px; color:var(--p2); font-weight:800}
+.esq[open] summary:before{content:"－"}
+.esa{margin:8px 0 4px; padding:10px 12px; border-radius:12px; background:var(--bg2); font-size:13.5px; line-height:1.8; color:var(--ink)}
