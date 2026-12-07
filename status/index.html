@@ -81,6 +81,8 @@ body{padding-bottom:96px}
   var AR=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   var EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
   function M(){return (document.documentElement.lang||'').toLowerCase().indexOf('en')===0?EN:AR}
+  function paint(){var mm=M();Array.prototype.forEach.call(document.querySelectorAll('td.date[data-ts]'),function(c){var d=new Date(c.getAttribute('data-ts'));if(isNaN(d.getTime()))return;c.textContent=d.getDate()+' '+mm[d.getMonth()]+' '+d.getFullYear();});}
+  document.addEventListener('remoon:lang',paint);
   var cells=document.querySelectorAll('td.date[data-u]');
   if(!cells.length||!window.fetch) return;
   Array.prototype.forEach.call(cells,function(c){
@@ -90,7 +92,7 @@ body{padding-bottom:96px}
       if(!lm) return;
       var d=new Date(lm);
       if(isNaN(d.getTime())) return;
-      var mm=M();c.textContent=d.getDate()+' '+mm[d.getMonth()]+' '+d.getFullYear();
+      c.setAttribute('data-ts',d.toISOString());c.textContent=d.getDate()+' '+mm[d.getMonth()]+' '+d.getFullYear();
     }).catch(function(){});
   });
 })();
@@ -99,6 +101,6 @@ body{padding-bottom:96px}
 <script src="/contact-cta.js" data-site="status" defer></script>
 <script src="https://remoon-counter.pages.dev/counter.js" defer></script>
 <script src="/ig.js" defer></script>
-<script src="/lang.js?v=6" defer></script>
+<script src="/lang.js?v=7" defer></script>
 </body>
 </html>

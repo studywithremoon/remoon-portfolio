@@ -132,6 +132,18 @@
     }
   }
 
+  // ---- widgets that render their own strings follow the page language ----------
+  d.addEventListener('remoon:lang', function (e) {
+    var sc = d.querySelector('script[src*="reviews.js"]');
+    if (!sc || !sc.parentNode) return;
+    var root = d.querySelector('[data-reviews]');
+    if (root) root.innerHTML = '';
+    var n = sc.cloneNode(false);
+    n.setAttribute('data-lang', e.detail && e.detail.lang === 'en' ? 'en' : 'ar');
+    sc.parentNode.insertBefore(n, sc.nextSibling);
+    sc.parentNode.removeChild(sc);
+  });
+
   // ---- routing ---------------------------------------------------------------
   var t = h.hasAttribute('data-inline-lang') ? null : twin();
   var gq = /[?&]geo=([A-Za-z]{2})(?![a-z])/i.exec(location.search);
@@ -187,18 +199,6 @@
       }
     }
   }
-
-  // ---- widgets that render their own strings follow the page language ----------
-  d.addEventListener('remoon:lang', function (e) {
-    var sc = d.querySelector('script[src*="reviews.js"]');
-    if (!sc || !sc.parentNode) return;
-    var root = d.querySelector('[data-reviews]');
-    if (root) root.innerHTML = '';
-    var n = sc.cloneNode(false);
-    n.setAttribute('data-lang', e.detail && e.detail.lang === 'en' ? 'en' : 'ar');
-    sc.parentNode.insertBefore(n, sc.nextSibling);
-    sc.parentNode.removeChild(sc);
-  });
 
   // ---- switcher pill ---------------------------------------------------------
   function pill() {
