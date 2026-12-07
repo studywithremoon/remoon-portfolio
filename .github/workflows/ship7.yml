@@ -1,3 +1,4 @@
+# v3: fixed double-gzip and partial-html crash
 name: ship-all
 on:
   push:
