@@ -186,11 +186,12 @@
             if (!lm) return;
             var d = new Date(lm);
             if (isNaN(d.getTime())) return;
-            var M = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
-            var txt = 'آخر تحديث: ' + d.getDate() + ' ' + M[d.getMonth()] + ' ' + d.getFullYear();
+            var en = /^en/i.test(document.documentElement.lang || '') || location.pathname.indexOf('/en/') === 0;
+            var M = en ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] : ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+            var txt = (en ? 'Last updated: ' : 'آخر تحديث: ') + d.getDate() + ' ' + M[d.getMonth()] + ' ' + d.getFullYear();
             var n = document.createElement('div');
             n.setAttribute('style', 'max-width:760px;margin:0 auto 26px;padding:0 16px;text-align:center;' +
-              "font:11.5px/1.7 system-ui,'Segoe UI',Tahoma,sans-serif;opacity:.6;direction:rtl");
+              "font:11.5px/1.7 system-ui,'Segoe UI',Tahoma,sans-serif;opacity:.6;direction:" + (en ? 'ltr' : 'rtl'));
             n.textContent = txt;
             n.className = 'rsn-upd';
             var cr = document.querySelector('.cr-credit');
