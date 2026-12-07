@@ -305,7 +305,7 @@ document.addEventListener('visibilitychange',()=>{if(!au||!on)return;if(document
 route();syncAuth();
 (window.requestIdleCallback||function(f){setTimeout(f,300)})(function(){loadOrn().then(function(){try{route()}catch(e){}})});
 
-;(function(){const h=location.hostname;if(!/^(giftree\.pages\.dev|localhost|127\.0\.0\.1|[a-z0-9-]+\.giftree\.pages\.dev)$/.test(h)){document.addEventListener('DOMContentLoaded',()=>{const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;background:#06241a;color:#f6efe2;display:grid;place-items:center;text-align:center;padding:24px;font:600 18px Cairo,sans-serif';d.textContent='هذا ليس الموقع الأصلي. الموقع الأصلي: giftree.pages.dev';document.body.appendChild(d)})}})();
+;(function(){const h=location.hostname;if(!/^(remoon\.is-a\.dev|giftree\.pages\.dev|localhost|127\.0\.0\.1|[a-z0-9-]+\.giftree\.pages\.dev)$/.test(h)){document.addEventListener('DOMContentLoaded',()=>{const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;background:#06241a;color:#f6efe2;display:grid;place-items:center;text-align:center;padding:24px;font:600 18px Cairo,sans-serif';d.textContent='هذا ليس الموقع الأصلي. الموقع الأصلي: giftree.pages.dev';document.body.appendChild(d)})}})();
 
 /* home countdown */
 (function(){const el=document.getElementById('cdHome');if(!el)return;const O=Date.parse('2026-12-31T22:00:00Z'),A='٠١٢٣٤٥٦٧٨٩',ar=n=>String(n).replace(/\d/g,d=>A[d]);function tick(){const d=O-Date.now();if(d<=0){el.textContent='فُتحت الهدايا';return}const D=Math.floor(d/864e5),H=Math.floor(d%864e5/36e5),M=Math.floor(d%36e5/6e4);el.textContent=ar(D)+' يوم و'+ar(H)+' ساعة و'+ar(M)+' دقيقة'}tick();setInterval(tick,30000)})();
