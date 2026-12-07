@@ -18,7 +18,7 @@ window.TREE_CONFIG = {
 };
 (function(){var C=window.TREE_CONFIG;
  try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";if(tz&&tz!=="Africa/Cairo"&&!/^Africa\/Cairo/.test(tz)&&C.COUNTRY==="")C._fb="USD"}catch(e){}
- try{(window.XT_CC||fetch("/api/country").then(function(r){return r.json()})).then(function(j){if(j&&j.country)C.COUNTRY=j.country}).catch(function(){})}catch(e){}
+ try{(window.XT_CC||fetch("https://remoon-geo.pages.dev/geo").then(function(r){return r.json()})).then(function(j){if(j&&j.country)C.COUNTRY=j.country}).catch(function(){})}catch(e){}
  C.cur=function(){if(!C.USD_ENABLED)return"EGP";var k=C.COUNTRY;if(k)return k==="EG"?"EGP":"USD";return C._fb==="USD"?"USD":"EGP"};
  C.curLabel=function(){return C.cur()==="USD"?"$":"جنيه"};
 })();

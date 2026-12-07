@@ -12,7 +12,7 @@ function guess(){var c=LS.get('xt_cc');if(c)return AR.indexOf(c)>=0?'ar':'en';
 if(!lang)lang=guess();
 window.XT_LANG=lang;
 /* كشف الدولة من السيرفر، وتصحيح اللغة مرة واحدة لو مفيش اختيار يدوي */
-try{window.XT_CC=fetch('/api/country').then(function(r){return r.json()});window.XT_CC.then(function(j){var c=(j&&j.country)||'';if(!c)return;LS.set('xt_cc',c);if(manual)return;var want=AR.indexOf(c)>=0?'ar':'en';if(want!==lang&&!sessionStorage.getItem('xt_lg_fix')){try{sessionStorage.setItem('xt_lg_fix','1')}catch(e){}location.reload()}}).catch(function(){})}catch(e){}
+try{window.XT_CC=fetch('https://remoon-geo.pages.dev/geo').then(function(r){return r.json()});window.XT_CC.then(function(j){var c=(j&&j.country)||'';if(!c)return;LS.set('xt_cc',c);if(manual)return;var want=AR.indexOf(c)>=0?'ar':'en';if(want!==lang&&!sessionStorage.getItem('xt_lg_fix')){try{sessionStorage.setItem('xt_lg_fix','1')}catch(e){}location.reload()}}).catch(function(){})}catch(e){}
 function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
 var keys=Object.keys(D).sort(function(a,b){return b.length-a.length});
 var re=new RegExp(keys.filter(function(k){return k.length>=8}).map(esc).join('|'),'g');
