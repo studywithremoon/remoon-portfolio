@@ -389,6 +389,7 @@ main.wrap{animation:pageIn .28s cubic-bezier(.22,.8,.3,1) both}
 @keyframes shimmer{0%{background-position:100% 0} 100%{background-position:0 0}}
 
 .hero .htx p{display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden}
+@media (max-width:480px){.hero .htx p{-webkit-line-clamp:2; line-height:1.4; overflow-wrap:anywhere}}
 .card:active{transform:none}
 .tabs button:active{transform:scale(.96)}
 .btn:focus-visible,.tabs button:focus-visible,.opt:focus-visible,.item:focus-visible,a:focus-visible{outline:2px solid var(--p3); outline-offset:2px}
