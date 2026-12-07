@@ -730,51 +730,61 @@ Warnings: unclear link text, repeated blank characters</pre>
 <label><input type="radio" name="q1" value="0"> Nothing, it looks the same.</label>
 <label><input type="radio" name="q1" value="1"> Word does not treat it as a heading, so it is missing from the navigation pane, the table of contents and the PDF bookmarks.</label>
 <label><input type="radio" name="q1" value="2"> The file will not open on another computer.</label>
+<label><input type="radio" name="q1" value="3"> Only the font, because Word will substitute a different one when printing.</label>
 <p class="why">Styles carry structure, not just looks. A heading built from bold text is only formatted text, so every automatic feature that depends on structure ignores it.</p></div>
 <div class="q" data-correct="0"><p class="qt"><b>2.</b> A ten-page report is portrait, but one wide table needs a landscape page. What do you insert before and after the table?</p>
 <label><input type="radio" name="q2" value="0"> Two section breaks, Next Page.</label>
 <label><input type="radio" name="q2" value="1"> Two page breaks (Ctrl+Enter).</label>
 <label><input type="radio" name="q2" value="2"> A continuous section break only.</label>
+<label><input type="radio" name="q2" value="3"> A continuous section break before the table only.</label>
 <p class="why">Orientation belongs to a section. Page breaks keep the same section, so the whole document turns sideways; a Next Page section break before and after isolates the landscape page.</p></div>
 <div class="q" data-correct="2"><p class="qt"><b>3.</b> Every page in the footer shows the number 1. What went wrong?</p>
 <label><input type="radio" name="q3" value="0"> The footer is linked to the previous section.</label>
 <label><input type="radio" name="q3" value="1"> The document has only one section.</label>
 <label><input type="radio" name="q3" value="2"> The numbers were typed as text instead of inserted as a page number field.</label>
+<label><input type="radio" name="q3" value="3"> The page number field was inserted inside a text box.</label>
 <p class="why">A typed 1 is the same character on every page. Insert > Page Number adds a field that Word updates for each page.</p></div>
 <div class="q" data-correct="2"><p class="qt"><b>4.</b> You added a section and the contents page still lists the old page numbers. What do you do?</p>
 <label><input type="radio" name="q4" value="0"> Retype the numbers by hand.</label>
 <label><input type="radio" name="q4" value="1"> Delete the contents and insert it again every time.</label>
 <label><input type="radio" name="q4" value="2"> Update the table: References > Update Table > Update entire table.</label>
+<label><input type="radio" name="q4" value="3"> Change the heading style, which rebuilds the contents page.</label>
 <p class="why">The contents page is a field built from the heading styles. Updating it is one click, and it is the last step before you send the file.</p></div>
 <div class="q" data-correct="1"><p class="qt"><b>5.</b> A picture keeps jumping on top of your text. What is the usual cause?</p>
 <label><input type="radio" name="q5" value="0"> The image is too large.</label>
 <label><input type="radio" name="q5" value="1"> Its text wrapping is floating rather than in line with text.</label>
 <label><input type="radio" name="q5" value="2"> The document is in compatibility mode.</label>
+<label><input type="radio" name="q5" value="3"> The picture was inserted inside a table cell.</label>
 <p class="why">A floating image is anchored to a paragraph and can overlap anything. Setting Wrap Text > In Line with Text makes it behave like a paragraph and stay where you put it.</p></div>
 <div class="q" data-correct="0"><p class="qt"><b>6.</b> You inserted a figure in the middle of the report and the later figure numbers are now wrong. What should you have used?</p>
 <label><input type="radio" name="q6" value="0"> Insert Caption for the numbers and Cross-reference for the mentions, then F9 to update.</label>
 <label><input type="radio" name="q6" value="1"> Typed numbers you can fix by hand.</label>
 <label><input type="radio" name="q6" value="2"> A table of figures only.</label>
+<label><input type="radio" name="q6" value="3"> Bookmarks and a manual list typed at the end of the document.</label>
 <p class="why">Captions number themselves and cross-references follow the number, so inserting a figure renumbers everything and the sentences still point at the right object after F9.</p></div>
 <div class="q" data-correct="2"><p class="qt"><b>7.</b> You are about to email a draft to a client. Which check removes author names and leftover tracked changes from the file?</p>
 <label><input type="radio" name="q7" value="0"> Review > Track Changes, turned off.</label>
 <label><input type="radio" name="q7" value="1"> Print preview.</label>
 <label><input type="radio" name="q7" value="2"> File > Info > Check for Issues > Inspect Document.</label>
+<label><input type="radio" name="q7" value="3"> Saving as PDF, which strips the metadata on the way out.</label>
 <p class="why">Turning tracking off only stops new marks; the file still holds the old ones plus author names and edit times. Inspect Document removes that metadata before the file leaves your machine.</p></div>
 <div class="q" data-correct="1"><p class="qt"><b>8.</b> Two colleagues each edited a copy of the same document. Which tool shows you what each of them changed?</p>
 <label><input type="radio" name="q8" value="0"> Opening both files side by side and reading them.</label>
 <label><input type="radio" name="q8" value="1"> Compare, or Combine when both sets of revisions must be kept.</label>
 <label><input type="radio" name="q8" value="2"> Accept All in both copies.</label>
+<label><input type="radio" name="q8" value="3"> Track Changes turned on in one of the two copies.</label>
 <p class="why">Compare produces a third document with every difference marked. Combine merges two sets of revisions into one file and keeps both authors' changes, which is what you want when neither copy is the base.</p></div>
 <div class="q" data-correct="0"><p class="qt"><b>9.</b> A mail merge sent the wrong name to one recipient. What is the most likely cause?</p>
 <label><input type="radio" name="q9" value="0"> The data source had a stray blank row or a header with a space, so fields shifted.</label>
 <label><input type="radio" name="q9" value="1"> Word shuffled the rows.</label>
 <label><input type="radio" name="q9" value="2"> The letter was too long.</label>
+<label><input type="radio" name="q9" value="3"> The letter used a greeting line instead of an address block.</label>
 <p class="why">Clean headers, no blank rows and no merged cells in the source, then preview at least three records including one with a long name, is what prevents a wrong name reaching someone.</p></div>
 <div class="q" data-correct="1"><p class="qt"><b>10.</b> The date on your cover page still shows last month after you reopened the file. Why?</p>
 <label><input type="radio" name="q10" value="0"> Word cannot store dates.</label>
 <label><input type="radio" name="q10" value="1"> The date was typed as text, or the field was never updated.</label>
 <label><input type="radio" name="q10" value="2"> The document is read only.</label>
+<label><input type="radio" name="q10" value="3"> The cover page is a header, and headers do not update.</label>
 <p class="why">A typed date never changes, and a date field keeps its last value until it updates. Use Insert > Date & Time with update enabled, or press Ctrl+A then F9 before sending.</p></div>
 <div class="row"><button type="button" id="quizcheck">Check my answers</button><button type="button" class="ghost" id="quizreset">Clear</button><p class="score" id="quizscore" aria-live="polite"></p></div>
 </div>
