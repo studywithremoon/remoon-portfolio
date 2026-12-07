@@ -1,0 +1,31 @@
+name: work-link
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: apply
+      run: |
+        set -e
+        B=https://remoon-ship.remooesam8.workers.dev
+        mkdir -p work w
+        curl -sf $B/work.gz -o /tmp/w1.gz && gunzip -c /tmp/w1.gz > work/index.html
+        curl -sf $B/w.gz -o /tmp/w2.gz && gunzip -c /tmp/w2.gz > w/index.html
+        grep -c 'ريمون عصام' work/index.html
+        git config user.name "Remoon Esam"
+        git config user.email "remoon@users.noreply.github.com"
+        git add work/index.html w/index.html
+        git commit -m "work: instagram bio landing page + /w alias [skip ci]" || true
+        for i in 1 2 3 4; do
+          git pull --rebase --autostash origin main && git push && break || sleep 8
+        done
+    - name: cleanup
+      run: |
+        git rm -q --ignore-unmatch .github/workflows/ship11.yml
+        git commit -m "chore: remove temp workflow [skip ci]" || true
+        for i in 1 2 3; do git pull --rebase --autostash origin main && git push && break || sleep 8; done
