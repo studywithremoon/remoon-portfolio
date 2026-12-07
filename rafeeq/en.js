@@ -331,8 +331,6 @@ window.RAFEEQ_EN = {
     "عربي": "العربية"
   },
   rules: [
-    [/^أقسام ملهاش جمل في الملخص: (.+) وغيرها\. جرّب «مفصل» أو افتح النص\.$/, "Sections with no sentences in the summary: $1 and others. Try “Detailed” or open the text."],
-    [/^أقسام ملهاش جمل في الملخص: (.+)\. جرّب «مفصل» أو افتح النص\.$/, "Sections with no sentences in the summary: $1. Try “Detailed” or open the text."],
     [/^([\d,]+) صفحة · ([\d,]+) حرف$/, "$1 pages · $2 characters"],
     [/^([\d,]+) صفحة · ([\d,]+) حرف · ([\d,]+) صفحة اتقرت بالصورة$/, "$1 pages · $2 characters · $3 pages read as images"],
     [/^([\d,]+) حرف · ([\d,]+) كارت · ([\d,]+) صفحة$/, "$1 characters · $2 cards · $3 pages"],

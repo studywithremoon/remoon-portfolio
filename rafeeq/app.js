@@ -174,7 +174,7 @@
    * بيرجّع { points, info } — info فيه تغطية الأقسام عشان الواجهة تقول للمستخدم
    * لو الملخص غطى جزء من المستند بس.
    */
-  function summarizeDetailed(text, count) {
+  function summarizeCore(text, count) {
     const secs = sections(text);
     const allSents = [];
     secs.forEach(sec => sec.sentences.forEach((s, i) => {
@@ -363,10 +363,14 @@
   }
 
   function essayBlock(m) {
-    const list = essayQs(m.text, 4);
+    const list = essayQs(m && m.text, 4);
     if (!list.length) return '';
-    return `<div class="card essay"><h3>أسئلة مقالية</h3><p class="muted small">جاوب بنفسك الأول، وبعدين افتح الإجابة النموذجية من مادتك.</p>
-      ${list.map((e, i) => `<details class="esq"><summary><b>${ar(i + 1)}.</b> ${esc(e.q)}</summary><div class="esa">${esc(e.a)}</div></details>`).join('')}</div>`;
+    const L = (typeof window !== 'undefined' && window.RAFEEQ_I18N) || null;
+    const pick = (a, e) => (L && L.pick ? L.pick(a, e) : a);
+    const num = n => (L && L.num ? L.num(n) : String(n));
+    const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+    return `<div class="card essay"><h3>${pick('أسئلة مقالية', 'Essay questions')}</h3><p class="muted small">${pick('جاوب بنفسك الأول، وبعدين افتح الإجابة النموذجية من مادتك.', 'Answer it yourself first, then open the model answer from your material.')}</p>` +
+      list.map((e, i) => `<details class="esq"><summary><b>${num(i + 1)}.</b> ${esc(e.q)}</summary><div class="esa">${esc(e.a)}</div></details>`).join('') + `</div>`;
   }
 
   function cards(text, max = 30) {
@@ -393,6 +397,38 @@
     return parts.join(' · ');
   }
 
+  /* تغطية الملفات الكبيرة: لو الملخص طلع أقصر من المطلوب، نضيف جملة من كل قسم مالوش جملة */
+  function fillCoverage(text, count, r) {
+    try {
+      const want = Math.max(4, count || 14);
+      if (!r || !r.points || r.points.length >= want) return r;
+      const secs = sections(text) || [];
+      if (secs.length <= 1) return r;
+      const have = new Set(r.points);
+      const extra = [];
+      const usedSecs = new Set();
+      for (let i = 0; i < secs.length && r.points.length + extra.length < want; i++) {
+        const list = (secs[i] && secs[i].sentences) || [];
+        for (const cand of list) {
+          if (have.has(cand)) continue;
+          if (words(cand).length < 6) continue;
+          extra.push(cand); have.add(cand); usedSecs.add(i); break;
+        }
+      }
+      if (!extra.length) return r;
+      r.points = r.points.concat(extra);
+      if (r.info) {
+        r.info.selected = r.points.length;
+        r.info.sectionsUsed = Math.min(r.info.sectionsTotal || secs.length, (r.info.sectionsUsed || 0) + usedSecs.size);
+        r.info.leftOut = Math.max(0, (r.info.total || 0) - r.info.selected);
+        r.info.partial = r.info.sectionsUsed < (r.info.sectionsTotal || secs.length);
+      }
+      return r;
+    } catch (e) { return r; }
+  }
+
+  function summarizeDetailed(text, count) { return fillCoverage(text, count, summarizeCore(text, count)); }
+
   const api = {
     sentences, splitSentences, sections, keywords, summarize, summarizeDetailed, coverageText,
     definitions, questions, cards, essayQs, essayBlock, isArabic, shuffle, norm, stem, words, contentWords, isStop
@@ -400,60 +436,6 @@
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.NLP = api;
 })(typeof window !== 'undefined' ? window : globalThis);
-/* أسئلة مقالية — عرض الأسئلة المقالية من محرك NLP */
-(function () {
-  var N = window.NLP; if (!N || !N.essayQs) return;
-  var L = window.RAFEEQ_I18N || null;
-  var pick = function (a, e) { return L && L.pick ? L.pick(a, e) : a; };
-  var num = function (n) { return L && L.num ? L.num(n) : String(n); };
-  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
-  N.essayBlock = function (m) {
-    try {
-      var list = N.essayQs(m.text, 4); if (!list.length) return '';
-      return '<div class="card essay"><h3>' + pick('أسئلة مقالية', 'Essay questions') + '</h3><p class="muted small">' +
-        pick('جاوب بنفسك الأول، وبعدين افتح الإجابة النموذجية من مادتك.', 'Answer it yourself first, then open the model answer from your material.') + '</p>' +
-        list.map(function (e, i) { return '<details class="esq"><summary><b>' + num(i + 1) + '.</b> ' + esc(e.q) + '</summary><div class="esa">' + esc(e.a) + '</div></details>'; }).join('') + '</div>';
-    } catch (e) { return ''; }
-  };
-})();
-
-/* ملفات كبيرة — تغطية كل الأقسام في الملخص */
-(function () {
-  var N = window.NLP || (typeof NLP !== 'undefined' ? NLP : null);
-  if (!N || !N.summarizeDetailed || N.__covPatched) return;
-  N.__covPatched = 1;
-  var orig = N.summarizeDetailed;
-  N.summarizeDetailed = function (text, count) {
-    var r = orig.call(N, text, count);
-    try {
-      var want = Math.max(4, count || 14);
-      if (!r || !r.points || r.points.length >= want) return r;
-      var secs = N.sections(text) || [];
-      if (secs.length <= 1) return r;
-      var have = {}; r.points.forEach(function (p) { have[p] = 1; });
-      var extra = [], usedSecs = {};
-      for (var i = 0; i < secs.length && r.points.length + extra.length < want; i++) {
-        var list = (secs[i] && secs[i].sentences) || [];
-        for (var j = 0; j < list.length; j++) {
-          var s = list[j];
-          if (have[s]) continue;
-          if (N.words(s).length < 6) continue;
-          extra.push(s); have[s] = 1; usedSecs[i] = 1; break;
-        }
-      }
-      if (!extra.length) return r;
-      r.points = r.points.concat(extra);
-      if (r.info) {
-        r.info.selected = r.points.length;
-        r.info.sectionsUsed = Math.min(r.info.sectionsTotal || secs.length, (r.info.sectionsUsed || 0) + Object.keys(usedSecs).length);
-        r.info.leftOut = Math.max(0, (r.info.total || 0) - r.info.selected);
-        r.info.partial = (r.info.sectionsUsed < (r.info.sectionsTotal || secs.length));
-      }
-      return r;
-    } catch (e) { return r; }
-  };
-})();
-
 /* قراءة الملفات في رفيق: PDF بنص حقيقي، و OCR بس للصفحات اللي مفيهاش نص.
    كله على الجهاز — مفيش أي طلب شبكة برّه الموقع. */
 (function () {
@@ -1175,7 +1157,9 @@
     bits.push(`${ar(info.selected)} ${info.selected >= 3 && info.selected <= 10 ? 'جمل' : 'جملة'} من ${ar(info.total)}`);
     let extra = '';
     if (info.dropped && info.dropped.length) {
-      extra = `<div class="warn">أقسام ملهاش جمل في الملخص: ${info.dropped.slice(0, 4).map(t => esc(t)).join('، ')}${info.dropped.length > 4 ? ' وغيرها' : ''}. جرّب «مفصل» أو افتح النص.</div>`;
+      const sep = L.lang === 'ar' ? '، ' : ', ';
+      const more = info.dropped.length > 4 ? L.pick(' وغيرها', ' and more') : '';
+      extra = `<div class="warn">${L.pick('أقسام ملهاش جمل في الملخص: ', 'Sections with no sentences in the summary: ')}${info.dropped.slice(0, 4).map(t => esc(t)).join(sep)}${more}. ${L.pick('جرّب «مفصل» أو افتح النص.', 'Try the detailed summary or open the text.')}</div>`;
     }
     let metaWarn = '';
     if (m.meta && m.meta.ocrPages) {
@@ -1870,6 +1854,3 @@
   route();
   if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 })();
-
-
-
