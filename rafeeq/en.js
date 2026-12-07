@@ -385,6 +385,10 @@ window.RAFEEQ_EN = {
 (function () {
   var P = window.RAFEEQ_EN && window.RAFEEQ_EN.phrases;
   if (!P) return;
+  P['بيتحمّل…'] = 'Loading…';
+  P['بيتحمّل...'] = 'Loading…';
+  P['بيبعت…'] = 'Sending…';
+  P['بيبعت...'] = 'Sending…';
   P['الخصوصية'] = 'Privacy';
   P['الشروط'] = 'Terms';
   P['التنقل'] = 'Navigation';
