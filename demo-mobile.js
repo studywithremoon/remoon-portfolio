@@ -5,7 +5,7 @@
   if(window.__demoMobile)return;window.__demoMobile=1;
   var SEL='.fab,.wa-cta,.dmb,.top';
   var st=document.createElement('style');
-  st.textContent='.dmf-wa{display:none;text-align:center;padding:18px 16px 26px;font:700 15px/1.4 Tahoma,system-ui,sans-serif;background:#0b1511;border-top:1px solid #1f3029}.dmf-wa a{display:inline-block;background:#25d366;color:#062b16;text-decoration:none;padding:12px 24px;border-radius:99px}';
+  st.textContent='@media(max-width:560px){footer{padding-bottom:26px!important}}.legal-links{display:inline-block;margin-top:12px}.legal-links a{opacity:1!important;text-decoration:underline!important;text-underline-offset:2px;font-weight:700}.dmf-wa{display:none;text-align:center;padding:18px 16px 26px;font:700 15px/1.4 Tahoma,system-ui,sans-serif;background:#0b1511;border-top:1px solid #1f3029}.dmf-wa a{display:inline-block;background:#25d366;color:#062b16;text-decoration:none;padding:12px 24px;border-radius:99px}';
   (document.head||document.documentElement).appendChild(st);
   function waVisible(sel){var w=document.querySelector(sel);if(!w)return 0;var c=0;
     w.querySelectorAll('a[href*="wa.me"],a[href*="whatsapp"]').forEach(function(x){
