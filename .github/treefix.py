@@ -16,4 +16,12 @@ badge = ('<meta name="tree-version" content="%s">'
          '<div id="tvb" dir="ltr">remoon.is-a.dev · %s</div>') % (ver, ver)
 idx = idx.replace('</head>', badge + '</head>', 1)
 (OUT / 'index.html').write_text(idx, encoding='utf-8')
-print('version', ver, 'index', len(idx), 'app', (OUT/'app.js').stat().st_size)
+# let the copy run on our own domain: the app refuses to start anywhere but giftree
+ajs = (OUT / 'app.js').read_text(encoding='utf-8')
+old = '^(giftree\\.pages\\.dev|localhost'
+if old in ajs:
+    ajs = ajs.replace(old, '^(remoon\\.is-a\\.dev|giftree\\.pages\\.dev|localhost', 1)
+    (OUT / 'app.js').write_text(ajs, encoding='utf-8')
+    print('host guard patched')
+else:
+    print('WARN host guard pattern not found')
