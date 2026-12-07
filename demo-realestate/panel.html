@@ -41,7 +41,7 @@ main{flex:1;width:100%;max-width:980px;margin:0 auto;padding:34px 20px}
 .err{background:#fdeaea;color:#b42318;border:1px solid #f5c6c0;font-size:13px;font-weight:700;padding:9px 14px;border-radius:12px;margin-bottom:14px;display:none}
 /* panel */
 .phead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:22px}
-.phead h1{font-size:22px;font-weight:900}
+.phead h1,.phead h2{font-size:22px;font-weight:900;margin:.67em 0}
 .phead p{color:var(--mut);font-size:13px}
 .rows{display:flex;flex-direction:column;gap:12px}
 .row{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:14px;transition:box-shadow .2s}
@@ -71,7 +71,7 @@ label{display:block;font-size:13px;font-weight:700;color:#44536a;margin-bottom:6
 .msg{position:fixed;bottom:20px;right:50%;transform:translateX(50%);background:var(--navy);color:#fff;padding:12px 26px;border-radius:26px;font-size:14px;font-weight:700;box-shadow:0 12px 34px rgba(0,0,0,.3);display:none;z-index:99}
 footer{background:var(--navy);color:#8fa0c0;text-align:center;padding:20px;font-size:12.5px}
 footer b{color:var(--gold)}
-@media(max-width:640px){.fgrid{grid-template-columns:1fr}.phead h1{font-size:18px}.site{white-space:nowrap}.row{flex-wrap:wrap;gap:10px}.row img{width:64px;height:50px}.row .inf{flex:1 1 calc(100% - 84px)}.row .tagb{order:3}.row .acts{order:4;width:100%;justify-content:flex-end}}
+@media(max-width:640px){.fgrid{grid-template-columns:1fr}.phead h1,.phead h2{font-size:18px}.site{white-space:nowrap}.row{flex-wrap:wrap;gap:10px}.row img{width:64px;height:50px}.row .inf{flex:1 1 calc(100% - 84px)}.row .tagb{order:3}.row .acts{order:4;width:100%;justify-content:flex-end}}
 </style>
 <style>.vtab.on,.vstat.on{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:800}</style>
 <style>.skip{position:absolute;right:8px;top:-60px;z-index:999;background:#0f766e;color:#fff;padding:10px 16px;border-radius:0 0 12px 12px;text-decoration:none;font:600 14px/1.4 system-ui,sans-serif;transition:top .15s}.skip:focus{top:0}</style><meta property="og:site_name" content="لوحة التحكم | الأفق العقارية"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://remoon.is-a.dev/#website","url":"https://remoon.is-a.dev/","name":"Remoon Esam","alternateName":"ريمون عصام","inLanguage":"ar","publisher":{"@type":"Person","name":"Remoon Esam","alternateName":"ريمون عصام","url":"https://remoon.is-a.dev/"}}</script><link rel="stylesheet" href="/premium.css?v=20261206">
@@ -99,7 +99,7 @@ footer b{color:var(--gold)}
     </div>
     <div id="viewProps">
     <div class="phead">
-      <div><h1>العقارات</h1><p id="cnt"></p></div>
+      <div><h2>العقارات</h2><p id="cnt"></p></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn blue" id="addBtn">+ أضف عقار</button><button class="btn ghost" id="outBtn" style="display:none">خروج</button></div>
     </div>
     <div class="form" id="form">
@@ -124,7 +124,7 @@ footer b{color:var(--gold)}
     <div class="rows" id="rows"></div>
     </div>
     <div id="viewReviews" style="display:none">
-      <div class="phead"><div><h1>الآراء</h1><p id="rvCnt"></p></div>
+      <div class="phead"><div><h2>الآراء</h2><p id="rvCnt"></p></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn ghost vstat on" data-s="pending" type="button">بانتظار الموافقة</button>
           <button class="btn ghost vstat" data-s="approved" type="button">منشور</button>
