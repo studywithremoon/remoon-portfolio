@@ -21,5 +21,27 @@ if old in ajs:
     print('host guard patched')
 else:
     print('WARN host guard pattern not found')
+# --- patches for the copy that runs on remoon.is-a.dev/tree/ ---
+ajs = (OUT / 'app.js').read_text(encoding='utf-8')
+_pv = re.sub(r"const PV=myKey\(id\)\?Promise\.resolve\(null\):fetch\('/api/v/'[^;]*;",
+             "const PV=Promise.resolve(null);", ajs, count=1)
+if _pv != ajs:
+    ajs = _pv
+    print('api/v cache call skipped (no such endpoint on this host)')
+else:
+    print('WARN api/v pattern not found')
+(OUT / 'app.js').write_text(ajs, encoding='utf-8')
+
+_vc = OUT / 'vc.js'
+if _vc.exists():
+    v = _vc.read_text(encoding='utf-8')
+    old = "fetch('/api/stats',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){if(j&&typeof j.views==='number'&&j.views>0)n.textContent=ar(j.views)}).catch(function(){});"
+    new = "try{n.parentNode&&(n.parentNode.style.display='none')}catch(_){}"
+    if old in v:
+        _vc.write_text(v.replace(old, new), encoding='utf-8')
+        print('visit counter hidden (no stats endpoint on this host)')
+    else:
+        print('WARN stats block not found')
+
 import subprocess as _sp
 _sp.run(["python3", ".github/fontfix.py"], check=False)
