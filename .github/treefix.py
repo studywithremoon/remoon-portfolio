@@ -59,3 +59,11 @@ else:
 
 import subprocess as _sp
 _sp.run(["python3", ".github/fontfix.py"], check=False)
+
+# version check: this copy has no /ver.txt of its own
+_ap = OUT / 'app.js'
+_a = _ap.read_text(encoding='utf-8')
+if 'fetch("/ver.txt' in _a:
+    _a = _a.replace('fetch("/ver.txt', 'fetch("https://giftree.pages.dev/ver.txt', 1)
+    _ap.write_text(_a, encoding='utf-8')
+    print('app: ver.txt -> giftree')
