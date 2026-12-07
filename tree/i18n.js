@@ -1,7 +1,12 @@
 /* © 2026 Remoon Esam — Egypt. All rights reserved. Unauthorized copying, reuse or redistribution is prohibited. */
 /* لغة الموقع: عربي (فصحى بسيطة) لمصر والدول العربية، إنجليزي لباقي الدول. الكشف من /api/country (cf-ipcountry) + تبديل يدوي محفوظ */
 (function(){
-var D={"دخول برقم التليفون": "Sign in with your phone number",
+var D={"الأسعار قيد التحديد": "Pricing being set",
+"السعر قيد التحديد": "Price being set",
+"بنحدد سعر الزينة المدفوعة في مصر قبل ما نعرضه": "We are setting the paid ornament prices for Egypt before showing them",
+"الزينة المدفوعة موجودة، لكن سعرها في مصر لسه بيتحدد، ومش هنعرض سعر لحد ما يتأكد.": "Paid ornaments are here, but their price in Egypt is still being set. We will not show a price until it is confirmed.",
+"الزينة": "Ornament",
+"دخول برقم التليفون": "Sign in with your phone number",
 "رقمك وكلمة السر اللي عملتهم مع شجرتك": "The number and password you set with your tree",
 "رقم التليفون": "Phone number",
 "كلمة السر": "Password",
