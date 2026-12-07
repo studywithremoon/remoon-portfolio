@@ -1099,6 +1099,7 @@
   /* ---------- المادة ---------- */
   const MTABS = [['summary', 'الملخص'], ['terms', 'المصطلحات'], ['cards', 'الكروت'], ['quiz', 'اختبار'], ['ask', 'اسأل المادة'], ['exam', 'امتحان'], ['map', 'خريطة ذهنية'], ['sheet', 'ورقة مراجعة'], ['text', 'النص']];
   let quiz = null, fc = null;
+
   const SUM_LEN = { short: 'قصير', med: 'متوسط', long: 'مفصل' };
   function sumCount(m) {
     const n = NLP.sentences(m.text).length;
