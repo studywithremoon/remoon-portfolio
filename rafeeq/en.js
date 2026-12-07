@@ -304,6 +304,8 @@ window.RAFEEQ_EN = {
     "إيه اللي ناقص؟": "What's missing?",
     "إيه اللي محتاج تعديل؟": "What needs fixing?",
     "اختياري": "Optional",
+    "زيارة": "visits",
+    "زيارات": "visits",
     "(اختياري)": "(optional)",
     "مش قادرين نجيب الآراء دلوقتي. جرّب تحدّث الصفحة.": "We can't load the reviews right now. Try refreshing the page.",
     "الموقع": "Site",
@@ -329,6 +331,8 @@ window.RAFEEQ_EN = {
     "عربي": "العربية"
   },
   rules: [
+    [/^([\d,]+) صفحة · ([\d,]+) حرف$/, "$1 pages · $2 characters"],
+    [/^([\d,]+) صفحة · ([\d,]+) حرف · ([\d,]+) صفحة اتقرت بالصورة$/, "$1 pages · $2 characters · $3 pages read as images"],
     [/^([\d,]+) حرف · ([\d,]+) كارت · ([\d,]+) صفحة$/, "$1 characters · $2 cards · $3 pages"],
     [/^([\d,]+) حرف · ([\d,]+) كارت$/, "$1 characters · $2 cards"],
     [/^([\d,]+) صفحة · ([\d,]+) كلمة · ~([\d,]+) دقيقة قراءة · قراءة بالصورة$/, "$1 pages · $2 words · ~$3 min read · read from image"],
