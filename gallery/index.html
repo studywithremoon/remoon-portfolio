@@ -297,7 +297,7 @@ footer .row2 a:hover{color:var(--gold2)}
         <div class="stat"><div class="v" data-to="11" data-en="0">٠</div><div class="k" data-en="A live site on the web">موقع شغّال على النت</div></div>
         <div class="stat"><div class="v" data-to="12" data-en="0">٠</div><div class="k" data-en="Course material on Today Skill">مادة تعليمية في Today Skill</div></div>
         <div class="stat"><div class="v" data-to="4" data-en="0">٠</div><div class="k" data-en="Small tools that run on their own">أدوات صغيرة بتشتغل لوحدها</div></div>
-        <div class="stat"><div class="v" data-to="100" data-suffix="٪" dir="ltr">٠</div><div class="k" data-en="All of it in Arabic">الشغل كله بالعربي</div></div>
+        <div class="stat"><div class="v" data-to="100" data-suffix="٪" data-en="0" dir="ltr">٠</div><div class="k" data-en="All of it in Arabic">الشغل كله بالعربي</div></div>
       </div>
     </div>
   </section>
@@ -329,7 +329,7 @@ footer .row2 a:hover{color:var(--gold2)}
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.16});
     document.querySelectorAll('.row,.rev').forEach(function(el){io.observe(el)});
     var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;io2.unobserve(el);
-      var to=+el.dataset.to, sfx=el.dataset.suffix||'', t0=performance.now();
+      var to=+el.dataset.to, sfx=el.dataset.suffix==='٪'?((document.documentElement.lang||'').toLowerCase().indexOf('en')===0?'%':'٪'):(el.dataset.suffix||''), t0=performance.now();
       if(rm||!to){el.textContent=(to?ar(to):'')+(sfx||'');return}
       (function step(t){var p=Math.min(1,(t-t0)/1400);var v=Math.round(to*(1-Math.pow(1-p,3)));
         el.textContent=ar(v)+(sfx||'');if(p<1)requestAnimationFrame(step)})(t0);
