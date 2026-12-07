@@ -321,7 +321,7 @@ footer .row2 a:hover{color:var(--gold2)}
 <script>
 (function(){
   var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var AR='٠١٢٣٤٥٦٧٨٩';
+  var AR=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0?'0123456789':'٠١٢٣٤٥٦٧٨٩';
   function ar(n){return String(n).replace(/\d/g,function(d){return AR[+d]})}
   var hero=document.querySelector('.hero');
   requestAnimationFrame(function(){hero.classList.add('in')});
