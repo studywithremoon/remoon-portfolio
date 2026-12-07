@@ -14,6 +14,8 @@
   function cur() { return ((h.lang || 'en').slice(0, 2) || 'en').toLowerCase(); }
   function other() { return cur() === 'ar' ? 'en' : 'ar'; }
   function twin() {
+    // an explicit /ar/ URL is an Arabic choice, never redirected
+    if (location.pathname.indexOf('/ar/') === 0) return null;
     var l = d.querySelector('link[rel="alternate"][hreflang="' + other() + '"]');
     if (!l) return null;
     var u = l.getAttribute('href') || '';
@@ -42,7 +44,7 @@
     try { set(CC, JSON.stringify({ c: c, t: Date.now() })); } catch (e) {}
   }
   function fetchCountry() {
-    var urls = ['https://giftree.pages.dev/api/country', 'https://remoon-geo.pages.dev/geo'];
+    var urls = ['https://remoon-geo.pages.dev/geo', 'https://giftree.pages.dev/api/country'];
     function one(i) {
       if (i >= urls.length) return Promise.reject();
       var ctrl = W.AbortController ? new W.AbortController() : null;

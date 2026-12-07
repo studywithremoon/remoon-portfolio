@@ -208,6 +208,7 @@ input:focus,select:focus,textarea:focus{outline-color:var(--bb2)}
 <title>موقع عيادة أسنان | Remoon Esam · ريمون عصام</title><meta name="description" content="موقع عيادة أسنان من إعداد Remoon Esam (ريمون عصام): تصميم عربي سريع يشتغل على الموبايل، جاهز للتخصيص لأي عيادة."><meta name="author" content="Remoon Esam"><meta name="copyright" content="© 2026 Remoon Esam. All rights reserved."><link rel="canonical" href="https://remoon.is-a.dev/demo-dental/"><link rel="preconnect" href="https://remoon-counter.pages.dev" crossorigin><meta property="og:type" content="website"><meta property="og:site_name" content="موقع عيادة أسنان"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="موقع عيادة أسنان | Remoon Esam · ريمون عصام"><meta property="og:description" content="موقع عيادة أسنان من إعداد Remoon Esam (ريمون عصام): تصميم عربي سريع يشتغل على الموبايل، جاهز للتخصيص لأي عيادة."><meta property="og:url" content="https://remoon.is-a.dev/demo-dental/"><meta property="og:image" content="https://remoon.is-a.dev/og-sites.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="موقع عيادة أسنان"><meta name="twitter:description" content="موقع عيادة أسنان من إعداد Remoon Esam (ريمون عصام): تصميم عربي سريع يشتغل على الموبايل، جاهز للتخصيص لأي عيادة."><meta name="twitter:image" content="https://remoon.is-a.dev/og-sites.jpg"><style>.sv{display:inline-block;vertical-align:-.14em;flex:none}.fav .sv,.cart .sv{width:1.15em;height:1.15em}</style>
 <link rel="stylesheet" href="ds.css">
 <link rel="stylesheet" href="/premium.css?v=20261206">
+<style>a.legal-links,.legal-links a{color:inherit!important;opacity:.8;text-decoration:none;border-bottom:1px solid currentColor}</style>
 </head>
 <body><div class="skybg"><i class="cl cl1"></i><i class="cl cl3"></i><i class="cl cl5"></i></div>
 <div class="nav"><b>عيادة لمسة</b><nav><a href="#services">الخدمات</a><a href="#about">العيادة</a><a href="#cases">أعمالنا</a><a href="#book">الحجز</a></nav><a class="btn sm" href="#book">احجز</a></div>
@@ -307,7 +308,7 @@ var els=document.querySelectorAll('.rv');
 els.forEach(function(e){var i=Array.prototype.indexOf.call(e.parentNode.children,e);e.style.setProperty('--d',(i%3)*0.12+'s')});
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.1,rootMargin:'0px 0px -5% 0px'});els.forEach(function(e){io.observe(e)})}else{els.forEach(function(e){e.classList.add('in')})}
 })();
-var PHONE="201000000000";
+var PHONE="201223352462";
 document.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){document.querySelectorAll('.tab,form').forEach(function(x){x.classList.remove('on')});t.classList.add('on');document.getElementById(t.dataset.t).classList.add('on')}});
 function v(i){return document.getElementById(i).value}
 function setErr(k,t){var e=document.getElementById(k==='b'?'berr':'ferr');if(!e)return;e.textContent=t||'';e.style.display=t?'block':'none'}
@@ -378,7 +379,7 @@ border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.22);color:inherit;
       +(data.business?'النشاط: '+data.business+'\n':'')
       +'التقييم: '+stars(data.rating)+' ('+data.rating+'/5)\n'
       +'الرأي: '+data.text;
-    window.open('https://wa.me/201000000000?text='+encodeURIComponent(t),'_blank');
+    window.open('https://wa.me/201223352462?text='+encodeURIComponent(t),'_blank');
   }
   document.getElementById('rvSend').addEventListener('click',function(){
     var n=document.getElementById('rvName').value.trim();

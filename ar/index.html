@@ -365,6 +365,7 @@ footer .row2{border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:1
 </style>
 <link rel="stylesheet" href="/premium.css?v=20261206">
 <script src="/lang.js"></script>
+<style>a.legal-links,.legal-links a{color:inherit!important;opacity:.8;text-decoration:none;border-bottom:1px solid currentColor}</style>
 </head>
 <body>
 <div id="cur" aria-hidden="true"></div>
@@ -660,7 +661,7 @@ lastY=scrollY;
 /* ---------- 3D: lazy loaded after first paint ---------- */
 var started=false, dead=false, force=location.search.indexOf('force3d')>=0;
 function boot(){ if(started||dead||rm) return; started=true;
-  import('./vendor/three.module.min.js').then(function(T){ init(T); }).catch(function(){ dead=true; });
+  import('/gallery/vendor/three.module.min.js').then(function(T){ init(T); }).catch(function(){ dead=true; });
 }
 if(document.readyState==='complete') setTimeout(boot,120);
 else addEventListener('load',function(){setTimeout(boot,120)});
