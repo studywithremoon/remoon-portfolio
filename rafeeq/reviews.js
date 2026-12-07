@@ -63,8 +63,10 @@
   }
   function visitsText(v) {
     if (!v || v.total == null) return '';
-    var t = ar(v.total) + ' زيارة';
-    if (v.today != null) t += ' · ' + ar(v.today) + ' النهاردة';
+    var en = !!(window.RAFEEQ_I18N && window.RAFEEQ_I18N.lang === 'en');
+    function n(x) { try { return en ? Number(x || 0).toLocaleString('en-US') : ar(x); } catch (e) { return String(x || 0); } }
+    var t = en ? n(v.total) + (v.total === 1 ? ' visit' : ' visits') : n(v.total) + ' زيارة';
+    if (v.today != null) t += ' · ' + (en ? n(v.today) + ' today' : n(v.today) + ' النهاردة');
     return t;
   }
   function paintVisits() {
