@@ -4,6 +4,7 @@
    Agency CTA ("عايز موقع زي ده؟") keeps working. */
 (function () {
   if (window.__demoOrderGuard) return;
+  var EN = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
   window.__demoOrderGuard = 1;
 
   function dec(s) { try { return decodeURIComponent(String(s)); } catch (e) { return String(s); } }
@@ -27,11 +28,12 @@
 
   function show(orderText) {
     var w = document.createElement('div'); w.className = 'dmg';
-    w.innerHTML = '<div class="b"><h4>تجربة طلب</h4>'
-      + '<p>ده موقع تجريبي — الطلب مش بيتبعت لأي مكان، ومفيش رقم حقيقي متوصل لصاحب النشاط.</p>'
+    w.innerHTML = '<div class="b"><h4>' + (EN ? 'Order preview' : 'تجربة طلب') + '</h4>'
+      + '<p>' + (EN ? 'This is a demo site - the order is not sent anywhere, and no real number is connected to the business.' : 'ده موقع تجريبي — الطلب مش بيتبعت لأي مكان، ومفيش رقم حقيقي متوصل لصاحب النشاط.') + '</p>'
       + (orderText ? '<div class="o"></div>' : '')
-      + '<button type="button">تمام</button>'
-      + '<br><a href="https://wa.me/201000000000" target="_blank" rel="noopener">عايز موقع زي ده لشغلك؟ كلمنا واتساب</a></div>';
+      + '<button type="button">' + (EN ? 'Got it' : 'تمام') + '</button>'
+      + '<br><a href="https://wa.me/201000000000" target="_blank" rel="noopener">' + (EN ? 'Want a site like this for your business? Message me on WhatsApp' : 'عايز موقع زي ده لشغلك؟ كلمنا واتساب') + '</a></div>';
+    if (EN) { var bx = w.querySelector('.b'); bx.style.direction = 'ltr'; bx.style.textAlign = 'left'; }
     if (orderText) w.querySelector('.o').textContent = orderText;
     w.querySelector('button').onclick = function () { w.remove(); };
     w.addEventListener('click', function (e) { if (e.target === w) w.remove(); });
