@@ -802,51 +802,61 @@ new versus returning customer.
 <label><input type="radio" name="q1" value="0"> The mean, 1,392, because it uses every order.</label>
 <label><input type="radio" name="q1" value="1"> The median, 470, because one large order does not describe the typical one.</label>
 <label><input type="radio" name="q1" value="2"> Neither, the data is too small to say anything.</label>
+<label><input type="radio" name="q1" value="3"> The mode, because it is the most frequent order value.</label>
 <p class="why">One order of 6,400 pulls the mean far above the rest. The median ignores how large the biggest values are, so it describes the typical order. Report both, and say which question each answers.</p></div>
 <div class="q" data-correct="0"><p class="qt"><b>2.</b> A service reports p99 latency of 3,200 ms. What does that mean for a user?</p>
 <label><input type="radio" name="q2" value="0"> 99 out of 100 requests finished at or below 3,200 ms, so about 1 in 100 was slower.</label>
 <label><input type="radio" name="q2" value="1"> The average request takes 3,200 ms.</label>
 <label><input type="radio" name="q2" value="2"> Every request takes at least 3,200 ms.</label>
+<label><input type="radio" name="q2" value="3"> 99 percent of requests take exactly 3,200 ms.</label>
 <p class="why">A percentile is a position, not an average. p99 is the value that 99 percent of requests fall at or below, which is why the slowest 1 percent is where users complain.</p></div>
 <div class="q" data-correct="2"><p class="qt"><b>3.</b> A test comes back with p = 0.03. Which sentence is correct?</p>
 <label><input type="radio" name="q3" value="0"> There is a 3 percent chance the null hypothesis is true.</label>
 <label><input type="radio" name="q3" value="1"> The change has a 97 percent chance of working in production.</label>
 <label><input type="radio" name="q3" value="2"> If there were no real difference, a result this large would appear about 3 times in 100 by chance alone.</label>
+<label><input type="radio" name="q3" value="3"> The test proved the change works, with a 3 percent error rate.</label>
 <p class="why">A p-value describes how surprising the data would be if nothing were going on. It says nothing about the chance the null is true, and nothing about the size or the business value of the effect.</p></div>
 <div class="q" data-correct="2"><p class="qt"><b>4.</b> You email a satisfaction survey to 400 customers. Twelve reply, and their average is 4.6 out of 5. What is the main problem with reporting 4.6 as the customer score?</p>
 <label><input type="radio" name="q4" value="0"> Twelve is an odd number.</label>
 <label><input type="radio" name="q4" value="1"> 4.6 is too precise for a five-point scale.</label>
 <label><input type="radio" name="q4" value="2"> The 388 people who did not reply are missing, and unhappy customers reply less often.</label>
+<label><input type="radio" name="q4" value="3"> Twelve replies is too small a sample to compute an average at all.</label>
 <p class="why">This is non-response bias. The people in the data are not a random sample of the customers you asked, so the average describes the twelve who replied, not the 400.</p></div>
 <div class="q" data-correct="1"><p class="qt"><b>5.</b> Branch A converts 6 percent of 1,000 visits. Branch B converts 2 percent of 4,000 visits. What is the overall conversion rate?</p>
 <label><input type="radio" name="q5" value="0"> 4 percent, the average of 6 and 2.</label>
 <label><input type="radio" name="q5" value="1"> 2.8 percent, because 140 orders from 5,000 visits.</label>
 <label><input type="radio" name="q5" value="2"> 8 percent, the sum of the two rates.</label>
+<label><input type="radio" name="q5" value="3"> 3 percent, the median of the two rates.</label>
 <p class="why">Never average percentages without their counts. 60 plus 80 is 140 orders from 5,000 visits, which is 2.8 percent. The simple average of 4 percent overweights the small branch.</p></div>
 <div class="q" data-correct="0"><p class="qt"><b>6.</b> Revenue rose 12 percent this year while prices rose 8 percent. What is the real growth?</p>
 <label><input type="radio" name="q6" value="0"> About 3.7 percent, after adjusting for the price change.</label>
 <label><input type="radio" name="q6" value="1"> 12 percent, the revenue figure is already real.</label>
 <label><input type="radio" name="q6" value="2"> 20 percent, because both changes add up.</label>
+<label><input type="radio" name="q6" value="3"> About 4 percent, from subtracting the price rise from the revenue rise.</label>
 <p class="why">112 divided by 1.08 is about 103.7, so real growth is roughly 3.7 percent. Report both numbers, clearly labelled nominal and real.</p></div>
 <div class="q" data-correct="2"><p class="qt"><b>7.</b> You have 24 months of monthly revenue and want to describe the direction with the yearly rhythm removed. What do you use?</p>
 <label><input type="radio" name="q7" value="0"> Month-over-month percentage change.</label>
 <label><input type="radio" name="q7" value="1"> A pie chart of the twelve biggest months.</label>
 <label><input type="radio" name="q7" value="2"> A 12-month moving average.</label>
+<label><input type="radio" name="q7" value="3"> The total of the last twelve months compared with the twelve before it.</label>
 <p class="why">A 12-month moving average smooths away the seasonal shape and leaves the direction. It lags, so use it to describe, not to react.</p></div>
 <div class="q" data-correct="1"><p class="qt"><b>8.</b> Ad spend and revenue have a correlation of 0.8 over two years. What can you say?</p>
 <label><input type="radio" name="q8" value="0"> Ads caused the revenue, since the correlation is strong.</label>
 <label><input type="radio" name="q8" value="1"> They move together, and that alone does not show which one causes the other.</label>
 <label><input type="radio" name="q8" value="2"> Revenue caused the ad spend, since revenue came first.</label>
+<label><input type="radio" name="q8" value="3"> That the correlation would be stronger if it were measured monthly.</label>
 <p class="why">Correlation measures how closely two series move together. To claim cause you need a comparison: a period without ads, a holdout group, or a test.</p></div>
 <div class="q" data-correct="0"><p class="qt"><b>9.</b> A 95 percent confidence interval for average order value is 42 to 48. What does it mean?</p>
 <label><input type="radio" name="q9" value="0"> If the study were repeated many times, about 95 percent of intervals built this way would contain the true average.</label>
 <label><input type="radio" name="q9" value="1"> 95 percent of orders fall between 42 and 48.</label>
 <label><input type="radio" name="q9" value="2"> There is a 95 percent chance the true average is 45.</label>
+<label><input type="radio" name="q9" value="3"> 95 percent of the time the average order value is exactly 45.</label>
 <p class="why">The interval describes the method, not one number. It is also a reminder to report a range rather than a single figure, because the range is what a planner can use.</p></div>
 <div class="q" data-correct="1"><p class="qt"><b>10.</b> You want to detect a lift in conversion from 3 percent to 4 percent, and you run 800 visitors per arm. What is the problem?</p>
 <label><input type="radio" name="q10" value="0"> Nothing, 800 per arm is plenty.</label>
 <label><input type="radio" name="q10" value="1"> The sample is too small: a one-point lift at that base rate needs thousands of visitors per arm to separate from noise.</label>
 <label><input type="radio" name="q10" value="2"> You should stop the test as soon as one arm leads.</label>
+<label><input type="radio" name="q10" value="3"> You should run the test for a fixed two weeks regardless of the sample.</label>
 <p class="why">Small effects need large samples. With 800 per arm, the difference between 3 and 4 percent is well inside normal variation, so the test would mostly measure noise.</p></div>
 <div class="row"><button type="button" id="quizcheck">Check my answers</button><button type="button" class="ghost" id="quizreset">Clear</button><p class="score" id="quizscore" aria-live="polite"></p></div>
 </div>
