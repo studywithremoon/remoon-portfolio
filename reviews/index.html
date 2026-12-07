@@ -73,7 +73,7 @@ footer a{color:inherit}
 (function(){
   var KEY='sb_publishable_VvYkTE4e2-zXEDTmPqI8GA_aUSysAxz';
   var BASE='https://jwxgewsmiltfhysbtpvn.supabase.co/rest/v1/rpc/';
-  var API=BASE+'rv_public', STATS=BASE+'rv_rating_stats';
+  var API=BASE+'rv_public', STATS=BASE+'rv_public';
   var SITES=['remoon.is-a.dev','sites','work','all-work','contact','faq','en','cv','tree','status','awwal-fani','demo-cafe','demo-clothing','demo-pharmacy','demo-realestate','demo-premium','demo-barber','demo-clinic','demo-restaurant','demo-accessories','codewithremoon','d-1d1a6a','rafeeq','giftree.pages.dev'];
   var NM={'remoon.is-a.dev':'الموقع الرئيسي','sites':'صفحة المواقع','work':'شغلي','all-work':'كل الأعمال','contact':'تواصل','faq':'أسئلة شائعة','en':'النسخة الإنجليزية','cv':'السيرة الذاتية','tree':'شجرة الأمنيات (الصفحة)','status':'حالة المواقع','awwal-fani':'أول فني','demo-cafe':'موقع كافيه','demo-clothing':'موقع ملابس','demo-pharmacy':'موقع صيدلية','demo-realestate':'موقع عقارات','demo-premium':'المواقع البريميوم','demo-barber':'موقع صالون حلاقة','demo-clinic':'موقع عيادة','demo-restaurant':'موقع مطعم','demo-accessories':'موقع إكسسوارات','codewithremoon':'CodeWithRemoon','d-1d1a6a':'التوصيل السريع','rafeeq':'رفيق','giftree.pages.dev':'شجرة الأمنيات'};function nm(x){return NM[x]||x}
   var all=[];
@@ -101,17 +101,17 @@ footer a{color:inherit}
   }
   function starRow(avg){var full=Math.round(avg);return stars(full)}
   function loadStats(){
-    fetch(STATS,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({p_site:'all'})})
+    fetch(STATS,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({p_site:'all',p_limit:1})})
       .then(function(r){return r.json()}).then(function(d){
-        if(d&&d.count>0){document.getElementById('overall').innerHTML='· المتوسط العام <b>'+(Math.round(d.avg*10)/10)+'</b> من 5 · '+d.count+' تقييم';}
+        if(d&&(d.total||d.count)>0){document.getElementById('overall').innerHTML='· المتوسط العام <b>'+(Math.round(d.avg*10)/10)+'</b> من 5 · '+(d.total||d.count)+' تقييم';}
       }).catch(function(){});
     var box=document.getElementById('sites');
     SITES.forEach(function(site){
-      fetch(STATS,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({p_site:site})})
+      fetch(STATS,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({p_site:site,p_limit:1})})
         .then(function(r){return r.json()}).then(function(d){
-          if(!d||!d.count)return;
+          if(!d||!(d.total||d.count))return;
           var el=document.createElement('div');el.className='scard';
-          el.innerHTML='<div class="sn">'+esc(nm(site))+'</div><div class="sa">'+starRow(d.avg)+' <b>'+(Math.round(d.avg*10)/10)+'</b></div><div class="sc">'+d.count+' مقيّم</div>';
+          el.innerHTML='<div class="sn">'+esc(nm(site))+'</div><div class="sa">'+starRow(d.avg)+' <b>'+(Math.round(d.avg*10)/10)+'</b></div><div class="sc">'+(d.total||d.count)+' مقيّم</div>';
           box.appendChild(el);
         }).catch(function(){});
     });
