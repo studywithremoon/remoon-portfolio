@@ -21,3 +21,6 @@ if old in ajs:
     print('host guard patched')
 else:
     print('WARN host guard pattern not found')
+
+import subprocess as _sp
+_sp.run(["python3", ".github/fontfix.py"], check=False)
