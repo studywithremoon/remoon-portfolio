@@ -529,3 +529,5 @@ html[dir="ltr"] .nav a span{letter-spacing:.1px}
 
 /* شيب الزيارات: ما يبانش فاضي وهو بيحمّل أو لو النداء فشل */
 .vchip[hidden]{display:none !important}
+
+.vchip[hidden]{display:none !important}
