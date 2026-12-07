@@ -833,6 +833,27 @@
     try { localStorage.setItem(KEY, JSON.stringify(db)); }
     catch (e) { toast('المساحة على الجهاز مليانة، اعمل نسخة احتياطية وامسح حاجات قديمة'); }
   }
+  /* ---------- حد الملخصات الشهري (محلي على الجهاز) ---------- */
+  const QKEY = 'rafeeq.quota', QLIMIT = 20;
+  const qMonth = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1); };
+  function quota() {
+    let q = null;
+    try { q = JSON.parse(localStorage.getItem(QKEY) || 'null'); } catch (e) {}
+    if (!q || typeof q.used !== 'number' || q.m !== qMonth()) {
+      q = { m: qMonth(), used: 0 };
+      try { localStorage.setItem(QKEY, JSON.stringify(q)); } catch (e) {}
+    }
+    return q;
+  }
+  const qLeft = () => Math.max(0, QLIMIT - quota().used);
+  function qUse() { const q = quota(); q.used++; try { localStorage.setItem(QKEY, JSON.stringify(q)); } catch (e) {} return qLeft(); }
+  const QCAP = () => L.lang === 'ar'
+    ? 'خلصت ملخصات الشهر ده. بيتصفّر لوحده أول الشهر الجاي، والكروت والأسئلة والمراجعة شغالين عادي.'
+    : 'You have used this month\'s summaries. They reset on their own next month, and cards, questions and review keep working.';
+  const QLINE = () => L.lang === 'ar'
+    ? `فاضل لك ${ar(qLeft())} من ${ar(QLIMIT)} ملخص الشهر ده`
+    : `${qLeft()} of ${QLIMIT} summaries left this month`;
+
   function buzz(ms) { try { navigator.vibrate && navigator.vibrate(ms || 8); } catch (e) {} }
   function toast(t) {
     const el = document.getElementById('toast'); if (!el) return;
@@ -918,6 +939,7 @@
         <div class="stat ${st ? 'hot' : ''}"><b>${ar(st)}</b><small>يوم متتالي</small></div>
       </div>
       <div class="vchip" data-rv-visits hidden></div>
+      <div class="qleft${qLeft() === 0 ? ' out' : ''}">${qLeft() > 0 ? QLINE() : QCAP()}</div>
       ${due ? `<div class="card due"><div class="duetx"><b>${ar(due)} كارت مستني مراجعتك النهاردة</b><small>خد ٥ دقايق وراجعهم</small></div><button class="btn sm" data-go="#/review">راجع</button></div>` : ''}
       <h2 class="sec">أدواتك</h2>
       <div class="grid">${TOOLS.map(([k, icn, t, d, c]) => `<a class="tile ${c}" href="#/tool/${k}"><span class="ic">${ic(icn, 22)}</span><span class="tt"><b>${t}</b><small>${d}</small></span></a>`).join('')}</div>
@@ -954,7 +976,8 @@
   function viewAdd(prefill) {
     const st = impState;
     page(hero('مادة جديدة', 'الصق أو اكتب أو ارفع ملف', true),
-      `<div class="card form">
+      `<div class="qleft${qLeft() === 0 ? ' out' : ''}">${qLeft() > 0 ? QLINE() : QCAP()}</div>
+      <div class="card form">
         <label for="mt">اسم المادة</label>
         <input type="text" id="mt" placeholder="مثلاً: أحياء — فصائل الدم" value="">
         <label for="mx">المحتوى</label>
@@ -1035,7 +1058,7 @@
     text = String(text).trim();
     const cards = NLP.cards(text, 40).map(c => ({ id: uid(), ...c, box: 0, due: 0 }));
     const m = { id: uid(), title: title || text.slice(0, 30), text, created: Date.now(), cards, sumLen: 'med', meta: meta || null };
-    db.materials.push(m); save(); return m;
+    db.materials.push(m); save(); qUse(); return m;
   }
 
   /* ---------- المادة ---------- */
@@ -1334,10 +1357,11 @@
     const h = location.hash.replace(/^#\//, '').split('/');
 
     if (a === 'back') { if (history.length > 1) history.back(); else go('#/'); }
-    else if (a === 'quick') { const t = document.getElementById('qtext').value.trim(); if (t.length < 40) return toast('الصق كلام أطول شوية'); viewAdd(t); }
+    else if (a === 'quick') { const t = document.getElementById('qtext').value.trim(); if (t.length < 40) return toast('الصق كلام أطول شوية'); if (qLeft() <= 0) return toast(QCAP()); viewAdd(t); }
     else if (a === 'saveMat') {
       const t = document.getElementById('mx').value;
       if (t.trim().length < 40) return toast('النص قصير، ضيف كلام أكتر');
+      if (qLeft() <= 0) return toast(QCAP());
       const meta = impState && impState.meta ? impState.meta : null;
       const m = newMaterial(document.getElementById('mt').value.trim(), t, meta);
       impState = null; mark(); buzz(12); toast('اتحفظت'); go('#/m/' + m.id);
