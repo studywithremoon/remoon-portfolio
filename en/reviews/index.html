@@ -1,0 +1,140 @@
+<!doctype html>
+<!-- © 2026 Remoon Esam. All rights reserved. -->
+<html lang="en" dir="ltr">
+<head>
+<script src="/gh-noindex.js?v=1"></script><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0c10">
+<link rel="canonical" href="https://remoon.is-a.dev/en/reviews/"><link rel="alternate" hreflang="en" href="https://remoon.is-a.dev/en/reviews/"><link rel="alternate" hreflang="ar" href="https://remoon.is-a.dev/reviews/"><link rel="alternate" hreflang="x-default" href="https://remoon.is-a.dev/en/reviews/"><link rel="preconnect" href="https://remoon-counter.pages.dev https://remoon-counter.pages.dev" crossorigin><link rel="preconnect" href="https://jwxgewsmiltfhysbtpvn.supabase.co" crossorigin>
+<meta property="og:site_name" content="Visitor reviews">
+<meta property="og:description" content="Visitor reviews published on the sites: filter by site and see the average rating.">
+<meta property="og:title" content="Visitor reviews | Remoon Esam">
+<meta property="og:url" content="https://remoon.is-a.dev/en/reviews/">
+<meta property="og:image" content="https://remoon.is-a.dev/og-portfolio.jpg">
+<title>Visitor reviews | Remoon Esam</title>
+<meta name="description" content="Visitor reviews published on the sites: filter by site and see the average rating.">
+<meta name="robots" content="index,follow">
+
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://remoon-counter.pages.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://jwxgewsmiltfhysbtpvn.supabase.co https://remoon-counter.pages.dev; base-uri 'self'; form-action 'self'">
+<style>
+:root{--gold:#d4af37;--bg:#0b0c10;--card:rgba(255,255,255,.05)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f2f2f0;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.8;padding:32px 16px 70px}
+.wrap{max-width:820px;margin:0 auto}
+h1{font-size:clamp(22px,4.6vw,30px);margin:0 0 6px;font-weight:800}
+.sub{opacity:.72;font-size:14px;margin:0 0 22px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px}
+select{font:inherit;font-size:16px;padding:9px 12px;border-radius:11px;background:#14161c;color:inherit;border:1px solid rgba(212,175,55,.4)}
+.tot{font-size:13.5px;opacity:.8}
+.tot b{color:var(--gold)}
+.sites{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px;margin:0 0 20px}
+.scard{background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.18);border-radius:12px;padding:10px 12px}
+.scard .sn{font-size:12.5px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:right}
+.scard .sa{font-size:14px;margin-top:3px}
+.scard .sa b{color:var(--gold)}
+.scard .sc{font-size:11.5px;opacity:.6;margin-top:2px}
+.list{display:grid;gap:11px}
+.card{background:var(--card);border:1px solid rgba(212,175,55,.2);border-radius:14px;padding:14px 16px}
+.top{display:flex;justify-content:space-between;gap:10px;font-size:13px;opacity:.92}
+.name{font-weight:800}
+.star{color:var(--gold);letter-spacing:2px}
+.card p{margin:8px 0 0;font-size:14.5px}
+.meta{display:flex;gap:10px;font-size:12px;opacity:.55;margin-top:7px}
+.site{color:var(--gold);text-decoration:none}
+.empty{opacity:.7;font-size:14px;margin-top:14px}
+footer{margin-top:30px;text-align:center;font-size:13px;opacity:.7;border-top:1px solid rgba(128,128,128,.25);padding-top:16px}
+footer a{color:inherit}
+
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+
+@media (pointer:coarse){a{display:inline-block;padding:6px 3px;margin:-6px -3px}}
+</style>
+<meta property="og:site_name" content="Visitor reviews"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://remoon.is-a.dev/#website","url":"https://remoon.is-a.dev/","name":"Remoon Esam","inLanguage":"ar","publisher":{"@type":"Person","name":"Remoon Esam","url":"https://remoon.is-a.dev/"}}</script><link rel="stylesheet" href="/premium.css?v=20261206">
+<style>a.legal-links,.legal-links a{color:inherit!important;opacity:.8;text-decoration:none;border-bottom:1px solid currentColor}</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Visitor reviews</h1>
+<p class="sub">Every review here is published after it has been read. Pick a site from the filter to see its reviews.</p>
+<div class="bar">
+  <select id="f" aria-label="Choose a site"><option value="">All sites</option></select>
+  <span class="tot" id="overall"></span><span class="tot" id="tot"></span>
+</div>
+<div class="sites" id="sites"></div>
+<div class="list" id="list"></div>
+<div class="empty" id="empty" hidden>No reviews published yet. The first one to arrive appears here once it has been read.</div>
+<div data-reviews></div>
+<script src="/reviews.js?v=2" data-site="remoon.is-a.dev" defer></script>
+<footer>Built by <b dir="ltr">Remoon Esam</b> · <a href="/en/">Main site</a> · <a href="/en/sites/">All sites</a> <div class="rc-copy" dir="ltr" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate">© 2026 Remoon Esam. All rights reserved.</div><div style="font-size:12.5px;opacity:.72;margin-top:8px">No tracking, and no visit data sent to any third party.</div><span class="legal-links"><a href="/en/privacy/">Privacy</a> · <a href="/en/terms/">Terms</a></span>
+</footer>
+</div>
+<script>
+(function(){
+  var KEY='sb_publishable_VvYkTE4e2-zXEDTmPqI8GA_aUSysAxz';
+  var BASE='https://jwxgewsmiltfhysbtpvn.supabase.co/rest/v1/rpc/';
+  var API=BASE+'rv_public', STATS=BASE+'rv_public';
+  var SITES=['remoon.is-a.dev','sites','work','all-work','contact','faq','en','cv','tree','status','awwal-fani','demo-cafe','demo-clothing','demo-pharmacy','demo-realestate','demo-premium','demo-barber','demo-clinic','demo-restaurant','demo-accessories','codewithremoon','d-1d1a6a','rafeeq','giftree.pages.dev'];
+  var NM={'remoon.is-a.dev':'Main site','sites':'Sites page','work':'My work','all-work':'All work','contact':'Contact','faq':'FAQ','en':'English version','cv':'CV','tree':'Wish tree (page)','status':'Site status','awwal-fani':'Awwal Fanni','demo-cafe':'Cafe site','demo-clothing':'Clothing site','demo-pharmacy':'Pharmacy site','demo-realestate':'Real estate site','demo-premium':'Premium sites','demo-barber':'Barber site','demo-clinic':'Clinic site','demo-restaurant':'Restaurant site','demo-accessories':'Accessories site','codewithremoon':'CodeWithRemoon','d-1d1a6a':'Fast delivery','rafeeq':'Rafeeq','giftree.pages.dev':'Wish tree'};function nm(x){return NM[x]||x}
+  var all=[];
+  function stars(n){var s='';for(var i=1;i<=5;i++)s+=i<=n?'★':'☆';return s}
+  function when(iso){try{var d=new Date(iso);return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()}catch(e){return ''}}
+  function esc(t){var d=document.createElement('div');d.textContent=t==null?'':t;return d.innerHTML}
+  function render(){
+    var f=document.getElementById('f').value;
+    var items=all.filter(function(x){return !f||x.site===f});
+    items.sort(function(a,b){return new Date(b.created_at)-new Date(a.created_at)});
+    var list=document.getElementById('list');list.innerHTML='';
+    document.getElementById('empty').hidden=items.length>0;
+    var sum=0,n=0;
+    for(var i=0;i<items.length;i++){sum+=Number(items[i].rating||0);n++}
+    var avg=n?(Math.round(sum/n*10)/10):0;
+    document.getElementById('tot').innerHTML=n?('· <b>'+avg+'</b> of 5 · '+n+(n===1?' review':' reviews')):'';
+    for(var j=0;j<items.length;j++){
+      var it=items[j];
+      var d=document.createElement('div');d.className='card';
+      d.innerHTML='<div class="top"><span class="name">'+esc(it.name||'Visitor')+'</span><span class="star">'+stars(it.rating||0)+'</span></div>'
+        +'<p>'+esc(it.body||'')+'</p>'
+        +'<div class="meta"><span>'+esc(nm(it.site))+'</span><span>'+when(it.created_at)+'</span></div>';
+      list.appendChild(d);
+    }
+  }
+  function starRow(avg){var full=Math.round(avg);return stars(full)}
+  function loadStats(){
+    fetch(STATS,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({p_site:'all',p_limit:1})})
+      .then(function(r){return r.json()}).then(function(d){
+        if(d&&(d.total||d.count)>0){document.getElementById('overall').innerHTML='· Overall average <b>'+(Math.round(d.avg*10)/10)+'</b> of 5 · '+(d.total||d.count)+' ratings';}
+      }).catch(function(){});
+    var box=document.getElementById('sites');
+    SITES.forEach(function(site){
+      fetch(STATS,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({p_site:site,p_limit:1})})
+        .then(function(r){return r.json()}).then(function(d){
+          if(!d||!(d.total||d.count))return;
+          var el=document.createElement('div');el.className='scard';
+          el.innerHTML='<div class="sn">'+esc(nm(site))+'</div><div class="sa">'+starRow(d.avg)+' <b>'+(Math.round(d.avg*10)/10)+'</b></div><div class="sc">'+(d.total||d.count)+' rated</div>';
+          box.appendChild(el);
+        }).catch(function(){});
+    });
+  }
+  loadStats();
+  document.getElementById('f').addEventListener('change',render);
+  var sel=document.getElementById('f');
+  for(var s=0;s<SITES.length;s++){var o=document.createElement('option');o.value=SITES[s];o.textContent=nm(SITES[s]);sel.appendChild(o)}
+  var done=0;
+  SITES.forEach(function(site){
+    fetch(API,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({p_limit:60,p_site:site})})
+      .then(function(r){return r.json()})
+      .then(function(d){
+        if(d&&d.items&&d.items.length){d.items.forEach(function(it){all.push({name:it.name,body:it.body,rating:it.rating,created_at:it.created_at,site:site})})}
+      })
+      .catch(function(){})
+      .then(function(){done++;if(done===SITES.length)render()});
+  });
+  setTimeout(function(){if(done<SITES.length)render()},6000);
+})();
+</script>
+<script src="https://remoon-counter.pages.dev/counter.js" defer></script>
+<script src="/ig.js" defer></script>
+</body>
+</html>
