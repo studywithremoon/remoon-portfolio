@@ -388,6 +388,11 @@ window.RAFEEQ_EN = {
 (function () {
   var P = window.RAFEEQ_EN && window.RAFEEQ_EN.phrases;
   if (!P) return;
+  P['إيه اللي عجبك في الموقع؟ وإيه اللي محتاج تعديل؟'] = 'What did you like, and what needs fixing?';
+  P['حاجة مش واضحة أو محتاجة تتحسن'] = 'Something unclear or worth improving';
+  P['مثلاً: محمد ع.'] = 'For example: Mohamed A.';
+  P['ميزة نفسك تشوفها في الموقع'] = 'A feature you want to see';
+  P['الصق الدرس هنا...'] = 'Paste your lesson here…';
   P['لسه مفيش آراء منشورة'] = 'No reviews yet';
   P['كن أول واحد يقول رأيه في رفيق'] = 'Be the first to review Rafeeq';
   P['بيتحمّل…'] = 'Loading…';
