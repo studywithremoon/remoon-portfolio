@@ -100,10 +100,14 @@
   }
 
   function swapTo(lang) {
-    var els = d.querySelectorAll('[data-en]');
+    var els = d.querySelectorAll('[data-en],[data-en-alt]');
     if (!els.length) return false;
     for (var i = 0; i < els.length; i++) {
       var el = els[i], en = el.getAttribute('data-en');
+      if (el.hasAttribute('data-en-alt')) {
+        if (!el.hasAttribute('data-ar-alt')) el.setAttribute('data-ar-alt', el.getAttribute('alt') || '');
+        el.setAttribute('alt', lang === 'en' ? el.getAttribute('data-en-alt') : el.getAttribute('data-ar-alt'));
+      }
       if (en === null) continue;
       var tag = el.tagName;
       if (tag === 'META') {
@@ -145,7 +149,7 @@
   // some blocks are injected after the first pass (share/credit widgets): sweep them again
   function late() {
     try {
-      var els = d.querySelectorAll('[data-en]:not([data-ar])');
+      var els = d.querySelectorAll('[data-en]:not([data-ar]),[data-en-alt]:not([data-ar-alt])');
       for (var i = 0; i < els.length; i++) {
         var el = els[i];
         if (el.tagName === 'META' || el.tagName === 'TITLE') continue;
