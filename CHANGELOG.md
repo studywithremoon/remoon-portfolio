@@ -193,7 +193,7 @@
 | 2026-12-07 | /terms/, /privacy/ | readability: links inside the legal pages were the browser's default blue on a dark page (2:1 contrast) | `6e79fcc` |
 | 2026-12-07 | /, /ar/, /accounting-tawazon/, /demo-clinic/ | readability: small section labels on the homepage, the orange section labels on the accounting page (1.75:1 on white), and a soft edge on the clinic portrait so the studio backdrop stops fighting the dark theme | `6e79fcc` |
 | 2026-12-07 | /sites/, /en/sites/, /work/ | sites: a three-up gallery on desktop instead of a 248px column; /work/ takes the site's gold accent instead of its old teal | `e87f087` |
-| 2026-12-07 | /demo-cafe/, /en/demo-cafe/ | demo-cafe: the smallest labels step up a size on desktop | `78bb7df` |
+| 2026-12-07 | /demo-cafe/, /en/demo-cafe/ | demo-cafe: the smallest labels step up a size on desktop | `e5042dd` |
 
 عدد بنود الإضافات: **134**
 
