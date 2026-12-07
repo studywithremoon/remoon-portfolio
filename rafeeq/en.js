@@ -9,7 +9,7 @@ window.RAFEEQ_EN = {
     "حسابي": "Profile",
     "رجوع": "Back",
     "رفيق": "Rafeeq",
-    "ذاكر بذكاء، وكله على جهازك": "Study smarter — everything stays on your device",
+    "ذاكر بذكاء، وكله على جهازك": "Study smarter, all on your device",
     "ذاكرلي بسرعة": "Quick study",
     "الصق أي كلام وهنطلعلك الملخص والكروت والأسئلة": "Paste any text and get a summary, cards and questions",
     "الصق درسك هنا...": "Paste your lesson here…",
