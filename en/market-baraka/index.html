@@ -434,7 +434,7 @@ function render(){
   var L2=list();grid.innerHTML='';
   L2.forEach(function(p){
     var i=P.indexOf(p),el=document.createElement('article');el.className='pd';
-    el.innerHTML='<div class="tp"><span class="gl">'+IC[p.k]+'</span>'+(p.old?'<span class="bdg">'+L.save+' '+ar(Math.round((1-p.p/p.old)*100))+'%</span>':'')+'</div><h4>'+p.n+'</h4><div class="un">'+p.u+'</div>'+
+    el.innerHTML='<div class="tp"><img class="ph" src="/market-baraka/img/p/'+p.sl+'.webp" alt="" width="360" height="360" loading="lazy" decoding="async">'+(p.old?'<span class="bdg">'+L.save+' '+ar(Math.round((1-p.p/p.old)*100))+'%</span>':'')+'</div><h4>'+p.n+'</h4><div class="un">'+p.u+'</div>'+
       '<div class="rw"><div class="pc">'+money(p.p)+(p.old?'<s>'+money(p.old)+'</s>':'')+'</div>'+
       '<button type="button" class="add" aria-label="'+L.addAria+' '+p.n+'">+</button></div>';
     el.querySelector('.add').onclick=function(ev){add(i);var b=ev.currentTarget;b.textContent='✓';b.classList.add('ok');setTimeout(function(){b.textContent='+';b.classList.remove('ok')},900)};
