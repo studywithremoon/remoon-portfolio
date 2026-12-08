@@ -682,7 +682,7 @@ lastY=scrollY;
 
 /* ---------- 3D: lazy loaded after first paint ---------- */
 var started=false, dead=false, force=location.search.indexOf('force3d')>=0;
-function boot(){ if(started||dead||rm) return; started=true;
+function boot(){ if(started||dead||rm) return; if(mobile&&!force){var g=document.getElementById('gl'); if(g) g.style.display='none'; return;} started=true;
   import('./vendor/three.module.min.js').then(function(T){ init(T); }).catch(function(){ dead=true; });
 }
 function bootLater(){ if(window.requestIdleCallback) window.requestIdleCallback(boot,{timeout:1800}); else setTimeout(boot,600); }
