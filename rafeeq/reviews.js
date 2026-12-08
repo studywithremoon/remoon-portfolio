@@ -63,9 +63,9 @@
     });
   }
   function visitsText(v) {
-    if (!v || v.total == null) return '';
-    var t = ar(v.total) + ' زيارة';
-    if (v.today != null) t += ' · ' + ar(v.today) + ' النهاردة';
+    if (!v || v.total == null || !(v.total >= 2000)) return '';
+    var t = 'زيارات الموقع: ' + ar(v.total);
+    if (v.today != null) t += ' · النهاردة ' + ar(v.today);
     return t;
   }
   function paintVisits() {

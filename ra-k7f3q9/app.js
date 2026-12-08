@@ -54,7 +54,7 @@ window.addEventListener('hashchange',route);route();
 var API='https://remoon-counter.pages.dev';
 function ar2(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
 fetch(API+'/stats?s='+encodeURIComponent(location.hostname),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
-  if(!j||!j.total)return;var el=document.getElementById('vcn');if(!el)return;
+  if(!j||!(j.total>=2000))return;var el=document.getElementById('vcn');if(!el)return;
   el.textContent=ar2(j.total.toLocaleString('en-US'));var v=document.getElementById('vc');if(v)v.hidden=false;
 }).catch(function(){});
 })();
