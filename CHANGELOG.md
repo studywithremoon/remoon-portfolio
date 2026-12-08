@@ -200,6 +200,7 @@
 | 2026-12-08 | /barber-royal/, /cafe-hikaya/, /dental-smile/, /wedding-qasr/ +20 | og: the share images are 1200x630 JPEGs cropped from each site's own hero, because WhatsApp renders webp previews unreliably | `f899677` |
 | 2026-12-08 | /codewithremoon/lessons/, /codewithremoon/lessons/2/, /codewithremoon/lessons/3/, /codewithremoon/lessons/4/, /youth-meeting/ | og: the four course lesson pages had a share image but no title, description or url, so a shared lesson link showed a bare address; youth-meeting had no og:url | `cceca34` |
 | 2026-12-08 | /codewithremoon/lessons/, /codewithremoon/lessons/2/, /codewithremoon/lessons/3/, /codewithremoon/lessons/4/ | seo: the four course lesson pages had no meta description at all, so search results had nothing to show under the title; each now carries its own description naming the units it covers, and the share card uses the same text | `8f25d9c` |
+| 2026-12-08 | كل الصفحات (١٤١ صفحة) | تحصين: frame-buster في أول الـbody بيخرج الصفحة من أي إطار، و`/fb.js` بديل للصفحات اللي الـCSP بيمنع فيها الـinline (cafe-hikaya/panel، rafeeq، tree)؛ وmeta author + copyright على كل صفحة؛ وrel=canonical مطلق (٤٣ صفحة مكانش عندها، و٤ كانوا نسبيين)؛ وشيل تكرار copyright في ٣ صفحات | `545d942` |
 
-عدد بنود الإضافات: **148**
+عدد بنود الإضافات: **149**
 
