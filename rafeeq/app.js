@@ -11,32 +11,180 @@
   const norm = s => strip(s).toLowerCase()
     .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
     .replace(/[ؤئ]/g, 'ء').replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '');
+  /* ---- اللغات: كشف تلقائي، وقواعد للغات اللي مفيش بين كلماتها مسافات (صيني/ياباني/كوري) ---- */
+  const HAN = /[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]|[\u{20000}-\u{2FA1F}]/u;
+  const CJK_G = /[\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF]|[\u{20000}-\u{2FA1F}]/gu;
+  const CJK_CH = /[\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF]|[\u{20000}-\u{2FA1F}]/u;
+  const CJK_STOP = new Set(`的 了 是 在 和 有 我 你 他 她 它 们 这 那 也 都 就 而 与 及 或 但 却 很 更 最 不 没 无 要 会 能 可 把 被 让 从 对 为 以 于 由 向 到 给 比 跟 同 又 再 还 只 才 已 曾 将 正 着 过 地 得 之 其 此 该 各 每 些 个 种 样 里 中 上 下 前 后 时 内 外 间 我们 你们 他们 她们 它们 自己 什么 怎么 为什么 因为 所以 但是 而且 或者 以及 如果 虽然 然后 因此 由于 对于 关于 根据 通过 这些 那些 这个 那个 这样 那样 一个 一种 一些 没有 不是 就是 可以 应该 需要 已经 还是 只是 还有 并且 而是 于是 然而 例如 比如 其中 之后 之前 时候 地方 东西 事情 情况 一样 不同 一定 可能 表示 进行 具有 包括 成为 作为 用来 通常 往往 非常 比较 相当 特别 尤其 甚至 无论 不管 只要 只有 除了 即使 尽管 按照 依据 随着 什么 怎么 怎样 如何 是否 一切 各种 整个 全部 部分 之间 方面`.split(/\s+/).filter(Boolean));
+  const LANG_NATIVE = { ar: 'العربية', en: 'English', zh: '中文', ja: '日本語', ko: '한국어', ru: 'Русский', hi: 'हिन्दी', th: 'ไทย', el: 'Ελληνικά', he: 'עברית', other: '—' };
+  const LANG_AR = { ar: 'العربي', en: 'الإنجليزي', zh: 'الصيني', ja: 'الياباني', ko: 'الكوري', ru: 'الروسي', hi: 'الهندي', th: 'التايلاندي', el: 'اليوناني', he: 'العبري', other: 'مش معروف' };
+  const SCRIPT_RE = {
+    ar: /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/g,
+    latin: /[A-Za-z\u00C0-\u024F]/g,
+    han: /[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]/g,
+    kana: /[\u3040-\u30FF]/g,
+    hangul: /[\uAC00-\uD7AF\u1100-\u11FF]/g,
+    cyr: /[\u0400-\u04FF]/g,
+    deva: /[\u0900-\u097F]/g,
+    thai: /[\u0E00-\u0E7F]/g,
+    grek: /[\u0370-\u03FF]/g,
+    hebr: /[\u0590-\u05FF]/g
+  };
+  const isCJK = s => CJK_CH.test(String(s || ''));
+
+  /* كشف اللغة من الحروف نفسها، من غير أي خدمة برّه */
+  function detectLang(text) {
+    const t = String(text || '');
+    const c = {}; let total = 0;
+    for (const k in SCRIPT_RE) { const n = (t.match(SCRIPT_RE[k]) || []).length; c[k] = n; total += n; }
+    let code = 'other';
+    if (!total) return { code: 'other', name: LANG_NATIVE.other, conf: 0, counts: c };
+    const han = c.han, kana = c.kana, hang = c.hangul;
+    if (kana > 0 && kana >= han * 0.06) code = 'ja';
+    else if (hang > 0 && hang >= total * 0.15) code = 'ko';
+    else if (han > 0 && han >= total * 0.15) code = 'zh';
+    else if (c.ar > 0 && c.ar >= c.latin) code = 'ar';
+    else if (c.latin > 0) code = 'en';
+    else if (c.cyr > 0) code = 'ru';
+    else if (c.deva > 0) code = 'hi';
+    else if (c.thai > 0) code = 'th';
+    else if (c.grek > 0) code = 'el';
+    else if (c.hebr > 0) code = 'he';
+    const main = code === 'zh' ? han : code === 'ja' ? han + kana : code === 'ko' ? hang : (code === 'en' ? c.latin : (c[code] || 0));
+    return { code: code, name: LANG_NATIVE[code] || LANG_NATIVE.other, ar: LANG_AR[code] || LANG_AR.other, conf: Math.round((main / total) * 100) / 100, counts: c };
+  }
+
+  /* اختيار المستخدم للغة المادة بيسبق الكشف التلقائي */
+  const LANG_MEMO = new Map();
+  function memoLang(text, code) {
+    if (!text) return;
+    LANG_MEMO.set(String(text), code);
+    if (LANG_MEMO.size > 12) LANG_MEMO.delete(LANG_MEMO.keys().next().value);
+  }
+  function setLang(text, code) {
+    if (!text) return;
+    if (!code || code === 'auto') { LANG_MEMO.delete(String(text)); return; }
+    memoLang(text, code);
+  }
+  function langOf(text) {
+    const k = String(text || '');
+    const hit = LANG_MEMO.get(k);
+    if (hit) return hit;
+    const code = detectLang(k.slice(0, 20000)).code;
+    memoLang(k, code);
+    return code;
+  }
+
+  /* تقسيم الكلمات في اللغات اللي مفيش بينها مسافات: Intl.Segmenter، ولو مش موجود نقطّع ثنائيات */
+  let SEG = null, SEG_TRIED = false;
+  function segmenter() {
+    if (SEG_TRIED) return SEG;
+    SEG_TRIED = true;
+    try { if (typeof Intl !== 'undefined' && Intl.Segmenter) SEG = new Intl.Segmenter('zh', { granularity: 'word' }); } catch (e) { SEG = null; }
+    return SEG;
+  }
+  function pairs(run) {
+    const out = [];
+    if (run.length <= 2) return run ? [run] : out;
+    for (let i = 0; i + 1 < run.length; i += 2) out.push(run.slice(i, i + 2));
+    if (run.length % 2) out.push(run.slice(-1));
+    return out;
+  }
+  function cjkWords(run) {
+    const sg = segmenter();
+    if (sg) {
+      try {
+        const out = [];
+        for (const part of sg.segment(run)) if (part.isWordLike) out.push(part.segment);
+        if (out.length) return out;
+      } catch (e) {}
+    }
+    return pairs(run);
+  }
+
   const stem = w => {
-    let n = norm(w);
+    const s = String(w || '');
+    if (isCJK(s)) return s;
+    let n = norm(s);
     n = n.replace(/^(وال|بال|كال|فال|لل|ال)(?=.{3,})/, '');
     if (n.length > 4 && /^و/.test(n)) n = n.slice(1);
     if (n.length > 5 && /(ها|هم|هن|كم|نا)$/.test(n)) n = n.slice(0, -2);
     return n;
   };
-  const isStop = w => { const n = norm(w); return AR_STOP.has(w) || AR_STOP.has(n) || EN_STOP.has(n) || n.length < 3; };
+  const isStop = w => {
+    const s = String(w || '');
+    if (isCJK(s)) return s.length < 2 || CJK_STOP.has(s);
+    const n = norm(s);
+    return AR_STOP.has(s) || AR_STOP.has(n) || EN_STOP.has(n) || n.length < 3;
+  };
 
   const WORD = /[\p{L}\p{N}_]+/gu;
   const AR_CH = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
   const DIGIT = /[0-9\u0660-\u0669\u06F0-\u06F9]/;
-  const words = s => (strip(s).match(WORD) || []);
+  function words(s) {
+    const str = strip(s);
+    if (!CJK_CH.test(str)) return str.match(WORD) || [];
+    const out = [];
+    const re = /[\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF]+|[\p{L}\p{N}_]+/gu;
+    let m;
+    while ((m = re.exec(str))) {
+      if (CJK_CH.test(m[0])) { const ws = cjkWords(m[0]); for (const w of ws) out.push(w); }
+      else out.push(m[0]);
+    }
+    return out;
+  }
+  /* طول النص بوحدات مفهومة للغة: كلمات للعربي/الإنجليزي، حروف للصيني */
+  const wlen = s => (isCJK(s) ? (String(s).match(CJK_G) || []).length : words(s).length);
   const isArabic = s => (String(s).match(/[\u0600-\u06FF]/g) || []).length > (String(s).match(/[A-Za-z]/g) || []).length;
   const contentWords = s => words(s).filter(w => !isStop(w));
 
   /* ---- تقسيم جمل ---- */
+  /* الصيني/الياباني بيقفل الجملة بعلامة من غير مسافة بعدها، فبنقسّم على العلامة نفسها */
+  const CJK_END = /[。！？；…]/;
+  const CJK_CLOSER = /[」』”’\u3009\u300B\u300D\u300F\u3011）\)\]】]/;
+  function splitCJKLine(line) {
+    const out = []; let cur = '';
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i]; cur += ch;
+      if (CJK_END.test(ch)) {
+        while (i + 1 < line.length && (CJK_CLOSER.test(line[i + 1]) || CJK_END.test(line[i + 1]))) cur += line[++i];
+        if (cur.trim()) out.push(cur.trim());
+        cur = '';
+      }
+    }
+    if (cur.trim()) out.push(cur.trim());
+    return out;
+  }
+  /* سطر طويل من غير علامات ترقيم: نقسمه على الفواصل عشان مايبقاش جملة واحدة طويلة */
+  function splitLongCJK(piece) {
+    const n = (piece.match(CJK_G) || []).length;
+    if (n <= 120) return [piece];
+    const parts = piece.split(/(?<=[，、,；])/);
+    const out = []; let cur = '';
+    for (const part of parts) {
+      if (((cur + part).match(CJK_G) || []).length > 80 && cur) { out.push(cur.trim()); cur = part; }
+      else cur += part;
+    }
+    if (cur.trim()) out.push(cur.trim());
+    return out;
+  }
   function splitSentences(block) {
     const t = String(block).replace(/\r/g, '').replace(/[ \t]+/g, ' ');
+    const forced = langOf(t);
+    const forcedCJK = forced === 'zh' || forced === 'ja' || forced === 'ko';
     const out = [];
     t.split(/\n+/).forEach(line => {
       line = line.trim(); if (!line) return;
-      // نقطة/استفهام/تعجب في آخر الجملة، مع مراعاة الاختصارات والأرقام العشرية
-      line.split(/(?<=[.!?؟۔…])\s+(?=[^\s])/).forEach(p => {
-        p = p.trim();
-        if (p.length > 3) out.push(p);
+      const chunks = (forcedCJK || CJK_CH.test(line)) ? splitCJKLine(line) : [line];
+      chunks.forEach(chunk => {
+        splitLongCJK(chunk).forEach(piece => {
+          // نقطة/استفهام/تعجب في آخر الجملة، مع مراعاة الاختصارات والأرقام العشرية
+          piece.split(/(?<=[.!?؟۔…])\s+(?=[^\s])/).forEach(p => {
+            p = p.trim();
+            const min = CJK_CH.test(p) ? 2 : 4;
+            if (p.length >= min) out.push(p);
+          });
+        });
       });
     });
     return out;
@@ -46,9 +194,20 @@
   /* ---- عناوين وأقسام ---- */
   const HEAD_HINT = /^(?:الفصل|الباب|الوحدة|الدرس|المقدمة|مقدمة|الخاتمة|الخلاصة|الملخص|ملخص|أولا|أولاً|اولا|ثانيا|ثانياً|ثالثا|ثالثاً|رابعا|رابعاً|خامسا|خامساً|سادسا|سابعا|ثامنا|تاسعا|عاشرا|ملاحظة|تعريف|قاعدة|قواعد|شروط|خطوات|أنواع|انواع|أعراض|اعراض|أسباب|اسباب|علاج|تشخيص|تمرين|تمارين|أسئلة|اسئلة|المراجع|المصادر|Chapter|Section|Unit|Lesson|Introduction|Summary|Conclusion|Definition|Types|Causes|Symptoms|Treatment|Diagnosis|Module|Topic|Part|Exercise|Exercises|Activity|Activities|Vocabulary|Grammar|Reading|Writing|Listening|Speaking|Objectives|Key terms|Key words|Review|Revision|Appendix|Glossary|Assessment|Worksheet|Practice|Notes|Example|Examples)(?=[\s:：\-–]|$)/i;
 
-  function isHeading(line, nextLine) {
+  function isHeading(line, nextLine, prevLine) {
     const t = String(line || '').trim();
     if (!t || t.length > 80) return false;
+    if (CJK_CH.test(t)) {
+      const structural = /^第[一二三四五六七八九十百千零〇0-9０-９]+[章节節讲课課单元單元篇部分回]/.test(t)
+        || /^[（(]?[一二三四五六七八九十]+[）)、.．]/.test(t)
+        || (/^[0-9０-９]+[、.．]/.test(t) && t.length <= 24)
+        || (/[：:]$/.test(t) && t.length <= 22);
+      if (structural) return true;
+      const prev = String(prevLine || '').trim();
+      if (prev && !/[。！？；…]$/.test(prev)) return false;
+      if (t.length <= 20 && !/[。！？；，]$/.test(t) && nextLine && wlen(nextLine) >= 12) return true;
+      return false;
+    }
     if (/[.!?؟]$/.test(t) && !/[:：]$/.test(t)) return false;
     const w = words(t).length;
     if (!w || w > 14) return false;
@@ -86,7 +245,8 @@
       const line = lines[i].trim();
       if (!line) continue;
       const next = (lines.slice(i + 1).find(l => l.trim()) || '').trim();
-      if (isHeading(line, next)) {
+      const prevLine = i > 0 ? lines[i - 1] : '';
+      if (isHeading(line, next, prevLine)) {
         if (cur.lines.length) out.push(cur);
         else if (!docTitle && !out.length) docTitle = line.replace(/[:：]\s*$/, '');
         cur = { title: line.replace(/[:：]\s*$/, ''), lines: [] };
@@ -125,12 +285,16 @@
 
   function keywords(text, n = 12) {
     const { f, surface } = freq(text);
-    const heads = new Set(sections(text).map(s => s.title).join(' ').split(/\s+/).filter(Boolean).map(stem));
-    return [...f.entries()]
+    const heads = new Set(contentWords(sections(text).map(s => s.title).join(' ') + ' ' + (sections(text).docTitle || '')).map(stem));
+    let list = [...f.entries()]
       .map(([s, c]) => ({ stem: s, count: c, boost: heads.has(s) ? 1.5 : 1 }))
-      .sort((a, b) => (b.count * b.boost) - (a.count * a.boost))
-      .slice(0, n)
-      .map(x => ({ stem: x.stem, word: bestSurface(surface, x.stem), count: x.count }));
+      .sort((a, b) => (b.count * b.boost) - (a.count * a.boost));
+    // في الصيني كلمة مرة واحدة غالبًا مش مصطلح: نفضّل اللي اتكررت
+    if (CJK_CH.test(String(text)) && list.length > n) {
+      const rep = list.filter(x => x.count >= 2);
+      if (rep.length >= Math.min(n, 4)) list = rep.concat(list.filter(x => x.count < 2));
+    }
+    return list.slice(0, n).map(x => ({ stem: x.stem, word: bestSurface(surface, x.stem), count: x.count }));
   }
 
   /* ---- أدوات التقييم ---- */
@@ -141,7 +305,7 @@
   function scoreSentence(text, s, ctx) {
     const ws = contentWords(s);
     if (!ws.length) return -1;
-    const wc = words(s).length;
+    const wc = wlen(s);
     let sc = 0;
     ws.forEach(w => {
       const c = ctx.f.get(stem(w)) || 0;
@@ -282,13 +446,23 @@
     const add = (term, def) => {
       term = String(term).replace(/^[\-•*\d.)\s]+/, '').replace(/[«»"“”:]/g, '').trim();
       def = String(def).trim();
-      if (!term || words(term).length > 5 || words(def).length < 3) return;
-      if (isStop(term) && words(term).length === 1) return;
+      const cjk = CJK_CH.test(term);
+      if (cjk) term = term.replace(/[就也都才便正还又而则]+$/, '');
+      if (!term || wlen(term) > (cjk ? 12 : 5) || wlen(def) < (cjk ? 6 : 3)) return;
+      if (cjk && /[，,、；;。！？：:]/.test(term)) return;
+      if (isStop(term) && wlen(term) <= (cjk ? 2 : 1)) return;
       const k = norm(term); if (seen.has(k)) return;
       seen.add(k); out.push({ term, def });
     };
+    const CJK_BAD_START = /^[的是在和与及或对为把被从由到这那其所以个一也就都还而但]|^[\u3040-\u30FF]/;
     splitSentences(text).forEach(s => {
       let m;
+      if (CJK_CH.test(s)) {
+        if ((m = s.match(/^(?:所谓|所謂)?([^，。！？；：:]{2,12}?)(?:是指|指的是|被称为|被稱為|称为|稱為|叫做|定义为|定義為|是一种|是一種|是一个|是一個|是一门|是一門)(.{6,})$/))) { if (!CJK_BAD_START.test(m[1])) return add(m[1], m[2]); }
+        if ((m = s.match(/^([^，。！？；：:]{2,12}?)[：:](.{6,})$/))) { if (!CJK_BAD_START.test(m[1])) return add(m[1], m[2]); }
+        if ((m = s.match(/^([^，。！？；：:]{2,12}?)是(.{8,})$/))) { if (!CJK_BAD_START.test(m[1])) return add(m[1], m[2]); }
+        return;
+      }
       if ((m = s.match(/^(?:تعريف|مفهوم)\s+(.{2,40}?)\s*[:：]\s*(.{10,})$/))) return add(m[1], m[2]);
       if ((m = s.match(/^(.{2,45}?)\s+(?:هو|هي|هم|يعتبر|تعتبر|يعرف بأنه|تعرف بأنها|يقصد به|يقصد بها|تعني|يعني|عبارة عن|معناه|معناها)\s+(.{12,})$/))) return add(m[1], m[2]);
       if ((m = s.match(/^(.{2,40}?)\s+(?:is|are|refers to|means|is defined as|can be defined as)\s+(.{12,})$/i))) return add(m[1], m[2]);
@@ -303,16 +477,35 @@
   const freqOf = (kws, st) => (kws.find(k => k.stem === st) || { count: 0 }).count;
 
   function tokensOf(s) {
-    const re = new RegExp(WORD.source, 'gu'); const toks = []; let m;
-    while ((m = re.exec(s))) toks.push({ w: m[0], i: m.index });
+    const str = String(s || '');
+    const toks = [];
+    if (!CJK_CH.test(str)) {
+      const re = new RegExp(WORD.source, 'gu'); let m;
+      while ((m = re.exec(str))) toks.push({ w: m[0], i: m.index });
+      return toks;
+    }
+    const re = /[\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF]+|[\p{L}\p{N}_]+/gu;
+    let m;
+    while ((m = re.exec(str))) {
+      if (!CJK_CH.test(m[0])) { toks.push({ w: m[0], i: m.index }); continue; }
+      const sg = segmenter(); let done = false;
+      if (sg) {
+        try {
+          for (const part of sg.segment(m[0])) if (part.isWordLike && part.segment.length >= 2) toks.push({ w: part.segment, i: m.index + part.index });
+          done = true;
+        } catch (e) { done = false; }
+      }
+      if (!done) for (let k = 0; k + 1 < m[0].length; k++) toks.push({ w: m[0].slice(k, k + 2), i: m.index + k });
+    }
     return toks;
   }
 
   function questions(text, n = 10) {
     const kws = keywords(text, 40);
+    const termsCJK = CJK_CH.test(text) ? definitions(text).map(d => d.term) : [];
     if (kws.length < 4) return [];
     const kwStems = new Set(kws.map(k => k.stem));
-    const sents = splitSentences(text).filter(s => { const l = words(s).length; return l >= 6 && l <= 45; });
+    const sents = splitSentences(text).filter(s => { const l = wlen(s); return l >= (CJK_CH.test(s) ? 12 : 6) && l <= (CJK_CH.test(s) ? 90 : 45); });
     const qs = [];
     for (const s of shuffle(sents)) {
       if (qs.length >= n) break;
@@ -320,6 +513,7 @@
       if (!cands.length) continue;
       cands.sort((a, b) => freqOf(kws, stem(b.w)) - freqOf(kws, stem(a.w)));
       const t = cands[0]; const ans = t.w; const ar = /^ال/.test(ans);
+      if (CJK_CH.test(ans) && (kws.some(k => k.word.length > ans.length && k.word.indexOf(ans) >= 0) || termsCJK.some(t => t.length > ans.length && t.indexOf(ans) >= 0))) continue;
       let dis = shuffle(kws.filter(k => k.stem !== stem(ans)).map(k => k.word)).filter(w => !s.includes(w));
       const same = dis.filter(w => /^ال/.test(w) === ar);
       dis = (same.length >= 3 ? same : dis).slice(0, 3);
@@ -338,11 +532,27 @@
   /* ---- أسئلة مقالية قصيرة (إجابة نموذجية من نفس المادة) ---- */
   const WHY_AR = /\s(?:لأن|بسبب|نتيجة لـ|نتيجة ل|يؤدي إلى|يؤدى إلى|يعتمد على|بيسبب|بيؤدي لـ)\s/;
   const WHY_EN = /\s(?:because|due to|leads to|lead to|results in|result in|depends on|is caused by)\s/i;
+  const WHY_ZH = /(因为|因為|由于|由於|所以|因此|导致|導致|取决于|取決於|使得|是为了|是為了)/;
   function essayQs(text, n = 4) {
-    const sents = splitSentences(text).filter(s => { const l = words(s).length; return l >= 10 && l <= 45; });
+    const sents = splitSentences(text).filter(s => { const l = wlen(s); return l >= 10 && l <= (CJK_CH.test(s) ? 90 : 45); });
     if (sents.length < 3) return [];
     const why = [], gen = [];
     for (const s of shuffle(sents)) {
+      if (!/[。！？.!?]$/.test(s) && wlen(s) < 14) continue;
+      if (CJK_CH.test(s)) {
+        const mz = s.match(WHY_ZH);
+        let qz = null;
+        if (mz) {
+          const head = s.slice(0, mz.index).trim().replace(/[，,、；;：:]$/, '');
+          const tail = s.slice(mz.index + mz[0].length).trim().replace(/[。！？]$/, '');
+          if ((head.match(CJK_G) || []).length >= 3 && (tail.match(CJK_G) || []).length >= 3) qz = '为什么' + head + '？';
+        }
+        if (qz) { if (!why.some(o => o.q === qz)) why.push({ q: qz, a: s.trim() }); continue; }
+        const cut = (s.match(CJK_G) || []).length > 30 ? s.slice(0, 30) + '…' : s;
+        const gz = '简要说明：' + cut.replace(/[。！？]$/, '') + '…';
+        if (!gen.some(o => o.q === gz)) gen.push({ q: gz, a: s.trim() });
+        continue;
+      }
       const arTxt = isArabic(s);
       const m = s.match(arTxt ? WHY_AR : WHY_EN);
       let q = null;
@@ -379,7 +589,7 @@
     const kwStems = new Set(keywords(text, 40).map(k => k.stem));
     const extra = [];
     summarize(text, Math.min(20, max)).forEach(s => {
-      if (extra.length + defs.length >= max || words(s).length > 40) return;
+      if (extra.length + defs.length >= max || wlen(s) > (CJK_CH.test(s) ? 80 : 40)) return;
       const c = tokensOf(s).filter(t => kwStems.has(stem(t.w)) && !isStop(t.w));
       if (!c.length) return;
       const t = c[0];
@@ -411,7 +621,7 @@
         const list = (secs[i] && secs[i].sentences) || [];
         for (const cand of list) {
           if (have.has(cand)) continue;
-          if (words(cand).length < 6) continue;
+          if (wlen(cand) < (CJK_CH.test(cand) ? 10 : 6)) continue;
           extra.push(cand); have.add(cand); usedSecs.add(i); break;
         }
       }
@@ -431,7 +641,8 @@
 
   const api = {
     sentences, splitSentences, sections, keywords, summarize, summarizeDetailed, coverageText,
-    definitions, questions, cards, essayQs, essayBlock, isArabic, shuffle, norm, stem, words, contentWords, isStop
+    definitions, questions, cards, essayQs, essayBlock, isArabic, shuffle, norm, stem, words, contentWords, isStop,
+    detectLang, langOf, setLang, isCJK, wlen, tokensOf, LANG_NATIVE, LANG_AR
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.NLP = api;
@@ -484,6 +695,10 @@
   const AR_G = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/g;
   const RTL_STRONG = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
   const countAr = s => (String(s).match(AR_G) || []).length;
+
+  const detectTextLang = t => {
+    try { return (window.NLP && window.NLP.detectLang) ? window.NLP.detectLang(t).code : ''; } catch (e) { return ''; }
+  };
 
   const isRTLText = s => {
     const ar = countAr(s);
@@ -562,13 +777,19 @@
       r.dead = true;
     }
     for (const r of runs) {
-      if (r.parts.length > 1 && !/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/.test(r.parts.join(''))) r.parts.reverse();
+      // القلب للأسطر اللي بتتكتب من اليمين بس. سطر لاتيني أو صيني ترتيبه صح زي ما هو
+      if (rtl && r.parts.length > 1 && !/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/.test(r.parts.join(''))) r.parts.reverse();
       r.s = r.parts.join('');
     }
     const live = runs.filter(r => !r.dead);
     runs.length = 0; runs.push(...live);
+    const CJKEDGE = /[\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF]$|[\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF]/;
     let out = runs[0].s;
-    for (let i = 1; i < runs.length; i++) out += (runs[i].space ? ' ' : '') + runs[i].s;
+    for (let i = 1; i < runs.length; i++) {
+      // الصيني والياباني مالهمش مسافات بين الكلمات، فمنحطش مسافة جوه الجملة
+      const glue = CJKEDGE.test(runs[i - 1].s) && CJKEDGE.test(runs[i].s);
+      out += ((runs[i].space && !glue) ? ' ' : '') + runs[i].s;
+    }
     out = out.replace(/(^|\s)\.([A-Za-z][A-Za-z0-9\-]*)/g, '$1$2.');
     out = out.replace(/\)([^()]{1,60})\(/g, '($1)');
     out = out.replace(/\.\(([^()]{1,60})\)/g, ' ($1).');
@@ -602,9 +823,19 @@
   }
 
   const HEAD_START = /^(?:الفصل|الباب|الوحدة|الدرس|المقدمة|مقدمة|الخاتمة|الخلاصة|الملخص|ملخص|المراجع|المصادر|Chapter|Section|Unit|Lesson)\b/i;
+  const CJK_ANY = /[\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF]/;
   const looksHeading = l => {
-    const w = (l.match(/[^\s]+/g) || []).length;
-    return (w <= 7 && l.length <= 60) || HEAD_START.test(l);
+    const str = String(l || '');
+    if (CJK_ANY.test(str)) {
+      // في الصيني السطر القصير غالبًا سطر مقطوع مكمّل، مش عنوان. العنوان له شكل معروف
+      if (/^第[一二三四五六七八九十百千零〇0-9]+[章节節讲课課单元單元篇部分回]/.test(str)) return true;
+      if (/^[（(]?[一二三四五六七八九十]+[）)、.．]/.test(str)) return true;
+      if (/^[0-9]+[、.．]/.test(str) && str.length <= 24) return true;
+      if (/[：:]$/.test(str) && str.length <= 22) return true;
+      return false;
+    }
+    const w = (str.match(/[^\s]+/g) || []).length;
+    return (w <= 7 && str.length <= 60) || HEAD_START.test(str);
   };
   const startsNewLine = t => /^[:：،.\u2022\-*\u2013\u2014]|^[\(\[]?(?:[0-9\u0660-\u0669]{1,2})[.)\-]/.test(t);
 
@@ -617,12 +848,18 @@
       if (prev) {
         const gap = prev.y - ln.y;
         const lh = Math.max(prev.size || 10, ln.size || 10);
-        merge = !/[.!?\u061F\u06D4\u2026:]$/.test(prev.text)
+        // عنوان بخط أكبر من اللي بعده: مش سطر مكمّل، حتى لو مش منتهي بعلامة
+        const bigger = prev.size && ln.size && prev.size > ln.size * 1.15;
+        merge = !bigger
+          && !/[.!?\u061F\u06D4\u2026:]$/.test(prev.text)
           && !looksHeading(prev.text)
           && !startsNewLine(ln.text)
           && gap > -lh * 0.5;
       }
-      if (merge) out[out.length - 1] = { text: prev.text + ' ' + ln.text, y: prev.y, size: prev.size };
+      if (merge) {
+        const cj = /[\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]$/.test(prev.text) && /^[\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]/.test(ln.text);
+        out[out.length - 1] = { text: prev.text + (cj ? '' : ' ') + ln.text, y: prev.y, size: prev.size };
+      }
       else out.push({ text: ln.text, y: ln.y, size: ln.size });
     }
     return out.map(l => l.text);
@@ -642,7 +879,7 @@
       if ((cp >= 0xE000 && cp <= 0xF8FF) || cp >= 0xF0000) { pua++; bad++; continue; }
       if (cp < 0x20) { bad++; continue; }
       if (/[\p{L}\p{N}]/u.test(ch)) { letters++; continue; }
-      if (/[.,;:!?%()\[\]\-–—\/'"«»،؛؟…+=*&@#_~^<>|٠-٩0-9]/.test(ch)) { punct++; continue; }
+      if (/[.,;:!?%()\[\]\-–—\/'"«»،؛؟…+=*&*@#_~^<>|٠-٩0-9]/.test(ch) || /[\u3000-\u303F\uFF00-\uFF65\u30FC\u2018\u2019\u201C\u201D]/.test(ch)) { punct++; continue; }
       bad++;
     }
     const n = chars.length;
@@ -652,14 +889,16 @@
     const arabic = countAr(text);
     const latin = (text.match(/[A-Za-z]/g) || []).length;
     const digits = (text.match(/[0-9\u0660-\u0669\u06F0-\u06F9]/g) || []).length;
-    const hasWords = (text.match(/[\p{L}]{2,}/gu) || []).length >= 2;
+    const cjkChars = (text.match(/[\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF]/g) || []).length;
+    const hasWords = (text.match(/[\p{L}]{2,}/gu) || []).length >= 2 || cjkChars >= 8;
     let ok = true, reason = '';
     if (pua + repl > Math.max(2, n * 0.02)) { ok = false; reason = 'cmap'; }
     else if (badRatio > 0.28) { ok = false; reason = 'symbols'; }
     else if (letterRatio < 0.42) { ok = false; reason = 'symbols'; }
     else if (!hasWords) { ok = false; reason = 'words'; }
     else if (topShare > 0.45 && n > 40) { ok = false; reason = 'repeat'; }
-    return { ok, reason, chars: n, letters, arabic, latin, digits, letterRatio: +letterRatio.toFixed(2), badRatio: +badRatio.toFixed(2), hasWords };
+    const lang = (window.NLP && window.NLP.detectLang) ? window.NLP.detectLang(text) : null;
+    return { ok, reason, chars: n, letters, arabic, latin, digits, cjk: cjkChars, letterRatio: +letterRatio.toFixed(2), badRatio: +badRatio.toFixed(2), hasWords, lang: lang ? lang.code : '' };
   }
 
   function clean(text) {
@@ -736,7 +975,8 @@
     const onProgress = opts.onProgress || (() => {});
     const pdfjs = await getPdfjs();
     const data = await file.arrayBuffer();
-    const doc = await pdfjs.getDocument({ data }).promise;
+    // ملفات PDF الصينية كتير بتستخدم خطوط CID محتاجة خرائط حروف (cmaps) عشان النص يتقرا
+    const doc = await pdfjs.getDocument({ data, cMapUrl: BASE + 'cmaps/', cMapPacked: true, standardFontDataUrl: BASE + 'fonts/' }).promise;
     const total = Math.min(doc.numPages, MAX_PAGES);
     const pages = [];
     const unreadable = [];
@@ -785,6 +1025,7 @@
         ocrPages,
         unreadable,
         chars: joined.length,
+        lang: detectTextLang(joined),
         source: 'pdf'
       }
     };
@@ -798,7 +1039,7 @@
     if (!q.ok || text.length < 10) {
       return { text: '', meta: { source: 'image', unreadable: [1], ocrPages: 1, chars: 0, pages: 1, readPages: 1, truncated: false } };
     }
-    return { text, meta: { source: 'image', ocrPages: 1, unreadable: [], chars: text.length, pages: 1, readPages: 1, truncated: false } };
+    return { text, meta: { source: 'image', ocrPages: 1, unreadable: [], chars: text.length, pages: 1, readPages: 1, truncated: false, lang: detectTextLang(text) } };
   }
 
   /* ---------- Word و PowerPoint (فك zip + XML على الجهاز) ---------- */
@@ -861,7 +1102,7 @@
       text = parts.join('\n\n');
     }
     const q = assess(text);
-    return { text, meta: { source: isDoc ? 'docx' : 'pptx', pages: 0, readPages: 0, truncated: false, ocrPages: 0, unreadable: q.ok && text.length > 40 ? [] : [1], chars: text.length } };
+    return { text, meta: { source: isDoc ? 'docx' : 'pptx', pages: 0, readPages: 0, truncated: false, ocrPages: 0, unreadable: q.ok && text.length > 40 ? [] : [1], chars: text.length, lang: detectTextLang(text) } };
   }
 
   async function readFile(file, opts = {}) {
@@ -945,7 +1186,19 @@
     while (s.has(t)) { n++; t -= DAY; }
     return n;
   }
-  const mat = id => db.materials.find(m => m.id === id);
+  const mat = id => {
+    const m = db.materials.find(x => x.id === id);
+    if (m && window.NLP && NLP.setLang) NLP.setLang(m.text, m.lang || 'auto');
+    return m;
+  };
+  /* أسماء اللغات في الواجهة */
+  const langLabel = code => {
+    const det = { ar: 'العربي', en: 'الإنجليزي', zh: 'الصيني', ja: 'الياباني', ko: 'الكوري', ru: 'الروسي', hi: 'الهندي', th: 'التايلاندي', el: 'اليوناني', he: 'العبري', other: 'مش معروف' };
+    const nat = { ar: 'العربية', en: 'English', zh: '中文', ja: '日本語', ko: '한국어', ru: 'Русский', hi: 'हिन्दी', th: 'ไทย', el: 'Ελληνικά', he: 'עברית', other: '—' };
+    return L.lang === 'ar' ? (det[code] || code) : (nat[code] || code);
+  };
+  const LANG_CHOICES = () => [['auto', L.pick('تلقائي (من النص)', 'Auto (from the text)')], ['ar', 'العربية'], ['en', 'English'], ['zh', '中文']];
+  const langSelect = (sel, attrs) => `<select class="in langsel" ${attrs || ''}>${LANG_CHOICES().map(([v, t]) => `<option value="${v}"${sel === v ? ' selected' : ''}>${t}</option>`).join('')}</select>`;
 
   /* ---------- أيقونات ---------- */
   const P = {
@@ -1058,6 +1311,9 @@
       <div class="card form">
         <label for="mt">اسم المادة</label>
         <input type="text" id="mt" placeholder="مثلاً: أحياء — فصائل الدم" value="">
+        <label for="mlang">${L.pick('لغة المادة', 'Material language')}</label>
+        ${langSelect('auto', 'id="mlang" aria-label="' + L.pick('لغة المادة', 'Material language') + '"')}
+        <p class="muted small" style="margin:-6px 0 10px">${L.pick('سيبها «تلقائي» ورفيق يكتشف اللغة من النص. اختار اللغة لو النص مخلوط أو الكشف غلط.', 'Leave it on auto and Rafeeq detects the language from the text. Pick one if the text is mixed or detection is wrong.')}</p>
         <label for="mx">المحتوى</label>
         <textarea class="in" id="mx" placeholder="الصق الدرس هنا...">${esc(prefill || (st && st.text) || '')}</textarea>
         <div class="drop">
@@ -1117,6 +1373,7 @@
       impState = { text: mx ? mx.value : text, meta };
 
       const bits = [];
+      if (meta.lang) bits.push(`${L.pick('اللغة', 'Language')}: ${langLabel(meta.lang)}`);
       if (meta.pages) bits.push(`${ar(meta.readPages || meta.pages)} صفحة`);
       if (meta.ocrPages) bits.push(`${ar(meta.ocrPages)} صفحة اتقرت بالصورة`);
       bits.push(`${ar(text.length)} حرف`);
@@ -1124,6 +1381,7 @@
       if (meta.unreadable && meta.unreadable.length) warn += `<div class="warn">صفحات مقدرناش نقراها: ${meta.unreadable.slice(0, 8).map(p => ar(p)).join('، ')}${meta.unreadable.length > 8 ? ' وغيرها' : ''}. النص اللي فوق ناقصها.</div>`;
       if (meta.truncated) warn += `<div class="warn">الملف ${ar(meta.pages)} صفحة، وأقصى حد عندنا ${ar(window.RafeeqImport.MAX_PAGES)} صفحة، فقرينا أول ${ar(meta.readPages)} صفحة بس.</div>`;
       if (meta.ocrPages) warn += `<div class="warn">${ar(meta.ocrPages)} صفحة اتقرت بالصورة لأن خطها مش بيسمح بقراءة النص. الحروف الإنجليزية والأرقام في الصفحات دي ممكن تطلع غلط، فراجعها.</div>`;
+      if (meta.lang === 'zh' && (meta.unreadable && meta.unreadable.length)) warn += `<div class="warn">${L.pick('فيه صفحات في الملف ده صور ومفيهاش نص، وقراءة الصور بالصيني لسه مش مدعومة. لو الملف صور، هات نسخة فيها نص.', 'Some pages are images with no text layer, and image reading does not cover Chinese yet. If the file is scanned, get a version that has text.')}</div>`;
       setImp(`<div class="note ok"><div class="rowline"><span>تمام، النص اتقرا</span><span class="pct">${Math.round((Date.now() - t0) / 1000)}s</span></div><div class="muted small">${bits.join(' · ')}</div>${warn}<div class="muted small" style="margin-top:6px">راجعه وصحّح أي غلطة قبل ما تحفظ.</div></div>`);
       mark();
     } catch (e) {
@@ -1132,10 +1390,13 @@
     }
   }
 
-  function newMaterial(title, text, meta) {
+  function newMaterial(title, text, meta, lang) {
     text = String(text).trim();
+    const code = lang && lang !== 'auto' ? lang : 'auto';
+    NLP.setLang(text, code);
     const cards = NLP.cards(text, 40).map(c => ({ id: uid(), ...c, box: 0, due: 0 }));
-    const m = { id: uid(), title: title || text.slice(0, 30), text, created: Date.now(), cards, sumLen: 'med', meta: meta || null };
+    const detected = NLP.detectLang(text).code;
+    const m = { id: uid(), title: title || text.slice(0, 30), text, created: Date.now(), cards, sumLen: 'med', meta: meta || null, lang: code, langDetected: detected };
     db.materials.push(m); save(); qUse(); return m;
   }
 
@@ -1195,6 +1456,7 @@
           <div class="cardhead"><h3>الملخص</h3><div class="seg" role="group" aria-label="طول الملخص">${Object.keys(SUM_LEN).map(k => `<button class="${m.sumLen === k ? 'on' : ''}" data-a="sumLen" data-v="${k}">${SUM_LEN[k]}</button>`).join('')}</div></div>
           ${pts.length ? pts.map(p => `<div class="pt">${esc(p)}</div>`).join('') : '<p class="muted">النص قصير أوي، ضيف كلام أكتر.</p>'}
           ${coverageNote(m, d.info)}
+          <div class="langrow"><b>${L.pick('لغة المادة', 'Material language')}</b>${langSelect(m.lang || 'auto', `data-a="matLang" data-id="${m.id}" aria-label="${L.pick('لغة المادة', 'Material language')}"`)}<span class="muted small">${L.pick('المكتشفة', 'Detected')}: ${langLabel((m.lang && m.lang !== 'auto') ? m.lang : (NLP.detectLang(m.text).code))}</span></div>
           <div class="actions">
             <button class="btn alt sm" data-a="print">${ic('print', 16)} اطبع</button>
             <button class="btn alt sm" data-a="copySum">${ic('copy', 16)} انسخ</button>
@@ -1226,11 +1488,12 @@
       body = `<div class="card"><div class="cardhead"><h3>النص الأصلي</h3><small class="muted">${ar(m.text.length)} حرف</small></div><div class="rawtext">${esc(m.text)}</div></div>
         <button class="btn danger block" data-a="delMat" data-id="${id}">امسح المادة</button>`;
     }
-    const wcount = NLP.words(m.text).length;
-    const mins = Math.max(1, Math.round(wcount / 180));
+    const cjkMat = NLP.isCJK(m.text);
+    const wcount = NLP.wlen(m.text);
+    const mins = Math.max(1, Math.round(wcount / (cjkMat ? 350 : 180)));
     const bits = [];
     if (m.meta && m.meta.pages) bits.push(`${ar(m.meta.pages)} صفحة`);
-    bits.push(`${ar(wcount)} كلمة`);
+    bits.push(cjkMat ? `${ar(wcount)} ${L.pick('حرف', 'characters')}` : `${ar(wcount)} كلمة`);
     bits.push(`~${ar(mins)} دقيقة قراءة`);
     if (m.meta && m.meta.ocrPages) bits.push('قراءة بالصورة');
     const sub = bits.join(' · ');
@@ -1429,6 +1692,16 @@
 
   function go(h) { if (location.hash === h) route(); else location.hash = h; }
 
+  document.addEventListener('change', e => {
+    const el = e.target.closest('[data-a="matLang"]');
+    if (!el) return;
+    const m = mat(el.dataset.id); if (!m) return;
+    m.lang = el.value || 'auto';
+    NLP.setLang(m.text, m.lang);
+    m.cards = NLP.cards(m.text, 40).map(c => ({ id: uid(), ...c, box: 0, due: 0 }));
+    save(); toast(L.pick('اتغيرت لغة المادة', 'Material language changed')); route();
+  });
+
   document.addEventListener('click', e => {
     const g = e.target.closest('[data-go]');
     if (g) { e.preventDefault(); return go(g.dataset.go); }
@@ -1443,7 +1716,8 @@
       if (t.trim().length < 40) return toast('النص قصير، ضيف كلام أكتر');
       if (qLeft() <= 0) return toast(QCAP());
       const meta = impState && impState.meta ? impState.meta : null;
-      const m = newMaterial(document.getElementById('mt').value.trim(), t, meta);
+      const ml = document.getElementById('mlang');
+      const m = newMaterial(document.getElementById('mt').value.trim(), t, meta, ml ? ml.value : 'auto');
       impState = null; mark(); buzz(12); toast('اتحفظت'); go('#/m/' + m.id);
     }
     else if (a === 'sumLen') {
@@ -1828,11 +2102,14 @@
       const u = new SpeechSynthesisUtterance(t.slice(0, 4000));
       const vs = speechSynthesis.getVoices() || [];
       const wantAr = L.isArabic(t);
+      const wantZh = !wantAr && /[\u3400-\u4DBF\u4E00-\u9FFF]/.test(t);
       const v = wantAr
         ? (vs.find(x => /^ar/i.test(x.lang)) || vs.find(x => /arabic/i.test(x.name)))
-        : (vs.find(x => /^en[-_]/i.test(x.lang)) || vs.find(x => /english/i.test(x.name)));
+        : wantZh
+          ? (vs.find(x => /^zh/i.test(x.lang)) || vs.find(x => /chinese|中文|普通話|普通话/i.test(x.name)))
+          : (vs.find(x => /^en[-_]/i.test(x.lang)) || vs.find(x => /english/i.test(x.name)));
       if (v) u.voice = v;
-      u.lang = v ? v.lang : (wantAr ? 'ar-EG' : 'en-US'); u.rate = wantAr ? 0.95 : 1;
+      u.lang = v ? v.lang : (wantAr ? 'ar-EG' : wantZh ? 'zh-CN' : 'en-US'); u.rate = wantAr ? 0.95 : 1;
       speechSynthesis.speak(u);
       toast('بيقرا... اضغط تاني عشان توقف');
     } catch (e) { toast('مش قادرين نشغل الصوت'); }
