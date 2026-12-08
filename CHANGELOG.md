@@ -205,6 +205,7 @@
 | 2026-12-08 | /.github/workflows/ship31.yml/ | security: the tree-assets workflow downloaded a script from a worker and ran it with contents:write, so whoever controlled that worker could push code to the site; the workflow is deleted | `9b8d6a1` |
 | 2026-12-08 | /.github/treeharden.py/, /.github/workflows/tree-sync.yml/, /tree/ | security: the sync overwrote tree/index.html on every run and dropped its hardening, so a step now re-applies the frame-buster, author/copyright and canonical from a file in the repo | `1bdbbb8` |
 | 2026-12-08 | قاعدة بيانات client-panels (portfolio_content) | security: any visitor with the publishable key could read updated_by and pull the owner's email; anon now has column-level select on key, value and updated_at only | قاعدة البيانات |
+| 2026-12-08 | /status/ | الصفحة كانت بتقول «كل المواقع اللي شغالة» وفيها ١٢ سطر بس، بينما /sites/ بيعرض ٣٦ موقع شغال؛ اتضافت ٣٠ صفحة (٢٤ موقع عميل + ٦ ديمو) بأسماء عربية وإنجليزية منقولة من /sites/ نفسها، والجملة التعريفية بقت تقول اللي الصفحة بتغطيه فعلاً | `fa5e65f` |
 
-عدد بنود الإضافات: **152**
+عدد بنود الإضافات: **153**
 
