@@ -246,7 +246,7 @@ let CATS=['الكل'];
 let cat='الكل',cart={},favs={};
 try{cart=JSON.parse(localStorage.getItem('lamsa_cart')||'{}');favs=JSON.parse(localStorage.getItem('lamsa_fav')||'{}')}catch(e){}
 const $=s=>document.querySelector(s);
-const im=u=>u;
+const im=u=>u.replace(/\.jpe?g$/i,'.webp');
 const fmt=n=>n.toLocaleString('en-US')+' ج';
 function stars(r){return '★'.repeat(r)+'☆'.repeat(5-r)}
 function save(){localStorage.setItem('lamsa_cart',JSON.stringify(cart));localStorage.setItem('lamsa_fav',JSON.stringify(favs))}
