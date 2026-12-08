@@ -2,6 +2,11 @@
 /* لغة الموقع: عربي (فصحى بسيطة) لمصر والدول العربية، إنجليزي لباقي الدول. الكشف من /api/country (cf-ipcountry) + تبديل يدوي محفوظ */
 (function(){
 var D={
+"ياقوت بنفسجي": "Purple sapphire",
+"كرة ذهبية منقوشة": "Engraved gold ball",
+"باقة برو: كل الزينة": "PRO pack: all ornaments",
+"كلاسيكي": "Classic",
+
 "رقمك اختياري، ولن يظهر لأي زائر. يراه صاحب الشجرة فقط.": "Your number is optional. Only the tree owner sees it, never visitors.",
 "استكشف الأشجار": "Explore trees",
 "أشجار فتح أصحابها بابها للزوار. اضغط على أي شجرة تشوف صاحبها وتسيب له رسالة.": "Trees their owners opened to visitors. Open any tree to see its owner and leave a message.",
