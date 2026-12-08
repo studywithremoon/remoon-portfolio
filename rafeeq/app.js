@@ -674,20 +674,27 @@
     return window.pdfjsLib;
   }
 
-  let workerPromise = null;
-  function getOcr(onProgress) {
-    if (workerPromise) return workerPromise;
-    workerPromise = (async () => {
-      await loadScript(BASE + 'tess.min.js');
-      return window.Tesseract.createWorker(['ara', 'eng'], 1, {
-        workerPath: BASE + 'tess-worker.min.js',
-        corePath: BASE + 'tess-core.wasm.js',
-        langPath: BASE,
-        gzip: true,
-        logger: m => { if (m.status === 'recognizing text' && onProgress) onProgress(m.progress); }
-      });
-    })();
-    return workerPromise;
+  /* OCR: العربي والإنجليزي جاهزين على الموقع. الصيني (chi_sim) ملفه مش بيتحمّل
+     غير لما حد يرفع حاجة صينية فعلاً، فمفيش أي وزن زيادة على التحميل العادي. */
+  const LANGS_AR = ['ara', 'eng'];
+  const LANGS_ZH = ['chi_sim', 'eng'];
+  const workers = {};
+  let ocrProgress = null;
+  function getOcr(langs) {
+    const key = (langs || LANGS_AR).join('+');
+    if (!workers[key]) {
+      workers[key] = (async () => {
+        await loadScript(BASE + 'tess.min.js');
+        return window.Tesseract.createWorker(key.split('+'), 1, {
+          workerPath: BASE + 'tess-worker.min.js',
+          corePath: BASE + 'tess-core.wasm.js',
+          langPath: BASE,
+          gzip: true,
+          logger: m => { if (m.status === 'recognizing text' && ocrProgress) ocrProgress(m.progress); }
+        });
+      })();
+    }
+    return workers[key];
   }
 
   /* ---------- تجميع النص من طبقة نص PDF ---------- */
@@ -945,13 +952,20 @@
     } catch (e) { return false; }
   }
 
-  async function ocrCanvas(canvas, onProgress) {
-    const worker = await getOcr(onProgress);
+  const CJK_G = /[\u3400-\u9FFF\uF900-\uFAFF]/g;
+  const countCJK = s => (String(s).match(CJK_G) || []).length;
+  const countWords = s => (String(s).match(/[A-Za-z\u0600-\u06FF]/g) || []).length;
+  const looksEmpty = t => countWords(t) < 12 && countCJK(t) < 8;
+
+  async function ocrCanvas(canvas, onProgress, langs) {
+    ocrProgress = onProgress || null;
+    const worker = await getOcr(langs);
     const res = await worker.recognize(canvas);
+    ocrProgress = null;
     return (res && res.data && res.data.text) || '';
   }
 
-  async function ocrImage(file, onProgress) {
+  async function ocrImage(file, onProgress, langs) {
     const img = await new Promise((resolve, reject) => {
       const el = new Image();
       el.onload = () => resolve(el);
@@ -967,7 +981,7 @@
     ctx.fillStyle = '#fff';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-    return ocrCanvas(canvas, onProgress);
+    return ocrCanvas(canvas, onProgress, langs);
   }
 
   /* ---------- قراءة PDF ---------- */
@@ -981,6 +995,8 @@
     const pages = [];
     const unreadable = [];
     let ocrPages = 0;
+    // لو المستخدم اختار الصيني، أو النص اللي في الملف صيني، نقرا الصفحات المصوّرة بالصيني
+    let zhHint = opts.lang === 'zh';
 
     for (let p = 1; p <= total; p++) {
       onProgress(`بنقرا صفحة ${p} من ${total}`, (p - 1) / total);
@@ -999,9 +1015,14 @@
           onProgress(`صفحة ${p} من ${total}: بنقراها بالصورة`, (p - 0.5) / total);
           const canvas = await renderPage(page, 2);
           if (isBlankCanvas(canvas)) { pages.push(''); continue; }
-          const ocr = clean(await ocrCanvas(canvas, pr => {
-            onProgress(`صفحة ${p} من ${total}: بنقرا بالصورة ${Math.round((pr || 0) * 100)}%`, (p - 0.5 + (pr || 0) * 0.5) / total);
-          }));
+          const prog = pr => onProgress(`صفحة ${p} من ${total}: بنقرا بالصورة ${Math.round((pr || 0) * 100)}%`, (p - 0.5 + (pr || 0) * 0.5) / total);
+          let ocr = clean(await ocrCanvas(canvas, prog, zhHint ? LANGS_ZH : LANGS_AR));
+          if (!zhHint && looksEmpty(ocr)) {
+            // الصفحة مفيهاش حروف عربية أو إنجليزية → غالبًا صينية، نجرّبها بالصيني
+            onProgress(`صفحة ${p} من ${total}: بنجرّب القراءة بالصيني`, (p - 0.5) / total);
+            const zh = clean(await ocrCanvas(canvas, prog, LANGS_ZH));
+            if (zh.length > ocr.length) { ocr = zh; zhHint = true; }
+          }
           const q2 = assess(ocr);
           if (q2.ok) { text = ocr; ocrPages++; }
           else { unreadable.push(p); text = ''; }
@@ -1011,6 +1032,7 @@
         }
       } else {
         text = clean(text);
+        if (!zhHint && countCJK(text) >= 8) zhHint = true;
       }
       pages.push(text);
     }
@@ -1034,7 +1056,12 @@
   async function readImage(file, opts = {}) {
     const onProgress = opts.onProgress || (() => {});
     onProgress('بنقرا الصورة...', 0.2);
-    const text = clean(await ocrImage(file, pr => onProgress(`بنقرا الصورة ${Math.round((pr || 0) * 100)}%`, 0.2 + (pr || 0) * 0.8)));
+    const prog = pr => onProgress(`بنقرا الصورة ${Math.round((pr || 0) * 100)}%`, 0.2 + (pr || 0) * 0.8);
+    let text = clean(await ocrImage(file, prog, opts.lang === 'zh' ? LANGS_ZH : LANGS_AR));
+    if (opts.lang !== 'zh' && looksEmpty(text)) {
+      const zh = clean(await ocrImage(file, prog, LANGS_ZH));
+      if (zh.length > text.length) text = zh;
+    }
     const q = assess(text);
     if (!q.ok || text.length < 10) {
       return { text: '', meta: { source: 'image', unreadable: [1], ocrPages: 1, chars: 0, pages: 1, readPages: 1, truncated: false } };
@@ -1380,7 +1407,7 @@
       let warn = '';
       if (meta.unreadable && meta.unreadable.length) warn += `<div class="warn">صفحات مقدرناش نقراها: ${meta.unreadable.slice(0, 8).map(p => ar(p)).join('، ')}${meta.unreadable.length > 8 ? ' وغيرها' : ''}. النص اللي فوق ناقصها.</div>`;
       if (meta.truncated) warn += `<div class="warn">الملف ${ar(meta.pages)} صفحة، وأقصى حد عندنا ${ar(window.RafeeqImport.MAX_PAGES)} صفحة، فقرينا أول ${ar(meta.readPages)} صفحة بس.</div>`;
-      if (meta.ocrPages) warn += `<div class="warn">${ar(meta.ocrPages)} صفحة اتقرت بالصورة لأن خطها مش بيسمح بقراءة النص. الحروف الإنجليزية والأرقام في الصفحات دي ممكن تطلع غلط، فراجعها.</div>`;
+      if (meta.ocrPages) warn += `<div class="warn">${ar(meta.ocrPages)} صفحة اتقرت بالصورة لأن خطها مش بيسمح بقراءة النص. الحروف الإنجليزية والأرقام في الصفحات دي ممكن تطلع غلط، فراجعها.${meta.lang === 'zh' ? L.pick(' وقراءة الصيني بالصورة تقريبية، راجعها من تبويب «النص».', ' Chinese image reading is approximate, check it in the text tab.') : ''}</div>`;
       if (meta.lang === 'zh' && (meta.unreadable && meta.unreadable.length)) warn += `<div class="warn">${L.pick('فيه صفحات في الملف ده صور ومفيهاش نص، وقراءة الصور بالصيني لسه مش مدعومة. لو الملف صور، هات نسخة فيها نص.', 'Some pages are images with no text layer, and image reading does not cover Chinese yet. If the file is scanned, get a version that has text.')}</div>`;
       setImp(`<div class="note ok"><div class="rowline"><span>تمام، النص اتقرا</span><span class="pct">${Math.round((Date.now() - t0) / 1000)}s</span></div><div class="muted small">${bits.join(' · ')}</div>${warn}<div class="muted small" style="margin-top:6px">راجعه وصحّح أي غلطة قبل ما تحفظ.</div></div>`);
       mark();
