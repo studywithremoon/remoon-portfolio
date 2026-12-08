@@ -59,8 +59,11 @@ function guess(){var c=LS.get('xt_cc');if(c)return AR.indexOf(c)>=0?'ar':'en';
  return (nl.indexOf('ar')==0||/^(Africa\/(Cairo|Tripoli|Tunis|Algiers|Casablanca|Khartoum)|Asia\/(Riyadh|Dubai|Kuwait|Qatar|Bahrain|Muscat|Amman|Beirut|Damascus|Baghdad|Aden|Gaza|Hebron))/.test(tz))?'ar':'en'}
 if(!lang)lang=guess();
 window.XT_LANG=lang;
-/* كشف الدولة من السيرفر، وتصحيح اللغة مرة واحدة لو مفيش اختيار يدوي */
-try{window.XT_CC=fetch('https://remoon-geo.pages.dev/geo').then(function(r){return r.json()});window.XT_CC.then(function(j){var c=(j&&j.country)||'';if(!c)return;LS.set('xt_cc',c);if(manual)return;var want=AR.indexOf(c)>=0?'ar':'en';if(want!==lang&&!sessionStorage.getItem('xt_lg_fix')){try{sessionStorage.setItem('xt_lg_fix','1')}catch(e){}location.reload()}}).catch(function(){})}catch(e){}
+/* كشف الدولة من السيرفر: بنستخدمها قبل أول رسم بدل ما نعمل reload */
+var ccP=null;
+try{window.XT_CC=fetch('https://remoon-geo.pages.dev/geo').then(function(r){return r.json()}).catch(function(){return null});
+ ccP=window.XT_CC.then(function(j){var c=(j&&j.country)||'';if(c)LS.set('xt_cc',c);return c}).catch(function(){return ''})}catch(e){}
+function applyCC(c){if(manual||!c)return;var want=AR.indexOf(c)>=0?'ar':'en';if(want!==lang){lang=want;window.XT_LANG=lang}}
 function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
 var keys=Object.keys(D).sort(function(a,b){return b.length-a.length});
 var re=new RegExp(keys.filter(function(k){return k.length>=8}).map(esc).join('|'),'g');
@@ -84,6 +87,7 @@ function button(){var f=document.querySelector('.ft'),b=document.createElement('
 function start(){button();if(lang!=='en')return;var st=document.createElement('style');st.textContent='html[dir=ltr] #gBack svg,html[dir=ltr] .sh .circ svg.bk{transform:scaleX(-1)}';document.head.appendChild(st);
  doNode(document.documentElement);
  new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='characterData')doNode(m.target);else if(m.type==='attributes')doNode(m.target);else for(var j=0;j<m.addedNodes.length;j++)doNode(m.addedNodes[j])}}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});}
-if(lang==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+function begin(){if(lang==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()}
+if(ccP&&!manual&&!LS.get('xt_cc')){Promise.race([ccP,new Promise(function(r){setTimeout(function(){r('')},600)})]).then(function(c){applyCC(c);begin()}).catch(begin)}else begin();
 })();
