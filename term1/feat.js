@@ -69,7 +69,7 @@ setTimeout(function(){var d=document.createElement('div');d.className='sc';d.inn
 
 (function(){var f=document.querySelector('.fabs');if(!f)return;var t=document.createElement('button');t.type='button';t.className='fabt';t.textContent='☰';t.setAttribute('aria-label','القائمة');t.onclick=function(){f.classList.toggle('open');t.textContent=f.classList.contains('open')?'✕':'☰'};f.insertBefore(t,f.firstChild)})();
 
-(function(){var P=location.pathname.split('/').pop();if(P===''||P==='index.html'){var s=document.createElement('script');s.src='welcome.js?v=9';s.defer=true;document.body.appendChild(s)}})();
+(function(){var P=location.pathname.split('/').pop();if(P===''||P==='index.html'){var s=document.createElement('script');s.src='welcome.js?v=10';s.defer=true;document.body.appendChild(s)}})();
 
 // stickers
 window.SD_STKFAST=function(cb){if(window.SD_STK&&window.SD_STK.length)return cb(window.SD_STK);(window.__stkf=window.__stkf||[]).push(cb);if(window.__stkfl)return;window.__stkfl=1;var s=document.createElement('script');s.src='stickers.js?v=3';s.onload=s.onerror=function(){window.__stkfl=0;var q=window.__stkf||[];window.__stkf=[];q.forEach(function(f){try{f(window.SD_STK||[])}catch(e){}})};document.body.appendChild(s)};
