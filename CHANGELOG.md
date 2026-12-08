@@ -199,6 +199,7 @@
 | 2026-12-08 | /accounting-tawazon/, /cafe-hikaya/, /en/, /new/ +27 | og: 30 client-site and utility pages had no share card, so a link pasted in WhatsApp showed a bare URL; each now carries og:image, og:title, og:description, og:url and twitter:card (207 tags) | `d3a858d` |
 | 2026-12-08 | /barber-royal/, /cafe-hikaya/, /dental-smile/, /wedding-qasr/ +20 | og: the share images are 1200x630 JPEGs cropped from each site's own hero, because WhatsApp renders webp previews unreliably | `f899677` |
 | 2026-12-08 | /codewithremoon/lessons/, /codewithremoon/lessons/2/, /codewithremoon/lessons/3/, /codewithremoon/lessons/4/, /youth-meeting/ | og: the four course lesson pages had a share image but no title, description or url, so a shared lesson link showed a bare address; youth-meeting had no og:url | `cceca34` |
+| 2026-12-08 | /codewithremoon/lessons/, /codewithremoon/lessons/2/, /codewithremoon/lessons/3/, /codewithremoon/lessons/4/ | seo: the four course lesson pages had no meta description at all, so search results had nothing to show under the title; each now carries its own description naming the units it covers, and the share card uses the same text | `8f25d9c` |
 
-عدد بنود الإضافات: **147**
+عدد بنود الإضافات: **148**
 
