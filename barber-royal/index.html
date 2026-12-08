@@ -121,6 +121,29 @@ footer .cr{direction:ltr;font-size:13px;opacity:.75}
 
 .skip:not(:focus){position:absolute!important;left:0!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;padding:0!important;border:0!important;margin:0!important}
 .skip:focus{position:fixed;left:12px;top:12px;width:auto;height:auto;overflow:visible;background:#111;color:#fff;padding:10px 14px;border-radius:6px;z-index:99999;font-size:14px;text-decoration:none;outline:2px solid #fff}
+/* booking form */
+.bk{background:var(--card);border:1px solid var(--line);border-radius:var(--cr,16px);padding:22px;display:grid;gap:14px;max-width:760px}
+.bk-row{display:grid;gap:14px}
+.fld{display:grid;gap:6px}
+.fld>span{font-size:14px;font-weight:700;color:var(--accent2,var(--accent))}
+.fld input,.fld select,.fld textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--alt,#19140f);border:1px solid var(--line);border-radius:var(--lr,8px);padding:12px 14px;min-height:48px;appearance:none}
+.fld select{background-image:linear-gradient(45deg,transparent 50%,var(--accent) 50%),linear-gradient(135deg,var(--accent) 50%,transparent 50%);background-position:calc(0% + 18px) 50%,calc(0% + 24px) 50%;background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-inline-start:44px}
+.fld textarea{min-height:78px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.fld input::placeholder,.fld textarea::placeholder{color:#8b8171;opacity:1}
+.fld.bad input,.fld.bad select,.fld.bad textarea{border-color:#e0644a;background:#241611}
+.fld .e{font-size:13px;color:#ff9b84;display:none;line-height:1.5}
+.fld.bad .e{display:block}
+#bkPhone,#bkDay{font-variant-numeric:tabular-nums}
+.bk-submit{justify-content:center;width:100%}
+.bk-hint{font-size:13px;color:var(--mut);text-align:center;line-height:1.7}
+.bk-err{margin:0;font-size:14px;color:#ff9b84;background:#241611;border:1px solid #6b3527;border-radius:var(--lr,8px);padding:10px 14px}
+.bk-done[hidden]{display:none}
+.bk-done{background:var(--alt);border:1px dashed var(--accent);border-radius:var(--cr,16px);padding:16px;display:grid;gap:10px}
+.bk-done h3{font-size:17px;color:var(--accent);margin:0}
+.bk-done pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:14.5px;line-height:1.8;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--lr,8px);padding:12px;margin:0}
+.bk-done .btn{justify-content:center}
+@media(min-width:760px){.bk{padding:28px}.bk-row{grid-template-columns:1fr 1fr}}
 </style>
 <link rel="stylesheet" href="/premium.css?v=20261206">
 <style>a.legal-links,.legal-links a{color:inherit!important;opacity:.8;text-decoration:none;border-bottom:1px solid currentColor}</style>
@@ -136,9 +159,9 @@ footer .cr{direction:ltr;font-size:13px;opacity:.75}
 <meta name="author" content="Remoon Esam"><meta name="copyright" content="© 2026 ريمون عصام — مصر. جميع الحقوق محفوظة."><link rel="canonical" href="https://remoon.is-a.dev/barber-royal/"></head>
 <body>
 <script>if (window.top !== window.self) { try { window.top.location = window.self.location; } catch(e) { document.documentElement.style.display='none'; } }</script><a class="skip" href="#main">تخطَّ إلى المحتوى</a>
-<header class="top"><div class="wrap"><a class="logo" href="#"><i>R</i>رويال باربر</a><nav class="m"><a href="#about">عن الصالون</a><a href="#services">الخدمات</a><a href="#gallery">الصور</a><a href="#contact">المواعيد</a></nav><a class="btn sm" href="https://wa.me/201223352462?text=%D8%B4%D9%81%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%20%D8%B1%D9%88%D9%8A%D8%A7%D9%84%20%D8%A8%D8%A7%D8%B1%D8%A8%D8%B1%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%85%D9%88%D9%82%D8%B9%20%D8%B2%D9%8A%20%D8%AF%D9%87" target="_blank" rel="noopener">عايز موقع زي ده</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="#"><i>R</i>رويال باربر</a><nav class="m"><a href="#about">عن الصالون</a><a href="#services">الخدمات</a><a href="#gallery">الصور</a><a href="#booking">احجز ميعاد</a><a href="#contact">المواعيد</a></nav><a class="btn sm" href="https://wa.me/201223352462?text=%D8%B4%D9%81%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%20%D8%B1%D9%88%D9%8A%D8%A7%D9%84%20%D8%A8%D8%A7%D8%B1%D8%A8%D8%B1%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%85%D9%88%D9%82%D8%B9%20%D8%B2%D9%8A%20%D8%AF%D9%87" target="_blank" rel="noopener">عايز موقع زي ده</a></div></header>
 <main id="main">
-<section class="hero h-full" style="padding:120px 0 64px"><div class="bg"><img src="img/hero.webp" alt="رويال باربر" fetchpriority="high" width="1600" height="900" srcset="img/hero-480.webp 480w, img/hero-800.webp 800w, img/hero.webp 1600w" sizes="(max-width:700px) 100vw, 1200px"></div><div class="wrap"><span class="eyebrow">المعادي · منذ ٢٠١٤</span><h1>الحلاقة زي ما<br>المفروض تبقى.</h1><p class="lead">مقص نضيف، موس على الأصول، وساعة تقعد فيها وانت مرتاح. ميعاد محجوز بدل ما تستنى في الدور.</p><div class="cta"><a class="btn" href="https://wa.me/201223352462?text=%D8%B4%D9%81%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%20%D8%B1%D9%88%D9%8A%D8%A7%D9%84%20%D8%A8%D8%A7%D8%B1%D8%A8%D8%B1%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%85%D9%88%D9%82%D8%B9%20%D8%B2%D9%8A%20%D8%AF%D9%87" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.800 2 6.800L3 29l6.600-1.900c1.900 1 4 1.600 6.300 1.600 7.200 0 13-5.700 13-12.800S23.200 3 16 3zm0 23.300c-2 0-3.900-.6-5.500-1.600l-.4-.2-3.900 1.100 1.100-3.800-.3-.4A10.200 10.200 0 0 1 5.700 15.800C5.700 10.200 10.300 5.600 16 5.600s10.300 4.600 10.300 10.200S21.700 26.300 16 26.300zm5.700-7.600c-.3-.2-1.800-.9-2.100-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7.100c-.3-.2-1.300-.5-2.500-1.500-.9-.8-1.500-1.800-1.700-2.100-.2-.3 0-.5.100-.6l.5-.5c.1-.2.200-.3.300-.5s0-.4 0-.5-.7-1.700-.9-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.500 1.100 2.900 1.200 3.100c.2.200 2.100 3.300 5.200 4.500 3.100 1.200 3.100.8 3.700.8.600-.1 1.800-.7 2-1.400.3-.7.300-1.300.2-1.400 0-.1-.3-.2-.6-.4z"/></svg> عايز موقع زي ده</a><a class="btn ghost" href="#services">الخدمات والأسعار</a></div></div></section>
+<section class="hero h-full" style="padding:120px 0 64px"><div class="bg"><img src="img/hero.webp" alt="رويال باربر" fetchpriority="high" width="1600" height="900" srcset="img/hero-480.webp 480w, img/hero-800.webp 800w, img/hero.webp 1600w" sizes="(max-width:700px) 100vw, 1200px"></div><div class="wrap"><span class="eyebrow">المعادي · منذ ٢٠١٤</span><h1>الحلاقة زي ما<br>المفروض تبقى.</h1><p class="lead">مقص نضيف، موس على الأصول، وساعة تقعد فيها وانت مرتاح. ميعاد محجوز بدل ما تستنى في الدور.</p><div class="cta"><a class="btn" href="#booking">احجز ميعاد</a><a class="btn ghost" href="https://wa.me/201223352462?text=%D8%B4%D9%81%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%20%D8%B1%D9%88%D9%8A%D8%A7%D9%84%20%D8%A8%D8%A7%D8%B1%D8%A8%D8%B1%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%85%D9%88%D9%82%D8%B9%20%D8%B2%D9%8A%20%D8%AF%D9%87" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.800 2 6.800L3 29l6.600-1.900c1.900 1 4 1.600 6.300 1.600 7.200 0 13-5.700 13-12.800S23.200 3 16 3zm0 23.300c-2 0-3.900-.6-5.500-1.600l-.4-.2-3.900 1.100 1.100-3.800-.3-.4A10.200 10.200 0 0 1 5.700 15.800C5.700 10.200 10.300 5.600 16 5.600s10.300 4.600 10.300 10.200S21.700 26.300 16 26.300zm5.700-7.600c-.3-.2-1.800-.9-2.100-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7.100c-.3-.2-1.300-.5-2.500-1.500-.9-.8-1.500-1.800-1.700-2.100-.2-.3 0-.5.100-.6l.5-.5c.1-.2.200-.3.300-.5s0-.4 0-.5-.7-1.700-.9-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.500 1.100 2.900 1.200 3.100c.2.200 2.100 3.300 5.200 4.500 3.100 1.200 3.100.8 3.700.8.600-.1 1.800-.7 2-1.400.3-.7.300-1.300.2-1.400 0-.1-.3-.2-.6-.4z"/></svg> عايز موقع زي ده</a><a class="btn ghost" href="#services">الخدمات والأسعار</a></div></div></section>
 <section id="about"><div class="wrap about flip">
 <div><div class="sec-h" style="margin-bottom:18px"><small>حكايتنا</small><h2>عشر سنين في حلاقة الرجال</h2></div>
 <p>بدأ رويال باربر بكرسي واحد في المعادي، واليوم بقى فيه خمس كراسي وفريق كل واحد فيه بيشتغل المهنة بإتقان وبيحترم وقتك.</p><p>بنشتغل بالميعاد، وبنستخدم منتجات عناية أصلية، وبنعقّم الأدوات بعد كل زبون.</p>
@@ -155,6 +178,55 @@ footer .cr{direction:ltr;font-size:13px;opacity:.75}
 <section id="reviews" class="alt"><div class="wrap">
 <div class="sec-h"><small>آراء العملاء</small><h2>اللي بيحلقوا عندنا بيقولوا</h2></div>
 <div class="rev"><div class="q"><div class="st">★★★★★</div><p>بقالي خمس سنين مش بحلق غير هنا. دايماً الميعاد في وقته والقصّة زي ما طلبت بالظبط.</p><b>محمد عادل</b><span>زبون دائم</span></div><div class="q"><div class="st">★★★★★</div><p>الموس الساخن عندهم تجربة تانية. حسّيت إني في صالون في لندن.</p><b>يوسف رأفت</b><span>جرّب الباكيدج</span></div><div class="q"><div class="st">★★★★★</div><p>نضافة وتنظيم واحترام للوقت. مفيش حاجة تتقال أكتر من كده.</p><b>عمر خالد</b><span>زبون من ٢٠٢٢</span></div></div></div></section>
+<section id="booking" class="alt"><div class="wrap">
+<div class="sec-h"><small>احجز في دقيقة</small><h2>احجز ميعادك</h2><p>املا البيانات وابعت الحجز على واتساب الصالون. الحجز بيوصل في نفس اللحظة، ومفيش دفع أونلاين ومفيش تسجيل.</p></div>
+<form class="bk" id="bkForm" novalidate>
+<div class="bk-row">
+<label class="fld" for="bkName"><span>الاسم</span><input id="bkName" name="name" type="text" autocomplete="name" placeholder="اسمك" maxlength="60" required><span class="e"></span></label>
+<label class="fld" for="bkPhone"><span>رقم الموبايل</span><input id="bkPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" maxlength="11" dir="ltr" required><span class="e"></span></label>
+</div>
+<label class="fld" for="bkService"><span>الخدمة</span><select id="bkService" name="service" required><option value="">اختار الخدمة</option>
+<option>قصّة شعر كلاسيك</option>
+<option>تحديد وتشذيب الدقن</option>
+<option>حلاقة بالموس الساخن</option>
+<option>باكيدج رويال</option>
+<option>عناية بالبشرة</option>
+<option>حلاقة الأطفال</option></select><span class="e"></span></label>
+<div class="bk-row">
+<label class="fld" for="bkDay"><span>اليوم</span><input id="bkDay" name="day" type="date" required><span class="e"></span></label>
+<label class="fld" for="bkTime"><span>الميعاد</span><select id="bkTime" name="time" required><option value="">اختار الميعاد</option>
+<option value="10:00">⁦١٠:٠٠⁩ ص</option>
+<option value="10:30">⁦١٠:٣٠⁩ ص</option>
+<option value="11:00">⁦١١:٠٠⁩ ص</option>
+<option value="11:30">⁦١١:٣٠⁩ ص</option>
+<option value="12:00">⁦١٢:٠٠⁩ م</option>
+<option value="12:30">⁦١٢:٣٠⁩ م</option>
+<option value="13:00">⁦١:٠٠⁩ م</option>
+<option value="13:30">⁦١:٣٠⁩ م</option>
+<option value="14:00">⁦٢:٠٠⁩ م</option>
+<option value="14:30">⁦٢:٣٠⁩ م</option>
+<option value="15:00">⁦٣:٠٠⁩ م</option>
+<option value="15:30">⁦٣:٣٠⁩ م</option>
+<option value="16:00">⁦٤:٠٠⁩ م</option>
+<option value="16:30">⁦٤:٣٠⁩ م</option>
+<option value="17:00">⁦٥:٠٠⁩ م</option>
+<option value="17:30">⁦٥:٣٠⁩ م</option>
+<option value="18:00">⁦٦:٠٠⁩ م</option>
+<option value="18:30">⁦٦:٣٠⁩ م</option>
+<option value="19:00">⁦٧:٠٠⁩ م</option>
+<option value="19:30">⁦٧:٣٠⁩ م</option>
+<option value="20:00">⁦٨:٠٠⁩ م</option>
+<option value="20:30">⁦٨:٣٠⁩ م</option>
+<option value="21:00">⁦٩:٠٠⁩ م</option>
+<option value="21:30">⁦٩:٣٠⁩ م</option></select><span class="e"></span></label>
+</div>
+<label class="fld" for="bkNote"><span>ملاحظة (اختياري)</span><textarea id="bkNote" name="note" rows="2" maxlength="300" placeholder="أي حاجة تحب تقولها للصالون"></textarea><span class="e"></span></label>
+<p class="bk-err" id="bkErr" role="alert" hidden></p>
+<button class="btn bk-submit" type="submit">ابعت الحجز على واتساب</button>
+<p class="bk-hint">البيانات بتتبعت على واتساب الصالون بس، ومش بتتسجل على أي سيرفر.</p>
+<div class="bk-done" id="bkDone" hidden><h3>الحجز جاهز</h3><pre id="bkOut"></pre><a class="btn" id="bkGo" href="#" target="_blank" rel="noopener">افتح واتساب وابعت</a></div>
+</form>
+</div></section>
 <section id="contact"><div class="wrap">
 <div class="sec-h"><small>تواصل معنا</small><h2>مواعيد الحجز</h2></div>
 <div class="info">
@@ -166,6 +238,45 @@ footer .cr{direction:ltr;font-size:13px;opacity:.75}
 <footer><div class="wrap"><div><b>رويال باربر</b> · المعادي، القاهرة</div><div class="cr"><a href="/portfolio/" style="color:inherit;text-decoration:none">Website by Remoon Esam</a> · © 2026 ريمون عصام — مصر. جميع الحقوق محفوظة. · <a href="/rights/">الحقوق والاستخدام</a></div></div><span class="legal-links"><a href="/privacy/">الخصوصية</a> · <a href="/terms/">الشروط</a></span>
 </footer>
 <a class="fab" href="https://wa.me/201223352462?text=%D8%B4%D9%81%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%20%D8%B1%D9%88%D9%8A%D8%A7%D9%84%20%D8%A8%D8%A7%D8%B1%D8%A8%D8%B1%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%85%D9%88%D9%82%D8%B9%20%D8%B2%D9%8A%20%D8%AF%D9%87" target="_blank" rel="noopener" aria-label="اطلب موقعك"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.800 2 6.800L3 29l6.600-1.900c1.900 1 4 1.600 6.300 1.600 7.200 0 13-5.700 13-12.800S23.200 3 16 3zm0 23.300c-2 0-3.900-.6-5.500-1.600l-.4-.2-3.900 1.100 1.100-3.800-.3-.4A10.200 10.200 0 0 1 5.700 15.800C5.700 10.200 10.300 5.600 16 5.600s10.300 4.600 10.300 10.200S21.700 26.300 16 26.300zm5.700-7.600c-.3-.2-1.800-.9-2.100-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7.100c-.3-.2-1.300-.5-2.500-1.500-.9-.8-1.500-1.800-1.700-2.100-.2-.3 0-.5.100-.6l.5-.5c.1-.2.200-.3.300-.5s0-.4 0-.5-.7-1.700-.9-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.500 1.100 2.900 1.200 3.100c.2.200 2.100 3.300 5.200 4.500 3.100 1.200 3.100.8 3.700.8.600-.1 1.800-.7 2-1.400.3-.7.300-1.300.2-1.400 0-.1-.3-.2-.6-.4z"/></svg><span>اطلب موقعك</span></a>
+<script>
+(function(){
+  var F=document.getElementById('bkForm'); if(!F) return;
+  var nm=F.querySelector('#bkName'), ph=F.querySelector('#bkPhone'), sv=F.querySelector('#bkService'),
+      dy=F.querySelector('#bkDay'), tm=F.querySelector('#bkTime'), nt=F.querySelector('#bkNote'),
+      err=F.querySelector('#bkErr'), done=F.querySelector('#bkDone'),
+      out=F.querySelector('#bkOut'), go=F.querySelector('#bkGo');
+  var AR='٠١٢٣٤٥٦٧٨٩', DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],
+      MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],
+      WA='201223352462';
+  function ar(s){return String(s).replace(/[0-9]/g,function(d){return AR[+d]});}
+  function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+  function fmtDay(v){var p=v.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]);return DAYS[d.getDay()]+' '+ar(d.getDate())+' '+MONTHS[d.getMonth()]+' '+ar(d.getFullYear());}
+  function fmtTime(v){var p=v.split(':'),h=+p[0],m=+p[1];return '\u2066'+ar(h%12||12)+':'+ar(('0'+m).slice(-2))+'\u2069'+' '+(h<12?'ص':'م');}
+  function setBad(f,msg){var w=f.closest('.fld');w.classList.add('bad');var e=w.querySelector('.e');if(e)e.textContent=msg;f.setAttribute('aria-invalid','true');}
+  function clearBad(){[nm,ph,sv,dy,tm].forEach(function(f){f.closest('.fld').classList.remove('bad');f.removeAttribute('aria-invalid');});err.hidden=true;}
+  var today=new Date(); dy.min=iso(today); dy.max=iso(new Date(today.getTime()+60*864e5));
+  F.addEventListener('submit',function(ev){
+    ev.preventDefault(); clearBad(); done.hidden=true;
+    var first=null;
+    if(nm.value.trim().length<2){setBad(nm,'اكتب اسمك (حرفين على الأقل)');first=first||nm;}
+    var pv=ph.value.trim();
+    if(!/^01[0125][0-9]{8}$/.test(pv)){setBad(ph,'رقم الموبايل لازم يبقى ١١ رقم ويبدأ بـ 01');first=first||ph;}
+    if(!sv.value){setBad(sv,'اختار الخدمة من القايمة');first=first||sv;}
+    if(!dy.value){setBad(dy,'اختار اليوم');first=first||dy;}
+    else if(dy.value<iso(new Date())){setBad(dy,'اليوم ده فات، اختار يوم جاي');first=first||dy;}
+    if(!tm.value){setBad(tm,'اختار الميعاد من القايمة');first=first||tm;}
+    if(first){err.textContent='راجع الحقول المعلّمة بالأحمر.';err.hidden=false;first.focus();return;}
+    var L=['حجز ميعاد جديد | رويال باربر','الاسم: '+nm.value.trim(),'الموبايل: '+pv,'الخدمة: '+sv.value,'اليوم: '+fmtDay(dy.value),'الميعاد: '+fmtTime(tm.value)];
+    if(nt.value.trim())L.push('ملاحظة: '+nt.value.trim());
+    L.push('','(الحجز اتبعت من موقع رويال باربر)');
+    var msg=L.join('\n'), url='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+    out.textContent=msg; go.href=url; done.hidden=false;
+    done.scrollIntoView({block:'center'});
+    window.open(url,'_blank','noopener');
+  });
+  [nm,ph,sv,dy,tm].forEach(function(f){f.addEventListener('input',function(){f.closest('.fld').classList.remove('bad');f.removeAttribute('aria-invalid');});});
+})();
+</script>
 <script src="/ig.js" defer></script>
 </body>
 </html>
