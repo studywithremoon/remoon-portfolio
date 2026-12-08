@@ -4,8 +4,7 @@ var K=window.__K,L=K.L,IT=K.items,WA=K.wa;
 var AR=L.ar;
 function ad(n){return AR?String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]}):String(n)}
 function money(p){p=Math.round(p);
-  if(AR){ if(p<100) return ad(p)+' قرش'; var g=Math.floor(p/100),r=p%100; return ad(g)+' جنيه'+(r?' و'+ad(r)+' قرش':''); }
-  if(p<100) return p+' piasters'; var g2=Math.floor(p/100),r2=p%100; return g2+(r2?'.'+String(r2).padStart(2,'0'):'')+' EGP';
+  return AR ? ad(p)+' جنيه' : p+' EGP';
 }
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
