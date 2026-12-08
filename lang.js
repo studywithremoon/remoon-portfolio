@@ -288,30 +288,7 @@
       if (rc.width < 240 || rc.top > 140) continue;
       host = c;
     }
-    // a floating pill must clear any fixed bottom bar (mobile CTA bars, bottom navs)
-    function bottomOffset() {
-      var base = 76;
-      try {
-        var all = d.body.getElementsByTagName('*');
-        for (var i = 0; i < all.length; i++) {
-          var el = all[i], cs = getComputedStyle(el);
-          if (cs.position !== 'fixed' || cs.visibility === 'hidden' || cs.display === 'none') continue;
-          var r = el.getBoundingClientRect();
-          if (r.width < 200 || r.height < 24 || r.height > 220) continue;
-          if (r.bottom < W.innerHeight * 0.55 || r.top > W.innerHeight) continue;
-          var off = W.innerHeight - r.top + 10;
-          if (off > base) base = Math.min(off, 260);
-        }
-      } catch (e) {}
-      return base;
-    }
-    a.style.cssText = host ? INLINE : (narrow ? FIXED.replace('top:10px', 'bottom:' + bottomOffset() + 'px') : FIXED);
-    // bars injected after DOMContentLoaded (mobile CTA bars) land later: lift the pill again
-    if (!host && narrow) {
-      [700, 1800, 3500].forEach(function (ms) {
-        setTimeout(function () { try { a.style.bottom = bottomOffset() + 'px'; } catch (e) {} }, ms);
-      });
-    }
+    a.style.cssText = host ? INLINE : FIXED;
     a.addEventListener('click', function (e) {
       var target = swapped || cur() === 'en' ? 'ar' : 'en';
       set(PREF, target);
@@ -322,7 +299,24 @@
         a.setAttribute('aria-label', target === 'ar' ? 'Read this page in English' : 'Switch to Arabic');
       }
     });
-    if (!host) { if (!narrow) d.body.appendChild(a); return; }
+    // phones: a small "English" line right under the header, never a chip floating over the page
+    if (narrow) {
+      var hdr = d.querySelector('header');
+      var bar = d.createElement('div');
+      bar.id = 'lgbar';
+      var pos = 'position:relative;';
+      if (hdr) {
+        var hh = Math.round(hdr.getBoundingClientRect().height) || 56;
+        if (getComputedStyle(hdr).position === 'fixed') pos = 'position:fixed;left:0;right:0;top:' + hh + 'px;z-index:99;';
+      }
+      bar.style.cssText = pos + 'display:flex;align-items:center;justify-content:center;padding:6px 0;pointer-events:none;';
+      a.style.cssText = 'pointer-events:auto;font:700 12.5px/1 system-ui,Tahoma,sans-serif;color:#0A1830;background:rgba(255,255,255,.94);text-decoration:none;padding:8px 16px;border-radius:999px;box-shadow:0 2px 10px rgba(10,24,48,.18);white-space:nowrap';
+      bar.appendChild(a);
+      if (hdr && hdr.parentNode) hdr.parentNode.insertBefore(bar, hdr.nextSibling);
+      else if (d.body) d.body.insertBefore(bar, d.body.firstChild);
+      return;
+    }
+    if (!host) { d.body.appendChild(a); return; }
     var hBefore = 0;
     try { hBefore = host.getBoundingClientRect().height; } catch (e) {}
     var hd = host.tagName === 'HEADER' && host.children.length > 1
