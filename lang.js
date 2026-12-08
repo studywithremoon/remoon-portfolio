@@ -1,5 +1,5 @@
 /* © 2026 Remoon Esam. All rights reserved. */
-/* Language router, v4.
+/* Language router, v5.
    1) Pages that have an English twin (/en/... with hreflang): redirect to the twin, same as before.
    2) Pages with no twin: swap the text in place on the same URL, using data-en attributes.
    Discovery: visitor country from https://giftree.pages.dev/api/country (fallback https://remoon-geo.pages.dev/geo),
@@ -272,17 +272,46 @@
     var INLINE = 'font:600 13px/1 system-ui,Tahoma,sans-serif;padding:8px 13px;border-radius:999px;'
       + 'background:rgba(230,205,134,.10);color:#e6cd86;border:1px solid rgba(230,205,134,.45);'
       + 'text-decoration:none;white-space:nowrap;display:inline-block;vertical-align:middle;margin:0 2px;flex:0 0 auto';
+    var narrow = W.innerWidth < 620;
+    if (narrow) INLINE += ';font-size:11.5px;padding:6px 9px';
     var FIXED = 'position:fixed;top:10px;inset-inline-end:12px;z-index:2147483000;'
       + 'font:600 12.5px/1 system-ui,Tahoma,sans-serif;padding:9px 13px;border-radius:999px;'
       + 'background:rgba(10,9,12,.9);color:#e6cd86;border:1px solid rgba(241,235,221,.28);'
       + 'backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-decoration:none;white-space:nowrap';
     var host = null, sel = ['.top .r', 'header .in nav', 'header nav', '.top', 'header', 'nav'];
-    // phones: never try to squeeze the pill into the header, float it clear from the start
-    for (var i = 0; W.innerWidth >= 620 && i < sel.length && !host; i++) {
+    // only a wide bar pinned near the top counts as a header; anything else falls back to a floating pill
+    for (var i = 0; i < sel.length && !host; i++) {
       var c = d.querySelector(sel[i]);
-      if (c && c.getClientRects().length && getComputedStyle(c).visibility !== 'hidden') host = c;
+      if (!c || !c.getClientRects().length || getComputedStyle(c).visibility === 'hidden') continue;
+      var rc = c.getBoundingClientRect();
+      // only a real top-of-page bar qualifies: wide and near the top of the viewport
+      if (rc.width < 240 || rc.top > 140) continue;
+      host = c;
     }
-    a.style.cssText = host ? INLINE : FIXED;
+    // a floating pill must clear any fixed bottom bar (mobile CTA bars, bottom navs)
+    function bottomOffset() {
+      var base = 76;
+      try {
+        var all = d.body.getElementsByTagName('*');
+        for (var i = 0; i < all.length; i++) {
+          var el = all[i], cs = getComputedStyle(el);
+          if (cs.position !== 'fixed' || cs.visibility === 'hidden' || cs.display === 'none') continue;
+          var r = el.getBoundingClientRect();
+          if (r.width < 200 || r.height < 24 || r.height > 220) continue;
+          if (r.bottom < W.innerHeight * 0.55 || r.top > W.innerHeight) continue;
+          var off = W.innerHeight - r.top + 10;
+          if (off > base) base = Math.min(off, 260);
+        }
+      } catch (e) {}
+      return base;
+    }
+    a.style.cssText = host ? INLINE : (narrow ? FIXED.replace('top:10px', 'bottom:' + bottomOffset() + 'px') : FIXED);
+    // bars injected after DOMContentLoaded (mobile CTA bars) land later: lift the pill again
+    if (!host && narrow) {
+      [700, 1800, 3500].forEach(function (ms) {
+        setTimeout(function () { try { a.style.bottom = bottomOffset() + 'px'; } catch (e) {} }, ms);
+      });
+    }
     a.addEventListener('click', function (e) {
       var target = swapped || cur() === 'en' ? 'ar' : 'en';
       set(PREF, target);
@@ -293,7 +322,7 @@
         a.setAttribute('aria-label', target === 'ar' ? 'Read this page in English' : 'Switch to Arabic');
       }
     });
-    if (!host) { d.body.appendChild(a); return; }
+    if (!host) { if (!narrow) d.body.appendChild(a); return; }
     var hBefore = 0;
     try { hBefore = host.getBoundingClientRect().height; } catch (e) {}
     var hd = host.tagName === 'HEADER' && host.children.length > 1
@@ -316,7 +345,7 @@
     try {
       var r = a.getBoundingClientRect();
       if (r.left < 4 || r.right > (W.innerWidth - 4) || r.width < 24) {
-        a.style.cssText = FIXED.replace('top:10px', 'bottom:14px');
+        if (narrow) { a.style.display = 'none'; } else { a.style.cssText = FIXED.replace('top:10px', 'bottom:14px'); }
       }
     } catch (e) {}
   }
