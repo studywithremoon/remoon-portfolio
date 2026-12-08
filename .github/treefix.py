@@ -123,3 +123,6 @@ if 'fetch("/ver.txt' in _a:
     _a = _a.replace('fetch("/ver.txt', 'fetch("https://giftree.pages.dev/ver.txt', 1)
     _ap.write_text(_a, encoding='utf-8')
     print('app: ver.txt -> giftree')
+
+# the sync overwrites tree/index.html, so put the site-wide hardening back on it
+_sp.run(["python3", ".github/treeharden.py"], check=False)

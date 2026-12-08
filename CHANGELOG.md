@@ -201,6 +201,9 @@
 | 2026-12-08 | /codewithremoon/lessons/, /codewithremoon/lessons/2/, /codewithremoon/lessons/3/, /codewithremoon/lessons/4/, /youth-meeting/ | og: the four course lesson pages had a share image but no title, description or url, so a shared lesson link showed a bare address; youth-meeting had no og:url | `cceca34` |
 | 2026-12-08 | /codewithremoon/lessons/, /codewithremoon/lessons/2/, /codewithremoon/lessons/3/, /codewithremoon/lessons/4/ | seo: the four course lesson pages had no meta description at all, so search results had nothing to show under the title; each now carries its own description naming the units it covers, and the share card uses the same text | `8f25d9c` |
 | 2026-12-08 | كل الصفحات (١٤١ صفحة) | تحصين: frame-buster في أول الـbody بيخرج الصفحة من أي إطار، و`/fb.js` بديل للصفحات اللي الـCSP بيمنع فيها الـinline (cafe-hikaya/panel، rafeeq، tree)؛ وmeta author + copyright على كل صفحة؛ وrel=canonical مطلق (٤٣ صفحة مكانش عندها، و٤ كانوا نسبيين)؛ وشيل تكرار copyright في ٣ صفحات | `545d942` |
+| 2026-12-08 | /.github/workflows/ship31.yml/ | security: the tree-assets workflow downloaded a script from a worker and ran it with contents:write, so whoever controlled that worker could push code to the site; the workflow is deleted | `9b8d6a1` |
+| 2026-12-08 | /.github/treeharden.py/, /.github/workflows/tree-sync.yml/, /tree/ | security: the sync overwrote tree/index.html on every run and dropped its hardening, so a step now re-applies the frame-buster, author/copyright and canonical from a file in the repo | `1bdbbb8` |
+| 2026-12-08 | قاعدة بيانات client-panels (portfolio_content) | security: any visitor with the publishable key could read updated_by and pull the owner's email; anon now has column-level select on key, value and updated_at only | قاعدة البيانات |
 
-عدد بنود الإضافات: **149**
+عدد بنود الإضافات: **152**
 

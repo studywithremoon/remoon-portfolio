@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Re-apply the site hardening to tree/index.html after the sync overwrites it.
+
+The sync copies the tree app from giftree.pages.dev, which has none of the
+site-wide tags, so every run would drop them. This runs after treefix.py and
+only adds what is missing, so it is safe to run repeatedly.
+"""
+import pathlib
+import re
+
+PAGE = pathlib.Path("tree/index.html")
+SNIP = ("if (window.top !== window.self) { try { window.top.location = window.self.location; } "
+        "catch(e) { document.documentElement.style.display='none'; } }")
+SCRIPT = '<script src="/fb.js"></script>'   # tree/ ships a CSP without unsafe-inline
+META = ('<meta name="author" content="Remoon Esam">'
+        '<meta name="copyright" content="\u00a9 2026 Remoon Esam">')
+CANONICAL = '<link rel="canonical" href="https://remoon.is-a.dev/tree/">'
+
+
+def main() -> int:
+    if not PAGE.exists():
+        print("tree/index.html not found, nothing to do")
+        return 0
+    html = PAGE.read_text(encoding="utf-8")
+    original = html
+
+    if SNIP not in html and 'src="/fb.js"' not in html:
+        body = re.search(r"<body[^>]*>", html, re.I)
+        if body:
+            html = html[:body.end()] + SCRIPT + html[body.end():]
+        else:
+            head_end = re.search(r"</head\s*>", html, re.I)
+            anchor = head_end if head_end else re.search(r"<html[^>]*>", html, re.I)
+            if anchor:
+                html = html[:anchor.end()] + SCRIPT + html[anchor.end():]
+
+    extra = ""
+    if 'name="author"' not in html:
+        extra += META
+    if 'rel="canonical"' not in html:
+        extra += CANONICAL
+    if extra:
+        head_end = re.search(r"</head\s*>", html, re.I)
+        if head_end:
+            html = html[:head_end.start()] + extra + html[head_end.start():]
+        else:
+            anchor = re.search(r"<html[^>]*>", html, re.I)
+            if anchor:
+                html = html[:anchor.end()] + extra + html[anchor.end():]
+
+    if html == original:
+        print("tree/index.html already hardened")
+        return 0
+    PAGE.write_text(html, encoding="utf-8")
+    print("tree/index.html hardened")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
