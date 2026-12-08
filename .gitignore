@@ -1,0 +1,4 @@
+
+# python bytecode from repo scripts
+__pycache__/
+*.pyc
