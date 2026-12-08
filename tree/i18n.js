@@ -1,7 +1,15 @@
 /* © 2026 Remoon Esam — Egypt. All rights reserved. Unauthorized copying, reuse or redistribution is prohibited. */
 /* لغة الموقع: عربي (فصحى بسيطة) لمصر والدول العربية، إنجليزي لباقي الدول. الكشف من /api/country (cf-ipcountry) + تبديل يدوي محفوظ */
 (function(){
-var D={"الأسعار قيد التحديد": "Pricing being set",
+var D={
+"رقمك اختياري، ولن يظهر لأي زائر. يراه صاحب الشجرة فقط.": "Your number is optional. Only the tree owner sees it, never visitors.",
+"استكشف الأشجار": "Explore trees",
+"أشجار فتح أصحابها بابها للزوار. اضغط على أي شجرة تشوف صاحبها وتسيب له رسالة.": "Trees their owners opened to visitors. Open any tree to see its owner and leave a message.",
+"مفيش أشجار عامة لحد الآن. لو عندك شجرة وتفتحها للزوار، فعّل خيار «الاستكشاف» من صفحة شجرتك.": "No public trees yet. If you have a tree, turn on Explore from its page.",
+"افتح الشجرة": "Open tree",
+"صندوق الرسايل": "Messages inbox",
+"الاستكشاف (ظهور الشجرة)": "Explore (tree visibility)",
+"الأسعار قيد التحديد": "Pricing being set",
 "السعر قيد التحديد": "Price being set",
 "بنحدد سعر الزينة المدفوعة في مصر قبل ما نعرضه": "We are setting the paid ornament prices for Egypt before showing them",
 "الزينة المدفوعة موجودة، لكن سعرها في مصر لسه بيتحدد، ومش هنعرض سعر لحد ما يتأكد.": "Paid ornaments are here, but their price in Egypt is still being set. We will not show a price until it is confirmed.",
