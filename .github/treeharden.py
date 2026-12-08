@@ -4,14 +4,20 @@
 The sync copies the tree app from giftree.pages.dev, which has none of the
 site-wide tags, so every run would drop them. This runs after treefix.py and
 only adds what is missing, so it is safe to run repeatedly.
+
+The frame-buster is inline and the page's CSP lists its sha256, because the
+tree CSP has no 'unsafe-inline': an inline script without the hash never runs.
 """
+import base64
+import hashlib
 import pathlib
 import re
 
 PAGE = pathlib.Path("tree/index.html")
-SNIP = ("if (window.top !== window.self) { try { window.top.location = window.self.location; } "
-        "catch(e) { document.documentElement.style.display='none'; } }")
-SCRIPT = '<script src="/fb.js"></script>'   # tree/ ships a CSP without unsafe-inline
+CODE = ("if(window.top!==window.self){try{window.top.location=window.self.location}"
+        "catch(e){document.documentElement.style.display='none'}}")
+SCRIPT = "<script>%s</script>" % CODE
+HASH = "'sha256-%s'" % base64.b64encode(hashlib.sha256(CODE.encode()).digest()).decode()
 META = ('<meta name="author" content="Remoon Esam">'
         '<meta name="copyright" content="\u00a9 2026 Remoon Esam">')
 CANONICAL = '<link rel="canonical" href="https://remoon.is-a.dev/tree/">'
@@ -24,15 +30,16 @@ def main() -> int:
     html = PAGE.read_text(encoding="utf-8")
     original = html
 
-    if SNIP not in html and 'src="/fb.js"' not in html:
+    html = html.replace('<script src="/fb.js"></script>', "")
+
+    csp = re.search(r'(<meta http-equiv="Content-Security-Policy" content="[^"]*?script-src )([^;"]*)', html)
+    if csp and HASH not in html:
+        html = html[:csp.end(2)] + " " + HASH + html[csp.end(2):]
+
+    if SCRIPT not in html:
         body = re.search(r"<body[^>]*>", html, re.I)
         if body:
             html = html[:body.end()] + SCRIPT + html[body.end():]
-        else:
-            head_end = re.search(r"</head\s*>", html, re.I)
-            anchor = head_end if head_end else re.search(r"<html[^>]*>", html, re.I)
-            if anchor:
-                html = html[:anchor.end()] + SCRIPT + html[anchor.end():]
 
     extra = ""
     if 'name="author"' not in html:
