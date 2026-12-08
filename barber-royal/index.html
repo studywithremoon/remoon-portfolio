@@ -154,10 +154,11 @@ footer .cr{direction:ltr;font-size:13px;opacity:.75}
 .svc li span{color:var(--ink)}
 
 /* quick dock: sticky section shortcuts */
-.dockwrap{position:sticky;top:8px;z-index:60;display:flex;justify-content:center;margin:-32px auto 0;padding:0 10px;pointer-events:none}
-.dock{pointer-events:auto;display:flex;align-items:flex-start;gap:2px;padding:6px;border-radius:26px;background:#171208;border:1px solid rgba(201,161,91,.38);box-shadow:0 16px 36px -16px rgba(0,0,0,.95);max-width:100%}
+.dockwrap{position:sticky;top:0;z-index:60;display:flex;justify-content:center;margin:0;padding:9px 10px;background:#0a0a0b;border-bottom:1px solid rgba(232,162,75,.16);box-shadow:0 16px 30px -24px #000}
+.dockwrap:after{content:"";position:absolute;inset-inline:0;top:100%;height:38px;background:linear-gradient(#0a0a0b 0%,rgba(10,10,11,.92) 22%,rgba(10,10,11,.55) 58%,rgba(10,10,11,0) 100%);pointer-events:none}
+.dock{display:flex;align-items:flex-start;gap:3px;padding:3px;border-radius:26px;background:rgba(232,162,75,.05);border:1px solid rgba(232,162,75,.14);max-width:100%}
 .dock a{display:grid;justify-items:center;gap:4px;width:48px;padding:3px 0 2px;border-radius:20px;color:var(--mut);transition:color .2s,transform .2s}
-.dock a i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(201,161,91,.26);background:rgba(255,255,255,.035);transition:background .2s,color .2s,border-color .2s,box-shadow .2s,transform .2s}
+.dock a i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(201,161,91,.26);background:#14110c;transition:background .2s,color .2s,border-color .2s,box-shadow .2s,transform .2s}
 .dock a svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .dock a b{font-size:9.5px;line-height:1;font-weight:700;font-family:var(--font);letter-spacing:0;color:inherit;opacity:.9}
 .dock a:hover{color:var(--accent2)}
@@ -165,7 +166,7 @@ footer .cr{direction:ltr;font-size:13px;opacity:.75}
 .dock a.on{color:var(--accent2)}
 .dock a.on i{background:var(--accent);border-color:var(--accent);color:var(--onaccent);box-shadow:0 8px 18px -8px var(--accent)}
 @media(min-width:760px){.dock a{width:54px}.dock a i{width:38px;height:38px}.dock a svg{width:19px;height:19px}.dock a b{font-size:10px}}
-[id^="svc-"],#booking{scroll-margin-top:86px}
+[id^="svc-"],#booking{scroll-margin-top:106px}
 </style>
 <link rel="stylesheet" href="/premium.css?v=20261209a">
 
@@ -179,7 +180,42 @@ footer .cr{direction:ltr;font-size:13px;opacity:.75}
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="رويال باربر | صالون حلاقة رجالي في المعادي">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="author" content="Remoon Esam"><meta name="copyright" content="© 2026 ريمون عصام — مصر. جميع الحقوق محفوظة."><link rel="canonical" href="https://remoon.is-a.dev/barber-royal/"></head>
+<meta name="author" content="Remoon Esam"><meta name="copyright" content="© 2026 ريمون عصام — مصر. جميع الحقوق محفوظة."><link rel="canonical" href="https://remoon.is-a.dev/barber-royal/"><style>
+/* strong palette + motion, page-local */
+:root{--bg:#08090a;--alt:#0e0f10;--card:#15130f;--ink:#f8f3ea;--mut:#a99c88;--line:#2b2419;--accent:#e8a24b;--accent2:#f7cb86;--onaccent:#150e05;--ghostc:#f8f3ea;--ghostb:rgba(232,162,75,.6);--foot:#040405;--ctabg:#e8a24b;--ctafg:#150e05;--ctabtn:#08090a;--ctabtnfg:#f8f3ea;--ov:linear-gradient(90deg,rgba(8,9,10,.95),rgba(8,9,10,.45))}
+body{background:radial-gradient(1100px 520px at 50% -8%,#181309 0%,var(--bg) 62%) no-repeat,var(--bg)}
+.card.dep{position:relative;cursor:pointer;border-color:var(--line)}
+.cdet{position:absolute;inset-inline-end:14px;top:14px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:var(--accent);border:1px solid rgba(232,162,75,.3);opacity:.75}
+.cdet svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card.dep:hover .cdet,.card.dep:focus-visible .cdet{opacity:1;background:rgba(232,162,75,.14)}
+@media (prefers-reduced-motion: no-preference){
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .card.dep{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+  .card.dep:hover{transform:translateY(-4px);border-color:rgba(232,162,75,.45);box-shadow:0 24px 46px -28px rgba(232,162,75,.55)}
+  .card.dep .n{transition:transform .55s cubic-bezier(.2,.7,.2,1),color .35s}
+  .card.dep.in .n{transform:scale(1.1);color:var(--accent2)}
+  .dock a.on i{animation:dpop .42s cubic-bezier(.2,.7,.2,1)}
+  .msheet{transition:opacity .28s ease}
+  .msheet-in{transition:transform .34s cubic-bezier(.2,.7,.2,1)}
+}
+@keyframes dpop{0%{transform:scale(.88)}60%{transform:scale(1.07)}100%{transform:scale(1)}}
+.msheet{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;background:rgba(4,4,5,.78);padding:0;opacity:0;visibility:hidden}
+.msheet.open{opacity:1;visibility:visible}
+.msheet-in{position:relative;width:min(560px,100%);max-height:86vh;overflow:auto;background:linear-gradient(180deg,#191510,#100e0b);border:1px solid rgba(232,162,75,.28);border-bottom:0;border-radius:22px 22px 0 0;padding:22px 20px 24px;transform:translateY(26px);box-shadow:0 -20px 60px -20px rgba(0,0,0,.9)}
+.msheet.open .msheet-in{transform:none}
+@media(min-width:760px){.msheet{align-items:center;padding:20px}.msheet-in{border-radius:20px;border-bottom:1px solid rgba(232,162,75,.28);transform:translateY(14px) scale(.98)}}
+.msheet-in h3{font-size:clamp(21px,5.4vw,27px);margin:2px 0 14px;color:var(--ink)}
+.mk{display:block;font-size:11px;letter-spacing:.18em;font-weight:800;color:var(--accent);margin-bottom:6px}
+.mx{position:absolute;inset-inline-end:14px;top:14px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(232,162,75,.3);background:transparent;color:var(--accent2);font-size:18px;line-height:1;cursor:pointer}
+.ml{list-style:none;display:grid;gap:10px;margin:0 0 18px}
+.ml li{display:flex;gap:10px;align-items:flex-start;font-size:16px;color:var(--ink);line-height:1.5}
+.ml li svg{width:17px;height:17px;flex:0 0 17px;margin-top:4px;stroke:var(--accent);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mact{display:flex;gap:10px;flex-wrap:wrap}
+.mact .btn{flex:1 1 auto;justify-content:center}
+body.mopen{overflow:hidden}
+</style>
+</head>
 <body>
 <script>if (window.top !== window.self) { try { window.top.location = window.self.location; } catch(e) { document.documentElement.style.display='none'; } }</script><a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <header class="top"><div class="wrap"><a class="logo" href="#"><i>R</i>رويال باربر</a><nav class="m"><a href="#about">عن الصالون</a><a href="#services">الخدمات</a><a href="#gallery">الصور</a><a href="#booking">احجز ميعاد</a><a href="#contact">المواعيد</a></nav><a class="btn sm" href="https://wa.me/201223352462?text=%D8%B4%D9%81%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%20%D8%B1%D9%88%D9%8A%D8%A7%D9%84%20%D8%A8%D8%A7%D8%B1%D8%A8%D8%B1%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%85%D9%88%D9%82%D8%B9%20%D8%B2%D9%8A%20%D8%AF%D9%87" target="_blank" rel="noopener">عايز موقع زي ده</a></div></header>
@@ -314,6 +350,61 @@ footer .cr{direction:ltr;font-size:13px;opacity:.75}
     },{rootMargin:'-96px 0px -55% 0px',threshold:[0.05,0.25,0.5]});
     targets.forEach(function(t){io.observe(t);});
   }
+})();
+</script>
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.card.dep'));
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO='IntersectionObserver' in window;
+  if(cards.length && !reduce && hasIO){
+    var targets=[].slice.call(document.querySelectorAll('main > section:not(.hero),.card.dep,.sec-h,.gal img,.rev .q'));
+    targets.forEach(function(t){t.classList.add('reveal');});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    targets.forEach(function(t){io.observe(t);});
+    setTimeout(function(){targets.forEach(function(t){t.classList.add('in');});},2600);
+  }
+  if(!cards.length) return;
+  var sheet=document.createElement('div');
+  sheet.className='msheet';sheet.setAttribute('aria-hidden','true');
+  sheet.innerHTML='<div class="msheet-in" role="dialog" aria-modal="true" aria-labelledby="mTitle"><button class="mx" type="button" aria-label="إغلاق">&times;</button><small class="mk">رويال باربر</small><h3 id="mTitle"></h3><ul class="ml"></ul><div class="mact"><a class="btn mgo" href="#booking">احجز ميعاد</a><button class="btn ghost mclose" type="button">إغلاق</button></div></div>';
+  document.body.appendChild(sheet);
+  var tEl=sheet.querySelector('#mTitle'),lEl=sheet.querySelector('.ml'),goEl=sheet.querySelector('.mgo'),last=null;
+  var CHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.6l4.6 4.6L19.5 6.8"/></svg>';
+  function open(card){
+    last=card;
+    var h=card.querySelector('h3'),tt='';
+    if(h){tt=[].slice.call(h.childNodes).filter(function(n){return !(n.nodeType===1&&n.classList.contains('en'));}).map(function(n){return n.textContent;}).join(' ').replace(/\s+/g,' ').trim();}
+    tEl.textContent=tt;
+    lEl.innerHTML='';var first='';
+    [].slice.call(card.querySelectorAll('.svc li span')).forEach(function(sp){
+      if(!first) first=sp.textContent.trim();
+      var li=document.createElement('li');li.innerHTML=CHECK;var s2=document.createElement('span');s2.textContent=sp.textContent;li.appendChild(s2);lEl.appendChild(li);
+    });
+    goEl.setAttribute('data-first',first);
+    sheet.classList.add('open');sheet.setAttribute('aria-hidden','false');document.body.classList.add('mopen');
+    sheet.querySelector('.mx').focus();
+  }
+  function close(){
+    sheet.classList.remove('open');sheet.setAttribute('aria-hidden','true');document.body.classList.remove('mopen');
+    if(last) last.focus({preventScroll:true});
+  }
+  cards.forEach(function(c){
+    var t=(c.querySelector('h3')||{}).textContent||'تفاصيل القسم';
+    c.setAttribute('role','button');c.tabIndex=0;c.setAttribute('aria-label','تفاصيل '+t);
+    var d=document.createElement('span');d.className='cdet';d.setAttribute('aria-hidden','true');
+    d.innerHTML='<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+    c.appendChild(d);
+    c.addEventListener('click',function(e){if(e.target.closest('a'))return;open(c);});
+    c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(c);}});
+  });
+  sheet.addEventListener('click',function(e){if(e.target===sheet||e.target.closest('.mx')||e.target.closest('.mclose')){e.preventDefault();close();}});
+  goEl.addEventListener('click',function(){
+    var first=(goEl.getAttribute('data-first')||'').trim(),sel=document.getElementById('bkService');
+    if(first&&sel){[].slice.call(sel.options).forEach(function(o){if(o.textContent.trim()===first){sel.value=o.value;}});}
+    close();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sheet.classList.contains('open'))close();});
 })();
 </script>
 <script src="/ig.js?v=20261209a" defer></script>
