@@ -580,7 +580,7 @@
     const num = n => (L && L.num ? L.num(n) : String(n));
     const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
     return `<div class="card essay"><h3>${pick('أسئلة مقالية', 'Essay questions')}</h3><p class="muted small">${pick('جاوب بنفسك الأول، وبعدين افتح الإجابة النموذجية من مادتك.', 'Answer it yourself first, then open the model answer from your material.')}</p>` +
-      list.map((e, i) => `<details class="esq"><summary><b>${num(i + 1)}.</b> ${esc(e.q)}</summary><div class="esa">${esc(e.a)}</div></details>`).join('') + `</div>`;
+      list.map((e, i) => `<details class="esq"><summary dir="auto"><b>${num(i + 1)}.</b> ${esc(e.q)}</summary><div class="esa" dir="auto">${esc(e.a)}</div></details>`).join('') + `</div>`;
   }
 
   function cards(text, max = 30) {
@@ -1130,7 +1130,7 @@
       const list = (window.NLP && window.NLP.essayQs) ? window.NLP.essayQs(m.text, 4) : [];
       if (!list.length) return '';
       return `<div class="card essay"><h3>أسئلة مقالية</h3><p class="muted small">جاوب بنفسك الأول، وبعدين افتح الإجابة النموذجية من مادتك.</p>` +
-        list.map((e, i) => `<details class="esq"><summary><b>${ar(i + 1)}.</b> ${esc(e.q)}</summary><div class="esa">${esc(e.a)}</div></details>`).join('') + `</div>`;
+        list.map((e, i) => `<details class="esq"><summary dir="auto"><b>${ar(i + 1)}.</b> ${esc(e.q)}</summary><div class="esa" dir="auto">${esc(e.a)}</div></details>`).join('') + `</div>`;
     } catch (e) { return ''; }
   };
   const today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); };
@@ -1454,7 +1454,7 @@
       const pts = d.points;
       body = `<div class="card">
           <div class="cardhead"><h3>الملخص</h3><div class="seg" role="group" aria-label="طول الملخص">${Object.keys(SUM_LEN).map(k => `<button class="${m.sumLen === k ? 'on' : ''}" data-a="sumLen" data-v="${k}">${SUM_LEN[k]}</button>`).join('')}</div></div>
-          ${pts.length ? pts.map(p => `<div class="pt">${esc(p)}</div>`).join('') : '<p class="muted">النص قصير أوي، ضيف كلام أكتر.</p>'}
+          ${pts.length ? pts.map(p => `<div class="pt" dir="auto">${esc(p)}</div>`).join('') : '<p class="muted">النص قصير أوي، ضيف كلام أكتر.</p>'}
           ${coverageNote(m, d.info)}
           <div class="langrow"><b>${L.pick('لغة المادة', 'Material language')}</b>${langSelect(m.lang || 'auto', `data-a="matLang" data-id="${m.id}" aria-label="${L.pick('لغة المادة', 'Material language')}"`)}<span class="muted small">${L.pick('المكتشفة', 'Detected')}: ${langLabel((m.lang && m.lang !== 'auto') ? m.lang : (NLP.detectLang(m.text).code))}</span></div>
           <div class="actions">
@@ -1466,10 +1466,10 @@
             <button class="btn alt sm" data-a="speak" data-kind="sum">${ic('spark', 16)} اسمع</button>
           </div>
         </div>
-        <div class="card"><h3>أهم الكلمات</h3><div class="chips">${NLP.keywords(m.text, 12).map(k => `<span class="chip">${esc(k.word)}</span>`).join('') || '<span class="muted">—</span>'}</div></div>`;
+        <div class="card"><h3>أهم الكلمات</h3><div class="chips">${NLP.keywords(m.text, 12).map(k => `<span class="chip" dir="auto">${esc(k.word)}</span>`).join('') || '<span class="muted">—</span>'}</div></div>`;
     } else if (tab === 'terms') {
       const d = NLP.definitions(m.text);
-      body = `<div class="card"><h3>المصطلحات والتعريفات <span class="count">${ar(d.length)}</span></h3>${d.length ? d.map(x => `<div class="term"><b>${esc(x.term)}</b><span>${esc(x.def)}</span></div>`).join('') : '<p class="muted">مالقيناش تعريفات واضحة. الجمل اللي بتبدأ بـ «X هو...» أو «X: ...» بتبان أحسن.</p>'}</div>`;
+      body = `<div class="card"><h3>المصطلحات والتعريفات <span class="count">${ar(d.length)}</span></h3>${d.length ? d.map(x => `<div class="term" dir="auto"><b>${esc(x.term)}</b><span>${esc(x.def)}</span></div>`).join('') : '<p class="muted">مالقيناش تعريفات واضحة. الجمل اللي بتبدأ بـ «X هو...» أو «X: ...» بتبان أحسن.</p>'}</div>`;
     } else if (tab === 'cards') {
       body = viewCardsTab(m);
     } else if (tab === 'quiz') {
@@ -1479,13 +1479,13 @@
       const sum = NLP.summarizeDetailed(m.text, Math.max(4, Math.min(10, Math.round(NLP.sentences(m.text).length * 0.18))));
       body = `<div class="card sheet">
           <div class="sheethead"><h3>${esc(m.title)}</h3><small>ورقة مراجعة · رفيق</small></div>
-          <b class="lbl">الخلاصة</b>${sum.points.map(p => `<div class="pt">${esc(p)}</div>`).join('')}
-          <b class="lbl">كلمات مفتاحية</b><div class="chips">${NLP.keywords(m.text, 10).map(k => `<span class="chip">${esc(k.word)}</span>`).join('')}</div>
-          ${d.length ? `<b class="lbl">تعريفات</b>` + d.slice(0, 8).map(x => `<div class="term"><b>${esc(x.term)}</b><span>${esc(x.def)}</span></div>`).join('') : ''}
+          <b class="lbl">الخلاصة</b>${sum.points.map(p => `<div class="pt" dir="auto">${esc(p)}</div>`).join('')}
+          <b class="lbl">كلمات مفتاحية</b><div class="chips">${NLP.keywords(m.text, 10).map(k => `<span class="chip" dir="auto">${esc(k.word)}</span>`).join('')}</div>
+          ${d.length ? `<b class="lbl">تعريفات</b>` + d.slice(0, 8).map(x => `<div class="term" dir="auto"><b>${esc(x.term)}</b><span>${esc(x.def)}</span></div>`).join('') : ''}
         </div>
         <button class="btn block" data-a="print">${ic('print', 16)} اطبع أو احفظ PDF</button>`;
     } else {
-      body = `<div class="card"><div class="cardhead"><h3>النص الأصلي</h3><small class="muted">${ar(m.text.length)} حرف</small></div><div class="rawtext">${esc(m.text)}</div></div>
+      body = `<div class="card"><div class="cardhead"><h3>النص الأصلي</h3><small class="muted">${ar(m.text.length)} حرف</small></div><div class="rawtext" dir="auto">${esc(m.text)}</div></div>
         <button class="btn danger block" data-a="delMat" data-id="${id}">امسح المادة</button>`;
     }
     const cjkMat = NLP.isCJK(m.text);
@@ -1506,7 +1506,7 @@
     const due = dueCards(m);
     return `<div class="card stat-card"><div class="score">${ar(m.cards.length)}</div><div class="muted">كارت · ${ar(due.length)} مستني المراجعة</div>
       <button class="btn block" style="margin-top:14px" data-a="studyCards" data-id="${m.id}" ${m.cards.length ? '' : 'disabled'}>ابدأ المراجعة</button></div>
-      <div class="card"><h3>كل الكروت</h3><p class="muted small">كل كارت ليه مستوى من ١ لـ٥. اللي بتغلط فيه بيرجع أسرع، واللي عارفه بيتباعد.</p>${m.cards.map(c => `<div class="term"><b>${esc(String(c.front).slice(0, 60))}</b><span>${esc(c.back)}</span><i class="lvl">${ar((c.box || 0) + 1)}</i></div>`).join('') || '<p class="muted">مفيش كروت لسه.</p>'}</div>`;
+      <div class="card"><h3>كل الكروت</h3><p class="muted small">كل كارت ليه مستوى من ١ لـ٥. اللي بتغلط فيه بيرجع أسرع، واللي عارفه بيتباعد.</p>${m.cards.map(c => `<div class="term" dir="auto"><b>${esc(String(c.front).slice(0, 60))}</b><span>${esc(c.back)}</span><i class="lvl">${ar((c.box || 0) + 1)}</i></div>`).join('') || '<p class="muted">مفيش كروت لسه.</p>'}</div>`;
   }
 
   function viewStudy(id) {
@@ -1522,7 +1522,7 @@
         const c = fc.list[fc.i];
         return `<div class="muted center">${ar(fc.i + 1)} / ${ar(fc.list.length)}</div><div class="prog"><i style="width:${fc.i / fc.list.length * 100}%"></i></div>
         <button class="btn alt sm" data-a="speak" data-kind="card">${ic('spark', 16)} اسمع الكارت</button>
-        <div class="flash" data-a="flip"><div class="face ${fc.flip ? 'back' : ''}">${esc(fc.flip ? c.back : c.front)}</div></div>
+        <div class="flash" data-a="flip"><div class="face ${fc.flip ? 'back' : ''}" dir="auto">${esc(fc.flip ? c.back : c.front)}</div></div>
         ${fc.flip ? `<div class="row2"><button class="btn danger" data-a="rate0">لسه مش حافظه</button><button class="btn" data-a="rate1">حافظه</button></div>` : `<button class="btn alt block" data-a="flip">اقلب الكارت</button>`}`;
       })();
     page(hero(m.title, 'مراجعة', true), body, 'lib');
@@ -1538,9 +1538,9 @@
     const q = quiz.qs[quiz.i];
     const opts = q.type === 'mcq' ? q.options : [true, false];
     return `<div class="muted center">سؤال ${ar(quiz.i + 1)} من ${ar(quiz.qs.length)}</div><div class="prog"><i style="width:${quiz.i / quiz.qs.length * 100}%"></i></div>
-      <div class="card"><b class="lbl">${q.type === 'tf' ? 'صح ولا غلط؟' : 'كمّل الجملة'}</b><p class="qtext">${esc(q.q)}</p>
-      ${opts.map((o, k) => { let cls = ''; if (quiz.pick !== null) { if (o === q.a) cls = 'ok'; else if (k === quiz.pick) cls = 'bad'; } return `<button class="opt ${cls}" data-a="pick" data-k="${k}" ${quiz.pick !== null ? 'disabled' : ''}>${q.type === 'tf' ? (o ? 'صح' : 'غلط') : esc(o)}</button>`; }).join('')}
-      ${quiz.pick !== null ? `<div class="pt">${q.type === 'tf' && !q.a ? 'الجملة الصح: ' : ''}${esc(q.why)}</div><button class="btn block" style="margin-top:10px" data-a="nextQ">${quiz.i + 1 >= quiz.qs.length ? 'شوف النتيجة' : 'السؤال اللي بعده'}</button>` : ''}</div>`;
+      <div class="card"><b class="lbl">${q.type === 'tf' ? 'صح ولا غلط؟' : 'كمّل الجملة'}</b><p class="qtext" dir="auto">${esc(q.q)}</p>
+      ${opts.map((o, k) => { let cls = ''; if (quiz.pick !== null) { if (o === q.a) cls = 'ok'; else if (k === quiz.pick) cls = 'bad'; } return `<button class="opt ${cls}" dir="auto" data-a="pick" data-k="${k}" ${quiz.pick !== null ? 'disabled' : ''}>${q.type === 'tf' ? (o ? 'صح' : 'غلط') : esc(o)}</button>`; }).join('')}
+      ${quiz.pick !== null ? `<div class="pt" dir="auto">${q.type === 'tf' && !q.a ? 'الجملة الصح: ' : ''}${esc(q.why)}</div><button class="btn block" style="margin-top:10px" data-a="nextQ">${quiz.i + 1 >= quiz.qs.length ? 'شوف النتيجة' : 'السؤال اللي بعده'}</button>` : ''}</div>`;
   }
 
   function viewTool(name) {
@@ -2053,7 +2053,7 @@
     const body = `<div class="card"><h3>اسأل المادة</h3><p class="muted small">اكتب سؤالك وهنطلعلك أقرب ٣ جمل من مادتك. البحث على جهازك بس، مفيش أي إرسال.</p>
       <input id="askq" type="search" class="askinput" value="${esc(q)}" placeholder="مثال: إيه هي فصائل الدم؟" aria-label="سؤالك">
       <button class="btn block" data-a="askGo" style="margin-top:10px">دوّر في المادة</button></div>
-      ${q ? (res.length ? res.map((r, k) => `<div class="card"><div class="muted small">جملة ${ar(k + 1)}${r.sec ? ' · من: ' + esc(r.sec) : ''}</div><p class="pt">${esc(r.s)}</p></div>`).join('') : '<div class="note bad">مالقيناش حاجة قريبة من سؤالك. جرّب كلمات من المادة نفسها.</div>') : ''}`;
+      ${q ? (res.length ? res.map((r, k) => `<div class="card"><div class="muted small">جملة ${ar(k + 1)}${r.sec ? ' · من: ' + esc(r.sec) : ''}</div><p class="pt" dir="auto">${esc(r.s)}</p></div>`).join('') : '<div class="note bad">مالقيناش حاجة قريبة من سؤالك. جرّب كلمات من المادة نفسها.</div>') : ''}`;
     page(hero(m.title, 'اسأل المادة', true), tabsHtml(id, 'ask') + body, 'lib');
   }
 
@@ -2080,14 +2080,14 @@
       if (exTimer) { clearInterval(exTimer); exTimer = null; }
       const pct = Math.round(exam.ok / exam.qs.length * 100);
       return page(hero(m.title, 'نتيجة الامتحان', true), tabsHtml(id, 'exam') + `<div class="card center"><div class="score">${ar(exam.ok)}/${ar(exam.qs.length)}</div><p>${pct >= 80 ? 'ممتاز!' : pct >= 50 ? 'كويس، كمّل مراجعة.' : 'محتاج مراجعة تانية.'}</p><p class="muted small">النسبة: ${ar(pct)}%${exam.timeUp ? ' · خلص الوقت' : ''}</p><button class="btn block" data-a="examStart" style="margin-top:12px">امتحان جديد</button></div>
-        ${exam.wrong.length ? `<div class="card"><h3>راجع غلطك <span class="count">${ar(exam.wrong.length)}</span></h3>${exam.wrong.map(w => `<div class="term"><b>${esc(w.q)}</b><span>الإجابة الصح: ${esc(w.a)}</span></div>`).join('')}</div>` : '<div class="card"><p class="muted">مفيش غلط. تمام.</p></div>'}`, 'lib');
+        ${exam.wrong.length ? `<div class="card"><h3>راجع غلطك <span class="count">${ar(exam.wrong.length)}</span></h3>${exam.wrong.map(w => `<div class="term" dir="auto"><b>${esc(w.q)}</b><span>الإجابة الصح: ${esc(w.a)}</span></div>`).join('')}</div>` : '<div class="card"><p class="muted">مفيش غلط. تمام.</p></div>'}`, 'lib');
     }
     const q = exam.qs[exam.i];
     const opts = q.type === 'mcq' ? q.options : [true, false];
     const body = `<div class="card"><div class="rowline"><span class="muted">سؤال ${ar(exam.i + 1)} من ${ar(exam.qs.length)}</span><b id="exclock">—</b></div><div class="prog"><i style="width:${exam.i / exam.qs.length * 100}%"></i></div>
-      <b class="lbl">${q.type === 'tf' ? 'صح ولا غلط؟' : 'كمّل الجملة'}</b><p class="qtext">${esc(q.q)}</p>
-      ${opts.map((o, k) => { let cls = ''; if (exam.pick !== null) { if (o === q.a) cls = 'ok'; else if (k === exam.pick) cls = 'bad'; } return `<button class="opt ${cls}" data-a="examPick" data-k="${k}" ${exam.pick !== null ? 'disabled' : ''}>${q.type === 'tf' ? (o ? 'صح' : 'غلط') : esc(o)}</button>`; }).join('')}
-      ${exam.pick !== null ? `<div class="pt">${esc(q.why)}</div><button class="btn block" style="margin-top:10px" data-a="examNext">${exam.i + 1 >= exam.qs.length ? 'شوف النتيجة' : 'السؤال اللي بعده'}</button>` : ''}</div>`;
+      <b class="lbl">${q.type === 'tf' ? 'صح ولا غلط؟' : 'كمّل الجملة'}</b><p class="qtext" dir="auto">${esc(q.q)}</p>
+      ${opts.map((o, k) => { let cls = ''; if (exam.pick !== null) { if (o === q.a) cls = 'ok'; else if (k === exam.pick) cls = 'bad'; } return `<button class="opt ${cls}" dir="auto" data-a="examPick" data-k="${k}" ${exam.pick !== null ? 'disabled' : ''}>${q.type === 'tf' ? (o ? 'صح' : 'غلط') : esc(o)}</button>`; }).join('')}
+      ${exam.pick !== null ? `<div class="pt" dir="auto">${esc(q.why)}</div><button class="btn block" style="margin-top:10px" data-a="examNext">${exam.i + 1 >= exam.qs.length ? 'شوف النتيجة' : 'السؤال اللي بعده'}</button>` : ''}</div>`;
     page(hero(m.title, 'امتحان محاكاة', true), tabsHtml(id, 'exam') + body, 'lib');
     if (!exTimer) startExamClock();
   }
