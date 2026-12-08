@@ -984,6 +984,15 @@
     return ocrCanvas(canvas, onProgress, langs);
   }
 
+  /* أول صفحة مصوّرة في ملف مش معروف لغته: نقراها بالعربي/الإنجليزي وبالصيني
+     ونختار الأحسن، وبعدها نكمّل بنفس اللغة على باقي الملف. */
+  async function ocrAuto(canvas, prog) {
+    const ar = clean(await ocrCanvas(canvas, prog, LANGS_AR));
+    const zh = clean(await ocrCanvas(canvas, prog, LANGS_ZH));
+    const cz = countCJK(zh), ca = countCJK(ar);
+    return (cz >= 20 && cz > ca) ? { text: zh, zh: true } : { text: ar, zh: false };
+  }
+
   /* ---------- قراءة PDF ---------- */
   async function readPdf(file, opts = {}) {
     const onProgress = opts.onProgress || (() => {});
@@ -997,6 +1006,7 @@
     let ocrPages = 0;
     // لو المستخدم اختار الصيني، أو النص اللي في الملف صيني، نقرا الصفحات المصوّرة بالصيني
     let zhHint = opts.lang === 'zh';
+    let langKnown = !!opts.lang && opts.lang !== 'auto';
 
     for (let p = 1; p <= total; p++) {
       onProgress(`بنقرا صفحة ${p} من ${total}`, (p - 1) / total);
@@ -1016,12 +1026,13 @@
           const canvas = await renderPage(page, 2);
           if (isBlankCanvas(canvas)) { pages.push(''); continue; }
           const prog = pr => onProgress(`صفحة ${p} من ${total}: بنقرا بالصورة ${Math.round((pr || 0) * 100)}%`, (p - 0.5 + (pr || 0) * 0.5) / total);
-          let ocr = clean(await ocrCanvas(canvas, prog, zhHint ? LANGS_ZH : LANGS_AR));
-          if (!zhHint && looksEmpty(ocr)) {
-            // الصفحة مفيهاش حروف عربية أو إنجليزية → غالبًا صينية، نجرّبها بالصيني
-            onProgress(`صفحة ${p} من ${total}: بنجرّب القراءة بالصيني`, (p - 0.5) / total);
-            const zh = clean(await ocrCanvas(canvas, prog, LANGS_ZH));
-            if (zh.length > ocr.length) { ocr = zh; zhHint = true; }
+          let ocr;
+          if (!zhHint && !langKnown) {
+            onProgress(`صفحة ${p} من ${total}: بنحدد لغة الصفحة`, (p - 0.5) / total);
+            const pick = await ocrAuto(canvas, prog);
+            ocr = pick.text; zhHint = pick.zh; langKnown = true;
+          } else {
+            ocr = clean(await ocrCanvas(canvas, prog, zhHint ? LANGS_ZH : LANGS_AR));
           }
           const q2 = assess(ocr);
           if (q2.ok) { text = ocr; ocrPages++; }
@@ -1032,7 +1043,7 @@
         }
       } else {
         text = clean(text);
-        if (!zhHint && countCJK(text) >= 8) zhHint = true;
+        if (!zhHint && countCJK(text) >= 8) { zhHint = true; langKnown = true; }
       }
       pages.push(text);
     }
@@ -1057,10 +1068,13 @@
     const onProgress = opts.onProgress || (() => {});
     onProgress('بنقرا الصورة...', 0.2);
     const prog = pr => onProgress(`بنقرا الصورة ${Math.round((pr || 0) * 100)}%`, 0.2 + (pr || 0) * 0.8);
-    let text = clean(await ocrImage(file, prog, opts.lang === 'zh' ? LANGS_ZH : LANGS_AR));
-    if (opts.lang !== 'zh' && looksEmpty(text)) {
+    let text;
+    if (!opts.lang || opts.lang === 'auto') {
+      const ar = clean(await ocrImage(file, prog, LANGS_AR));
       const zh = clean(await ocrImage(file, prog, LANGS_ZH));
-      if (zh.length > text.length) text = zh;
+      text = (countCJK(zh) >= 20 && countCJK(zh) > countCJK(ar)) ? zh : ar;
+    } else {
+      text = clean(await ocrImage(file, prog, opts.lang === 'zh' ? LANGS_ZH : LANGS_AR));
     }
     const q = assess(text);
     if (!q.ok || text.length < 10) {
