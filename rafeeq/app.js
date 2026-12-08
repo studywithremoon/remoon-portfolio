@@ -1502,10 +1502,35 @@
 
   function dueCards(m) { const now = Date.now(); return m.cards.filter(c => (c.due || 0) <= now); }
 
+  /* ---------- بنك الأخطاء: كل سؤال تغلط فيه بيتسجل، ولما تجاوبه صح بيتشال ---------- */
+  const mkKey = q => String((q && q.q) || '').trim().slice(0, 140);
+  function addMistake(m, q) {
+    if (!m || !q || !q.q) return;
+    m.mistakes = Array.isArray(m.mistakes) ? m.mistakes : [];
+    const rec = { q: q.q, a: q.a, why: q.why || '', type: q.type || 'mcq', options: Array.isArray(q.options) ? q.options.slice(0, 6) : [], ts: Date.now() };
+    const k = mkKey(rec), i = m.mistakes.findIndex(x => mkKey(x) === k);
+    if (i >= 0) m.mistakes[i] = rec; else m.mistakes.push(rec);
+    if (m.mistakes.length > 120) m.mistakes = m.mistakes.slice(m.mistakes.length - 120);
+  }
+  function dropMistake(m, q) {
+    if (!m || !Array.isArray(m.mistakes)) return;
+    const k = mkKey(q);
+    m.mistakes = m.mistakes.filter(x => mkKey(x) !== k);
+  }
+  const nWrong = m => (m && Array.isArray(m.mistakes) ? m.mistakes.length : 0);
+  function mistakesCard(m) {
+    const n = nWrong(m);
+    if (!n) return '';
+    return `<div class="card"><div class="cardhead"><h3>${L.pick('أخطاء مستنية المراجعة', 'Mistakes to review')} <span class="count">${ar(n)}</span></h3></div>
+      <p class="muted small">${L.pick('كل سؤال بتغلط فيه بيتسجل هنا، ولما تجاوبه صح بيتشال لوحده.', 'Every question you get wrong lands here, and it clears itself once you answer it right.')}</p>
+      <div class="row2"><button class="btn" data-a="reviewMistakes" data-id="${m.id}">${L.pick('راجع أخطاءك', 'Review your mistakes')}</button><button class="btn alt" data-a="clearMistakes" data-id="${m.id}">${L.pick('امسح الأخطاء', 'Clear mistakes')}</button></div></div>`;
+  }
+
   function viewCardsTab(m) {
     const due = dueCards(m);
     return `<div class="card stat-card"><div class="score">${ar(m.cards.length)}</div><div class="muted">كارت · ${ar(due.length)} مستني المراجعة</div>
-      <button class="btn block" style="margin-top:14px" data-a="studyCards" data-id="${m.id}" ${m.cards.length ? '' : 'disabled'}>ابدأ المراجعة</button></div>
+      <button class="btn block" style="margin-top:14px" data-a="studyCards" data-id="${m.id}" ${m.cards.length ? '' : 'disabled'}>ابدأ المراجعة</button>
+      <button class="btn alt block sm" style="margin-top:10px" data-a="dlCards" data-id="${m.id}" ${m.cards.length ? '' : 'disabled'}>${ic('download', 16)} ${L.pick('نزّل الكروت CSV (Anki / Quizlet)', 'Export cards CSV (Anki / Quizlet)')}</button></div>
       <div class="card"><h3>كل الكروت</h3><p class="muted small">كل كارت ليه مستوى من ١ لـ٥. اللي بتغلط فيه بيرجع أسرع، واللي عارفه بيتباعد.</p>${m.cards.map(c => `<div class="term" dir="auto"><b>${esc(String(c.front).slice(0, 60))}</b><span>${esc(c.back)}</span><i class="lvl">${ar((c.box || 0) + 1)}</i></div>`).join('') || '<p class="muted">مفيش كروت لسه.</p>'}</div>`;
   }
 
@@ -1529,11 +1554,12 @@
   }
 
   function viewQuiz(m) {
-    if (!quiz || quiz.id !== m.id) return `<div class="card center"><div class="big">${ic('quiz', 44)}</div><h3>اختبر نفسك</h3><p class="muted">أسئلة بتتعمل من مادتك، وكل مرة مختلفة.</p><button class="btn block" data-a="startQuiz" data-id="${m.id}">ابدأ اختبار ١٠ أسئلة</button></div>` + essayBlock(m);
+    if (!quiz || quiz.id !== m.id) return `<div class="card center"><div class="big">${ic('quiz', 44)}</div><h3>اختبر نفسك</h3><p class="muted">أسئلة بتتعمل من مادتك، وكل مرة مختلفة.</p><button class="btn block" data-a="startQuiz" data-id="${m.id}">ابدأ اختبار ١٠ أسئلة</button></div>` + mistakesCard(m) + essayBlock(m);
     if (!quiz.qs.length) return `<div class="card center"><p>المادة قصيرة أو مش كفاية لأسئلة. ضيف نص أطول.</p></div>`;
     if (quiz.i >= quiz.qs.length) {
       const pct = quiz.ok / quiz.qs.length;
-      return `<div class="card center"><div class="score">${ar(quiz.ok)}/${ar(quiz.qs.length)}</div><p>${pct >= .8 ? 'برافو عليك!' : pct >= .5 ? 'كويس، كمّل مراجعة.' : 'محتاج مراجعة تانية، ولا يهمك.'}</p><button class="btn block" data-a="startQuiz" data-id="${m.id}">اختبار جديد</button></div>` + essayBlock(m);
+      const nw = nWrong(m);
+      return `<div class="card center"><div class="score">${ar(quiz.ok)}/${ar(quiz.qs.length)}</div><p>${pct >= .8 ? 'برافو عليك!' : pct >= .5 ? 'كويس، كمّل مراجعة.' : 'محتاج مراجعة تانية، ولا يهمك.'}</p><button class="btn block" data-a="startQuiz" data-id="${m.id}">اختبار جديد</button>${nw ? `<button class="btn alt block" style="margin-top:10px" data-a="reviewMistakes" data-id="${m.id}">${L.pick('راجع أخطاءك', 'Review your mistakes')} (${ar(nw)})</button>` : ''}</div>` + essayBlock(m);
     }
     const q = quiz.qs[quiz.i];
     const opts = q.type === 'mcq' ? q.options : [true, false];
@@ -1768,12 +1794,40 @@
       exam.pick = +el.dataset.k;
       const right = opts[exam.pick] === q.a;
       if (right) exam.ok++; else exam.wrong.push({ q: q.q, a: q.type === 'tf' ? (q.a ? 'صح' : 'غلط') : q.a, why: q.why });
-      db.stats = db.stats || { q: 0, c: 0 }; db.stats.q++; if (right) db.stats.c++; save();
+      db.stats = db.stats || { q: 0, c: 0 }; db.stats.q++; if (right) db.stats.c++;
+      const em = mat(exam.id); if (right) dropMistake(em, q); else addMistake(em, q);
+      save();
       route();
     }
     else if (a === 'examNext') { if (exam) { exam.i++; exam.pick = null; } route(); }
     else if (a === 'startQuiz') { const m = mat(id); quiz = { id, qs: NLP.questions(m.text, 10), i: 0, ok: 0, pick: null }; mark(); route(); }
-    else if (a === 'pick') { const q = quiz.qs[quiz.i]; const opts = q.type === 'mcq' ? q.options : [true, false]; quiz.pick = +el.dataset.k; const right = opts[quiz.pick] === q.a; if (right) quiz.ok++; db.stats = db.stats || { q: 0, c: 0 }; db.stats.q++; if (right) db.stats.c++; save(); route(); }
+    else if (a === 'pick') {
+      const q = quiz.qs[quiz.i], opts = q.type === 'mcq' ? q.options : [true, false];
+      quiz.pick = +el.dataset.k;
+      const right = opts[quiz.pick] === q.a;
+      if (right) quiz.ok++;
+      db.stats = db.stats || { q: 0, c: 0 }; db.stats.q++; if (right) db.stats.c++;
+      const mm = mat(quiz.id); if (right) dropMistake(mm, q); else addMistake(mm, q);
+      save(); route();
+    }
+    else if (a === 'reviewMistakes') {
+      const m = mat(id); if (!m) return;
+      const list = (m.mistakes || []).map(x => ({ q: x.q, a: x.a, why: x.why || '', type: x.type || 'mcq', options: Array.isArray(x.options) ? x.options : [] }));
+      if (!list.length) return toast(L.pick('مفيش أخطاء مسجلة', 'No mistakes saved'));
+      quiz = { id, qs: NLP.shuffle(list).slice(0, 20), i: 0, ok: 0, pick: null, fromMistakes: true };
+      route();
+    }
+    else if (a === 'clearMistakes') {
+      const m = mat(id); if (!m) return;
+      m.mistakes = []; save(); toast(L.pick('اتمسحت', 'Cleared')); route();
+    }
+    else if (a === 'dlCards') {
+      const m = mat(id); if (!m || !m.cards.length) return toast(L.pick('مفيش كروت', 'No cards'));
+      const cell = s => '"' + String(s == null ? '' : s).replace(/"/g, '""').replace(/\r?\n/g, ' ') + '"';
+      const rows = m.cards.map(c => cell(c.front) + ',' + cell(c.back));
+      dlBlob(new Blob(['\ufeff' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8' }), (m.title || 'cards').replace(/[\\/:*?"<>|]/g, '-') + ' - cards.csv');
+      toast(L.pick('اتنزّل', 'Downloaded'));
+    }
     else if (a === 'nextQ') { quiz.i++; quiz.pick = null; route(); }
     else if (a === 'makePlan') {
       const ids = [...document.querySelectorAll('.pm:checked')].map(x => x.value);
