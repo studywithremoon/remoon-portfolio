@@ -239,3 +239,10 @@ a.chip:hover{border-color:rgba(52,216,166,.5);color:var(--txt)}
   @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 }
 @media(prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+
+/* visits: three real figures from the Wish Tree's own data */
+.nums.three{grid-template-columns:repeat(3,1fr)}
+.nums.three div{border-bottom:0!important;border-inline-start:1px solid var(--rule-2);padding:16px 10px}
+.nums.three div:first-child{border-inline-start:0;padding-inline-start:0}
+.nums.three b{font-size:22px}
+@media(min-width:780px){ .nums.three b{font-size:32px} .nums.three div{padding:20px 18px} }
