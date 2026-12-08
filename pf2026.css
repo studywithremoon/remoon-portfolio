@@ -273,3 +273,38 @@ html[lang="ar"] .eyebrow{letter-spacing:0;font-size:12.5px}
 .btn,.more,.meta i,.nav a,.frame,.plate-row .shot,.demo .shot,.cta,.lgpill,.lgpill-inline,.tag{border-radius:6px!important}
 .btn:not(.btn-w){background:var(--green);color:#fff;border-color:var(--green)}
 .btn:not(.btn-w):hover{background:var(--green-2);border-color:var(--green-2)}
+
+
+/* ---------- 2026-12-08: medium gradient background (owner: the white page read too light,
+   and the dark site screenshots sat badly on it). Four soft stops, white cards stay white,
+   page text moves to light so every caption keeps AA on the gradient. ---------- */
+:root{--paper:#5A6C8C;--paper-rgb:90,108,140;--ink:#0A1830;--ink-2:#1C3050;--mut:#3F4F68}
+html{background:#5A6C8C}
+body{background:linear-gradient(160deg,#5A6C8C 0%,#666A90 30%,#557A7C 62%,#736A99 100%)!important;background-attachment:fixed!important;color:#F2F6FC}
+.mast{background:transparent!important;border-bottom-color:rgba(255,255,255,.18)!important}
+.mast .mark{background:#0B1A2E!important;color:#F2F6FC!important}
+.nav a{color:#E9F0FA!important}
+.nav a:hover{background:rgba(255,255,255,.14)!important;color:#fff!important}
+.eyebrow{color:#C6D8F2!important}
+.hero .ar,.hero h1{color:#F7FAFE!important}
+.hero .role{color:#E4ECF7!important}
+.hero .lead{color:#E9F0FA!important}
+.hero .kicker{color:#E4ECF7!important}
+.hero .kicker .rule{background:rgba(255,255,255,.38)!important}
+.band-stats{border-color:rgba(255,255,255,.18)!important}
+.band-stats b,.band-stats strong,.band-stats span,.band-stats div{color:#F2F6FC!important}
+.sec-head h2{color:#F7FAFE!important}
+.sec-head p{color:#E4ECF7!important}
+.sec-head .more{color:#D8E5F6!important}
+.plate-row p{color:#E4ECF7!important}
+.note span{color:#E4ECF7!important}
+.reviews .lbl{color:#D8E5F6!important}
+.foot a,.foot .cpy,.foot .visits{color:#E4ECF7!important}
+.foot{border-top-color:rgba(255,255,255,.18)!important}
+.btn-w{color:#F4F8FD!important;border-color:rgba(255,255,255,.45)!important}
+.btn-w:hover{background:rgba(255,255,255,.14)!important;border-color:#fff!important}
+.btn-p{background:#0B1A2E!important;color:#F4F8FD!important;border-color:#0B1A2E!important}
+.cta{background:rgba(255,255,255,.07)!important}
+.plate,.demo .shot,.plate-row .shot{background:#fff!important}
+.plate .cap{background:rgba(255,255,255,.95)!important;color:#0A1830!important}
+.plate .cap span{color:#3F4F68!important}
