@@ -956,11 +956,22 @@
   const countCJK = s => (String(s).match(CJK_G) || []).length;
   const countWords = s => (String(s).match(/[A-Za-z\u0600-\u06FF]/g) || []).length;
   const looksEmpty = t => countWords(t) < 12 && countCJK(t) < 8;
+  // نسبة الحروف الحقيقية من الكلام — قراءة نص بلغة غلط بترجع رموز وأرقام كتير
+  const letterRatio = t => {
+    const s = String(t || '').replace(/\s+/g, '');
+    if (!s.length) return 0;
+    return ((s.match(/[A-Za-z\u0600-\u06FF\u3400-\u9FFF]/g) || []).length) / s.length;
+  };
 
+  const OCR_TIMEOUT = 120000;
   async function ocrCanvas(canvas, onProgress, langs) {
     ocrProgress = onProgress || null;
     const worker = await getOcr(langs);
-    const res = await worker.recognize(canvas);
+    let timer = 0;
+    const res = await Promise.race([
+      worker.recognize(canvas),
+      new Promise((_, rej) => { timer = setTimeout(() => rej(new Error('ocr-timeout')), OCR_TIMEOUT); })
+    ]).finally(() => clearTimeout(timer));
     ocrProgress = null;
     return (res && res.data && res.data.text) || '';
   }
@@ -1071,7 +1082,7 @@
     let text = clean(await ocrImage(file, prog, opts.lang === 'zh' ? LANGS_ZH : LANGS_AR));
     // مش بنقرا الصورة بالصيني غير لما القراءة العادية ترجع شبه فاضية،
     // عشان صور العربي والإنجليزي تفضل سريعة زي الأول.
-    if ((!opts.lang || opts.lang === 'auto') && looksEmpty(text)) {
+    if ((!opts.lang || opts.lang === 'auto') && (looksEmpty(text) || letterRatio(text) < 0.62)) {
       onProgress('بنجرّب القراءة بالصيني', 0.5);
       const zh = clean(await ocrImage(file, prog, LANGS_ZH));
       if (countCJK(zh) >= 20) text = zh;
