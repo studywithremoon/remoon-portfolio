@@ -11,10 +11,10 @@
 <link rel="alternate" hreflang="ar" href="https://remoon.is-a.dev/ar/">
 <link rel="alternate" hreflang="en" href="https://remoon.is-a.dev/">
 <link rel="alternate" hreflang="x-default" href="https://remoon.is-a.dev/">
-<meta name="description" content="بورتفوليو ريمون عصام (Remoon Esam): ١٦ موقع وتطبيق شغّال، صور وروابط لكل مشروع، تصميم وتطوير من مصر.">
+<meta name="description" content="بورتفوليو ريمون عصام (Remoon Esam): ٤٠ موقع وتطبيق شغّال، صور وروابط لكل مشروع، تصميم وتطوير من مصر.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ريمون عصام · Remoon Esam — بورتفوليو">
-<meta property="og:description" content="بورتفوليو ريمون عصام (Remoon Esam): ١٦ موقع وتطبيق شغّال، صور وروابط لكل مشروع، تصميم وتطوير من مصر.">
+<meta property="og:description" content="بورتفوليو ريمون عصام (Remoon Esam): ٤٠ موقع وتطبيق شغّال، صور وروابط لكل مشروع، تصميم وتطوير من مصر.">
 <meta property="og:url" content="https://remoon.is-a.dev/ar/">
 <meta property="og:image" content="https://remoon.is-a.dev/og-portfolio.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="ar_EG">
@@ -502,9 +502,9 @@ footer .row2{border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:1
   <div class="wrap">
     <div class="shead"><span class="lab">03 — الأرقام</span><h2 class="split">بالأرقام</h2></div>
     <div class="stats">
-      <div class="stat"><div class="v" data-to="11">0</div><div class="k">موقع شغّال على النت</div></div>
+      <div class="stat"><div class="v" data-to="40">0</div><div class="k">موقع شغّال على النت</div></div>
       <div class="stat"><div class="v" data-to="12">0</div><div class="k">مادة تعليمية في Today Skill</div></div>
-      <div class="stat"><div class="v" data-to="4">0</div><div class="k">أدوات صغيرة بتشتغل لوحدها</div></div>
+      <div class="stat"><div class="v" data-to="5">0</div><div class="k">أدوات صغيرة بتشتغل لوحدها</div></div>
       <div class="stat"><div class="v" data-to="100" data-suffix="%">0</div><div class="k">الشغل كله بالعربي</div></div>
     </div>
   </div>
@@ -582,10 +582,15 @@ document.querySelectorAll('.split').forEach(function(el){
   words.forEach(function(word,wi){
     var w=document.createElement('i');
     w.style.cssText='font-style:normal;display:inline-block;white-space:nowrap';
+    if(/[\u0600-\u06FF]/.test(word)){
+      var sw=document.createElement('span'); sw.textContent=word;
+      sw.style.transitionDelay=(k++*22)+'ms'; w.appendChild(sw);
+    } else {
     [].forEach.call(word,function(ch){
       var sp=document.createElement('span'); sp.textContent=ch;
       sp.style.transitionDelay=(k++*22)+'ms'; w.appendChild(sp);
     });
+    }
     el.appendChild(w);
     if(wi<words.length-1){ el.appendChild(document.createTextNode(' ')); k++; }
   });
