@@ -1068,13 +1068,13 @@
     const onProgress = opts.onProgress || (() => {});
     onProgress('بنقرا الصورة...', 0.2);
     const prog = pr => onProgress(`بنقرا الصورة ${Math.round((pr || 0) * 100)}%`, 0.2 + (pr || 0) * 0.8);
-    let text;
-    if (!opts.lang || opts.lang === 'auto') {
-      const ar = clean(await ocrImage(file, prog, LANGS_AR));
+    let text = clean(await ocrImage(file, prog, opts.lang === 'zh' ? LANGS_ZH : LANGS_AR));
+    // مش بنقرا الصورة بالصيني غير لما القراءة العادية ترجع شبه فاضية،
+    // عشان صور العربي والإنجليزي تفضل سريعة زي الأول.
+    if ((!opts.lang || opts.lang === 'auto') && looksEmpty(text)) {
+      onProgress('بنجرّب القراءة بالصيني', 0.5);
       const zh = clean(await ocrImage(file, prog, LANGS_ZH));
-      text = (countCJK(zh) >= 20 && countCJK(zh) > countCJK(ar)) ? zh : ar;
-    } else {
-      text = clean(await ocrImage(file, prog, opts.lang === 'zh' ? LANGS_ZH : LANGS_AR));
+      if (countCJK(zh) >= 20) text = zh;
     }
     const q = assess(text);
     if (!q.ok || text.length < 10) {
