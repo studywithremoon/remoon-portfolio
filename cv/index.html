@@ -164,7 +164,7 @@
       <div class="sec-h"><span class="n">06</span><h2 data-en="Visits">الزيارات</h2><span class="ln" aria-hidden="true"></span></div>
       <div class="body">
         <div class="nums three">
-          <div><b>28,515</b><span data-en="visits">زيارة</span></div>
+          <div><b id="cvvisits">30,000+</b><span data-en="visits">زيارة</span></div>
           <div><b>1,243</b><span data-en="trees">شجرة</span></div>
           <div><b>4,244</b><span data-en="gifts">هدية</span></div>
         </div>
@@ -202,4 +202,13 @@
 
 <script src="https://remoon-counter.pages.dev/counter.js" defer></script>
 <script src="/lang.js?v=17"></script>
+<script>
+/* الزيارات: رقم لايف من عداد الشجرة نفسه، ولو الشبكة وقعت يفضل 30,000+ */
+(function(){try{
+  fetch('https://giftree.pages.dev/api/stats',{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'})
+   .then(function(r){return r.json()})
+   .then(function(o){var v=+o.views;if(!(v>=30000))return;var e=document.getElementById('cvvisits');if(e)e.textContent=v.toLocaleString('en-US')})
+   .catch(function(){});
+}catch(e){}})();
+</script>
 </body></html>
