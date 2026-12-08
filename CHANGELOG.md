@@ -194,10 +194,10 @@
 | 2026-12-07 | /, /ar/, /accounting-tawazon/, /demo-clinic/ | readability: small section labels on the homepage, the orange section labels on the accounting page (1.75:1 on white), and a soft edge on the clinic portrait so the studio backdrop stops fighting the dark theme | `6e79fcc` |
 | 2026-12-07 | /sites/, /en/sites/, /work/ | sites: a three-up gallery on desktop instead of a 248px column; /work/ takes the site's gold accent instead of its old teal | `e87f087` |
 | 2026-12-07 | /demo-cafe/, /en/demo-cafe/ | demo-cafe: the smallest labels step up a size on desktop | `e5042dd` |
-| 2026-12-08 | /index.html/, /en/ | home: the English page sent its visitor to the Arabic portfolio behind an Arabic button; it now links to /en/portfolio/ with an English label | `3c5350d` |
-| 2026-12-08 | /en/ | en: the redirect stub's portfolio link read in Arabic on an English page | `f7b9b93` |
-| 2026-12-08 | /accounting-tawazon/, /cafe-hikaya/, /en/, /new/ +27 | og: 30 client-site and utility pages had no share card, so a link pasted in WhatsApp showed a bare URL; each now carries og:image, og:title, og:description, og:url and twitter:card (207 tags) | `efee957` |
-| 2026-12-08 | /barber-royal/, /cafe-hikaya/, /dental-smile/, /wedding-qasr/ +20 | og: the share images are 1200x630 JPEGs cropped from each site's own hero, because WhatsApp renders webp previews unreliably | `6717bb7` |
+| 2026-12-08 | /index.html/, /en/ | home: the English page sent its visitor to the Arabic portfolio behind an Arabic button; it now links to /en/portfolio/ with an English label | `b744d02` |
+| 2026-12-08 | /en/ | en: the redirect stub's portfolio link read in Arabic on an English page | `58ad7d2` |
+| 2026-12-08 | /accounting-tawazon/, /cafe-hikaya/, /en/, /new/ +27 | og: 30 client-site and utility pages had no share card, so a link pasted in WhatsApp showed a bare URL; each now carries og:image, og:title, og:description, og:url and twitter:card (207 tags) | `d3a858d` |
+| 2026-12-08 | /barber-royal/, /cafe-hikaya/, /dental-smile/, /wedding-qasr/ +20 | og: the share images are 1200x630 JPEGs cropped from each site's own hero, because WhatsApp renders webp previews unreliably | `f899677` |
 
 عدد بنود الإضافات: **146**
 
