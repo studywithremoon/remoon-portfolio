@@ -55,6 +55,16 @@ def main() -> int:
             if anchor:
                 html = html[:anchor.end()] + extra + html[anchor.end():]
 
+    # the hero image ships with no intrinsic size, so the page shifts while it
+    # loads (CLS). Set the box the layout actually uses; skip tags that have it.
+    def _hero_size(m):
+        tag = m.group(0)
+        if "2-hero.webp" not in tag or "width=" in tag:
+            return tag
+        return tag[:4] + ' width="340" height="453"' + tag[4:]
+
+    html = re.sub(r"<img\b[^>]*>", _hero_size, html, flags=re.I)
+
     if html == original:
         print("tree/index.html already hardened")
         return 0
