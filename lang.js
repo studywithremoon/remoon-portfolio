@@ -213,6 +213,8 @@
   var jumped = sget('remoon_jumped') === '1';
 
   function route(lang) {
+    // an explicit /en/ URL is an English choice, exactly like /ar/ on the other side
+    if (location.pathname.indexOf('/en/') === 0) return;
     if (!t || lang === cur() || jumped || BOT) return;
     sset('remoon_jumped', '1');
     go(t);
