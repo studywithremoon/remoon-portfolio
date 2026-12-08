@@ -7,11 +7,14 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: tree-sync
+  cancel-in-progress: false
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v5
     - name: fetch tree app
       run: |
         set -e
@@ -36,4 +39,4 @@ jobs:
         git add -A tree
         if git diff --cached --quiet; then echo "tree already in sync"; exit 0; fi
         git commit -m "tree: sync from giftree.pages.dev [skip ci]"
-        git push
+        git push || (git pull --rebase origin main && git push)
