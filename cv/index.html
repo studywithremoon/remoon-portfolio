@@ -162,7 +162,7 @@
     <section class="sec" id="visits">
       <div class="sec-h"><span class="n">06</span><h2 data-en="Visits">الزيارات</h2><span class="ln" aria-hidden="true"></span></div>
       <div class="body">
-        <p class="visits"><span data-en="Wish Tree visits so far:">زيارات شجرة الأمنيات لحد دلوقتي:</span> <b><bdi id="tpvnum">17,815</bdi></b></p>
+        <p class="visits"><span data-en="Wish Tree visits so far:">زيارات شجرة الأمنيات لحد دلوقتي:</span> <b><bdi id="tpvnum">10,881</bdi></b></p>
         <p style="font-size:13.5px;color:var(--mut);margin-top:4px" data-en="A real number from the site's own counter, not an estimate.">رقم حقيقي من عدّاد الموقع نفسه، مش تقدير.</p>
       </div>
     </section>
@@ -201,12 +201,11 @@
 /* Wish Tree visits: the real number only. If the counter cannot be reached the
    figure already in the page stays as it is, so nothing empties out. */
 (function(){
-  var B=2477,A=(document.documentElement.lang||'').toLowerCase().indexOf('ar')===0;
-  function f(n){n=String(n);return A?n.replace(/\d/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[x]}):n}
+  function f(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
   try{
     fetch('https://remoon-counter.pages.dev/stats?s=giftree.pages.dev',{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer'})
       .then(function(x){return x.json()})
-      .then(function(o){var t=+o.total;if(!(t>=B))return;var n=17815+t-10881,e=document.getElementById('tpvnum');if(e)e.textContent=f(n)})
+      .then(function(o){var t=+o.total;if(!(t>0))return;var e=document.getElementById('tpvnum');if(e)e.textContent=f(t)})
       .catch(function(){});
   }catch(e){}
 })();

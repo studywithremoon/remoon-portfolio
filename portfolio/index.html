@@ -182,9 +182,23 @@
     <a href="/reviews/" data-en="Reviews">الآراء</a>
     <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
   </div>
+  <p class="visits"><span data-en="Visits to this site so far:">زيارات الموقع لحد دلوقتي:</span> <b><bdi id="pvnum">8,080</bdi></b></p>
   <div class="cpy" dir="ltr">© 2026 Remoon Esam. All rights reserved.</div>
 </div></footer>
 
 <script src="https://remoon-counter.pages.dev/counter.js" defer></script>
 <script src="/lang.js?v=14"></script>
+<script>
+/* Visits: the counter's own number, refreshed on load. If it cannot be reached
+   the figure already in the page stays, so nothing empties out. */
+(function(){
+  function f(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+  try{
+    fetch('https://remoon-counter.pages.dev/stats?s=remoon.is-a.dev',{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer'})
+      .then(function(x){return x.json()})
+      .then(function(o){var t=+o.total;if(!(t>0))return;var e=document.getElementById('pvnum');if(e)e.textContent=f(t)})
+      .catch(function(){});
+  }catch(e){}
+})();
+</script>
 </body></html>
