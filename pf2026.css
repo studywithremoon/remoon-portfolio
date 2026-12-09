@@ -61,7 +61,7 @@ html[lang="ar"] .eyebrow{letter-spacing:0;font-size:12.5px}
 /* ---------- masthead ---------- */
 .mast{border-bottom:1px solid var(--line);background:var(--paper)}
 .mast .in{display:flex;align-items:center;gap:14px;min-height:64px}
-@media(max-width:619px){ .mast .in{padding-inline-start:0} }
+@media(max-width:619px){ .mast .in{padding-inline-start:14px} .mast .mark{padding-block:5px;padding-inline:8px} }
 .mark{display:flex;align-items:center;gap:10px;text-decoration:none;flex:0 0 auto}
 .mark .mk{
   width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);
