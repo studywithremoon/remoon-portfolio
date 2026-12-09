@@ -292,7 +292,7 @@ a.logo{min-height:44px;display:inline-flex;align-items:center}
 <script src="/ig.js" defer></script>
 <script>// reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.reveal').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight){el.style.transition='none';el.classList.add('in')}else{io.observe(el)}});
 // header shrink + back to top
 const hd=document.getElementById('hd'),tb=document.getElementById('topBtn');
 addEventListener('scroll',()=>{const y=scrollY>60;hd.classList.toggle('shrink',y);tb.classList.toggle('show',scrollY>500)},{passive:true});

@@ -241,7 +241,7 @@ render('المشويات');
 if(!open){b.classList.add('closed');document.getElementById('openTxt').textContent='مقفول دلوقتي — نفتح ٩ الصبح'}})();
 // reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.reveal').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight){el.style.transition='none';el.classList.add('in')}else{io.observe(el)}});
 // header shrink + back to top
 const hd=document.getElementById('hd'),tb=document.getElementById('topBtn');
 addEventListener('scroll',()=>{const y=scrollY>60;hd.classList.toggle('shrink',y);tb.classList.toggle('show',scrollY>500)},{passive:true});
