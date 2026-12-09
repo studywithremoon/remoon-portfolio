@@ -21,6 +21,8 @@ HASH = "'sha256-%s'" % base64.b64encode(hashlib.sha256(CODE.encode()).digest()).
 META = ('<meta name="author" content="Remoon Esam">'
         '<meta name="copyright" content="\u00a9 2026 Remoon Esam">')
 CANONICAL = '<link rel="canonical" href="https://remoon.is-a.dev/tree/">'
+# GitHub Pages cannot send response headers, so Referrer-Policy has to go in as a meta tag.
+REFERRER = '<meta name="referrer" content="strict-origin-when-cross-origin">'
 
 
 def main() -> int:
@@ -46,6 +48,8 @@ def main() -> int:
         extra += META
     if 'rel="canonical"' not in html:
         extra += CANONICAL
+    if 'name="referrer"' not in html:
+        extra += REFERRER
     if extra:
         head_end = re.search(r"</head\s*>", html, re.I)
         if head_end:
