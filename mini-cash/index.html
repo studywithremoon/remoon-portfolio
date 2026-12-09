@@ -303,7 +303,7 @@ body.tray-open .fab{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 .pvd i.on:after{background:#171210;inset:8px}
 .pvb{padding:6px 18px 20px}.pvb h3{margin:6px 0 4px;font-size:20px}.pvb p{margin:0 0 10px;color:#7b6d58;font-size:14px}
 .pvp{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}.pvp b{font-size:22px}.pvp s{color:#9a8c78}
-.pvb .btn{width:100%}.pvb .inq{display:flex;align-items:center;justify-content:center;margin-top:8px}
+.pvb .btn{width:100%}.pvb .inq{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:8px;border-radius:12px;border:1.5px solid var(--accent);color:var(--accent);background:transparent;font-weight:800;font-size:15.5px;text-decoration:none;transition:background .18s,color .18s}.pvb .inq:hover{background:var(--accent);color:#fff}
 @media(min-width:760px){.pvbd{align-items:center}.pvs{border-radius:22px}}
 </style>
 </head>
@@ -544,7 +544,7 @@ body.tray-open .fab{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
     var dots = al.length > 1 ? '<div class="pvd">' + al.map(function (k, i) { return '<i data-dot="' + i + '" class="' + (i ? '' : 'on') + '"></i>' }).join('') + '</div>' : '';
     document.getElementById('pv-in').innerHTML = '<div class="pvg" id="pvg">' + slides + '</div>' + dots +
       '<div class="pvb"><h3>' + esc(nm(o)) + '</h3><p>' + esc(sp(o)) + '</p><div class="pvp"><b>' + money(o.price) + '</b>' + (o.was ? '<s>' + money(o.was) + '</s>' : '') + '</div>' +
-      '<button class="btn" type="button" data-add="' + o.id + '">' + esc(TRAY[o.id] ? L.added : L.add) + '</button>' + '<a class="btn gh inq" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(L.inq.replace('%s', nm(o))) + '" target="_blank" rel="noopener">' + esc(L.inqBtn) + '</a></div>';
+      '<button class="btn" type="button" data-add="' + o.id + '">' + esc(TRAY[o.id] ? L.added : L.add) + '</button>' + '<a class="inq" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(L.inq.replace('%s', nm(o))) + '" target="_blank" rel="noopener">' + esc(L.inqBtn) + '</a></div>';
     pv.classList.add('on'); document.documentElement.style.overflow = 'hidden'; paint();
     var g = document.getElementById('pvg');
     g.addEventListener('scroll', function () {
