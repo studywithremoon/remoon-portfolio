@@ -4,62 +4,62 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://remoon.is-a.dev https://remoon-counter.pages.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; worker-src 'self'; connect-src 'self' https://remoon-counter.pages.dev https://giftree.pages.dev https://jwxgewsmiltfhysbtpvn.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'"><meta charset="utf-8"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
 <meta name="viewport" content="width=device-width,initial-scale=1"><style>
-*{box-sizing:border-box}html{background:#08162b}body{margin:0;background:#0a0f1f;color:#f0f9ff;font-family:system-ui,-apple-system,'Segoe UI','Noto Kufi Arabic','Noto Sans Arabic',Tahoma,sans-serif;font-size:16px;line-height:1.7}
+*{box-sizing:border-box}html{background:#08162b}body{margin:0;background:#0a0f1f;color:#f0f9ff;font-family:system-ui,-apple-system,'Segoe UI','Noto Kufi Arabic','Noto Sans Arabic',Tahoma,sans-serif;font-size:1rem;line-height:1.7}
 .wrap{position:relative;overflow:hidden;min-height:100vh;isolation:isolate}
 .r{position:absolute;z-index:0;top:380px;left:50%;transform:translateX(-50%);font:700 620px/1 Georgia,serif;color:#93c5fd;opacity:.055;pointer-events:none;user-select:none;direction:ltr}
 main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:24px 20px 48px}
 .hero{padding:24px 20px;border-radius:20px;color:#fff;background:radial-gradient(120% 140% at 100% 0%,#38bdf8 0%,#0f766e 45%,#0b2a4a 100%);background-size:160% 160%;animation:glow 14s ease-in-out infinite;display:flex;flex-direction:column;gap:12px}
-.hero h1{margin:0;font-size:32px;line-height:1.3;font-weight:600;background:linear-gradient(90deg,#fff,#fde68a);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{margin:0;opacity:.88}.pill{align-self:flex-start;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-size:13px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stats div{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 8px;display:flex;flex-direction:column}.stats b{font-size:20px}.stats span{font-size:12px;opacity:.85}
+.hero h1{margin:0;font-size:2rem;line-height:1.3;font-weight:600;background:linear-gradient(90deg,#fff,#fde68a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;opacity:.88}.pill{align-self:flex-start;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-size:0.8125rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stats div{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 8px;display:flex;flex-direction:column}.stats b{font-size:1.25rem}.stats span{font-size:0.75rem;opacity:.85}
 .prog{height:6px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden}.prog i{display:block;height:100%;width:0;background:#fff;transition:width .4s}
 .logo{width:30px;height:30px;border-radius:50%;background:#fff;color:#0f766e;font:700 17px Georgia,serif;display:flex;align-items:center;justify-content:center;direction:ltr}
-h2{font-size:22px;margin:32px 0 4px;font-weight:600}.lab{color:#bfdbfe;font-size:13px}
+h2{font-size:1.375rem;margin:32px 0 4px;font-weight:600}.lab{color:#bfdbfe;font-size:0.8125rem}
 .card{margin-top:12px;border:1px solid rgba(255,255,255,.14);border-inline-start:4px solid var(--a);border-radius:16px;background:linear-gradient(90deg,color-mix(in srgb,var(--a) 12%,transparent),rgba(255,255,255,.03));animation:rise .4s ease both}
 .card.open{border-color:var(--a);box-shadow:0 8px 30px color-mix(in srgb,var(--a) 28%,transparent)}
 .head{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;min-height:48px;cursor:pointer}
 .head:focus-visible,.tab:focus-visible,.opt:focus-visible,.reset:focus-visible{outline:2px solid #c9a961;outline-offset:2px}
-.t{flex:1;display:flex;flex-direction:column;gap:2px}.t strong{color:var(--a);font-size:17px}.t span{color:#bfdbfe;font-size:14px}
+.t{flex:1;display:flex;flex-direction:column;gap:2px}.t strong{color:var(--a);font-size:1.0625rem}.t span{color:#bfdbfe;font-size:0.875rem}
 .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;width:0;background:var(--a);transition:width .4s}
-.chev{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--a) 30%,transparent);font-size:20px}
+.chev{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--a) 30%,transparent);font-size:1.25rem}
 .body{display:none;padding:0 16px 16px;animation:rise .25s ease both}.card.open .body{display:block}
 .tabs{display:flex;gap:8px;padding:4px;background:rgba(255,255,255,.08);border-radius:12px;margin-bottom:14px}
 .tab{all:unset;box-sizing:border-box;flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:8px;cursor:pointer;font-weight:600;color:#bfdbfe}.tab.on{background:var(--a);color:#08162b}
 .pane{display:none}.pane.on{display:block}
-.exam{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.1);font-size:13px;margin-bottom:8px}
-.c{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.14)}.c b{display:block}.c span{color:#cfe8ff;font-size:15px}
+.exam{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.1);font-size:0.8125rem;margin-bottom:8px}
+.c{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.14)}.c b{display:block}.c span{color:#cfe8ff;font-size:0.9375rem}
 .tip{margin-top:14px;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.07);border-inline-start:3px solid var(--a)}
-.note{color:#bfdbfe;font-size:14px;margin:0 0 8px}
+.note{color:#bfdbfe;font-size:0.875rem;margin:0 0 8px}
 .q{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;gap:8px}.qt{margin:0 0 4px;font-weight:600}
-.qn{display:inline-flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center;background:var(--a);color:#08162b;font-size:12px;margin-inline-end:8px}
+.qn{display:inline-flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center;background:var(--a);color:#08162b;font-size:0.75rem;margin-inline-end:8px}
 .opt{all:unset;box-sizing:border-box;min-height:44px;padding:10px 14px;border:1px solid rgba(255,255,255,.2);border-radius:12px;cursor:pointer;display:flex;align-items:center}
 .opt.dis{cursor:default;color:#bfdbfe}.opt.right{border-color:#c9a961;background:rgba(94,234,212,.18);color:#fff;font-weight:600}.opt.wrong{border-color:#ff7a8a;background:rgba(255,122,138,.16);color:#fff}
-.why{margin:0;padding:10px 12px;border-radius:8px;background:rgba(255,255,255,.08);color:#bfdbfe;font-size:14px}
+.why{margin:0;padding:10px 12px;border-radius:8px;background:rgba(255,255,255,.08);color:#bfdbfe;font-size:0.875rem}
 .score{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.08);font-weight:600}
 .reset{all:unset;box-sizing:border-box;min-height:44px;padding:0 16px;display:flex;align-items:center;border-radius:8px;border:1px solid rgba(255,255,255,.25);cursor:pointer}
-.warn{margin-top:28px;padding:16px;border-radius:12px;background:rgba(255,255,255,.07)}.warn b{display:block;margin-bottom:4px}.warn p{margin:0;color:#cfe8ff;font-size:15px}
-footer{margin-top:24px;color:#bfdbfe;font-size:14px;display:flex;align-items:center;gap:10px}
+.warn{margin-top:28px;padding:16px;border-radius:12px;background:rgba(255,255,255,.07)}.warn b{display:block;margin-bottom:4px}.warn p{margin:0;color:#cfe8ff;font-size:0.9375rem}
+footer{margin-top:24px;color:#bfdbfe;font-size:0.875rem;display:flex;align-items:center;gap:10px}
 @keyframes glow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(min-width:768px){.r{font-size:900px;top:200px}.hero h1{font-size:40px}}
+@media(min-width:768px){.r{font-size:900px;top:200px}.hero h1{font-size:2.5rem}}
 
 .nav{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;margin-bottom:8px;-webkit-overflow-scrolling:touch}
-.nav a{flex:none;text-decoration:none;color:#bfdbfe;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.08);font-size:14px;min-height:40px;display:flex;align-items:center;white-space:nowrap}
+.nav a{flex:none;text-decoration:none;color:#bfdbfe;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.08);font-size:0.875rem;min-height:40px;display:flex;align-items:center;white-space:nowrap}
 .nav a.on{background:var(--a,#0f766e);color:#08162b;font-weight:700}
 .nav a:focus-visible,.cc:focus-visible,.pn a:focus-visible{outline:2px solid #c9a961;outline-offset:2px}
 a.cc{display:block;text-decoration:none;color:inherit;margin-top:12px;border:1px solid rgba(255,255,255,.14);border-inline-start:4px solid var(--a);border-radius:16px;padding:14px 16px;background:linear-gradient(90deg,color-mix(in srgb,var(--a) 12%,transparent),rgba(255,255,255,.03))}
 a.cc:hover{border-color:var(--a)}
-a.cc strong{color:var(--a);font-size:17px;display:block}a.cc span{color:#bfdbfe;font-size:14px;display:block}
-.cc .go{margin-top:6px;color:#fff;font-size:13px;opacity:.8}
+a.cc strong{color:var(--a);font-size:1.0625rem;display:block}a.cc span{color:#bfdbfe;font-size:0.875rem;display:block}
+.cc .go{margin-top:6px;color:#fff;font-size:0.8125rem;opacity:.8}
 .card{--a:#0f766e}.sec{margin-top:24px}
 .ex{margin-top:12px;border-radius:14px;border:1px solid rgba(255,255,255,.14);border-inline-start:4px solid var(--a);background:rgba(255,255,255,.04);padding:14px 16px}
-.ex h3{margin:0 0 6px;font-size:17px;color:var(--a);font-weight:600}.ex p{margin:0;color:#e0f2fe;font-size:15.5px}
-.pn{display:flex;gap:10px;margin-top:28px;justify-content:space-between}.pn a{flex:1;text-decoration:none;color:#fff;text-align:center;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);min-height:48px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.ex h3{margin:0 0 6px;font-size:1.0625rem;color:var(--a);font-weight:600}.ex p{margin:0;color:#e0f2fe;font-size:0.96875rem}
+.pn{display:flex;gap:10px;margin-top:28px;justify-content:space-between}.pn a{flex:1;text-decoration:none;color:#fff;text-align:center;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);min-height:48px;display:flex;align-items:center;justify-content:center;font-size:0.9375rem}
 .hero h1 a{color:inherit;text-decoration:none}
 .hero.s{padding:20px;--a:#fff}.hero .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.hero.s h1{font-size:26px}
-@media(min-width:768px){.hero.s h1{font-size:32px}}
-.cbox{margin-top:16px;padding:18px 16px;border:1px solid rgba(255,255,255,.22);border-inline-start:4px solid #38bdf8;border-radius:16px;background:linear-gradient(90deg,rgba(251,191,36,.14),rgba(255,255,255,.05))}.cbox b{font-size:20px}
+.hero.s h1{font-size:1.625rem}
+@media(min-width:768px){.hero.s h1{font-size:2rem}}
+.cbox{margin-top:16px;padding:18px 16px;border:1px solid rgba(255,255,255,.22);border-inline-start:4px solid #38bdf8;border-radius:16px;background:linear-gradient(90deg,rgba(251,191,36,.14),rgba(255,255,255,.05))}.cbox b{font-size:1.25rem}
 
 .skip:not(:focus){position:absolute!important;left:0!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;padding:0!important;border:0!important;margin:0!important}
 </style>>
@@ -68,17 +68,17 @@ a.cc strong{color:var(--a);font-size:17px;display:block}a.cc span{color:#bfdbfe;
 
 
 
-<meta name="theme-color" content="#0a0f1f"><link rel="stylesheet" href="app.css?v=22"><link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="font.css?v=2"><script>try{if(localStorage.getItem("fr2-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "مذاكرة", "url": "https://remoon.is-a.dev/term1/", "inLanguage": "ar", "author": {"@type": "Person", "name": "Remoon Esam"}}, {"@type": "Course", "name": "موقع مذاكرة", "description": "موقع مجاني لمذاكرة مواد الفرقة الثانية: ملخصات مبسطة، شرح بالبلدي، أسئلة اختيار من متعدد، كروت مراجعة وامتحان تجريبي يحدد نقاط ضعفك.", "inLanguage": "ar", "isAccessibleForFree": true, "provider": {"@type": "Person", "name": "Remoon Esam"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online"}}]}</script>
-<link rel="stylesheet" href="modern.css?v=2">
+<meta name="theme-color" content="#0a0f1f"><link rel="stylesheet" href="app.css?v=23"><link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="font.css?v=2"><script>try{if(localStorage.getItem("fr2-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "مذاكرة", "url": "https://remoon.is-a.dev/term1/", "inLanguage": "ar", "author": {"@type": "Person", "name": "Remoon Esam"}}, {"@type": "Course", "name": "موقع مذاكرة", "description": "موقع مجاني لمذاكرة مواد الفرقة الثانية: ملخصات مبسطة، شرح بالبلدي، أسئلة اختيار من متعدد، كروت مراجعة وامتحان تجريبي يحدد نقاط ضعفك.", "inLanguage": "ar", "isAccessibleForFree": true, "provider": {"@type": "Person", "name": "Remoon Esam"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online"}}]}</script>
+<link rel="stylesheet" href="modern.css?v=3">
 <meta name="copyright" content="© 2026 ريمون عصام — مصر. جميع الحقوق محفوظة."><title>موقع مذاكرة | Remoon Esam · ريمون عصام</title><meta name="description" content="موقع مجاني لمذاكرة مواد الفرقة الثانية: ملخصات مبسطة، شرح بالبلدي، أسئلة اختيار من متعدد، كروت مراجعة وامتحان تجريبي يحدد نقاط ضعفك."><meta name="robots" content="index,follow"><link rel="canonical" href="https://remoon.is-a.dev/term1/"><meta property="og:type" content="website"><meta property="og:site_name" content="موقع مذاكرة"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="موقع مذاكرة | Remoon Esam · ريمون عصام"><meta property="og:description" content="موقع مجاني لمذاكرة مواد الفرقة الثانية: ملخصات مبسطة، شرح بالبلدي، أسئلة اختيار من متعدد، كروت مراجعة وامتحان تجريبي يحدد نقاط ضعفك."><meta property="og:url" content="https://remoon.is-a.dev/term1/"><meta property="og:image" content="https://remoon.is-a.dev/2-og-study2.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="موقع مذاكرة"><meta name="twitter:description" content="موقع مجاني لمذاكرة مواد الفرقة الثانية: ملخصات مبسطة، شرح بالبلدي، أسئلة اختيار من متعدد، كروت مراجعة وامتحان تجريبي يحدد نقاط ضعفك."><meta name="twitter:image" content="https://remoon.is-a.dev/2-og-study2.jpg"><style>.skip{position:absolute;right:8px;top:-60px;z-index:999;background:#0f766e;color:#fff;padding:10px 16px;border-radius:0 0 12px 12px;text-decoration:none;font:600 14px/1.4 system-ui,sans-serif;transition:top .15s}.skip:focus{top:0}</style><link rel="stylesheet" href="/premium.css?v=20261206">
 <style>a.legal-links,.legal-links a{color:inherit!important;opacity:.8;text-decoration:none;border-bottom:1px solid currentColor}</style>
 <meta name="author" content="Remoon Esam"></head><body>
-<script>if (window.top !== window.self) { try { window.top.location = window.self.location; } catch(e) { document.documentElement.style.display='none'; } }</script><style>.ps{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px auto 4px;max-width:760px;padding:0 12px;font-family:inherit}.ps div{flex:1 1 120px;min-width:104px;text-align:center;padding:10px 8px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}.ps b{display:block;font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.5px}.ps span{display:block;font-size:11.5px;opacity:.72;margin-top:2px}@media(prefers-color-scheme:light){.ps div{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.08)}}</style><div class="ps" id="proofStrip" aria-label="أرقام حقيقية"><div><b id="psVisits"></b><span>زائر للمواقع</span></div></div><script>(function(){fetch("https://remoon-counter.pages.dev/stats?s=remoon.is-a.dev",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){var n=parseInt(String(d.total).replace(/[^\d]/g,""),10);if(n>0){document.getElementById("psVisits").textContent=n.toLocaleString("en-US")}}).catch(function(){var v=document.getElementById("psVisits");if(v&&v.parentNode)v.parentNode.style.display="none"})})();</script><div class="wrap"><span class="r" aria-hidden="true" data-pagefind-ignore>R</span><a class="skip" href="#main">تخطَّ إلى المحتوى</a><main id="main"><div class="ownstrip" data-pagefind-ignore><b>R</b><span dir="ltr">Owner · Remoon Esam</span></div><div class="hero"><h1>مواد الفرقة الثانية</h1><p>ملخصات منظمة وشرح وأسئلة تدريب وبطاقات مراجعة لموادك الست.</p>
+<script>if (window.top !== window.self) { try { window.top.location = window.self.location; } catch(e) { document.documentElement.style.display='none'; } }</script><style>.ps{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px auto 4px;max-width:760px;padding:0 12px;font-family:inherit}.ps div{flex:1 1 120px;min-width:104px;text-align:center;padding:10px 8px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}.ps b{display:block;font-size:1.375rem;line-height:1.2;font-weight:800;letter-spacing:-.5px}.ps span{display:block;font-size:0.71875rem;opacity:.72;margin-top:2px}@media(prefers-color-scheme:light){.ps div{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.08)}}</style><div class="ps" id="proofStrip" aria-label="أرقام حقيقية"><div><b id="psVisits"></b><span>زائر للمواقع</span></div></div><script>(function(){fetch("https://remoon-counter.pages.dev/stats?s=remoon.is-a.dev",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){var n=parseInt(String(d.total).replace(/[^\d]/g,""),10);if(n>0){document.getElementById("psVisits").textContent=n.toLocaleString("en-US")}}).catch(function(){var v=document.getElementById("psVisits");if(v&&v.parentNode)v.parentNode.style.display="none"})})();</script><div class="wrap"><span class="r" aria-hidden="true" data-pagefind-ignore>R</span><a class="skip" href="#main">تخطَّ إلى المحتوى</a><main id="main"><div class="ownstrip" data-pagefind-ignore><b>R</b><span dir="ltr">Owner · Remoon Esam</span></div><div class="hero"><h1>مواد الفرقة الثانية</h1><p>ملخصات منظمة وشرح وأسئلة تدريب وبطاقات مراجعة لموادك الست.</p>
 <div class="stats"><div><b>6</b><span>مواد</span></div><div><b id="sn">—</b><span>أسئلة محلولة</span></div><div><b id="sp">—</b><span>الإجابات الصحيحة</span></div></div>
 <span class="logo" role="img" aria-label="R">R</span><div class="prog" aria-hidden="true"><i id="pb"></i></div></div>
 
 <div style="margin-top:20px"><nav class="nav" aria-label="التنقل بين الصفحات"><a href="index.html" class="on">الرئيسية</a><a href="pf.html" style="--a:#38bdf8">مقدمة في المالية العامة</a><a href="corp.html" style="--a:#fbbf24">محاسبة الشركات</a><a href="crisis.html" style="--a:#38bdf8">إدارة الأزمات</a><a href="law.html" style="--a:#7dd3fc">قانون تجاري</a><a href="ops.html" style="--a:#34d399">إدارة الإنتاج والعمليات</a><a href="report.html" style="--a:#fbbf24">كتابة التقارير</a><a href="contact.html" style="--a:#c9a961">تواصل معنا</a></nav></div>
-<span class="lab" style="display:block;margin-top:12px">المواد</span><h2 style="margin-top:0">اختر المادة</h2><a class="cc" href="pf.html" style="--a:#38bdf8"><strong>مقدمة في المالية العامة</strong><span>كيف تحصل الدولة على الأموال وكيف تنفقها.</span><div class="go">فتح المادة ←</div></a><a class="cc" href="corp.html" style="--a:#fbbf24"><strong>محاسبة الشركات</strong><span>المعالجة المحاسبية لتكوين الشركات وتوزيع أرباحها.</span><div class="go">فتح المادة ←</div></a><a class="cc" href="crisis.html" style="--a:#38bdf8"><strong>إدارة الأزمات</strong><span>كيف تُتوقع الأزمة وتُدار وتُحتوى.</span><div class="go">فتح المادة ←</div></a><a class="cc" href="law.html" style="--a:#7dd3fc"><strong>قانون تجاري</strong><span>قواعد التجارة: التاجر والأعمال التجارية والأوراق التجارية.</span><div class="go">فتح المادة ←</div></a><a class="cc" href="ops.html" style="--a:#34d399"><strong>إدارة الإنتاج والعمليات</strong><span>تحويل المدخلات إلى منتجات بكفاءة وجودة.</span><div class="go">فتح المادة ←</div></a><a class="cc" href="report.html" style="--a:#fbbf24"><strong>كتابة التقارير</strong><span>كيف تكتب تقريرا واضحا ومنظما.</span><div class="go">فتح المادة ←</div></a><a class="cc" href="practice.html" style="--a:#c9a961"><strong>تدريب وامتحان</strong><span>أسئلة اختيار من متعدد بتصحيح فوري أو بامتحان بوقت، ومراجعة الأخطاء.</span><div class="go">ابدأ ←</div></a><a class="cc" href="dash.html" style="--a:#fbbf24"><strong>لوحتي</strong><span>سلسلة الأيام، هدف المذاكرة، المؤقت، الإحصائيات والمهام.</span><div class="go">افتح لوحتي ←</div></a><span class="lab" style="display:block;margin-top:24px">تواصل</span><a class="cc" href="contact.html" style="--a:#c9a961"><strong>تواصل معنا</strong><span>عندك ملاحظة أو سؤال أو لقيت خطأ؟ ابعت رسالة.</span><div class="go">افتح الصفحة ←</div></a><a class="cc" href="https://wa.me/201223352462?text=%D8%B4%D9%81%D8%AA+%D9%85%D9%88%D9%82%D8%B9+%D8%A7%D9%84%D9%85%D8%B0%D8%A7%D9%83%D8%B1%D8%A9+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D9%85%D9%88%D9%82%D8%B9+%D8%B2%D9%8A%D9%87+%D9%84%D8%B4%D8%BA%D9%84%D9%8A" target="_blank" rel="noopener" style="--a:#22c55e"><strong>عايز موقع زي ده؟</strong><span>اطلب موقع لشغلك أو لدراستك، تسليم سريع وشغال على الموبايل.</span><div class="go">كلمني واتساب ←</div></a><a href="words.html" style="display:block;text-align:center;margin:26px 0 6px;font-size:12px;opacity:.5;color:inherit;text-decoration:none">استراحة قصيرة · رتّب الإجابة</a>
+<span class="lab" style="display:block;margin-top:12px">المواد</span><h2 style="margin-top:0">اختر المادة</h2><a class="cc" href="pf.html" style="--a:#38bdf8"><strong>مقدمة في المالية العامة</strong><span>كيف تحصل الدولة على الأموال وكيف تنفقها.</span><div class="go">فتح المادة ←</div></a><a class="cc" href="corp.html" style="--a:#fbbf24"><strong>محاسبة الشركات</strong><span>المعالجة المحاسبية لتكوين الشركات وتوزيع أرباحها.</span><div class="go">فتح المادة ←</div></a><a class="cc" href="crisis.html" style="--a:#38bdf8"><strong>إدارة الأزمات</strong><span>كيف تُتوقع الأزمة وتُدار وتُحتوى.</span><div class="go">فتح المادة ←</div></a><a class="cc" href="law.html" style="--a:#7dd3fc"><strong>قانون تجاري</strong><span>قواعد التجارة: التاجر والأعمال التجارية والأوراق التجارية.</span><div class="go">فتح المادة ←</div></a><a class="cc" href="ops.html" style="--a:#34d399"><strong>إدارة الإنتاج والعمليات</strong><span>تحويل المدخلات إلى منتجات بكفاءة وجودة.</span><div class="go">فتح المادة ←</div></a><a class="cc" href="report.html" style="--a:#fbbf24"><strong>كتابة التقارير</strong><span>كيف تكتب تقريرا واضحا ومنظما.</span><div class="go">فتح المادة ←</div></a><a class="cc" href="practice.html" style="--a:#c9a961"><strong>تدريب وامتحان</strong><span>أسئلة اختيار من متعدد بتصحيح فوري أو بامتحان بوقت، ومراجعة الأخطاء.</span><div class="go">ابدأ ←</div></a><a class="cc" href="dash.html" style="--a:#fbbf24"><strong>لوحتي</strong><span>سلسلة الأيام، هدف المذاكرة، المؤقت، الإحصائيات والمهام.</span><div class="go">افتح لوحتي ←</div></a><span class="lab" style="display:block;margin-top:24px">تواصل</span><a class="cc" href="contact.html" style="--a:#c9a961"><strong>تواصل معنا</strong><span>عندك ملاحظة أو سؤال أو لقيت خطأ؟ ابعت رسالة.</span><div class="go">افتح الصفحة ←</div></a><a class="cc" href="https://wa.me/201223352462?text=%D8%B4%D9%81%D8%AA+%D9%85%D9%88%D9%82%D8%B9+%D8%A7%D9%84%D9%85%D8%B0%D8%A7%D9%83%D8%B1%D8%A9+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D9%85%D9%88%D9%82%D8%B9+%D8%B2%D9%8A%D9%87+%D9%84%D8%B4%D8%BA%D9%84%D9%8A" target="_blank" rel="noopener" style="--a:#22c55e"><strong>عايز موقع زي ده؟</strong><span>اطلب موقع لشغلك أو لدراستك، تسليم سريع وشغال على الموبايل.</span><div class="go">كلمني واتساب ←</div></a><a href="words.html" style="display:block;text-align:center;margin:26px 0 6px;font-size:0.75rem;opacity:.5;color:inherit;text-decoration:none">استراحة قصيرة · رتّب الإجابة</a>
 <script>(function(){var cs=document.querySelectorAll('a.cc[href$=".html"]');if(!cs.length)return;var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 cs.forEach(function(c){c.addEventListener('pointermove',function(e){if(e.pointerType==='touch'||rm)return;var r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*10+'deg');c.style.setProperty('--rx',(-((e.clientY-r.top)/r.height-.5))*10+'deg')});
 c.addEventListener('pointerleave',function(){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')});
@@ -87,11 +87,11 @@ c.addEventListener('click',function(e){if(rm||e.ctrlKey||e.metaKey||e.shiftKey)r
 addEventListener('pageshow',function(){cs.forEach(function(o){o.classList.remove('flip','dim','tap')})})})()</script>
 <div data-reviews></div>
 <script src="/reviews.js?v=2" data-site="term1" defer></script>
-<footer>للمراجعة والتدريب<div class="rc-copy" dir="rtl" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate">© 2026 <a href="https://remoon.is-a.dev/remoon/" style="color:inherit;text-decoration:underline">Remoon Esam</a> · <a href="https://remoon.is-a.dev/remoon/" style="color:inherit;text-decoration:underline">صفحتي الشخصية</a>. All rights reserved.</div><span class="legal-links"><a href="/privacy/">الخصوصية</a> · <a href="/terms/">الشروط</a></span>
+<footer>للمراجعة والتدريب<div class="rc-copy" dir="rtl" style="font-size:0.8125rem;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate">© 2026 <a href="https://remoon.is-a.dev/remoon/" style="color:inherit;text-decoration:underline">Remoon Esam</a> · <a href="https://remoon.is-a.dev/remoon/" style="color:inherit;text-decoration:underline">صفحتي الشخصية</a>. All rights reserved.</div><span class="legal-links"><a href="/privacy/">الخصوصية</a> · <a href="/terms/">الشروط</a></span>
 </footer></main></div><script>const K='fr2-progress';function load(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(x){return{}}}function save(o){try{localStorage.setItem(K,JSON.stringify(o))}catch(x){}}
 const $=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.textContent=h;return e};const T=121;const p=load();let n=0,ok=0;Object.keys(p).forEach(k=>{const a=p[k];Object.keys(a).forEach(i=>{n++;if(a[i].ok)ok++})});
 document.getElementById('sn').textContent=n?n+'/'+T:'—';document.getElementById('sp').textContent=n?Math.round(ok/n*100)+'%':'—';document.getElementById('pb').style.width=(n/T*100)+'%';
-</script><script src="app.js?v=2" defer></script><script src="/counter.js" defer></script><script src="feat.js?v=17" defer></script><div id="crights" data-pagefind-ignore style="text-align:center;opacity:.8;font-size:12.5px;line-height:1.9;margin:24px 0 150px">إعداد <svg class="spk" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.12em;fill:currentColor"><path d="M12 1.6l2.3 6.9 7.2 2.1-7.2 2.1L12 19.6l-2.3-6.9L2.5 10.6l7.2-2.1z"/></svg> <b dir="ltr">Remoon Esam</b> <svg class="spk" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.12em;fill:currentColor"><path d="M12 1.6l2.3 6.9 7.2 2.1-7.2 2.1L12 19.6l-2.3-6.9L2.5 10.6l7.2-2.1z"/></svg> · <a href="https://remoon.is-a.dev/sites/" style="color:inherit;text-decoration:underline">شوف كل المواقع</a> </div>
+</script><script src="app.js?v=2" defer></script><script src="/counter.js" defer></script><script src="feat.js?v=17" defer></script><div id="crights" data-pagefind-ignore style="text-align:center;opacity:.8;font-size:0.78125rem;line-height:1.9;margin:24px 0 150px">إعداد <svg class="spk" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.12em;fill:currentColor"><path d="M12 1.6l2.3 6.9 7.2 2.1-7.2 2.1L12 19.6l-2.3-6.9L2.5 10.6l7.2-2.1z"/></svg> <b dir="ltr">Remoon Esam</b> <svg class="spk" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.12em;fill:currentColor"><path d="M12 1.6l2.3 6.9 7.2 2.1-7.2 2.1L12 19.6l-2.3-6.9L2.5 10.6l7.2-2.1z"/></svg> · <a href="https://remoon.is-a.dev/sites/" style="color:inherit;text-decoration:underline">شوف كل المواقع</a> </div>
 <script src="/counter.js" data-site="term1" defer></script>
 <script src="https://remoon.is-a.dev/share.js" defer></script>
 <script>
@@ -132,34 +132,34 @@ a.logo{min-height:44px;display:inline-flex;align-items:center}
 </style>
 
 <style id="minfont-mobile">@media (max-width:600px){
-  .pill{font-size:14px;line-height:1.45}
-  .stats span{font-size:14px;line-height:1.45}
-  .lab{font-size:14px;line-height:1.45}
-  .exam{font-size:14px;line-height:1.45}
-  .qn{font-size:14px;line-height:1.45}
-  .cc .go{font-size:14px;line-height:1.45}
-  .ps span{font-size:14px;line-height:1.45}
-  #rvw .sub{font-size:14px;line-height:1.45}
-  #rvw .hint{font-size:14px;line-height:1.45}
-  #rvList .biz{font-size:14px;line-height:1.45}
-  #rvList .tx{font-size:14px;line-height:1.45}
-  #rvList .str{font-size:14px;line-height:1.45}
+  .pill{font-size:0.875rem;line-height:1.45}
+  .stats span{font-size:0.875rem;line-height:1.45}
+  .lab{font-size:0.875rem;line-height:1.45}
+  .exam{font-size:0.875rem;line-height:1.45}
+  .qn{font-size:0.875rem;line-height:1.45}
+  .cc .go{font-size:0.875rem;line-height:1.45}
+  .ps span{font-size:0.875rem;line-height:1.45}
+  #rvw .sub{font-size:0.875rem;line-height:1.45}
+  #rvw .hint{font-size:0.875rem;line-height:1.45}
+  #rvList .biz{font-size:0.875rem;line-height:1.45}
+  #rvList .tx{font-size:0.875rem;line-height:1.45}
+  #rvList .str{font-size:0.875rem;line-height:1.45}
 }
 </style>
-<style id="rootscale-mobile">@media (max-width:600px){html{font-size:18px}}</style>
+<style id="rootscale-mobile">@media (max-width:600px){html{font-size:1.125rem}}</style>
 <style id="minfont2-mobile">@media (max-width:600px){
-  .pill{font-size:14px;line-height:1.45}
-  .stats span{font-size:14px;line-height:1.45}
-  .lab{font-size:14px;line-height:1.45}
-  .exam{font-size:14px;line-height:1.45}
-  .qn{font-size:14px;line-height:1.45}
-  .cc .go{font-size:14px;line-height:1.45}
-  .ps span{font-size:14px;line-height:1.45}
-  #rvw .sub{font-size:14px;line-height:1.45}
-  #rvw .hint{font-size:14px;line-height:1.45}
-  #rvList .biz{font-size:14px;line-height:1.45}
-  #rvList .tx{font-size:14px;line-height:1.45}
-  #rvList .str{font-size:14px;line-height:1.45}
+  .pill{font-size:0.875rem;line-height:1.45}
+  .stats span{font-size:0.875rem;line-height:1.45}
+  .lab{font-size:0.875rem;line-height:1.45}
+  .exam{font-size:0.875rem;line-height:1.45}
+  .qn{font-size:0.875rem;line-height:1.45}
+  .cc .go{font-size:0.875rem;line-height:1.45}
+  .ps span{font-size:0.875rem;line-height:1.45}
+  #rvw .sub{font-size:0.875rem;line-height:1.45}
+  #rvw .hint{font-size:0.875rem;line-height:1.45}
+  #rvList .biz{font-size:0.875rem;line-height:1.45}
+  #rvList .tx{font-size:0.875rem;line-height:1.45}
+  #rvList .str{font-size:0.875rem;line-height:1.45}
 }
 </style>
 <script src="/ig.js" defer></script>
