@@ -556,7 +556,7 @@ function stepCart(){
 function stepInfo(){
   document.getElementById('ttl').textContent=L.s2;
   var opts=Z.map(function(z){return '<option value="'+z.id+'"'+(info.zone===z.id?' selected':'')+'>'+esc(z.name)+' · '+esc(z.eta)+' · '+money(z.fee)+'</option>'}).join('');
-  var pays=[['cash',L.payCash,L.payCashD],['vf',L.payVf,L.payVfD],['insta',L.payInsta,L.payInstaD],['card',L.payCard,L.payCardD]];
+  if(!info.pay)info.pay='cash'; var pays=[['cash',L.payCash,L.payCashD],['vf',L.payVf,L.payVfD],['insta',L.payInsta,L.payInstaD],['card',L.payCard,L.payCardD]];
   pb.innerHTML=
     '<div class="fld"><label for="fName">'+L.name+'</label><input id="fName" autocomplete="name" value="'+esc(info.name)+'" placeholder="'+L.namePh+'"></div>'+
     '<div class="fld"><label for="fPhone">'+L.phone+'</label><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" value="'+esc(info.phone)+'" placeholder="01xxxxxxxxx"></div>'+
