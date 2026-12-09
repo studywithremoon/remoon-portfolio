@@ -226,7 +226,7 @@ const MENU={
 const tabs=document.getElementById('tabs'),grid=document.getElementById('grid'),cart={};
 Object.keys(MENU).forEach((k,i)=>{const b=document.createElement('button');b.className='tab'+(i?'':' on');b.textContent=k;b.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));b.classList.add('on');render(k)};tabs.appendChild(b)});
 function render(k){grid.innerHTML='';MENU[k].forEach(([n,d,p])=>{const el=document.createElement('div');el.className='dish'+(POPULAR.includes(n)?' pop':'');
-el.innerHTML='<img loading="lazy" src="'+esc(IMG[n]||'')+'" alt="'+esc(n)+'"><div class="inf"><h3>'+esc(n)+'</h3><p>'+esc(d||'')+'</p></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span class="price">'+esc(p)+' ج</span><button class="add" aria-label="أضف '+esc(n)+'">+</button></div>';
+el.innerHTML='<img loading="lazy" fetchpriority="low" decoding="async" src="'+esc(IMG[n]||'')+'" alt="'+esc(n)+'"><div class="inf"><h3>'+esc(n)+'</h3><p>'+esc(d||'')+'</p></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span class="price">'+esc(p)+' ج</span><button class="add" aria-label="أضف '+esc(n)+'">+</button></div>';
 el.querySelector('.add').onclick=()=>{cart[n]=cart[n]||{p:0,c:0};cart[n].p=p;cart[n].c++;upd()};
 grid.appendChild(el)})}
 function upd(){const ks=Object.keys(cart);const bar=document.getElementById('cart');if(!ks.length){bar.classList.remove('show');document.body.classList.remove('has-cart');return}
