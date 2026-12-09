@@ -160,7 +160,7 @@ footer.f a{border-bottom:1px solid var(--line)}
 
 </div>
 <script src="https://remoon-counter.pages.dev/counter.js" defer></script>
-<script>(function(){var R=document.querySelectorAll('.rv'),red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!('IntersectionObserver' in window)||red){R.forEach(function(x){x.classList.add('in')});return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});R.forEach(function(x){io.observe(x)})})();</script><script>(function(){
+<script>(function(){var R=document.querySelectorAll('.rv'),red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!('IntersectionObserver' in window)||red){R.forEach(function(x){x.classList.add('in')});return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});R.forEach(function(x){if(x.getBoundingClientRect().top<window.innerHeight){x.style.transition='none';x.classList.add('in')}else{io.observe(x)}})})();</script><script>(function(){
 var o=document.querySelector('.orbit'),cap=document.querySelector('.cap');
 if(!o||!cap)return;var nodes=[].slice.call(o.querySelectorAll('.node')),cur=null;
 function lang(){return document.documentElement.lang==='en'?'en':'ar'}

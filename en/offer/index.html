@@ -211,7 +211,7 @@ var MAINT=250;document.querySelectorAll("[data-m]").forEach(function(e){e.textCo
 var PRICES={2:{now:6000},3:{now:8000}};
 document.querySelectorAll("[data-p]").forEach(function(e){var v=PRICES[e.getAttribute("data-p")];if(!v)return;var f=function(n){return n.toLocaleString("en-US")+" EGP"};e.innerHTML="<em>"+f(v.now)+"</em>"});
 (function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver'in window)){els.forEach(function(e){e.classList.add('in')});return}
-var o=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}})},{threshold:.12});els.forEach(function(e){o.observe(e)})})();
+var o=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}})},{threshold:.12});els.forEach(function(e){if(e.getBoundingClientRect().top<window.innerHeight){e.style.transition='none';e.classList.add('in')}else{o.observe(e)}})})();
 </script>
 <script src="https://remoon-counter.pages.dev/counter.js" defer></script>
 <script src="/ig.js" defer></script>

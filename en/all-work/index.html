@@ -379,7 +379,7 @@ a:hover>.shot::after,a:hover .shot::after{opacity:.3}
   function show(el){el.classList.add('in')}
   if(!('IntersectionObserver' in window)||red){R.forEach(show);return}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -30px 0px'});
-  R.forEach(function(x){io.observe(x)});
+  R.forEach(function(x){if(x.getBoundingClientRect().top<window.innerHeight){x.style.transition='none';x.classList.add('in')}else{io.observe(x)}});
   setTimeout(function(){R.forEach(show)},900);
 })();
 </script>

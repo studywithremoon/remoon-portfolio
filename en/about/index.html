@@ -169,7 +169,7 @@
 </footer>
 </div>
 <script src="https://remoon-counter.pages.dev/counter.js" defer></script>
-<script>(function(){var r=document.documentElement,red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;r.classList.add('js');var R=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)||red){for(var i=0;i<R.length;i++)R[i].classList.add('in')}else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});R.forEach(function(x){io.observe(x)})}})();</script>
+<script>(function(){var r=document.documentElement,red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;r.classList.add('js');var R=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)||red){for(var i=0;i<R.length;i++)R[i].classList.add('in')}else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});R.forEach(function(x){if(x.getBoundingClientRect().top<window.innerHeight){x.style.transition='none';x.classList.add('in')}else{io.observe(x)}})}})();</script>
 <script src="/ig.js" defer></script>
 </body>
 </html>
