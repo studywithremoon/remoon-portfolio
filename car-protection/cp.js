@@ -60,4 +60,33 @@
       ok.style.display = 'block';
     });
   }
+  /* bottom bar: out of the way while reading, back when scrolling up */
+  var bar = $('.sticky');
+  if (bar) {
+    var lastY = window.pageYOffset, tick = false;
+    var covers = function () {
+      /* where the bar will land, not where it is mid-animation */
+      var h = bar.offsetHeight, vh = window.innerHeight, vw = window.innerWidth;
+      var top = vh - 10 - h, bottom = vh - 10;
+      var els = document.querySelectorAll('.pprice, .pcta .btn, .band .btn, .book .btn, .cmp'), i, b;
+      for (i = 0; i < els.length; i++) {
+        b = els[i].getBoundingClientRect();
+        if (b.width && b.bottom > top && b.top < bottom && b.right > 12 && b.left < vw - 12) return true;
+      }
+      return false;
+    };
+    var upd = function () {
+      var y = window.pageYOffset;
+      if (y < 520 || y > lastY + 8) { bar.classList.add('hide'); }
+      else if (y < lastY - 8) {
+        bar.classList.remove('hide');
+        if (covers()) bar.classList.add('hide');
+      }
+      lastY = y; tick = false;
+    };
+    bar.classList.add('hide');
+    window.addEventListener('scroll', function () {
+      if (!tick) { tick = true; window.requestAnimationFrame(upd); }
+    }, { passive: true });
+  }
 })();
