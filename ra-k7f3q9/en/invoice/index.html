@@ -1,0 +1,236 @@
+<!doctype html>
+<!-- © 2026 Remoon Esam — Egypt. All rights reserved. -->
+<html lang="en" dir="ltr">
+<head>
+<script src="/gh-noindex.js?v=1"></script><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invoice Builder for Freelancers: Fill, Print, Save as PDF | Today Skill</title>
+<meta name="description" content="A free invoice builder for freelancers: your details, the client, five line items, a tax line and a total, then print or save as PDF. Nothing is uploaded and there is no sign-up.">
+<link rel="canonical" href="https://remoon.is-a.dev/ra-k7f3q9/en/invoice/">
+<link rel="alternate" hreflang="en" href="https://remoon.is-a.dev/ra-k7f3q9/en/invoice/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Today Skill">
+<meta property="og:title" content="Invoice Builder for Freelancers: Fill, Print, Save as PDF">
+<meta property="og:description" content="Fill in your details, the client and up to five line items, then print or save as PDF. Free, no account, nothing uploaded.">
+<meta property="og:url" content="https://remoon.is-a.dev/ra-k7f3q9/en/invoice/">
+<meta property="og:image" content="https://remoon.is-a.dev/ra-k7f3q9/og-cover.jpg">
+<meta name="theme-color" content="#0a0f1f">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Invoice Builder","description":"A free browser invoice builder for freelancers: your details, the client, up to five line items, a tax line and a total, with print or save as PDF. Everything stays in the page.","url":"https://remoon.is-a.dev/ra-k7f3q9/en/invoice/","inLanguage":"en","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Person","name":"Remoon Esam"}}</script>
+<link rel="stylesheet" href="/premium.css?v=20261206">
+<style>
+:root{--bg:#0a0f1f;--card:#101a2e;--ink:#e8eefc;--mut:#9aa8c4;--acc:#c9a961;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--acc)}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);padding:14px 0}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px;color:var(--ink);text-decoration:none}
+.brand span{color:var(--acc)}
+header.top nav a{color:var(--mut);text-decoration:none;font-size:14px;margin-inline-start:14px}
+h1{font-size:33px;line-height:1.25;margin:36px 0 10px}
+.lede{font-size:18px;color:var(--mut);margin:0 0 22px}
+h2{font-size:23px;margin:34px 0 10px}
+h3{font-size:17px;margin:20px 0 6px}
+p{margin:0 0 12px}
+ul,ol{padding-inline-start:22px;margin:0 0 14px}
+li{margin:6px 0}
+.box{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;padding:12px 16px;margin:16px 0;font-size:15px}
+.box.warn{border-left-color:#fbbf24}
+.box.task{border-left-color:#a78bfa}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+th{background:rgba(201,169,97,.10)}
+code{background:rgba(255,255,255,.07);padding:1px 5px;border-radius:5px;font-size:.93em}
+.builder{background:var(--card);border:1px solid var(--acc);border-radius:12px;padding:16px 18px;margin:20px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:2fr .7fr 1fr;gap:10px}
+@media(max-width:620px){.grid,.grid3{grid-template-columns:1fr}}
+.field label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;background:#0d1729;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;font-size:16px;padding:10px 12px}
+.field textarea{min-height:64px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+.field .hint{font-size:12.5px;color:var(--mut);margin-top:3px}
+.items{margin:16px 0 0}
+.items .head{display:grid;grid-template-columns:2fr .7fr 1fr;gap:10px;font-size:13px;color:var(--mut);margin-bottom:4px}
+@media(max-width:620px){.items .head{display:none}}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0 4px}
+button{background:var(--acc);color:#06231f;border:0;border-radius:10px;padding:13px 22px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}
+button.ghost{background:transparent;color:var(--mut);border:1px solid var(--line);font-weight:600}
+#sheet{background:#fff;color:#111;border-radius:10px;padding:28px 30px;margin:22px 0 6px;font-size:15px;line-height:1.6}
+#sheet h2{font-size:22px;margin:0 0 2px;color:#111;letter-spacing:.3px}
+#sheet .sub{color:#555;font-size:13px;margin:0 0 18px}
+#sheet .who{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 20px}
+@media(max-width:560px){#sheet .who{grid-template-columns:1fr}}
+#sheet .who div{font-size:14px}
+#sheet .who b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#666;margin-bottom:4px;font-weight:700}
+#sheet table{width:100%;border-collapse:collapse;font-size:14px;margin:0}
+#sheet th{background:#f2f4f8;border:0;border-bottom:1px solid #d7dce6;color:#333;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+#sheet td{border:0;border-bottom:1px solid #e7eaf1;padding:9px 8px}
+#sheet td.r,#sheet th.r{text-align:right;font-variant-numeric:tabular-nums}
+#sheet tfoot td{border:0;padding:6px 8px}
+#sheet tfoot tr.total td{border-top:2px solid #111;font-weight:800;font-size:16px;padding-top:10px}
+#sheet .note{margin-top:18px;font-size:13px;color:#444;white-space:pre-wrap}
+#sheet .empty{color:#9aa3b2}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 30px;font-size:13.5px;color:var(--mut)}
+a.legal-links,.legal-links a{color:inherit!important;opacity:.8;text-decoration:none;border-bottom:1px solid currentColor}
+@media print{
+  header.top,footer,.builder,.noprint,h1,.lede,.box,h2,h3,p,ul,ol,.items{display:none!important}
+  body{background:#fff;color:#000}
+  .wrap{max-width:none;padding:0}
+  #sheet{border-radius:0;padding:0;margin:0;box-shadow:none}
+}
+</style>
+<meta name="author" content="Remoon Esam">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../">Today <span>Skill</span></a><nav><a href="../">All courses</a><a href="https://remoon.is-a.dev/ra-k7f3q9/#/course/excel" hreflang="ar">Arabic</a></nav></div></header>
+<main class="wrap">
+<h1>Invoice builder: a clean invoice in five minutes</h1>
+<p class="lede">Fill in your details, the client and what you did, and the page lays out a proper invoice underneath. Then print it or save it as a PDF and send it. No account, no upload, nothing leaves this page.</p>
+<div class="box"><b>How to use it:</b> type in the boxes and the invoice updates as you type. Leave a line item empty and it does not appear. When it looks right, press <b>Print or save as PDF</b> and choose "Save as PDF" in the print window. The paper version is white and clean: the dark page around it is not printed.</div>
+
+<h2>The builder</h2>
+<div class="builder noprint">
+  <div class="grid">
+    <div class="field"><label for="fromName">Your name or business</label><input id="fromName" type="text" value="Remoon Esam" autocomplete="name"></div>
+    <div class="field"><label for="fromContact">How the client reaches you</label><input id="fromContact" type="text" value="hello@example.com" autocomplete="email"><div class="hint">Email, phone, or both.</div></div>
+    <div class="field"><label for="toName">Billed to</label><input id="toName" type="text" value="Client name"></div>
+    <div class="field"><label for="toContact">Client contact</label><input id="toContact" type="text" value="" placeholder="Email or address (optional)"></div>
+    <div class="field"><label for="invNo">Invoice number</label><input id="invNo" type="text" value="001"></div>
+    <div class="field"><label for="invDate">Date</label><input id="invDate" type="date"></div>
+    <div class="field"><label for="due">Payment due</label><input id="due" type="date"><div class="hint">Leave empty to print "on receipt".</div></div>
+    <div class="field"><label for="cur">Currency</label><select id="cur"><option value="EGP">EGP</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="SAR">SAR</option><option value="AED">AED</option><option value="GBP">GBP</option></select></div>
+  </div>
+  <div class="items">
+    <div class="head"><span>What you did</span><span>Qty</span><span>Rate</span></div>
+    <div class="grid3" style="margin-bottom:8px"><div class="field"><input id="d1" type="text" value="Design a five-slide carousel" placeholder="Description"></div><div class="field"><input id="q1" type="number" min="0" step="1" value="1"></div><div class="field"><input id="r1" type="number" min="0" step="0.01" value="1500"></div></div>
+    <div class="grid3" style="margin-bottom:8px"><div class="field"><input id="d2" type="text" value="Two revision rounds" placeholder="Description"></div><div class="field"><input id="q2" type="number" min="0" step="1" value="2"></div><div class="field"><input id="r2" type="number" min="0" step="0.01" value="250"></div></div>
+    <div class="grid3" style="margin-bottom:8px"><div class="field"><input id="d3" type="text" value="" placeholder="Description"></div><div class="field"><input id="q3" type="number" min="0" step="1" value=""></div><div class="field"><input id="r3" type="number" min="0" step="0.01" value=""></div></div>
+    <div class="grid3" style="margin-bottom:8px"><div class="field"><input id="d4" type="text" value="" placeholder="Description"></div><div class="field"><input id="q4" type="number" min="0" step="1" value=""></div><div class="field"><input id="r4" type="number" min="0" step="0.01" value=""></div></div>
+    <div class="grid3"><div class="field"><input id="d5" type="text" value="" placeholder="Description"></div><div class="field"><input id="q5" type="number" min="0" step="1" value=""></div><div class="field"><input id="r5" type="number" min="0" step="0.01" value=""></div></div>
+  </div>
+  <div class="grid" style="margin-top:14px">
+    <div class="field"><label for="taxPct">Tax or VAT (%)</label><input id="taxPct" type="number" min="0" step="0.1" value="0"><div class="hint">Put 0 if you do not charge it.</div></div>
+    <div class="field"><label for="note">Note to the client</label><textarea id="note" placeholder="Payment details, thank-you line, anything else">Payment by bank transfer. Thank you.</textarea></div>
+  </div>
+  <div class="row"><button type="button" id="print">Print or save as PDF</button><button type="button" class="ghost" id="clear">Clear the invoice</button></div>
+</div>
+
+<h3 class="noprint" style="margin-top:26px">What the client will see</h3>
+<div id="sheet" aria-live="polite">
+  <h2 id="sTitle">Invoice</h2>
+  <p class="sub"><span id="sNo">001</span> &middot; <span id="sDate"></span><span id="sDueWrap"> &middot; due <span id="sDue"></span></span></p>
+  <div class="who">
+    <div><b>From</b><span id="sFrom">-</span><br><span id="sFromContact" style="color:#555"></span></div>
+    <div><b>Billed to</b><span id="sTo">-</span><br><span id="sToContact" style="color:#555"></span></div>
+  </div>
+  <table>
+    <thead><tr><th>Description</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th></tr></thead>
+    <tbody id="sRows"><tr><td colspan="4" class="empty">Add a line item to start.</td></tr></tbody>
+    <tfoot>
+      <tr><td colspan="3" class="r" style="color:#555">Subtotal</td><td class="r" id="sSub">0.00</td></tr>
+      <tr id="sTaxRow"><td colspan="3" class="r" style="color:#555">Tax</td><td class="r" id="sTax">0.00</td></tr>
+      <tr class="total"><td colspan="3" class="r">Total</td><td class="r" id="sTotal">0.00</td></tr>
+    </tfoot>
+  </table>
+  <div class="note" id="sNote"></div>
+</div>
+<div class="box warn"><b>Check before you send:</b> the invoice number, the client's name spelled the way they spell it, and the currency. A wrong currency on an invoice is the mistake that takes the longest to undo, because the client has already paid the number they saw.</div>
+
+<h2>What belongs on an invoice</h2>
+<table><thead><tr><th>Part</th><th>What to put there</th><th>Why</th></tr></thead><tbody>
+<tr><td>A number</td><td>001, 002, 003, going up and never repeating</td><td>It is how you and the client talk about the same document.</td></tr>
+<tr><td>Two names</td><td>Yours as it should appear, and the client's business name</td><td>A wrong legal name can hold up a payment in a company.</td></tr>
+<tr><td>What you did</td><td>One line per deliverable, not one line for the whole month</td><td>The client can approve a line they recognise.</td></tr>
+<tr><td>Qty and rate</td><td>Hours, pieces, or a flat 1 for a fixed price</td><td>So the total can be checked with a calculator.</td></tr>
+<tr><td>A date and a due date</td><td>The day you sent it, and the day you expect the money</td><td>"Due on receipt" is not a date, and it gets paid last.</td></tr>
+<tr><td>How to pay</td><td>Bank details or the payment link, in the note</td><td>A correct invoice that does not say how to pay waits a week.</td></tr>
+</tbody></table>
+
+<h2>Terms that get you paid</h2>
+<ul>
+<li><b>Agree the number before the work.</b> An invoice is not where a price gets negotiated; it is where an agreed price gets confirmed.</li>
+<li><b>Say when it is due.</b> "Due within 7 days of the invoice date" is clear. A due date with no number is a suggestion.</li>
+<li><b>Take a deposit on anything longer than a week.</b> Half up front is normal for freelance work and protects both sides.</li>
+<li><b>Send it as a PDF.</b> A PDF looks the same on every device, cannot be edited by accident, and is what a company's accounting folder expects.</li>
+<li><b>Keep your own copy.</b> Save every invoice you send in one folder named by year, and keep the file name in the form <code>invoice-001-client-name.pdf</code>.</li>
+</ul>
+<div class="box task"><b>One thing to do today:</b> make your next invoice with this page, save it as a PDF, and keep it. Next time you need one, you will have a finished example to copy instead of starting from a blank page.</div>
+
+<p style="margin-top:26px"><a href="../">All courses and tools &rarr;</a></p>
+</main>
+<script>
+(function(){
+  function $(id){ return document.getElementById(id); }
+  var ids=['fromName','fromContact','toName','toContact','invNo','invDate','due','cur','taxPct','note',
+           'd1','q1','r1','d2','q2','r2','d3','q3','r3','d4','q4','r4','d5','q5','r5'];
+  var el={};
+  ids.forEach(function(id){ el[id]=$(id); });
+  function num(v){ var n=parseFloat(v); return isFinite(n)?n:0; }
+  function fmt(n,cur){
+    try{ return new Intl.NumberFormat('en-US',{style:'currency',currency:cur,minimumFractionDigits:2,maximumFractionDigits:2}).format(n); }
+    catch(e){ return n.toFixed(2)+' '+cur; }
+  }
+  function dateText(v){
+    if(!v) return '';
+    var p=v.split('-');
+    if(p.length!==3) return v;
+    var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));
+    if(isNaN(d.getTime())) return v;
+    try{ return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}); }
+    catch(e){ return v; }
+  }
+  function render(){
+    var cur=el.cur.value||'EGP';
+    var from=(el.fromName.value||'').trim()||'-';
+    var to=(el.toName.value||'').trim()||'-';
+    $('sFrom').textContent=from;
+    $('sFromContact').textContent=(el.fromContact.value||'').trim();
+    $('sTo').textContent=to;
+    $('sToContact').textContent=(el.toContact.value||'').trim();
+    $('sNo').textContent=(el.invNo.value||'').trim()||'-';
+    $('sDate').textContent=dateText(el.invDate.value)||'no date';
+    var dueTxt=dateText(el.due.value);
+    $('sDue').textContent=dueTxt||'on receipt';
+    var rows='', sub=0;
+    for(var i=1;i<=5;i++){
+      var d=(el['d'+i].value||'').trim();
+      var q=num(el['q'+i].value), r=num(el['r'+i].value);
+      if(!d && q===0 && r===0) continue;
+      var amount=q*r; sub+=amount;
+      rows+='<tr><td>'+(d||'<span class="empty">No description</span>')+'</td><td class="r">'+q+'</td><td class="r">'+fmt(r,cur)+'</td><td class="r">'+fmt(amount,cur)+'</td></tr>';
+    }
+    $('sRows').innerHTML = rows || '<tr><td colspan="4" class="empty">Add a line item to start.</td></tr>';
+    var tax=Math.max(0,num(el.taxPct.value))/100*sub;
+    $('sSub').textContent=fmt(sub,cur);
+    $('sTax').textContent=fmt(tax,cur);
+    $('sTaxRow').style.display = tax>0 ? '' : 'none';
+    $('sTotal').textContent=fmt(sub+tax,cur);
+    $('sNote').textContent=(el.note.value||'').trim();
+  }
+  ids.forEach(function(id){ el[id].addEventListener('input',render); el[id].addEventListener('change',render); });
+  var today=new Date();
+  var iso=today.getFullYear()+'-'+('0'+(today.getMonth()+1)).slice(-2)+'-'+('0'+today.getDate()).slice(-2);
+  el.invDate.value=iso;
+  $('print').addEventListener('click',function(){ window.print(); });
+  $('clear').addEventListener('click',function(){
+    ids.forEach(function(id){
+      if(id==='invDate'){ el[id].value=iso; return; }
+      if(id==='cur'){ el[id].value='EGP'; return; }
+      if(id==='taxPct'){ el[id].value='0'; return; }
+      if(id==='note'){ el[id].value=''; return; }
+      if(/^q\d$/.test(id)){ el[id].value=''; return; }
+      el[id].value='';
+    });
+    render();
+  });
+  render();
+})();
+</script>
+<script src="/ig.js" defer></script>
+<footer><div class="wrap">Free and complete, no account needed. Content and design by <b dir="ltr">Remoon Esam</b> &middot; <a href="https://wa.me/201223352462" rel="noopener">WhatsApp</a> &middot; <a href="https://remoon.is-a.dev/ra-k7f3q9/">Arabic platform</a> &middot; <a href="/ra-k7f3q9/en/faq/">Questions</a></div><div style="margin-top:10px;font-size:12px;line-height:1.5;opacity:.72">&copy; 2026 Remoon Esam. All rights reserved.</div><span class="legal-links"><a href="/en/privacy/">Privacy</a> &middot; <a href="/en/terms/">Terms</a></span>
+</footer>
+</body>
+</html>
