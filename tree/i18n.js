@@ -9,7 +9,6 @@ var D={
 "رنة": "Reindeer",
 "جورب بابا نويل": "Stocking",
 "كرة فضية": "Silver ball",
-"باقة برو: كل الزينة": "PRO pack: all ornaments",
 "كلاسيكي": "Classic",
 
 "رقمك اختياري، ولن يظهر لأي زائر. يراه صاحب الشجرة فقط.": "Your number is optional. Only the tree owner sees it, never visitors.",
