@@ -27,6 +27,10 @@ jobs:
         done
         for n in $(grep -o '/o/[a-z0-9_-]*\.webp' tree/app.js | sort -u | sed 's#^/o/##'); do
           curl -sfL "https://giftree.pages.dev/o/$n" -o "tree/o/$n" || echo "missing $n"
+          for d in s m l; do
+            mkdir -p "tree/o/$d"
+            curl -sfL "https://giftree.pages.dev/o/$d/$n" -o "tree/o/$d/$n" || echo "missing $d/$n"
+          done
         done
         echo "ornaments: $(ls tree/o | wc -l)"
     - name: rewrite for remoon.is-a.dev/tree
