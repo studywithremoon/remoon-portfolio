@@ -104,6 +104,7 @@ var DG={'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7',
 function tr(s){if(!/[\u0600-\u06FF]/.test(s))return s;var m=s.match(/^(\s*)([\s\S]*?)(\s*)$/),c=m[2];
  if(Object.prototype.hasOwnProperty.call(D,c))return m[1]+D[c]+m[3];
  c=c.replace(/^هدايا\s+/,'Gifts for ').replace(/^حوّل\s+(?=[\d٠-٩])/,'Transfer ').replace(/([\d٠-٩]+)\s*جنيه/g,'$1 EGP').replace(/([\d٠-٩]+)\s*هدية(\s+على الشجرة)?/g,function(m,n,o){n=n.replace(/[٠-٩]/g,function(x){return DG[x]});return n+(n==='1'?' gift':' gifts')+(o?' on the tree':'')}).replace(/ادفع\s*\$\s*(\d+)/g,'Pay $$$1').replace(/من الزر أدناه/g,'using the button below').replace(/(\d+)\s*\$/g,function(m,n){return '$'+n}).replace(re,function(k){return D[k]}).replace(/[٠-٩]/g,function(d){return DG[d]});
+ c=c.replace(/ساعتين\s*و?\s*/g,'2h ').replace(/يومين\s*و?\s*/g,'2d ').replace(/دقيقتين\s*و?\s*/g,'2m ').replace(/ثانيتين\s*و?\s*/g,'2s ');
  c=c.replace(/(\d+)\s*(?:يوم|أيام)\s*و?\s*/g,'$1d ').replace(/(\d+)\s*(?:ساعة|ساعات)\s*و?\s*/g,'$1h ').replace(/(\d+)\s*(?:دقيقة|دقائق)\s*و?\s*/g,'$1m ').replace(/(\d+)\s*(?:ثانية|ثواني)\s*/g,'$1s ').replace(/(\d+)\s*حرف/g,'$1 characters').replace(/\s+/g,' ').replace(/\s+$/,'');
  return m[1]+c+m[3]}
 var ATTR=['placeholder','aria-label','alt','title'];
