@@ -4,8 +4,9 @@ name: tree-sync
 # mid-deploy read: it retries, and anything it cannot verify becomes a warning,
 # never a red run.
 on:
-  schedule:
-    - cron: "*/10 * * * *"
+  # GitHub's scheduler never fired for this repo (33 minutes, four */10 slots, zero
+  # schedule runs), so the cron is gone. The sync runs on a real site change, and the
+  # sites agent also checks giftree vs the mirror on its hourly round.
   workflow_dispatch:
   # fallback: GitHub's scheduler can sit idle for tens of minutes, so also run on a
   # real site change. A commit that only touches tree/ never retriggers it, and every
