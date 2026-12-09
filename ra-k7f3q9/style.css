@@ -403,3 +403,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 [data-theme=light] .bystrip{color:#6B5526!important}
 [data-theme=light] .bystrip b{color:#6B5526!important}
 [data-theme=light] .bystrip{background:#f7f4ee!important;border-bottom-color:#e2d8c2!important}
+
+/* reserve the phone language bar's row before lang.js inserts it, so the page under the header does not jump */
+@media(max-width:639px){header.top{margin-bottom:41px}#lgbar{margin-top:-41px}}

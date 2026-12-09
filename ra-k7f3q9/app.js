@@ -14,7 +14,8 @@ function pct(c){var L=COURSES[c].lessons.length;return L?Math.round(count(c)/L*1
 function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
 function overall(){var el=document.getElementById('overall');var c=COURSES.excel;el.textContent='تقدمك في Excel: '+ar(pct('excel'))+'٪'}
 function home(){
-  var h='<section class="hero"><h1>تعلّم مهارات الداتا والشغل الحر من الصفر</h1><p>كورسات بالعربي المبسّط، شرح خطوة بخطوة، تمارين وملفات تتحمّل، وتقدمك بيتحفظ على جهازك.</p></section>';
+  var _L=0,_C=0;ORDER.forEach(function(k){if(COURSES[k].lessons.length){_C++;_L+=COURSES[k].lessons.length}});
+  var h='<section class="hero"><h1>تعلّم مهارات الداتا والشغل الحر من الصفر</h1><p>كورسات بالعربي المبسّط، شرح خطوة بخطوة، تمارين وملفات تتحمّل، وتقدمك بيتحفظ على جهازك.</p><div class="hst"><div><b>'+ar(_C)+'</b><span>مادة</span></div><div><b>'+ar(_L)+'</b><span>درس</span></div><div><b>'+ar(_C)+'</b><span>امتحان نهائي</span></div></div></section>';
   var e=COURSES.excel,p=pct('excel'),n=count('excel');
   h+='<div class="welcome"><div><b>أهلاً بيك 👋</b><div style="color:#C9C0AE">'+(n?'كمّل من حيث وقفت في كورس Excel':'ابدأ بأول كورس: Excel من الصفر')+'</div></div><a class="btn" href="#/course/excel">'+(n?'كمّل التعلم':'ابدأ الآن')+'</a></div>';
   h+='<div class="grid">';
