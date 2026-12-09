@@ -3,6 +3,8 @@
    Deliberately independent from /cv/ and /all-work/: different palette, type and shapes. */
 
 /* ---------- fonts (self-hosted, no third-party requests) ---------- */
+@font-face{font-family:'AlexFB';src:local('Noto Sans Arabic'),local('Segoe UI'),local('Arial');size-adjust:105.8%;ascent-override:91.5%;descent-override:23.7%;line-gap-override:0%}
+@font-face{font-family:'PlexFB';src:local('Noto Sans Arabic'),local('Segoe UI'),local('Arial');size-adjust:93.3%;ascent-override:116.3%;descent-override:44.5%;line-gap-override:0%}
 @font-face{font-family:'Alexandria';font-weight:300 700;font-display:swap;src:url(/fonts/alexandria-ar.woff2) format('woff2')}
 @font-face{font-family:'Grotesk';font-weight:800;font-display:swap;src:url(/fonts/bricolagegro-800-la.normal.woff2) format('woff2')}
 @font-face{font-family:'PlexA';font-weight:400;font-display:swap;src:url(/fonts/ibmplexsansa-400-ar.normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200E}
@@ -23,8 +25,8 @@
   --green:#2557E8;
   --green-2:#1B47C9;
   --clay:#1B3FA8;
-  --sans:'PlexA',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
-  --disp:'Alexandria','PlexA',system-ui,Tahoma,sans-serif;
+  --sans:'PlexA','PlexFB',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --disp:'Alexandria','AlexFB','PlexA','PlexFB',system-ui,Tahoma,sans-serif;
   --lat:'Grotesk','PlexA',system-ui,sans-serif;
   --maxw:1180px;
   --pad:20px;
