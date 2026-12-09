@@ -3,6 +3,7 @@
    Deliberately independent from /cv/ and /all-work/: different palette, type and shapes. */
 
 /* ---------- fonts (self-hosted, no third-party requests) ---------- */
+@font-face{font-family:'GroteskFB';src:local('DejaVu Sans'),local('Arial'),local('Helvetica');size-adjust:89.4%;ascent-override:104%;descent-override:30.2%;line-gap-override:0%}
 @font-face{font-family:'AlexFB';src:local('Noto Sans Arabic'),local('Segoe UI'),local('Arial');size-adjust:105.8%;ascent-override:91.5%;descent-override:23.7%;line-gap-override:0%}
 @font-face{font-family:'PlexFB';src:local('Noto Sans Arabic'),local('Segoe UI'),local('Arial');size-adjust:93.3%;ascent-override:116.3%;descent-override:44.5%;line-gap-override:0%}
 @font-face{font-family:'Alexandria';font-weight:300 700;font-display:swap;src:url(/fonts/alexandria-ar.woff2) format('woff2')}
@@ -27,7 +28,7 @@
   --clay:#1B3FA8;
   --sans:'PlexA','PlexFB',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
   --disp:'Alexandria','AlexFB','PlexA','PlexFB',system-ui,Tahoma,sans-serif;
-  --lat:'Grotesk','PlexA',system-ui,sans-serif;
+  --lat:'Grotesk','GroteskFB','PlexA','PlexFB',system-ui,sans-serif;
   --maxw:1180px;
   --pad:20px;
 }
