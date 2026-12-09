@@ -63,11 +63,14 @@ footer a{color:inherit}
   <select id="f" aria-label="Choose a site"><option value="">All sites</option></select>
   <span class="tot" id="overall"></span><span class="tot" id="tot"></span>
 </div>
-<style>@media (max-width:700px){#sites:empty{min-height:95px}#list:empty{min-height:396px}}</style>
+<style>@media (max-width:700px){#sites:empty{min-height:95px}#list:empty{min-height:396px}}
+/* the language bar is added by /lang.js after the page paints: keep its strip reserved so it cannot push the page */
+@media (max-width:619px){body{padding-top:41px}#lgbar{position:fixed!important;top:0!important;left:0!important;right:0!important;z-index:9999;background:#080706}}</style>
 <div class="sites" id="sites"></div>
 <div class="list" id="list"></div>
 <div class="empty" id="empty" hidden>No reviews published yet. The first one to arrive appears here once it has been read.</div>
 <div data-reviews></div>
+<script src="/lang.js?v=17" defer></script>
 <script src="/reviews.js?v=3" data-site="remoon.is-a.dev" defer></script>
 <footer><a href="/reviews/" hreflang="ar" lang="ar" dir="rtl">العربية</a> · Built by <b dir="ltr">Remoon Esam</b> · <a href="/en/about/">Main site</a> · <a href="/en/sites/">All sites</a> <div class="rc-copy" dir="ltr" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate">© 2026 Remoon Esam — Egypt. All rights reserved. · <a href="/en/rights/">Rights &amp; Usage</a></div><div style="font-size:12.5px;opacity:.72;margin-top:8px">No tracking, and no visit data sent to any third party.</div><span class="legal-links"><a href="/en/privacy/">Privacy</a> · <a href="/en/terms/">Terms</a></span>
 </footer>
