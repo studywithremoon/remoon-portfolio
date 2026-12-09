@@ -6,11 +6,6 @@ window.TREE_CONFIG = {
   CURRENCY: "جنيه",
   NOTIFY_EMAIL: "remooesam8@gmail.com",   // إشعار طلبات التفعيل (FormSubmit، بدون مفاتيح)
   CONTACT_MSG: "عايز شجرة خاصة",
-  /* أسعار ثابتة لكل عملة (مفيش تحويل). مصر = جنيه، أي بلد تاني = دولار */
-  PRICES: {
-    EGP: { sapphire: 50, emerald: 60, ruby: 80, wreath: 100, crystal: 140, crown2: 200 },
-    USD: { sapphire: 2, emerald: 3, ruby: 4, wreath: 5, crystal: 7, crown2: 10 }
-  },
   /* دفع دولي للأجانب: متقفول لحد ما ريمون يجهز حسابه. للتفعيل: enabled:true و url (https) و label (مثلا PayPal) بعد ما ريمون يراجعهم */
   INTL_PAY: { enabled: false, label: "", url: "" },
   USD_ENABLED: true,
