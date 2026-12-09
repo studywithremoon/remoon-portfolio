@@ -2,6 +2,18 @@
 /* لغة الموقع: عربي (فصحى بسيطة) لمصر والدول العربية، إنجليزي لباقي الدول. الكشف من /api/country (cf-ipcountry) + تبديل يدوي محفوظ */
 (function(){
 var D={
+"حوّل المبلغ، وبعدها زرار واحد بس": "Transfer the amount, then one button",
+"لو معاك رقم العملية اكتبه — بيسرّع المراجعة. الزينة مش بتتفعّل تلقائيًا، بنراجع التحويل الأول.": "Add the transaction number if you have it — it speeds up the review. Ornaments are not activated automatically; we check the transfer first.",
+"أرسلت التحويل — فعّلوا الزينة": "I sent the transfer — activate the ornament",
+"رقم عملية إنستا باي (اختياري)": "InstaPay transaction number (optional)",
+"رقم العملية مش مكتمل — كمّله أو سيبه فاضي": "The transaction number looks incomplete — finish it or leave it empty",
+"اكتب رقم موبايل صحيح (٨ أرقام على الأقل)": "Enter a valid phone number (at least 8 digits)",
+"تم النسخ": "Copied",
+"انسخ الرقم": "Copy the number",
+"وصل طلبك للمراجعة. هنأكد التحويل ونفعّل الزينة، وهنبعتلك على واتساب.": "Your request is in for review. We confirm the transfer, activate the ornament and message you on WhatsApp.",
+"طلبات كتير في وقت قصير، جرّب بعد شوية": "Too many requests in a short time, try again shortly",
+"مقدرناش نسجّل الطلب — بنفتح واتساب عشان تبعتهولنا": "We could not log the request — opening WhatsApp so you can send it to us",
+"تم إرسال الطلب": "Request sent",
 "ياقوت بنفسجي": "Purple sapphire",
 "كرة ذهبية منقوشة": "Engraved gold ball",
 "كرة ثلجية": "Snow globe",
