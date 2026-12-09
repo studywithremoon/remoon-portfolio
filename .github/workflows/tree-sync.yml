@@ -26,7 +26,18 @@ jobs:
           curl -sfL "https://giftree.pages.dev/f/$f" -o "tree/f/$f"
         done
     - name: rewrite for remoon.is-a.dev/tree
-      run: python3 .github/treefix.py
+      run: |
+        set -e
+        # giftree publishes index.html and ver.txt as separate files, so a sync that
+        # lands mid-deploy can see two different versions. That is a timing race, not
+        # a broken mirror: retry instead of failing the run.
+        ok=0
+        for i in 1 2 3 4 5 6; do
+          if python3 .github/treefix.py; then ok=1; break; fi
+          echo "sync attempt $i hit a mid-deploy mismatch, retrying in 60s"
+          sleep 60
+        done
+        [ "$ok" = 1 ] || { echo "::error::tree sync failed after 6 attempts"; exit 1; }
     - name: fetch every ornament size the app asks for
       run: |
         set -e
@@ -103,9 +114,16 @@ jobs:
         done
         [ "$ok" = 1 ] || { echo "::error::live /tree/ver.txt never became $ours"; exit 1; }
         bad=0
+        # Pages answers 503 while it is still publishing the commit we just pushed, so a
+        # single non-200 is not a broken mirror: retry each file before calling it bad.
         for n in $(grep -o '/o/[a-z0-9_-]*\.webp' tree/app.js | sort -u | sed 's#^/o/##'); do
           for d in "" s/ m/ l/; do
-            c=$(curl -s -o /dev/null -w "%{http_code}" "https://remoon.is-a.dev/tree/o/$d$n?x=1")
+            c=000
+            for t in 1 2 3 4 5; do
+              c=$(curl -s -o /dev/null -w "%{http_code}" "https://remoon.is-a.dev/tree/o/$d$n?x=$RANDOM")
+              [ "$c" = 200 ] && break
+              sleep 12
+            done
             [ "$c" = 200 ] || { echo "::error::live /tree/o/$d$n returned $c"; bad=$((bad+1)); }
           done
         done
