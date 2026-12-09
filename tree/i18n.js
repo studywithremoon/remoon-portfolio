@@ -4,6 +4,11 @@
 var D={
 "ياقوت بنفسجي": "Purple sapphire",
 "كرة ذهبية منقوشة": "Engraved gold ball",
+"كرة ثلجية": "Snow globe",
+"بيت الثلج": "Snow house",
+"رنة": "Reindeer",
+"جورب بابا نويل": "Stocking",
+"كرة فضية": "Silver ball",
 "باقة برو: كل الزينة": "PRO pack: all ornaments",
 "كلاسيكي": "Classic",
 
