@@ -2,6 +2,7 @@
 /* لغة الموقع: عربي (فصحى بسيطة) لمصر والدول العربية، إنجليزي لباقي الدول. الكشف من /api/country (cf-ipcountry) + تبديل يدوي محفوظ */
 (function(){
 var D={
+"تسجيل الدخول بحساب جوجل اختياري لحفظ شجرتك.": "Signing in with Google is optional, to save your tree",
 "حوّل المبلغ، وبعدها زرار واحد بس": "Transfer the amount, then one button",
 "لو معاك رقم العملية اكتبه — بيسرّع المراجعة. الزينة مش بتتفعّل تلقائيًا، بنراجع التحويل الأول.": "Add the transaction number if you have it — it speeds up the review. Ornaments are not activated automatically; we check the transfer first.",
 "أرسلت التحويل — فعّلوا الزينة": "I sent the transfer — activate the ornament",
