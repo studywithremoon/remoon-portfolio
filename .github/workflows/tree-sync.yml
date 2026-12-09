@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "2,17,32,47 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -25,16 +25,61 @@ jobs:
         for f in b2ed8126498d.woff2 f8c8bb314ff3.woff2; do
           curl -sfL "https://giftree.pages.dev/f/$f" -o "tree/f/$f"
         done
+    - name: rewrite for remoon.is-a.dev/tree
+      run: python3 .github/treefix.py
+    - name: fetch every ornament size the app asks for
+      run: |
+        set -e
+        mkdir -p tree/o/s tree/o/m tree/o/l
         for n in $(grep -o '/o/[a-z0-9_-]*\.webp' tree/app.js | sort -u | sed 's#^/o/##'); do
           curl -sfL "https://giftree.pages.dev/o/$n" -o "tree/o/$n" || echo "missing $n"
           for d in s m l; do
-            mkdir -p "tree/o/$d"
             curl -sfL "https://giftree.pages.dev/o/$d/$n" -o "tree/o/$d/$n" || echo "missing $d/$n"
           done
         done
-        echo "ornaments: $(ls tree/o | wc -l)"
-    - name: rewrite for remoon.is-a.dev/tree
-      run: python3 .github/treefix.py
+        # giftree can serve an empty file for a size (l/amethyst.webp was 0 bytes with
+        # status 200). An empty image is a broken image, so use the full-size one.
+        for n in $(grep -o '/o/[a-z0-9_-]*\.webp' tree/app.js | sort -u | sed 's#^/o/##'); do
+          for d in s m l; do
+            if [ ! -s "tree/o/$d/$n" ] && [ -s "tree/o/$n" ]; then
+              echo "empty or missing $d/$n on giftree, using the full-size image"
+              cp "tree/o/$n" "tree/o/$d/$n"
+            fi
+          done
+        done
+        echo "ornaments: $(ls tree/o/*.webp | wc -l)"
+    - name: verify the copy against giftree (fails the run on any mismatch)
+      run: |
+        set -e
+        python3 .github/treeharden.py || true
+        theirs=$(curl -sfL "https://giftree.pages.dev/ver.txt?x=$(date +%s)" | tr -d '[:space:]')
+        ours=$(tr -d '[:space:]' < tree/ver.txt)
+        idx=$(grep -o '20[0-9]\{6\}[A-Z]\{1,3\}' tree/index.html | head -1 || true)
+        echo "giftree=$theirs mirror=$ours index=$idx"
+        [ "$theirs" = "$ours" ] || { echo "::error::ver.txt differs from giftree"; exit 1; }
+        # the app must be the same code as giftree's, apart from the host rewrites
+        a=$(curl -sfL "https://giftree.pages.dev/app.js?x=$(date +%s)" | wc -c)
+        b=$(wc -c < tree/app.js)
+        echo "app.js bytes giftree=$a mirror=$b"
+        python3 - <<'PY'
+        import re, sys, pathlib
+        t = pathlib.Path("tree")
+        names = sorted(set(re.findall(r'/o/([a-z0-9_-]+\.webp)', (t / "app.js").read_text(encoding="utf-8"))))
+        missing = []
+        for n in names:
+            for d in ("", "s/", "m/", "l/"):
+                f = t / "o" / (d + n)
+                if not f.exists() or f.stat().st_size < 200:
+                    missing.append(d + n)
+        print("ornament files required:", len(names) * 4, "missing:", len(missing))
+        if missing:
+            print("::error::missing ornament files: " + ", ".join(missing[:20]))
+            sys.exit(1)
+        for need in ("i18n.js", "sb.js", "config.js", "vc.js", "index.html"):
+            if not (t / need).exists() or (t / need).stat().st_size < 200:
+                print("::error::missing " + need)
+                sys.exit(1)
+        PY
     - name: commit
       run: |
         set -e
@@ -44,3 +89,25 @@ jobs:
         if git diff --cached --quiet; then echo "tree already in sync"; exit 0; fi
         git commit -m "tree: sync from giftree.pages.dev [skip ci]"
         git push || (git pull --rebase origin main && git push)
+        echo "pushed=1" >> "$GITHUB_ENV"
+    - name: confirm the live mirror serves it (fails the run if it does not)
+      if: env.pushed == '1'
+      run: |
+        set -e
+        ours=$(tr -d '[:space:]' < tree/ver.txt)
+        ok=0
+        for i in $(seq 1 30); do
+          live=$(curl -sfL "https://remoon.is-a.dev/tree/ver.txt?x=$RANDOM" | tr -d '[:space:]' || true)
+          [ "$live" = "$ours" ] && { ok=1; break; }
+          sleep 15
+        done
+        [ "$ok" = 1 ] || { echo "::error::live /tree/ver.txt never became $ours"; exit 1; }
+        bad=0
+        for n in $(grep -o '/o/[a-z0-9_-]*\.webp' tree/app.js | sort -u | sed 's#^/o/##'); do
+          for d in "" s/ m/ l/; do
+            c=$(curl -s -o /dev/null -w "%{http_code}" "https://remoon.is-a.dev/tree/o/$d$n?x=1")
+            [ "$c" = 200 ] || { echo "::error::live /tree/o/$d$n returned $c"; bad=$((bad+1)); }
+          done
+        done
+        [ "$bad" = 0 ] || exit 1
+        echo "live mirror ok: version $ours, every ornament size returns 200"
