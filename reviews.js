@@ -129,8 +129,10 @@
         var rest = el('span'); rest.textContent = t(' من ٥ · ',' out of 5 · ') + arNum(total) + t(' آراء',' reviews');
         avg.appendChild(s); avg.appendChild(bb); avg.appendChild(rest);
       } else { avg.textContent = ''; }
-      list.innerHTML = '';
-      if (!items.length) { list.appendChild(el('div', 'rv-empty', t('لسه مفيش آراء منشورة على الموقع ده. كن أول واحد يكتب رأيه.','No reviews published yet. Be the first to write one.'))); return; }
+      var box = document.createElement('div');
+      var keep = list.innerHTML;
+      if (!items.length) { box.appendChild(el('div', 'rv-empty', t('لسه مفيش آراء منشورة على الموقع ده. كن أول واحد يكتب رأيه.','No reviews published yet. Be the first to write one.'))); }
+      else {
       for (var i2 = 0; i2 < items.length; i2++) {
         var it = items[i2] || {};
         var card = el('div', 'rv-card');
@@ -144,8 +146,16 @@
         meta.style.opacity = '.55'; meta.style.fontSize = '12px'; meta.style.marginTop = '6px';
         meta.appendChild(el('span', null, when(it.created_at)));
         card.appendChild(meta);
-        list.appendChild(card);
+        box.appendChild(card);
       }
+      }
+      // swap in one go, and never let the block collapse: a shorter paint would pull the page up
+      if (box.innerHTML === keep) { return; }
+      var oldH = list.getBoundingClientRect().height;
+      list.innerHTML = box.innerHTML;
+      var newH = list.getBoundingClientRect().height;
+      if (oldH > newH + 1) { list.style.minHeight = Math.round(oldH) + 'px'; }
+      else if (list.style.minHeight) { list.style.minHeight = ''; }
   }
 
   function load() {
