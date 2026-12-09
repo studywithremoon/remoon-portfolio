@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://remoon-counter.pages.dev; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
+<title>أرقام الزيارات</title>
+<style>
+:root{--bg:#0a0a0c;--card:#121216;--gold:#c9a227;--txt:#ece9e2;--dim:#8d8a83}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;padding:32px 18px 60px}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-size:22px;font-weight:600;letter-spacing:.2px;margin:0 0 4px}
+.sub{color:var(--dim);font-size:13px;margin:0 0 26px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:26px}
+.card{background:var(--card);border:1px solid #1e1e24;border-radius:12px;padding:16px}
+.card .n{font-size:26px;color:var(--gold);font-variant-numeric:tabular-nums}
+.card .l{font-size:12px;color:var(--dim);margin-top:4px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid #1e1e24;border-radius:12px;overflow:hidden;font-size:14px}
+th,td{padding:11px 14px;text-align:right;border-bottom:1px solid #1a1a20}
+th{color:var(--dim);font-weight:500;font-size:12px}
+td.num{font-variant-numeric:tabular-nums;color:var(--gold)}
+tr:last-child td{border-bottom:0}
+.foot{color:var(--dim);font-size:12px;margin-top:16px;display:flex;justify-content:space-between}
+@media(max-width:600px){.cards{grid-template-columns:1fr}th,td{padding:9px 10px;font-size:13px}}
+
+.gate{display:none;background:var(--card);border:1px solid #1e1e24;border-radius:12px;padding:18px;margin-bottom:22px}
+.gate p{margin:0 0 12px;font-size:15px}
+.gate form{display:flex;gap:8px;flex-wrap:wrap}
+.gate input{flex:1;min-width:200px;background:#0a0a0c;border:1px solid #2a2a31;border-radius:8px;color:var(--txt);padding:12px;font-size:16px;font-family:inherit;direction:ltr}
+.gate button{background:var(--gold);color:#17130a;border:0;border-radius:8px;padding:12px 20px;font-weight:600;font-size:15px;cursor:pointer;min-height:44px;font-family:inherit}
+.gate .er{color:#e07a6a;font-size:13px;margin-top:10px;min-height:1em}
+</style></head><body><div class="wrap">
+<h1>أرقام الزيارات</h1>
+<p class="sub">عدّاد داخلي، مجمّع على السيرفر. مفيش كوكيز ومفيش IP ومفيش بيانات شخصية.</p>
+<div class="gate" id="gate"><p>محتاج مفتاح الدخول علشان تشوف الأرقام. الصق المفتاح هنا مرة واحدة وهيتحفظ في المتصفح ده بس.</p><form id="gf"><input id="gk" type="password" autocomplete="off" placeholder="مفتاح الدخول" aria-label="مفتاح الدخول"><button type="submit">فتح</button></form><div class="er" id="ge" role="status"></div></div>
+<div class="cards">
+  <div class="card"><div class="n" id="t-all">—</div><div class="l">إجمالي كل المواقع</div></div>
+  <div class="card"><div class="n" id="t-today">—</div><div class="l">النهاردة</div></div>
+  <div class="card"><div class="n" id="t-week">—</div><div class="l">آخر ٧ أيام</div></div>
+</div>
+<div style="overflow-x:auto"><table><thead><tr><th>الموقع</th><th>قديم</th><th>جديد</th><th>الإجمالي</th><th>النهاردة</th><th>آخر ٧ أيام</th></tr></thead>
+<tbody id="rows"><tr><td colspan="6" style="color:#8d8a83">بيحمّل…</td></tr></tbody></table></div>
+<div class="foot"><span id="gen"></span><span>بيتحدّث كل دقيقة</span></div>
+</div>
+<script>
+function n(x){return (x||0).toLocaleString('en-US')}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var KEY='';
+try{var h=(location.hash||'').slice(1);if(h){localStorage.setItem('dk',h);history.replaceState(null,'',location.pathname)}KEY=localStorage.getItem('dk')||''}catch(e){}
+function gate(show,msg){document.getElementById('gate').style.display=show?'block':'none';document.getElementById('ge').textContent=msg||''}
+async function load(){
+  if(!KEY){gate(true);document.getElementById('rows').innerHTML='<tr><td colspan="6" style="color:#8d8a83">محتاج مفتاح الدخول</td></tr>';return}
+  try{
+    const r=await fetch('https://remoon-counter.pages.dev/all',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',headers:{'x-dash-token':KEY}});
+    if(r.status===401||r.status===403){try{localStorage.removeItem('dk')}catch(e){}KEY='';gate(true,'المفتاح غلط أو منتهي. الصق المفتاح الصح.');document.getElementById('rows').innerHTML='<tr><td colspan="6" style="color:#8d8a83">محتاج مفتاح الدخول</td></tr>';return}
+    if(!r.ok)throw new Error('http '+r.status);
+    const d=await r.json();
+    gate(false);
+    const rows=d.sites||[];
+    let T=0,Y=0,W=0;
+    document.getElementById('rows').innerHTML = rows.length ? rows.map(s=>
+      '<tr><td>'+esc(s.site)+'</td><td class="num" style="color:#8d8a83">'+n(s.base)+'</td><td class="num">'+n(s.live)+'</td><td class="num">'+n(s.total)+'</td><td class="num">'+n(s.today)+'</td><td class="num">'+n(s.week)+'</td></tr>').join('')
+      : '<tr><td colspan="6" style="color:#8d8a83">لسه مفيش زيارات مسجّلة</td></tr>';
+    rows.forEach(s=>{T+=s.total||0;Y+=s.today||0;W+=s.week||0});
+    document.getElementById('t-all').textContent=n(T);
+    document.getElementById('t-today').textContent=n(Y);
+    document.getElementById('t-week').textContent=n(W);
+    document.getElementById('gen').textContent='آخر تحديث: '+new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+  }catch(e){document.getElementById('gen').textContent='تعذّر تحميل الأرقام. هيحاول تاني بعد دقيقة.'}
+}
+document.getElementById('gf').addEventListener('submit',function(ev){ev.preventDefault();var v=document.getElementById('gk').value.trim();if(!v)return;try{localStorage.setItem('dk',v)}catch(e){}KEY=v;document.getElementById('gk').value='';load()});
+load(); setInterval(load,60000);
+</script></body></html>
