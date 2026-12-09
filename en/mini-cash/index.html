@@ -288,6 +288,23 @@ body.tray-open .fab{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 
 .was2{font-size:.72em;color:#9a8c78;font-weight:600;margin-inline-start:6px}
 .edbar{background:#171210;color:#f3e3c3;font-size:12px;text-align:center;padding:7px 10px}
+
+.ph[data-view],.nm[data-view]{cursor:pointer}
+.pvbd{position:fixed;inset:0;background:rgba(23,18,16,.6);display:none;align-items:flex-end;justify-content:center;z-index:60}
+.pvbd.on{display:flex}
+.pvs{position:relative;background:#fffdf8;width:100%;max-width:520px;max-height:94vh;overflow:auto;border-radius:22px 22px 0 0}
+.pvx{position:absolute;top:10px;inset-inline-end:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,253,248,.92);font-size:26px;line-height:1;cursor:pointer;color:#171210}
+.pvg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.pvg::-webkit-scrollbar{display:none}
+.pvg img{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start;display:block}
+.pvd{display:flex;justify-content:center;gap:4px;margin-top:8px}
+.pvd i{width:26px;height:26px;position:relative;cursor:pointer}
+.pvd i:after{content:"";position:absolute;inset:9px;border-radius:50%;background:#d9c9ac}
+.pvd i.on:after{background:#171210;inset:8px}
+.pvb{padding:6px 18px 20px}.pvb h3{margin:6px 0 4px;font-size:20px}.pvb p{margin:0 0 10px;color:#7b6d58;font-size:14px}
+.pvp{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}.pvp b{font-size:22px}.pvp s{color:#9a8c78}
+.pvb .btn{width:100%}
+@media(min-width:760px){.pvbd{align-items:center}.pvs{border-radius:22px}}
 </style>
 </head>
 <body>
@@ -453,9 +470,9 @@ body.tray-open .fab{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
   function card(o, tag) {
     var on = TRAY[o.id] ? ' on' : '', lbl = TRAY[o.id] ? L.added : L.add;
     return '<article class="pc">' +
-      '<div class="ph">' + (tag ? '<span class="tag">' + esc(L.tag) + '</span>' : '') +
+      '<div class="ph" data-view="' + o.id + '" role="button" tabindex="0">' + (tag ? '<span class="tag">' + esc(L.tag) + '</span>' : '') +
       '<img src="' + imgSrc(o) + '" width="600" height="750" loading="lazy" decoding="async" alt="' + esc(nm(o)) + '"></div>' +
-      '<div class="pb"><h3 class="nm">' + esc(nm(o)) + '</h3><p class="sp">' + esc(sp(o)) + '</p>' +
+      '<div class="pb"><h3 class="nm" data-view="' + o.id + '">' + esc(nm(o)) + '</h3><p class="sp">' + esc(sp(o)) + '</p>' +
       '<div class="row"><span class="pr">' + money(o.price) + (o.was ? ' <s class=\"was2\">' + money(o.was) + '</s>' : '') + '</span>' +
       '<button class="add' + on + '" type="button" data-add="' + o.id + '" aria-label="' + esc(L.add + ': ' + nm(o)) + '">' + esc(lbl) + '</button>' +
       '</div></div></article>';
@@ -493,6 +510,56 @@ body.tray-open .fab{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
   var si = document.getElementById('q');
   if (si) si.addEventListener('input', function (e) { q = norm(e.target.value); draw() });
 
+  /* ---- demo storage: orders and views stay in this browser ---- */
+  function store(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v } catch (e) { return d } }
+  function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} }
+  function logOrder(type, list, info) {
+    var a = store('mc_demo_orders', []);
+    a.unshift({ id: 'o' + Date.now() + Math.floor(Math.random() * 99), ts: Date.now(), type: type, name: (info && info.name) || '', phone: (info && info.phone) || '', done: 0,
+      items: list.map(function (x) { return { id: x.o.id, ar: x.o.ar, en: x.o.en, q: x.q, p: x.o.price } }) });
+    put('mc_demo_orders', a.slice(0, 200));
+  }
+  function addView(id) { var s = store('mc_demo_stats', { views: {} }); s.views = s.views || {}; s.views[id] = (s.views[id] || 0) + 1; put('mc_demo_stats', s); }
+  var CATIMG = { bedroom: 1, living: 1, kitchen: 1, mattress: 1, dressing: 1, lighting: 1 };
+  function album(o) {
+    var a = (o.imgs && o.imgs.length) ? o.imgs.slice() : [o.img];
+    if (!(o.imgs && o.imgs.length) && CATIMG[o.cat]) a.push('c/' + o.cat);
+    return a;
+  }
+  function isrc(k) { return /^data:/.test(k) ? k : '/mini-cash/img/' + k + '.webp' }
+
+  /* ---- product page (swipe album) ---- */
+  var pv = document.createElement('div'); pv.className = 'pvbd'; pv.id = 'pv'; pv.innerHTML = '<div class="pvs" role="dialog" aria-modal="true"><button class="pvx" type="button" data-pvclose aria-label="' + (L.ar ? 'إغلاق' : 'Close') + '">×</button><div id="pv-in"></div></div>';
+  document.body.appendChild(pv);
+  function openProduct(id) {
+    var o = byId(id); if (!o) return; addView(id);
+    var al = album(o);
+    var slides = al.map(function (k, i) { return '<img src="' + isrc(k) + '" alt="' + esc(nm(o)) + '" width="600" height="750"' + (i ? ' loading="lazy"' : '') + '>' }).join('');
+    var dots = al.length > 1 ? '<div class="pvd">' + al.map(function (k, i) { return '<i data-dot="' + i + '" class="' + (i ? '' : 'on') + '"></i>' }).join('') + '</div>' : '';
+    document.getElementById('pv-in').innerHTML = '<div class="pvg" id="pvg">' + slides + '</div>' + dots +
+      '<div class="pvb"><h3>' + esc(nm(o)) + '</h3><p>' + esc(sp(o)) + '</p><div class="pvp"><b>' + money(o.price) + '</b>' + (o.was ? '<s>' + money(o.was) + '</s>' : '') + '</div>' +
+      '<button class="btn" type="button" data-add="' + o.id + '">' + esc(TRAY[o.id] ? L.added : L.add) + '</button></div>';
+    pv.classList.add('on'); document.documentElement.style.overflow = 'hidden'; paint();
+    var g = document.getElementById('pvg');
+    g.addEventListener('scroll', function () {
+      var i = Math.round(Math.abs(g.scrollLeft) / g.clientWidth);
+      [].forEach.call(pv.querySelectorAll('[data-dot]'), function (d, j) { d.classList.toggle('on', j === i) });
+    });
+  }
+  function closeProduct() { pv.classList.remove('on'); document.documentElement.style.overflow = ''; }
+  pv.addEventListener('click', function (e) {
+    if (e.target.closest('[data-pvclose]') || e.target === pv) return closeProduct();
+    var d = e.target.closest('[data-dot]');
+    if (d) { var g = document.getElementById('pvg'); g.children[+d.getAttribute('data-dot')].scrollIntoView({ inline: 'start', block: 'nearest', behavior: 'smooth' }); }
+  });
+  document.addEventListener('click', function (e) {
+    var v = e.target.closest('[data-view]'); if (v) openProduct(v.getAttribute('data-view'));
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeProduct();
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.hasAttribute && e.target.hasAttribute('data-view')) { e.preventDefault(); openProduct(e.target.getAttribute('data-view')); }
+  });
+
   /* ---- tray ---- */
   var tray = document.getElementById('tray'), tCount = document.getElementById('t-count'), tSum = document.getElementById('t-sum');
   function items() { var a = [], k; for (k in TRAY) if (TRAY[k] > 0) { var o = byId(k); if (o) a.push({ o: o, q: TRAY[k] }) } return a }
@@ -513,7 +580,7 @@ body.tray-open .fab{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-add]'); if (!b) return;
     var id = b.getAttribute('data-add');
-    if (TRAY[id]) delete TRAY[id]; else TRAY[id] = 1;
+    if (TRAY[id]) delete TRAY[id]; else { TRAY[id] = 1; var po = byId(id); if (po) logOrder('select', [{ o: po, q: 1 }]); }
     paint();
   });
   paint();
@@ -592,7 +659,7 @@ body.tray-open .fab{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
     m += '\n' + L.waTotal + ': ' + money(total());
     if (INFO.notes) m += '\n' + L.waNote + ': ' + INFO.notes;
     var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(m);
-    window.__lastWa = url;
+    window.__lastWa = url; logOrder('wa', a, INFO);
     try { window.open(url, '_blank', 'noopener') } catch (err) { location.href = url }
     STEP = 3; renderSheet();
   }
