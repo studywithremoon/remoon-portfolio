@@ -345,7 +345,25 @@
       }
     } catch (e) {}
   }
-  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', pill); else pill();
+  // the bar lives in the flow on phones, so it has to be laid out before the first paint or it
+  // pushes the whole page down. run the pill the moment the header is parsed, else the moment
+  // parsing finishes (both land before the first paint); the DOMContentLoaded pass stays as a fallback.
+  function early() {
+    var done = false;
+    function go() { if (done) return; done = true; try { pill(); } catch (e) {} }
+    try {
+      var mo = new MutationObserver(function () {
+        if (d.querySelector('header')) { mo.disconnect(); go(); }
+      });
+      mo.observe(d.documentElement, { childList: true, subtree: true });
+    } catch (e) {}
+    if (d.readyState === 'loading') {
+      d.addEventListener('readystatechange', function onrs() {
+        if (d.readyState !== 'loading') { d.removeEventListener('readystatechange', onrs); go(); }
+      });
+    } else { go(); }
+  }
+  if (d.readyState === 'loading') { d.addEventListener('DOMContentLoaded', pill); early(); } else pill();
 
   // footer Instagram link: one shared file, loaded once per page
   if (!/^\/tree(\/|$)/.test(location.pathname)) {
