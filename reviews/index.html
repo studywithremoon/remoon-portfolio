@@ -33,7 +33,8 @@ select{font:inherit;font-size:16px;padding:9px 12px;border-radius:11px;backgroun
 .scard .sa{font-size:14px;margin-top:3px}
 .scard .sa b{color:var(--gold)}
 .scard .sc{font-size:11.5px;opacity:.6;margin-top:2px}
-.list{display:grid;gap:11px}
+.list{display:grid;gap:11px;min-height:410px}
+@media(min-width:760px){.list{min-height:385px}}
 .card{background:var(--card);border:1px solid rgba(212,175,55,.2);border-radius:14px;padding:14px 16px}
 .top{display:flex;justify-content:space-between;gap:10px;font-size:13px;opacity:.92}
 .name{font-weight:800}
