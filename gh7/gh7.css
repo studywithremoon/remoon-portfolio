@@ -40,6 +40,11 @@ header{position:sticky;top:0;z-index:60;background:rgba(8,9,11,.82);
   transform:scaleX(0);transform-origin:right;transition:transform .25s}
 .mn a:hover::after{transform:scaleX(1)}
 .hact{display:flex;align-items:center;gap:10px;margin-inline-start:auto}
+.lang{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 12px;
+  border:1px solid var(--line2);border-radius:10px;background:rgba(255,255,255,.05);color:#E7E9EC;
+  font-size:13px;font-weight:800;letter-spacing:.2px;transition:background .2s,border-color .2s,color .2s}
+.lang svg{flex:0 0 auto;color:var(--red2)}
+.lang:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3)}
 .icob{width:40px;height:40px;display:none;align-items:center;justify-content:center;background:var(--panel);
   border:1px solid var(--line);border-radius:10px;color:#D6DAE0}
 .icob:hover{background:var(--panel2);border-color:var(--line2)}
@@ -256,6 +261,10 @@ footer .bt{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);dis
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 
+@media(max-width:1180px){
+  .mn{gap:16px;font-size:14px}
+  .hact .btn.desk{display:none}
+}
 @media(max-width:1000px){
   .hero .grid{grid-template-columns:1fr;gap:28px;padding:56px 20px 52px}
   .hcard{max-width:520px}
@@ -266,7 +275,6 @@ footer .bt{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);dis
   footer .cols{grid-template-columns:1fr 1fr}
   .mn{display:none}
   .icob{display:flex}
-  .hact .btn.desk{display:none}
 }
 @media(max-width:640px){
   section{padding:56px 0}
@@ -285,5 +293,7 @@ footer .bt{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);dis
 }
 @media(max-width:380px){
   .brand small{display:none}
+  .lang{padding:0 9px}
+  .lang b{font-size:12px}
   .btn{font-size:14px;padding:0 16px}
 }

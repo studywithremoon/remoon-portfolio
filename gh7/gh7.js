@@ -16,6 +16,17 @@
   $$('[data-mclose], #mnav a').forEach(function (b) { b.addEventListener('click', closeMenu); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
 
+  /* language switch keeps the section */
+  $$('[data-lang]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var base = a.getAttribute('data-base');
+      var h = window.location.hash;
+      if (base) { a.setAttribute('href', base + h); }
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      if (h && base) { e.preventDefault(); window.location.href = base + h; }
+    });
+  });
+
   /* reveal */
   var rv = $$('.rv');
   if ('IntersectionObserver' in window) {
