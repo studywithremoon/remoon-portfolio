@@ -1,0 +1,89 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin panel · Mini Cash</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#171210"><style>
+:root{--ink:#171210;--sand:#f6efe3;--line:#e6dac5;--brass:#a9792f;--accent:#7a4a21}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:'Cairo','Segoe UI',Tahoma,sans-serif;background:var(--sand);color:var(--ink);min-height:100vh;-webkit-text-size-adjust:100%}
+.demo{background:var(--ink);color:#f3e3c3;font-size:12px;text-align:center;padding:7px 10px}
+.login{max-width:380px;margin:9vh auto;padding:0 18px}
+.card{background:#fffdf8;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 10px 30px rgba(60,40,15,.08)}
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:14px}.logo i{font-style:normal;background:var(--ink);color:#e9c98b;font-weight:800;border-radius:10px;padding:8px 9px;font-size:14px}
+h1{font-size:20px;margin:0 0 4px}p.s{color:#7b6d58;margin:0 0 16px;font-size:14px}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 5px}
+input,select{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink)}
+.btn{font:inherit;font-weight:800;border:0;border-radius:12px;padding:12px 16px;background:var(--ink);color:#f3e3c3;cursor:pointer;min-height:44px}
+.btn.ol{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.dg{background:#fff;color:#a3281d;border:1px solid #efc9c4}.btn.sm{padding:8px 12px;min-height:36px;font-size:13px}
+.err{color:#a3281d;font-size:13px;margin-top:8px;min-height:18px}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:14px 16px;background:#fffdf8;border-bottom:1px solid var(--line)}.top .sp{flex:1}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.stat{background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:12px}.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:#7b6d58}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tools input{flex:1;min-width:150px}
+.list{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:64px 1fr;gap:12px;background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:10px;align-items:center}
+.row img{width:64px;height:80px;object-fit:cover;border-radius:9px;background:#eadfc9}
+.row b{display:block;font-size:15px}.row small{color:#7b6d58;display:block;margin-top:2px}
+.row .pr{font-weight:800;margin-top:4px}.row .pr s{color:#9a8c78;font-weight:600;font-size:12px;margin-inline-start:6px}
+.acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tg{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;background:#e7f1e3;color:#2f6b2a}.tg.off{background:#eee;color:#777}
+.bd{position:fixed;inset:0;background:rgba(23,18,16,.55);display:none;align-items:flex-end;justify-content:center;z-index:9}.bd.on{display:flex}
+.sheet{background:#fffdf8;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prev{width:100%;height:150px;object-fit:cover;border-radius:12px;background:#eadfc9;margin-top:8px}
+.fb{display:flex;gap:8px;margin-top:14px}.fb .btn{flex:1}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#f3e3c3;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:20}.toast.on{opacity:1}
+@media(min-width:760px){.list{grid-template-columns:1fr 1fr}.bd{align-items:center}.sheet{border-radius:20px}}
+</style></head><body>
+<div class="demo">Demo: edits are stored in this browser only. The real version saves to a server and database.</div>
+<div id="login" class="login"><div class="card"><div class="logo"><i>MC</i><div><h1>Admin panel</h1></div></div><p class="s">Sign in to manage the showroom products</p><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"><div class="err" id="lerr"></div><button class="btn" id="lgo" type="button" style="width:100%;margin-top:6px">Sign in</button></div></div>
+<div id="app" hidden><div class="top"><b>Admin panel</b><span class="sp"></span><a class="btn ol sm" href="/en/mini-cash/" target="_blank" style="text-decoration:none;display:inline-flex;align-items:center">View site</a><a class="btn ol sm" href="/mini-cash/admin/" style="text-decoration:none;display:inline-flex;align-items:center">عربي</a><button class="btn ol sm" id="out" type="button">Sign out</button></div>
+<div class="wrap"><div class="stats"><div class="stat"><b id="s1">0</b><span>Products</span></div><div class="stat"><b id="s2">0</b><span>Visible</span></div><div class="stat"><b id="s3">0</b><span>Hidden</span></div></div>
+<div class="tools"><input id="qs" placeholder="Search by name"><button class="btn" id="addb" type="button">+ Add product</button><button class="btn ol" id="rst" type="button">Restore originals</button></div><div class="list" id="list"></div></div></div>
+<div class="bd" id="bd"><div class="sheet"><h1 id="fh"></h1><div id="fb"></div></div></div><div class="toast" id="toast"></div>
+<script>
+(function(){var D={"P":[{"id":"bed-aster","cat":"bedroom","ar":"غرفة نوم أستر","en":"Aster bedroom set","sa":"سرير ١٨٠ سم + ٢ كومودينو + دولاب ٦ ضلفة","se":"180 cm bed + 2 nightstands + 6-door wardrobe","price":78500,"img":"p/bed-aster","hot":1},{"id":"bed-lina","cat":"bedroom","ar":"غرفة نوم لينا","en":"Lina bedroom set","sa":"سرير ١٦٠ سم + كومودينو + تسريحة بمراية","se":"160 cm bed + nightstand + vanity with mirror","price":54900,"img":"p/bed-lina","hot":1},{"id":"wardrobe","cat":"bedroom","ar":"دولاب ٦ ضلفة","en":"Six-door wardrobe","sa":"زان · ٢٤٠ × ٢٤٠ سم · مرايا داخلية","se":"Beech wood · 240 × 240 cm · inner mirrors","price":32500,"img":"p/wardrobe"},{"id":"sofa-orchid","cat":"living","ar":"انتريه أوركيد ٧ مقاعد","en":"Orchid 7-seat sofa set","sa":"قماش كتان · هيكل زان · ٣ قطع","se":"Linen fabric · beech frame · 3 pieces","price":46800,"img":"p/sofa-orchid","hot":1},{"id":"corner-ritaj","cat":"living","ar":"ركنة ريتاج","en":"Ritaj corner sofa","sa":"شكل L · ٥ مقاعد · قماش مقاوم للبقع","se":"L shape · 5 seats · stain-resistant fabric","price":38500,"img":"p/corner-ritaj","hot":1},{"id":"armchair-maya","cat":"living","ar":"فوتيه مايا","en":"Maya armchair","sa":"قطيفة · أرجل نحاس · عرض ٨٥ سم","se":"Velvet · brass legs · 85 cm wide","price":8900,"img":"p/armchair-maya"},{"id":"kitchen-modern","cat":"kitchen","ar":"مطبخ مودرن ٣ متر","en":"Modern kitchen, 3 m","sa":"أكريليك · مفصلات هيدروليك · ضمان ٥ سنين","se":"Acrylic · soft-close hinges · 5-year warranty","price":96000,"img":"p/kitchen-modern","hot":1},{"id":"kitchen-classic","cat":"kitchen","ar":"مطبخ كلاسيك ٢.٥ متر","en":"Classic kitchen, 2.5 m","sa":"PVC سميك · مقاوم للرطوبة · أدراج معدنية","se":"Thick PVC · moisture resistant · metal drawers","price":62000,"img":"p/kitchen-classic"},{"id":"mattress-comfort","cat":"mattress","ar":"مرتبة كومفورت ١٦٠×١٩٥","en":"Comfort mattress 160×195","sa":"سوست منفصلة · ارتفاع ٢٨ سم · وسادة هدية","se":"Pocket spring · 28 cm deep · free pillow","price":14900,"img":"p/mattress-comfort","hot":1},{"id":"mattress-ortho","cat":"mattress","ar":"مرتبة أورثو ١٨٠×٢٠٠","en":"Ortho mattress 180×200","sa":"طبية صلبة · ارتفاع ٢٤ سم · قماش مفرغ للهوا","se":"Firm orthopedic · 24 cm deep · breathable cover","price":21500,"img":"p/mattress-ortho"},{"id":"dresser-celine","cat":"dressing","ar":"تسريحة سيلين","en":"Celine vanity","sa":"زان · مراية ٨٠ سم · ٤ أدراج","se":"Beech wood · 80 cm mirror · 4 drawers","price":12400,"img":"p/dresser-celine"},{"id":"dressing-deluxe","cat":"dressing","ar":"وحدة دريسنج ديلوكس","en":"Deluxe dressing unit","sa":"دولاب + تسريحة · عرض ٣ متر","se":"Wardrobe + vanity · 3 m wide","price":27800,"img":"p/dressing-deluxe"},{"id":"light-star","cat":"lighting","ar":"وحدة إضاءة نجمة","en":"Star lighting unit","sa":"٣ نجوم نحاس · إضاءة دافئة LED","se":"3 brass pendants · warm LED","price":4200,"img":"p/light-star"}],"C":[{"k":"bedroom","ar":"غرف نوم","en":"Bedrooms","img":"c/bedroom","ar2":"سرير ودولاب وتسريحة","en2":"Bed, wardrobe, vanity"},{"k":"living","ar":"انتريهات","en":"Living rooms","img":"c/living","ar2":"انتريهات وركنات وفوتيهات","en2":"Sofas, corners, chairs"},{"k":"kitchen","ar":"مطابخ","en":"Kitchens","img":"c/kitchen","ar2":"مودرن وكلاسيك بمقاسك","en2":"Modern and classic"},{"k":"mattress","ar":"مراتب","en":"Mattresses","img":"c/mattress","ar2":"سوست منفصلة وطبية","en2":"Pocket spring, ortho"},{"k":"dressing","ar":"وحدات دريسنج","en":"Dressing units","img":"c/dressing","ar2":"تسريحات ودواليب","en2":"Vanities and robes"},{"k":"lighting","ar":"وحدات إضاءة","en":"Lighting units","img":"c/lighting","ar2":"نجوم وثريات نحاس","en2":"Pendants and brass"}],"H":"f0173d17234e067b3fcfc552ed708b9b6054a79081f98ce1436e872328908f53","L":"en"},L={"dir":"ltr","lang":"en","t":"Admin panel","site":"/en/mini-cash/","twin":"/mini-cash/admin/","twinL":"عربي","demo":"Demo: edits are stored in this browser only. The real version saves to a server and database.","pw":"Password","in":"Sign in","bad":"Wrong password","sub":"Sign in to manage the showroom products","out":"Sign out","view":"View site","add":"Add product","reset":"Restore originals","search":"Search by name","n":"Products","v":"Visible","h":"Hidden","name":"Name (Arabic)","nameE":"Name (English)","cat":"Category","price":"Price (EGP)","was":"Price before discount (optional)","spec":"Spec (Arabic)","specE":"Spec (English)","img":"Product image","up":"Upload a photo","status":"Status","hot":"Show in best sellers","edit":"Edit","del":"Delete","show":"Show","hide":"Hide","save":"Save","cancel":"Cancel","saved":"Saved, the site is updated","gone":"Deleted","conf":"Delete this product?","rc":"Restore all products to the original set?","needs":"Enter a name and price","cur":"EGP","nf":"No products","off":"off","pick":"Or pick an existing photo"},AR=D.L==='ar',KEY='mc_demo_products',SES='mc_demo_admin';
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var AD='٠١٢٣٤٥٦٧٨٩';function num(n){return AR?String(n).replace(/[0-9]/g,function(d){return AD[+d]}):String(n)}
+function money(n){return num(String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,','))+' '+L.cur}
+function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.length)return v}catch(e){}return JSON.parse(JSON.stringify(D.P))}
+var items=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(items));return true}catch(e){toast(AR?'المساحة امتلت، استخدم صورة أصغر':'Storage full, use a smaller photo');return false}}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},2200)}
+function src(p){return /^data:/.test(p.img)?p.img:'/mini-cash/img/'+p.img+'.webp'}
+function nm(p){return AR?p.ar:p.en}function sp(p){return AR?p.sa:p.se}
+function cat(k){for(var i=0;i<D.C.length;i++)if(D.C[i].k===k)return AR?D.C[i].ar:D.C[i].en;return k}
+function sha(s){var b=new TextEncoder().encode(s);return crypto.subtle.digest('SHA-256',b).then(function(h){return Array.prototype.map.call(new Uint8Array(h),function(x){return('0'+x.toString(16)).slice(-2)}).join('')})}
+function enter(){$('login').hidden=true;$('app').hidden=false;draw()}
+if(sessionStorage.getItem(SES)==='1')enter();
+function go(){var v=$('pw').value;if(!v)return;sha('mc-demo|'+v).then(function(h){if(h===D.H){sessionStorage.setItem(SES,'1');enter()}else{$('lerr').textContent=L.bad}})}
+$('lgo').onclick=go;$('pw').onkeydown=function(e){if(e.key==='Enter')go()};
+$('out').onclick=function(){sessionStorage.removeItem(SES);location.reload()};
+function draw(){var q=($('qs').value||'').toLowerCase().trim();
+ $('s1').textContent=num(items.length);var vis=items.filter(function(p){return!p.hidden}).length;$('s2').textContent=num(vis);$('s3').textContent=num(items.length-vis);
+ var out=items.filter(function(p){return!q||(p.ar+' '+p.en).toLowerCase().indexOf(q)>-1});
+ $('list').innerHTML=out.length?out.map(function(p){var disc=p.was&&p.was>p.price?Math.round((1-p.price/p.was)*100):0;
+ return '<div class="row"><img src="'+esc(src(p))+'" alt=""><div><b>'+esc(nm(p))+'</b><small>'+esc(cat(p.cat))+' · '+esc(sp(p))+'</small><div class="pr">'+money(p.price)+(p.was?'<s>'+money(p.was)+'</s>':'')+(disc?' <span class="tg">'+num(disc)+'% '+L.off+'</span>':'')+'</div></div><div class="acts"><span class="tg'+(p.hidden?' off':'')+'">'+(p.hidden?L.h:L.v)+'</span><span style="flex:1"></span><button class="btn ol sm" data-e="'+p.id+'">'+L.edit+'</button><button class="btn ol sm" data-t="'+p.id+'">'+(p.hidden?L.show:L.hide)+'</button><button class="btn dg sm" data-d="'+p.id+'">'+L.del+'</button></div></div>'}).join(''):'<p>'+L.nf+'</p>'}
+$('qs').oninput=draw;
+function idx(id){for(var i=0;i<items.length;i++)if(items[i].id===id)return i;return -1}
+$('list').onclick=function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.e)form(b.dataset.e);
+ if(b.dataset.t){var i=idx(b.dataset.t);items[i].hidden=!items[i].hidden;if(save()){draw();toast(L.saved)}}
+ if(b.dataset.d&&confirm(L.conf)){items.splice(idx(b.dataset.d),1);if(save()){draw();toast(L.gone)}}};
+$('addb').onclick=function(){form(null)};
+$('rst').onclick=function(){if(confirm(L.rc)){localStorage.removeItem(KEY);items=load();draw()}};
+var cur=null,curImg='';
+function form(id){var p=id?items[idx(id)]:{id:'',cat:D.C[0].k,ar:'',en:'',sa:'',se:'',price:'',was:'',img:'p/sofa-orchid',hot:0};cur=id;curImg=p.img;
+ $('fh').textContent=id?L.edit:L.add;
+ var co=D.C.map(function(c){return'<option value="'+c.k+'"'+(c.k===p.cat?' selected':'')+'>'+esc(AR?c.ar:c.en)+'</option>'}).join('');
+ var ex=D.P.map(function(x){return'<option value="'+x.img+'"'+(x.img===p.img?' selected':'')+'>'+esc(nm(x))+'</option>'}).join('');
+ $('fb').innerHTML='<label>'+L.name+'</label><input id="f-ar" value="'+esc(p.ar)+'"><label>'+L.nameE+'</label><input id="f-en" value="'+esc(p.en)+'" dir="ltr"><div class="g2"><div><label>'+L.cat+'</label><select id="f-cat">'+co+'</select></div><div><label>'+L.price+'</label><input id="f-pr" inputmode="numeric" value="'+esc(p.price)+'"></div></div><label>'+L.was+'</label><input id="f-was" inputmode="numeric" value="'+esc(p.was||'')+'"><label>'+L.spec+'</label><input id="f-sa" value="'+esc(p.sa)+'"><label>'+L.specE+'</label><input id="f-se" value="'+esc(p.se)+'" dir="ltr"><label>'+L.img+'</label><input id="f-up" type="file" accept="image/*"><label style="font-weight:600;color:#7b6d58">'+L.pick+'</label><select id="f-ex"><option value="">—</option>'+ex+'</select><img class="prev" id="prev" src="'+esc(/^data:/.test(curImg)?curImg:'/mini-cash/img/'+curImg+'.webp')+'" alt=""><label style="display:flex;gap:8px;align-items:center;font-weight:600"><input id="f-hot" type="checkbox" style="width:auto"'+(p.hot?' checked':'')+'>'+L.hot+'</label><div class="err" id="ferr"></div><div class="fb"><button class="btn ol" id="fc" type="button">'+L.cancel+'</button><button class="btn" id="fs" type="button">'+L.save+'</button></div>';
+ $('bd').classList.add('on');
+ $('f-ex').onchange=function(){if(this.value){curImg=this.value;$('prev').src='/mini-cash/img/'+curImg+'.webp'}};
+ $('f-up').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=600;c.height=750;var x=c.getContext('2d'),s=Math.max(600/im.width,750/im.height),w=im.width*s,h=im.height*s;x.drawImage(im,(600-w)/2,(750-h)/2,w,h);curImg=c.toDataURL('image/jpeg',.82);$('prev').src=curImg};im.src=r.result};r.readAsDataURL(f)};
+ $('fc').onclick=function(){$('bd').classList.remove('on')};
+ $('fs').onclick=function(){var ar=$('f-ar').value.trim(),en=$('f-en').value.trim(),pr=parseInt(String($('f-pr').value).replace(/[^0-9]/g,''),10),was=parseInt(String($('f-was').value).replace(/[^0-9]/g,''),10)||0;
+  if(!(ar||en)||!pr){$('ferr').textContent=L.needs;return}
+  var o={id:cur||('n'+Date.now()),cat:$('f-cat').value,ar:ar||en,en:en||ar,sa:$('f-sa').value.trim(),se:$('f-se').value.trim(),price:pr,was:was>pr?was:0,img:curImg,hot:$('f-hot').checked?1:0};
+  if(cur){o.hidden=items[idx(cur)].hidden;items[idx(cur)]=o}else items.unshift(o);
+  if(save()){$('bd').classList.remove('on');draw();toast(L.saved)}};}
+$('bd').onclick=function(e){if(e.target===$('bd'))$('bd').classList.remove('on')};
+})();
+</script></body></html>

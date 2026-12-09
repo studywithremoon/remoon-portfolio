@@ -285,6 +285,9 @@ body.tray-open .fab{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
   .hact .btn.sm{padding:0;width:40px;height:40px;justify-content:center}
   .lg small{display:none}
 }
+
+.was2{font-size:.72em;color:#9a8c78;font-weight:600;margin-inline-start:6px}
+.edbar{background:#171210;color:#f3e3c3;font-size:12px;text-align:center;padding:7px 10px}
 </style>
 </head>
 <body>
@@ -438,6 +441,8 @@ body.tray-open .fab{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
   function fmt(n) { var s = String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); return num(s); }
   function money(n) { return fmt(n) + ' ' + L.cur; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] }) }
+  try { var ov = JSON.parse(localStorage.getItem('mc_demo_products') || 'null'); if (ov && ov.length) { P = ov.filter(function (p) { return !p.hidden }); window.__edited = 1 } } catch (e) {}
+  function imgSrc(o) { return /^data:/.test(o.img) ? o.img : '/mini-cash/img/' + o.img + '.webp' }
   function all() { return P.concat(B.map(function (b) { return { id: b.id, cat: 'bun', ar: b.ar, en: b.en, sa: b.ia.join(' · '), se: b.ie.join(' · '), price: b.price, img: b.img, was: b.was, bun: 1 } })) }
   function byId(id) { var a = all(), i; for (i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; return null; }
   function nm(o) { return L.ar ? o.ar : o.en }
@@ -449,9 +454,9 @@ body.tray-open .fab{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
     var on = TRAY[o.id] ? ' on' : '', lbl = TRAY[o.id] ? L.added : L.add;
     return '<article class="pc">' +
       '<div class="ph">' + (tag ? '<span class="tag">' + esc(L.tag) + '</span>' : '') +
-      '<img src="/mini-cash/img/' + o.img + '.webp" width="600" height="750" loading="lazy" decoding="async" alt="' + esc(nm(o)) + '"></div>' +
+      '<img src="' + imgSrc(o) + '" width="600" height="750" loading="lazy" decoding="async" alt="' + esc(nm(o)) + '"></div>' +
       '<div class="pb"><h3 class="nm">' + esc(nm(o)) + '</h3><p class="sp">' + esc(sp(o)) + '</p>' +
-      '<div class="row"><span class="pr">' + money(o.price) + '</span>' +
+      '<div class="row"><span class="pr">' + money(o.price) + (o.was ? ' <s class=\"was2\">' + money(o.was) + '</s>' : '') + '</span>' +
       '<button class="add' + on + '" type="button" data-add="' + o.id + '" aria-label="' + esc(L.add + ': ' + nm(o)) + '">' + esc(lbl) + '</button>' +
       '</div></div></article>';
   }
@@ -484,6 +489,7 @@ body.tray-open .fab{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
     [].forEach.call(chips.children, function (x) { x.classList.toggle('on', x === b) });
     draw();
   });
+  if (window.__edited) { var nb = document.createElement('div'); nb.className = 'edbar'; nb.textContent = L.ar ? 'نسخة تجريبية: المنتجات معدّلة من لوحة التحكم على متصفحك فقط' : 'Demo: products edited from the admin panel, stored in this browser only'; document.body.insertBefore(nb, document.body.firstChild); }
   var si = document.getElementById('q');
   if (si) si.addEventListener('input', function (e) { q = norm(e.target.value); draw() });
 
@@ -530,7 +536,7 @@ body.tray-open .fab{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
       var a = items();
       if (!a.length) { sBody.innerHTML = '<p class="empty">' + esc(L.emptyTray) + '</p>'; sFoot.innerHTML = '<button class="btn ol" type="button" data-close>' + esc(L.close) + '</button>'; return }
       sBody.innerHTML = a.map(function (x) {
-        return '<div class="line"><img src="/mini-cash/img/' + x.o.img + '.webp" alt="" width="52" height="64" loading="lazy">' +
+        return '<div class="line"><img src="' + imgSrc(x.o) + '" alt="" width="52" height="64" loading="lazy">' +
           '<div class="li"><b>' + esc(nm(x.o)) + '</b><small>' + money(x.o.price) + '</small></div>' +
           '<div class="qty"><button type="button" data-dec="' + x.o.id + '" aria-label="' + esc(L.remove) + '">−</button>' +
           '<span>' + num(x.q) + '</span><button type="button" data-inc="' + x.o.id + '" aria-label="+">+</button></div></div>';
