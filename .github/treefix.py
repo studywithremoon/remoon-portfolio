@@ -71,6 +71,7 @@ idx = idx.replace('</head>', badge + '</head>', 1)
 if 'giftree.pages.dev' not in idx:
     idx = idx.replace("connect-src 'self'", "connect-src 'self' https://giftree.pages.dev", 1)
     print('csp: giftree stats allowed')
+idx = idx.replace('i18n.js?v=%s' % ver, 'i18n.js?v=%s-m1' % ver)
 (OUT / 'index.html').write_text(idx, encoding='utf-8')
 # --- absolute endpoints: this copy is served by GitHub Pages, which has no /api ---
 for name in ('config.js', 'i18n.js'):
@@ -81,6 +82,18 @@ for name in ('config.js', 'i18n.js'):
         js = js.replace('"/api/country"', '"https://remoon-geo.pages.dev/geo"')
         p.write_text(js, encoding='utf-8')
         print('csp: country lookup -> remoon-geo')
+# giftree's dictionary keys the home paragraph with western digits (2027) while the
+# page text carries arabic-indic digits (٢٠٢٧), so the whole-paragraph entry never
+# matches and the google sign-in sentence stays arabic in english mode.
+_p = OUT / 'i18n.js'
+_js = _p.read_text(encoding='utf-8')
+_old = '\u062a\u064f\u0641\u062a\u062d \u0627\u0644\u0647\u062f\u0627\u064a\u0627 \u0641\u064a \u0661 \u064a\u0646\u0627\u064a\u0631 2027.'
+_new = _old.replace('2027', '\u0662\u0660\u0662\u0667')
+if _old in _js:
+    _js = _js.replace(_old, _new)
+    _p.write_text(_js, encoding='utf-8')
+    print('i18n: date digits in the home paragraph key -> arabic-indic')
+
 _vc = OUT / 'vc.js'
 _v = _vc.read_text(encoding='utf-8')
 if "get('/api/stats')" in _v:
