@@ -59,15 +59,28 @@
     + '[data-reviews] .rv-msg.bad{color:#f2a3a3}';
   var st = el('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
 
-  root.innerHTML = '';
-  var head = el('div', 'rv-head');
-  var h2 = el('h2', null, t('رأيك في الموقع','Your review'));
-  var avg = el('div', 'rv-avg');
-  head.appendChild(h2); head.appendChild(avg);
-  var sub = el('p', 'rv-sub', t('قولنا رأيك في الموقع: إيه اللي عجبك وإيه اللي محتاج تعديل.','Tell me what you think: what works, and what needs fixing.'));
-  var list = el('div', 'rv-list');
-  var openBtn = el('button', 'rv-open', t('اكتب رأيك','Write a review'));
-  openBtn.type = 'button';
+  // if the page already ships the visible shell in its HTML, reuse it: the block then has its
+  // final height from the first paint instead of growing under the footer when this script runs
+  var head = root.querySelector('.rv-head');
+  var sub, list, openBtn, h2, avg;
+  if (head && root.querySelector('.rv-list') && root.querySelector('.rv-open')) {
+    h2 = head.querySelector('h2');
+    avg = head.querySelector('.rv-avg');
+    if (!avg) { avg = el('div', 'rv-avg'); head.appendChild(avg); }
+    sub = root.querySelector('.rv-sub');
+    list = root.querySelector('.rv-list');
+    openBtn = root.querySelector('.rv-open');
+  } else {
+    root.innerHTML = '';
+    head = el('div', 'rv-head');
+    h2 = el('h2', null, t('رأيك في الموقع','Your review'));
+    avg = el('div', 'rv-avg');
+    head.appendChild(h2); head.appendChild(avg);
+    sub = el('p', 'rv-sub', t('قولنا رأيك في الموقع: إيه اللي عجبك وإيه اللي محتاج تعديل.','Tell me what you think: what works, and what needs fixing.'));
+    list = el('div', 'rv-list');
+    openBtn = el('button', 'rv-open', t('اكتب رأيك','Write a review'));
+    openBtn.type = 'button';
+  }
 
   var form = el('div', 'rv-form');
   var fName = el('input'); fName.type = 'text'; fName.maxLength = 60; fName.placeholder = t('اسمك','Your name');
