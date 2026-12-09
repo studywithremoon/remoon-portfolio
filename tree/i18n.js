@@ -88,6 +88,9 @@ function guess(){var c=LS.get('xt_cc');if(c)return AR.indexOf(c)>=0?'ar':'en';
  return (nl.indexOf('ar')==0||/^(Africa\/(Cairo|Tripoli|Tunis|Algiers|Casablanca|Khartoum)|Asia\/(Riyadh|Dubai|Kuwait|Qatar|Bahrain|Muscat|Amman|Beirut|Damascus|Baghdad|Aden|Gaza|Hebron))/.test(tz))?'ar':'en'}
 if(!lang)lang=guess();
 window.XT_LANG=lang;
+/* set the language on <html> now, before the country lookup resolves, so anything
+   that renders in the first frame (the countdown) already speaks the right language */
+try{document.documentElement.lang=lang;document.documentElement.dir=lang==='en'?'ltr':'rtl'}catch(e){}
 /* كشف الدولة من السيرفر: بنستخدمها قبل أول رسم بدل ما نعمل reload */
 var ccP=null;
 try{window.XT_CC=fetch('https://remoon-geo.pages.dev/geo').then(function(r){return r.json()}).catch(function(){return null});
@@ -100,7 +103,7 @@ var DG={'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7',
 function tr(s){if(!/[\u0600-\u06FF]/.test(s))return s;var m=s.match(/^(\s*)([\s\S]*?)(\s*)$/),c=m[2];
  if(Object.prototype.hasOwnProperty.call(D,c))return m[1]+D[c]+m[3];
  c=c.replace(/^هدايا\s+/,'Gifts for ').replace(/^حوّل\s+(?=[\d٠-٩])/,'Transfer ').replace(/([\d٠-٩]+)\s*جنيه/g,'$1 EGP').replace(/([\d٠-٩]+)\s*هدية(\s+على الشجرة)?/g,function(m,n,o){n=n.replace(/[٠-٩]/g,function(x){return DG[x]});return n+(n==='1'?' gift':' gifts')+(o?' on the tree':'')}).replace(/ادفع\s*\$\s*(\d+)/g,'Pay $$$1').replace(/من الزر أدناه/g,'using the button below').replace(/(\d+)\s*\$/g,function(m,n){return '$'+n}).replace(re,function(k){return D[k]}).replace(/[٠-٩]/g,function(d){return DG[d]});
- c=c.replace(/(\d+)\s*يوم\s*و?\s*/g,'$1d ').replace(/(\d+)\s*ساعة\s*و?\s*/g,'$1h ').replace(/(\d+)\s*دقيقة\s*/g,'$1m ').replace(/(\d+)\s*ثانية/g,'$1s').replace(/(\d+)\s*حرف/g,'$1 characters');
+ c=c.replace(/(\d+)\s*(?:يوم|أيام)\s*و?\s*/g,'$1d ').replace(/(\d+)\s*(?:ساعة|ساعات)\s*و?\s*/g,'$1h ').replace(/(\d+)\s*(?:دقيقة|دقائق)\s*و?\s*/g,'$1m ').replace(/(\d+)\s*(?:ثانية|ثواني)\s*/g,'$1s ').replace(/(\d+)\s*حرف/g,'$1 characters').replace(/\s+/g,' ').replace(/\s+$/,'');
  return m[1]+c+m[3]}
 var ATTR=['placeholder','aria-label','alt','title'];
 function doNode(n){if(n.nodeType===3){var v=n.nodeValue,t=tr(v);if(t!==v)n.nodeValue=t;return}
