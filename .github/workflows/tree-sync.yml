@@ -7,6 +7,13 @@ on:
   schedule:
     - cron: "*/10 * * * *"
   workflow_dispatch:
+  # fallback: GitHub's scheduler can sit idle for tens of minutes, so also run on a
+  # real site change. A commit that only touches tree/ never retriggers it, and every
+  # verification step warns instead of failing, so this cannot produce a red run.
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'tree/**'
 permissions:
   contents: write
 concurrency:
