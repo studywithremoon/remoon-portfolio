@@ -106,6 +106,10 @@ function tr(s){if(!/[\u0600-\u06FF]/.test(s))return s;var m=s.match(/^(\s*)([\s\
  c=c.replace(/^هدايا\s+/,'Gifts for ').replace(/^حوّل\s+(?=[\d٠-٩])/,'Transfer ').replace(/([\d٠-٩]+)\s*جنيه/g,'$1 EGP').replace(/([\d٠-٩]+)\s*هدية(\s+على الشجرة)?/g,function(m,n,o){n=n.replace(/[٠-٩]/g,function(x){return DG[x]});return n+(n==='1'?' gift':' gifts')+(o?' on the tree':'')}).replace(/ادفع\s*\$\s*(\d+)/g,'Pay $$$1').replace(/من الزر أدناه/g,'using the button below').replace(/(\d+)\s*\$/g,function(m,n){return '$'+n}).replace(re,function(k){return D[k]}).replace(/[٠-٩]/g,function(d){return DG[d]});
  c=c.replace(/ساعتين\s*و?\s*/g,'2h ').replace(/يومين\s*و?\s*/g,'2d ').replace(/دقيقتين\s*و?\s*/g,'2m ').replace(/ثانيتين\s*و?\s*/g,'2s ');
  c=c.replace(/(\d+)\s*(?:يوم|أيام)\s*و?\s*/g,'$1d ').replace(/(\d+)\s*(?:ساعة|ساعات)\s*و?\s*/g,'$1h ').replace(/(\d+)\s*(?:دقيقة|دقائق)\s*و?\s*/g,'$1m ').replace(/(\d+)\s*(?:ثانية|ثواني)\s*/g,'$1s ').replace(/(\d+)\s*حرف/g,'$1 characters').replace(/\s+/g,' ').replace(/\s+$/,'');
+ /* singular units carry no digit in Arabic ("ساعة" = one hour); only touch them inside a countdown
+    that already has at least one converted unit, so normal sentences like "انتظر ساعة" stay intact */
+ if(/\d+[dhms]/.test(c)){
+  c=c.replace(/(^|\s)و?\s*ساعة\s*و?\s*/g,'$1'+'1h ').replace(/(^|\s)و?\s*يوم\s*و?\s*/g,'$1'+'1d ').replace(/(^|\s)و?\s*دقيقة\s*و?\s*/g,'$1'+'1m ').replace(/(^|\s)و?\s*ثانية\s*و?\s*/g,'$1'+'1s ')}
  return m[1]+c+m[3]}
 var ATTR=['placeholder','aria-label','alt','title'];
 function doNode(n){if(n.nodeType===3){var v=n.nodeValue,t=tr(v);if(t!==v)n.nodeValue=t;return}
@@ -115,9 +119,9 @@ function doNode(n){if(n.nodeType===3){var v=n.nodeValue,t=tr(v);if(t!==v)n.nodeV
  for(var k=n.firstChild;k;k=k.nextSibling)doNode(k)}
 function button(){var f=document.querySelector('.ft'),b=document.createElement('button');b.type='button';b.id='langBtn';
  b.textContent=lang==='en'?'العربية':'English';b.setAttribute('aria-label',lang==='en'?'Switch to Arabic':'التبديل إلى الإنجليزية');
- b.style.cssText='background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:inherit;border-radius:999px;padding:3px 11px;font:inherit;font-size:.78rem;cursor:pointer;margin:0 8px';
+ b.style.cssText='background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:inherit;border-radius:999px;padding:3px 11px;font:inherit;font-size:.78rem;cursor:pointer;margin:0 8px;position:relative;z-index:9;pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;touch-action:manipulation';
  b.onclick=function(){LS.set('xt_lang',lang==='en'?'ar':'en');try{sessionStorage.removeItem('xt_lg_fix')}catch(e){}location.reload()};
- if(f)f.appendChild(b);else{b.style.cssText+=';position:fixed;bottom:10px;left:10px;z-index:30';document.body.appendChild(b)}}
+ if(f){f.appendChild(b);/* keep the footer above the ornament layer so a hanging ornament can never sit on top of the language button */var st2=document.createElement('style');st2.textContent='.ft{position:relative;z-index:9}';document.head.appendChild(st2)}else{b.style.cssText+=';position:fixed;bottom:10px;left:10px;z-index:30';document.body.appendChild(b)}}
 function start(){button();if(lang!=='en')return;var st=document.createElement('style');st.textContent='html[dir=ltr] #gBack svg,html[dir=ltr] .sh .circ svg.bk{transform:scaleX(-1)}';document.head.appendChild(st);
  doNode(document.documentElement);
  new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='characterData')doNode(m.target);else if(m.type==='attributes')doNode(m.target);else for(var j=0;j<m.addedNodes.length;j++)doNode(m.addedNodes[j])}}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});}
