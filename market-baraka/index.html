@@ -580,7 +580,7 @@ function saveInfo(){
 }
 function stepReview(){
   document.getElementById('ttl').textContent=L.s3;
-  var it=items(),s=subtotal(),f=fee(),z=zone(),payTxt={cash:L.payCash,vf:L.payVf,insta:L.payInsta,card:L.payCard}[info.pay];
+  var it=items(),s=subtotal(),f=fee(),z=zone(),payTxt={cash:L.payCash,vf:L.payVf,insta:L.payInsta,card:L.payCard}[info.pay]||L.payCash;
   var h='<div class="rcp">';
   it.forEach(function(x){h+='<div><span>'+x.p.n+' × '+ar(x.q)+'</span><b>'+money(x.p.p*x.q)+'</b></div>'});
   h+='<div><span>'+L.sub+'</span><b>'+money(s)+'</b></div><div><span>'+L.deliv+'</span><b>'+(f?money(f):L.freeTxt)+'</b></div><div style="border-top:1px solid var(--line);padding-top:8px"><b>'+L.total+'</b><b>'+money(s+f)+'</b></div></div>';
@@ -591,7 +591,7 @@ function stepReview(){
   document.getElementById('go').onclick=confirmOrder;
 }
 function confirmOrder(){
-  var it=items(),s=subtotal(),f=fee(),z=zone(),payTxt={cash:L.payCash,vf:L.payVf,insta:L.payInsta,card:L.payCard}[info.pay];
+  var it=items(),s=subtotal(),f=fee(),z=zone(),payTxt={cash:L.payCash,vf:L.payVf,insta:L.payInsta,card:L.payCard}[info.pay]||L.payCash;
   var ord={no:'',ts:Date.now(),items:it.map(function(x){return {n:x.p.n,q:x.q,u:x.p.u,p:x.p.p,sl:x.p.sl}}),sub:s,fee:f,total:s+f,zone:z.id,zoneName:z.name,eta:z.eta,pay:payTxt,name:info.name,phone:info.phone,addr:info.addr,notes:info.notes};
   var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r='';for(var i=0;i<5;i++)r+=c[Math.floor(Math.random()*c.length)];
   order=(window.__OP||'ORD')+'-'+r;ord.no=order;
