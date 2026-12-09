@@ -177,7 +177,7 @@ footer small{display:block;color:#5d6d8d;font-size:12px;margin-top:8px}
 .totop:hover{transform:translateY(-3px)}
 @media(max-width:640px){.hero h1{font-size:31px}.hero p.lead{font-size:15.5px}h2.sec{font-size:26px}.cta-band h2{font-size:24px}.stat{min-width:0;flex:1;padding:13px 14px}.stat b{font-size:21px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-@keyframes pgin{from{opacity:0}to{opacity:1}}body{animation:pgin .8s ease both}html{scroll-behavior:smooth}::selection{background:#f6b73c;color:#111}.rts{display:block;margin-top:8px;font-size:12.5px;letter-spacing:.3px;opacity:.9}.rts:before{content:"";display:block;width:54px;height:1px;margin:0 auto 10px;background:linear-gradient(90deg,transparent,#f6b73c,transparent)}@media(prefers-reduced-motion:reduce){body{animation:none}html{scroll-behavior:auto}}footer .rts{color:#8fa0c0}</style>
+@keyframes pgin{from{opacity:0}to{opacity:1}}body{animation:pgin .2s ease both}html{scroll-behavior:smooth}::selection{background:#f6b73c;color:#111}.rts{display:block;margin-top:8px;font-size:12.5px;letter-spacing:.3px;opacity:.9}.rts:before{content:"";display:block;width:54px;height:1px;margin:0 auto 10px;background:linear-gradient(90deg,transparent,#f6b73c,transparent)}@media(prefers-reduced-motion:reduce){body{animation:none}html{scroll-behavior:auto}}footer .rts{color:#8fa0c0}</style>
 
   
 <title>موقع الأفق العقارية</title><meta name="description" content="موقع الأفق العقارية — تصميم عربي سريع يشتغل على الموبايل، جاهز للتخصيص لأي مشروع."><meta name="robots" content="index,follow"><meta name="copyright" content="© 2026 ريمون عصام — مصر. جميع الحقوق محفوظة."><link rel="canonical" href="https://remoon.is-a.dev/demo-realestate/"><link rel="alternate" hreflang="ar" href="https://remoon.is-a.dev/demo-realestate/">
@@ -340,7 +340,7 @@ document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click'
   document.querySelectorAll('.prop').forEach(function(p){p.classList.toggle('hide',c!=='all'&&p.getAttribute('data-cat')!==c)});
 })});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
-document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+document.querySelectorAll('.reveal').forEach(function(el){if(el.getBoundingClientRect().top<window.innerHeight){el.style.transition='none';el.classList.add('in')}else{io.observe(el)}});
 var hd=document.getElementById('hd'),tb=document.getElementById('topBtn');
 addEventListener('scroll',function(){hd.classList.toggle('shrink',scrollY>60);tb.classList.toggle('show',scrollY>500)},{passive:true});
 tb.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
