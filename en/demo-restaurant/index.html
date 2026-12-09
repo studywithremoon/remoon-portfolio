@@ -199,13 +199,14 @@ let OID=(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random());
 let WA='201223352462';
 const H={apikey:KEY,Authorization:'Bearer '+KEY};
 fetch(API+'/dm_settings?site=eq.restaurant&select=key,value',{headers:H}).then(r=>r.json()).then(rs=>{rs.forEach(x=>{if(x.key=='wa'&&x.value)WA=x.value})}).catch(()=>{});
-fetch(API+'/dm_menu_items?site=eq.restaurant&active=is.true&select=category,name,description,price,sort&order=sort',{headers:H}).then(r=>r.json()).then(rs=>{
+function loadMenu(){fetch(API+'/dm_menu_items?site=eq.restaurant&active=is.true&select=category,name,description,price,sort&order=sort',{headers:H}).then(r=>r.json()).then(rs=>{
 if(!Array.isArray(rs)||!rs.length)return;
 Object.keys(MENU).forEach(k=>delete MENU[k]);
 rs.forEach(x=>{var e=NM[x.name],c=CATM[x.category]||x.category;(MENU[c]=MENU[c]||[]).push([e?e[0]:x.name,e?e[1]:x.description,x.price])});
 Object.keys(cart).forEach(k=>delete cart[k]);upd();
 const cur=document.querySelector('.tab.on');render(cur?cur.textContent:Object.keys(MENU)[0]);
-}).catch(()=>{});
+}).catch(()=>{});}
+if(document.readyState==='complete'){loadMenu()}else{addEventListener('load',loadMenu,{once:true})}
 function placeOrder(parts){
 const items=Object.keys(cart).map(k=>({name:BACK[k]||k,qty:cart[k].c}));
 fetch(API+'/rpc/dm_place_order',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_site:'restaurant',p_items:items,p_meta:{idem:OID}})})
