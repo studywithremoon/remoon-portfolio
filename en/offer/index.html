@@ -106,7 +106,7 @@ footer a{color:var(--gold2)}
 <link rel="stylesheet" href="/premium.css?v=20261206">
 <script src="/lang.js?v=17"></script>
 <style>a.legal-links,.legal-links a{color:inherit!important;opacity:.8;text-decoration:none;border-bottom:1px solid currentColor}</style>
-<meta name="author" content="Remoon Esam"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Website design for small businesses","serviceType":"Website design and development","provider":{"@type":"Person","name":"Remoon Esam","url":"https://remoon.is-a.dev/"},"areaServed":{"@type":"Country","name":"مصر"},"offers":[{"@type":"Offer","name":"Full website","price":"2500","priceCurrency":"EGP"},{"@type":"Offer","name":"Extended website","price":"4000","priceCurrency":"EGP"}]}</script>
+<meta name="author" content="Remoon Esam"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Website design for small businesses","serviceType":"Website design and development","provider":{"@type":"Person","name":"Remoon Esam","url":"https://remoon.is-a.dev/"},"areaServed":{"@type":"Country","name":"مصر"},"offers":[{"@type":"Offer","name":"Full website","price":"6000","priceCurrency":"EGP"},{"@type":"Offer","name":"Extended website","price":"8000","priceCurrency":"EGP"}]}</script>
 </head>
 <body>
 <script>if (window.top !== window.self) { try { window.top.location = window.self.location; } catch(e) { document.documentElement.style.display='none'; } }</script><a class="skip" href="#main">Skip to content</a>
@@ -126,10 +126,10 @@ footer a{color:var(--gold2)}
 <h2 class="rv">Pick the size that fits your business</h2>
 <p class="sub rv">These prices are a starting point. The final price depends on what you need, and I tell you clearly before we start.</p>
 <div class="grid3">
-<div class="pk hot rv"><span class="tag">Most popular</span><h3>Full website</h3><p>Several pages: menu or services, gallery, contact.</p><div class="price"><span class="off">Launch offer</span><b data-p="2">Starting price on WhatsApp</b><span data-fx-line="2500"></span></div>
+<div class="pk hot rv"><span class="tag">Most popular</span><h3>Full website</h3><p>Several pages: menu or services, gallery, contact.</p><div class="price"><b data-p="2">Starting price on WhatsApp</b><span data-fx-line="6000"></span></div>
 <ul><li>A full page about you and your services, with a WhatsApp button</li><li>Separate pages for menu/services, gallery and contact</li><li>Dashboard to edit text and photos, with a visitor counter</li><li>Opening hours and a map</li><li>Ready for Google, so people find you when they search</li></ul>
 <a class="btn" href="https://wa.me/201223352462?text=I%20want%20a%20website%20for%20my%20business" rel="noopener">Ask about the price</a></div>
-<div class="pk rv"><h3>Extended website</h3><p>When your business needs more pages and detail.</p><div class="price"><span class="off">Launch offer</span><b data-p="3">Starting price on WhatsApp</b><span data-fx-line="4000"></span></div>
+<div class="pk rv"><h3>Extended website</h3><p>When your business needs more pages and detail.</p><div class="price"><b data-p="3">Starting price on WhatsApp</b><span data-fx-line="8000"></span></div>
 <ul><li>Everything in the full website</li><li>More pages for your business: sections, branches, team</li><li>A larger photo gallery</li><li>Full dashboard to edit text and photos, with a visitor counter</li></ul>
 <a class="ghost" href="https://wa.me/201223352462?text=I%20want%20a%20website%20for%20my%20business" rel="noopener">Ask about the price</a></div>
 </div><p class="sub rv" style="margin:26px 0 0;font-size:15px">Launch offer valid until the end of December.</p><p data-fx-note style="display:none;margin:10px 0 0;font-size:14px;color:#9aa8b8"></p>
@@ -208,8 +208,8 @@ footer a{color:var(--gold2)}
 <script>
 /* Prices are in EGP: edit them here only */
 var MAINT=250;document.querySelectorAll("[data-m]").forEach(function(e){e.textContent=MAINT.toLocaleString("en-US")+" EGP"});
-var PRICES={2:{old:3500,now:2500},3:{old:5500,now:4000}};
-document.querySelectorAll("[data-p]").forEach(function(e){var v=PRICES[e.getAttribute("data-p")];if(!v)return;var f=function(n){return n.toLocaleString("en-US")+" EGP"};e.innerHTML="<s>"+f(v.old)+"</s> <em>"+f(v.now)+"</em>"});
+var PRICES={2:{now:6000},3:{now:8000}};
+document.querySelectorAll("[data-p]").forEach(function(e){var v=PRICES[e.getAttribute("data-p")];if(!v)return;var f=function(n){return n.toLocaleString("en-US")+" EGP"};e.innerHTML="<em>"+f(v.now)+"</em>"});
 (function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver'in window)){els.forEach(function(e){e.classList.add('in')});return}
 var o=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}})},{threshold:.12});els.forEach(function(e){o.observe(e)})})();
 </script>
