@@ -32,7 +32,7 @@
       + '<p>' + (EN ? 'This is a demo site - the order is not sent anywhere, and no real number is connected to the business.' : 'ده موقع تجريبي — الطلب مش بيتبعت لأي مكان، ومفيش رقم حقيقي متوصل لصاحب النشاط.') + '</p>'
       + (orderText ? '<div class="o"></div>' : '')
       + '<button type="button">' + (EN ? 'Got it' : 'تمام') + '</button>'
-      + '<br><a href="https://wa.me/201000000000" target="_blank" rel="noopener">' + (EN ? 'Want a site like this for your business? Message me on WhatsApp' : 'عايز موقع زي ده لشغلك؟ كلمنا واتساب') + '</a></div>';
+      + '<br><a href="https://wa.me/201223352462?text=' + encodeURIComponent(EN ? 'I saw one of your demo sites and I want a site like it for my business.' : 'شفت موقع من الديمو بتاعك وعايز موقع زي ده لشغلي.') + '" target="_blank" rel="noopener">' + (EN ? 'Want a site like this for your business? Message me on WhatsApp' : 'عايز موقع زي ده لشغلك؟ كلمنا واتساب') + '</a></div>';
     if (EN) { var bx = w.querySelector('.b'); bx.style.direction = 'ltr'; bx.style.textAlign = 'left'; }
     if (orderText) w.querySelector('.o').textContent = orderText;
     w.querySelector('button').onclick = function () { w.remove(); };
