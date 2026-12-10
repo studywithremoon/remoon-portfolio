@@ -99,8 +99,8 @@
               <div class="meta">HTML · CSS · JS · Supabase</div></div>
           </a>
           <a class="row" href="https://giftree.pages.dev/" target="_blank" rel="noopener">
-            <span class="th"><img loading="lazy" src="/img/pf2/giftree.webp" alt="Screenshot of the Wishing Tree site"  width="976" height="610" decoding="async"></span>
-            <div><h3><i>04</i><span>Wishing Tree</span></h3>
+            <span class="th"><img loading="lazy" src="/img/pf2/giftree.webp" alt="Screenshot of the Wish Tree site"  width="976" height="610" decoding="async"></span>
+            <div><h3><i>04</i><span>Wish Tree</span></h3>
               <p>Gift site: friends write messages and add decorations, and everyone sees them on one tree.</p>
               <div class="meta">HTML · CSS · JS · Cloudflare</div></div>
           </a>
@@ -157,7 +157,7 @@
       <div class="sec-h"><span class="n">06</span><h2>Visits</h2><span class="ln" aria-hidden="true"></span></div>
       <div class="body">
         <div class="nums three">
-          <div><b>28,515</b><span>visits</span></div>
+          <div><b id="cvvisits">30,000+</b><span>visits</span></div>
           <div><b>1,243</b><span>trees</span></div>
           <div><b>4,244</b><span>gifts</span></div>
         </div>
@@ -195,4 +195,13 @@
 
 <script src="https://remoon-counter.pages.dev/counter.js" defer></script>
 <script src="/lang.js?v=17"></script>
+<script>
+/* Visits: a live number from the wish tree's own counter; if the network is down it stays at 30,000+ */
+(function(){try{
+  fetch('https://giftree.pages.dev/api/stats',{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'})
+   .then(function(r){return r.json()})
+   .then(function(o){var v=+o.views;if(!(v>=30000))return;var e=document.getElementById('cvvisits');if(e)e.textContent=v.toLocaleString('en-US')})
+   .catch(function(){});
+}catch(e){}})();
+</script>
 </body></html>
