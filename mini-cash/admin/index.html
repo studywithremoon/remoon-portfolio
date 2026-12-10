@@ -35,7 +35,8 @@ input[type=checkbox]{width:22px;height:22px}
 .fb{display:flex;gap:8px;margin-top:14px}.fb .btn{flex:1}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#f3e3c3;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:20}.toast.on{opacity:1}
 @media(min-width:760px){.list{grid-template-columns:1fr 1fr}.bd{align-items:center}.sheet{border-radius:20px}}
-</style></head><body>
+</style><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-QWxK+DTgffjMvBSy7rTpukIb6RlYrWp/r/jH4LjdjRU='">
+</head><body>
 <div class="demo">نسخة تجريبية: التعديلات بتتخزن في متصفحك بس. في النسخة الحقيقية بتتحفظ على سيرفر وقاعدة بيانات.</div>
 <div id="login" class="login"><div class="card"><div class="logo"><i>MC</i><div><h1>لوحة التحكم</h1></div></div><p class="s">ادخل علشان تدير منتجات المعرض</p><label for="pw">كلمة السر</label><input id="pw" type="password" autocomplete="current-password"><div class="err" id="lerr"></div><button class="btn" id="lgo" type="button" style="width:100%;margin-top:6px">دخول</button></div></div>
 <div id="app" hidden><div class="top"><b>لوحة التحكم</b><span class="sp"></span><a class="btn ol sm" href="/mini-cash/" target="_blank" style="text-decoration:none;display:inline-flex;align-items:center">شوف الموقع</a><a class="btn ol sm" href="/en/mini-cash/admin/" style="text-decoration:none;display:inline-flex;align-items:center">EN</a><button class="btn ol sm" id="out" type="button">خروج</button></div>
