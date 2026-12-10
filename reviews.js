@@ -57,7 +57,8 @@
     + '[data-reviews] .rv-msg{font-size:13.5px;margin:10px 0 0;min-height:18px;opacity:.9}'
     + '[data-reviews] .rv-msg.ok{color:#7ee2a8}'
     + '[data-reviews] .rv-msg.bad{color:#f2a3a3}';
-  var st = el('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
+  // if the page already links reviews.css in its head, the block is styled from the first paint and nothing shifts
+  if (!document.querySelector('link[href*="reviews.css"]')) { var st = el('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st); }
 
   // if the page already ships the visible shell in its HTML, reuse it: the block then has its
   // final height from the first paint instead of growing under the footer when this script runs
