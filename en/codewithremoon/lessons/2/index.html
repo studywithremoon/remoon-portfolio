@@ -494,8 +494,8 @@ ostream&amp; <span class="tok-kw">operator</span>&lt;&lt;(ostream&amp; os, <span
     <span class="tok-kw">void</span> send(<span class="tok-kw">const</span> <span class="tok-kw">string</span>&amp; m) <span class="tok-kw">override</span> { <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"[sms] "</span> &lt;&lt; m &lt;&lt; <span class="tok-kw">endl</span>; }
 };
 
-<span class="tok-kw">class</span> <span class="tok-type">OrderService</span> {                  <span class="tok-com">// منطق العمل</span>
-    <span class="tok-type">Notifier</span>&amp; notifier_;              <span class="tok-com">// Dependency Injection عبر الـ constructor</span>
+<span class="tok-kw">class</span> <span class="tok-type">OrderService</span> {                  <span class="tok-com">// business logic</span>
+    <span class="tok-type">Notifier</span>&amp; notifier_;              <span class="tok-com">// dependency injection through the constructor</span>
 <span class="tok-kw">public</span>:
     <span class="tok-kw">explicit</span> <span class="tok-type">OrderService</span>(<span class="tok-type">Notifier</span>&amp; n) : notifier_(n) {}
     <span class="tok-kw">void</span> placeOrder(<span class="tok-kw">int</span> id) { notifier_.send(<span class="tok-str">"تم تأكيد الطلب "</span> + to_string(id)); }
@@ -605,7 +605,7 @@ Then write real code and count the number of iterations for n = 10, 100, 1000 an
 <span class="tok-kw">int</span> binarySearch(<span class="tok-kw">const</span> <span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt;&amp; a, <span class="tok-kw">int</span> target) {
     <span class="tok-kw">int</span> lo = <span class="tok-num">0</span>, hi = (<span class="tok-kw">int</span>)a.size() - <span class="tok-num">1</span>;
     <span class="tok-kw">while</span> (lo &lt;= hi) {
-        <span class="tok-kw">int</span> mid = lo + (hi - lo) / <span class="tok-num">2</span>;      <span class="tok-com">// مش (lo+hi)/2 علشان تتجنب overflow</span>
+        <span class="tok-kw">int</span> mid = lo + (hi - lo) / <span class="tok-num">2</span>;      <span class="tok-com">// not (lo+hi)/2, so the sum cannot overflow</span>
         <span class="tok-kw">if</span> (a[mid] == target) <span class="tok-kw">return</span> mid;
         <span class="tok-kw">if</span> (a[mid] &lt; target) lo = mid + <span class="tok-num">1</span>;
         <span class="tok-kw">else</span> hi = mid - <span class="tok-num">1</span>;
@@ -695,7 +695,7 @@ Then write real code and count the number of iterations for n = 10, 100, 1000 an
 
 <span class="tok-kw">long</span> <span class="tok-kw">long</span> factorial(<span class="tok-kw">int</span> n) {
     <span class="tok-kw">if</span> (n &lt;= <span class="tok-num">1</span>) <span class="tok-kw">return</span> <span class="tok-num">1</span>;              <span class="tok-com">// base</span>
-    <span class="tok-kw">return</span> n * factorial(n - <span class="tok-num">1</span>);       <span class="tok-com">// خطوة</span>
+    <span class="tok-kw">return</span> n * factorial(n - <span class="tok-num">1</span>);       <span class="tok-com">// one step</span>
 }
 
 <span class="tok-kw">int</span> main() {
@@ -718,7 +718,7 @@ Then write real code and count the number of iterations for n = 10, 100, 1000 an
 }
 
 <span class="tok-kw">int</span> main() {
-    <span class="tok-kw">cout</span> &lt;&lt; fibSlow(<span class="tok-num">30</span>) &lt;&lt; <span class="tok-kw">endl</span>;                  <span class="tok-com">// 832040 (بطيء نسبياً)</span>
+    <span class="tok-kw">cout</span> &lt;&lt; fibSlow(<span class="tok-num">30</span>) &lt;&lt; <span class="tok-kw">endl</span>;                  <span class="tok-com">// 832040 (relatively slow)</span>
     <span class="tok-kw">vector</span>&lt;<span class="tok-kw">long</span> <span class="tok-kw">long</span>&gt; memo(<span class="tok-num">91</span>, -<span class="tok-num">1</span>);
     <span class="tok-kw">cout</span> &lt;&lt; fibMemo(<span class="tok-num">90</span>, memo) &lt;&lt; <span class="tok-kw">endl</span>;            <span class="tok-com">// 2880067194370816120</span>
     <span class="tok-kw">return</span> <span class="tok-num">0</span>;
@@ -784,7 +784,7 @@ Then write real code and count the number of iterations for n = 10, 100, 1000 an
         <span class="tok-kw">while</span> (head_) { <span class="tok-type">Node</span>* t = head_; head_ = head_-&gt;next; <span class="tok-kw">delete</span> t; }
     }
     <span class="tok-type">LinkedList</span>() = <span class="tok-kw">default</span>;
-    <span class="tok-type">LinkedList</span>(<span class="tok-kw">const</span> <span class="tok-type">LinkedList</span>&amp;) = <span class="tok-kw">delete</span>;              <span class="tok-com">// مفيش نسخ (Rule of Three/Five)</span>
+    <span class="tok-type">LinkedList</span>(<span class="tok-kw">const</span> <span class="tok-type">LinkedList</span>&amp;) = <span class="tok-kw">delete</span>;              <span class="tok-com">// no copying (Rule of Three/Five)</span>
     <span class="tok-type">LinkedList</span>&amp; <span class="tok-kw">operator</span>=(<span class="tok-kw">const</span> <span class="tok-type">LinkedList</span>&amp;) = <span class="tok-kw">delete</span>;
 
     <span class="tok-kw">void</span> pushFront(<span class="tok-kw">int</span> v) {                               <span class="tok-com">// O(1)</span>
@@ -919,7 +919,7 @@ Then write real code and count the number of iterations for n = 10, 100, 1000 an
     }
     <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-kw">endl</span>;                                  <span class="tok-com">// 1 2 3</span>
 
-    priority_queue&lt;<span class="tok-kw">int</span>&gt; pq;                        <span class="tok-com">// أكبر عنصر الأول (max-heap)</span>
+    priority_queue&lt;<span class="tok-kw">int</span>&gt; pq;                        <span class="tok-com">// largest element first (max-heap)</span>
     <span class="tok-kw">for</span> (<span class="tok-kw">int</span> x : {<span class="tok-num">5</span>, <span class="tok-num">1</span>, <span class="tok-num">8</span>, <span class="tok-num">3</span>}) pq.push(x);
     <span class="tok-kw">cout</span> &lt;&lt; pq.top() &lt;&lt; <span class="tok-kw">endl</span>;                      <span class="tok-com">// 8</span>
     <span class="tok-kw">return</span> <span class="tok-num">0</span>;
@@ -940,7 +940,7 @@ Then write real code and count the number of iterations for n = 10, 100, 1000 an
     <span class="tok-kw">auto</span> it = age.find(<span class="tok-str">"Zed"</span>);
     <span class="tok-kw">cout</span> &lt;&lt; (it == age.<span class="tok-kw">end</span>() ? <span class="tok-str">"مش موجود"</span> : <span class="tok-str">"موجود"</span>) &lt;&lt; <span class="tok-kw">endl</span>;
 
-    <span class="tok-com">// عدّ تكرار الكلمات: الاستخدام الكلاسيكي</span>
+    <span class="tok-com">// counting word frequency: the classic use</span>
     unordered_map&lt;<span class="tok-kw">string</span>, <span class="tok-kw">int</span>&gt; freq;
     <span class="tok-kw">for</span> (<span class="tok-kw">string</span> w : {<span class="tok-str">"a"</span>, <span class="tok-str">"b"</span>, <span class="tok-str">"a"</span>, <span class="tok-str">"c"</span>, <span class="tok-str">"a"</span>}) freq[w]++;
     <span class="tok-kw">cout</span> &lt;&lt; freq[<span class="tok-str">"a"</span>] &lt;&lt; <span class="tok-kw">endl</span>;                               <span class="tok-com">// 3</span>
@@ -978,7 +978,7 @@ Then write real code and count the number of iterations for n = 10, 100, 1000 an
     <span class="tok-kw">static</span> <span class="tok-kw">void</span> insert(<span class="tok-kw">unique_ptr</span>&lt;<span class="tok-type">TreeNode</span>&gt;&amp; node, <span class="tok-kw">int</span> k) {
         <span class="tok-kw">if</span> (!node) { node = <span class="tok-kw">make_unique</span>&lt;<span class="tok-type">TreeNode</span>&gt;(k); <span class="tok-kw">return</span>; }
         <span class="tok-kw">if</span> (k &lt; node-&gt;key) insert(node-&gt;left, k);
-        <span class="tok-kw">else</span> <span class="tok-kw">if</span> (k &gt; node-&gt;key) insert(node-&gt;right, k);   <span class="tok-com">// نتجاهل المكرر</span>
+        <span class="tok-kw">else</span> <span class="tok-kw">if</span> (k &gt; node-&gt;key) insert(node-&gt;right, k);   <span class="tok-com">// skip duplicates</span>
     }
     <span class="tok-kw">static</span> <span class="tok-kw">bool</span> contains(<span class="tok-kw">const</span> <span class="tok-type">TreeNode</span>* n, <span class="tok-kw">int</span> k) {
         <span class="tok-kw">if</span> (!n) <span class="tok-kw">return</span> <span class="tok-kw">false</span>;
@@ -1047,7 +1047,7 @@ Then write real code and count the number of iterations for n = 10, 100, 1000 an
 <span class="tok-kw">int</span> main() {
     <span class="tok-com">// 0 - 1 - 3</span>
     <span class="tok-com">// |   </span>
-    <span class="tok-com">// 2 --+   4 (معزولة)</span>
+    <span class="tok-com">// 2 --+   4 (isolated)</span>
     <span class="tok-kw">vector</span>&lt;<span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt;&gt; g(<span class="tok-num">5</span>);
     <span class="tok-kw">auto</span> edge = [&amp;](<span class="tok-kw">int</span> a, <span class="tok-kw">int</span> b) { g[a].<span class="tok-kw">push_back</span>(b); g[b].<span class="tok-kw">push_back</span>(a); };
     edge(<span class="tok-num">0</span>, <span class="tok-num">1</span>); edge(<span class="tok-num">0</span>, <span class="tok-num">2</span>); edge(<span class="tok-num">1</span>, <span class="tok-num">2</span>); edge(<span class="tok-num">1</span>, <span class="tok-num">3</span>);

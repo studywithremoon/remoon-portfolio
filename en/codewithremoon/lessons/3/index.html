@@ -706,9 +706,9 @@ print(rows)   # [] : the input was treated as plain text, not code</code></pre><
 
 <span class="tok-kw">int</span> main() {
     assert(clamp(<span class="tok-num">5</span>, <span class="tok-num">0</span>, <span class="tok-num">10</span>) == <span class="tok-num">5</span>);    <span class="tok-com">// in range</span>
-    assert(clamp(-<span class="tok-num">3</span>, <span class="tok-num">0</span>, <span class="tok-num">10</span>) == <span class="tok-num">0</span>);   <span class="tok-com">// أقل من الحد</span>
-    assert(clamp(<span class="tok-num">99</span>, <span class="tok-num">0</span>, <span class="tok-num">10</span>) == <span class="tok-num">10</span>);  <span class="tok-com">// أكبر من الحد</span>
-    assert(clamp(<span class="tok-num">0</span>, <span class="tok-num">0</span>, <span class="tok-num">10</span>) == <span class="tok-num">0</span>);    <span class="tok-com">// الحد نفسه (edge)</span>
+    assert(clamp(-<span class="tok-num">3</span>, <span class="tok-num">0</span>, <span class="tok-num">10</span>) == <span class="tok-num">0</span>);   <span class="tok-com">// below the limit</span>
+    assert(clamp(<span class="tok-num">99</span>, <span class="tok-num">0</span>, <span class="tok-num">10</span>) == <span class="tok-num">10</span>);  <span class="tok-com">// above the limit</span>
+    assert(clamp(<span class="tok-num">0</span>, <span class="tok-num">0</span>, <span class="tok-num">10</span>) == <span class="tok-num">0</span>);    <span class="tok-com">// exactly the limit (edge)</span>
     <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"all passed"</span> &lt;&lt; <span class="tok-kw">endl</span>;    <span class="tok-com">// all passed</span>
 }</code></pre></figure><p><aside class="callout warn"><div class="callout-title">Watch out</div><div class="callout-body"><p><code>assert</code> is dropped when you compile with<code>-DNDEBUG</code> (release mode). That is why real tests use a testing framework, which is what we do now.</p>
 </div></aside></p>
@@ -782,7 +782,7 @@ print(rows)   # [] : the input was treated as plain text, not code</code></pre><
 
 <span class="tok-kw">int</span> main() {
     assert(greeting(<span class="tok-type">FakeClock</span>(<span class="tok-num">9</span>)) == <span class="tok-str">"صباح الخير"</span>);
-    assert(greeting(<span class="tok-type">FakeClock</span>(<span class="tok-num">12</span>)) == <span class="tok-str">"مساء الخير"</span>);   <span class="tok-com">// الحد</span>
+    assert(greeting(<span class="tok-type">FakeClock</span>(<span class="tok-num">12</span>)) == <span class="tok-str">"مساء الخير"</span>);   <span class="tok-com">// the limit</span>
     assert(greeting(<span class="tok-type">FakeClock</span>(<span class="tok-num">20</span>)) == <span class="tok-str">"ليلة سعيدة"</span>);
     <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"ok"</span> &lt;&lt; <span class="tok-kw">endl</span>;  <span class="tok-com">// ok</span>
 }</code></pre></figure><p>If<code>greeting</code> called the real clock inside, you could only test it by running the test at the right time. A fake solves the problem.</p>
