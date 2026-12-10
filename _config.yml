@@ -5,3 +5,4 @@ exclude:
   - CHANGELOG.md
   - LICENSE
   - LICENSE.txt
+  - docs/
