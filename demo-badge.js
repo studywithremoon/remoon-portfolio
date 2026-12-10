@@ -21,7 +21,8 @@
   strip.className='dmt';
   strip.setAttribute('dir',en?'ltr':'rtl');
   strip.setAttribute('role','note');
-  strip.innerHTML='<b>'+(en?'Demo sample':'نموذج تجريبي')+'</b> · '+(en?'this page shows a design. The business, the address and the phone number are placeholders, not a real business.':'الصفحة دي لعرض التصميم. اسم النشاط والعنوان ورقم التليفون للعرض بس، مش نشاط حقيقي.');
+  strip.innerHTML='<b>'+(en?'Demo sample':'نموذج تجريبي')+'</b> · '+(en?'this page shows a design. The business, the address and the phone number are placeholders, not a real business.':'الصفحة دي لعرض التصميم. اسم النشاط والعنوان ورقم التليفون للعرض بس، مش نشاط حقيقي.')
+    +' <a href="https://wa.me/201223352462" target="_blank" rel="noopener" style="color:#ffd479;text-decoration:underline;white-space:nowrap">'+(en?'Want a site like this? Message us':'عايز موقع زيك؟ كلّمنا')+'</a>';
   function place(){
     if(!strip.parentNode) document.body.insertBefore(strip,document.body.firstChild);
     var h=strip.getBoundingClientRect().height||34;
