@@ -1,0 +1,329 @@
+<!doctype html>
+<!-- © 2026 Remoon Esam — Egypt. All rights reserved. -->
+<html lang='en' dir='ltr'>
+<head>
+<script src="/gh-noindex.js?v=1"></script><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover'>
+<title>Every course lesson on one page (4) | CodeWithRemoon</title>
+<meta name="description" content="Nine programming lessons in 4 modules (13-16 of 16): AI for software engineers, interview questions, GitHub and LinkedIn, and the career tracks. Free, no sign-up.">
+<link rel='canonical' href='https://remoon.is-a.dev/en/codewithremoon/lessons/4/'>
+<meta name='robots' content='index,follow'>
+<meta name='author' content='Remoon Esam'>
+<meta name='theme-color' content='#0b1220'>
+<meta property='og:type' content='article'>
+<meta property='og:title' content='Every course lesson on one page (4) | CodeWithRemoon'>
+<meta property='og:description' content='Nine programming lessons, free.'>
+<meta property='og:url' content='https://remoon.is-a.dev/en/codewithremoon/lessons/4/'>
+<meta property='og:locale' content='en_US'>
+<meta property='og:site_name' content='Remoon Esam'>
+<link rel='icon' href='/icon.svg' type='image/svg+xml'>
+<link rel='apple-touch-icon' href='/apple-touch-icon.png'>
+<link href="/fonts/g/f2.css?v=4" rel='stylesheet'>
+<script type='application/ld+json'>{"@context": "https://schema.org", "@type": "Course", "name": "CodeWithRemoon: a complete free programming course", "description": "A free programming course: 16 modules and 50 lessons, no sign-up and no money.", "inLanguage": "en", "isAccessibleForFree": true, "provider": {"@type": "Person", "name": "Remoon Esam", "url": "https://remoon.is-a.dev/"}, "hasPart": [{"@type": "LearningResource", "name": "How models work, and their limits", "learningResourceType": "lesson", "url": "https://remoon.is-a.dev/en/codewithremoon/lessons/4/#l-how-llms-work"}, {"@type": "LearningResource", "name": "Using it properly: prompts, verification and safety", "learningResourceType": "lesson", "url": "https://remoon.is-a.dev/en/codewithremoon/lessons/4/#l-using-ai-well"}, {"@type": "LearningResource", "name": "Common technical questions with model answers", "learningResourceType": "lesson", "url": "https://remoon.is-a.dev/en/codewithremoon/lessons/4/#l-technical"}, {"@type": "LearningResource", "name": "Behavioural questions, the CV and negotiation", "learningResourceType": "lesson", "url": "https://remoon.is-a.dev/en/codewithremoon/lessons/4/#l-behavioral"}, {"@type": "LearningResource", "name": "Git from zero", "learningResourceType": "lesson", "url": "https://remoon.is-a.dev/en/codewithremoon/lessons/4/#l-git"}, {"@type": "LearningResource", "name": "GitHub + pull requests + your profile", "learningResourceType": "lesson", "url": "https://remoon.is-a.dev/en/codewithremoon/lessons/4/#l-github"}, {"@type": "LearningResource", "name": "LinkedIn and building a professional presence", "learningResourceType": "lesson", "url": "https://remoon.is-a.dev/en/codewithremoon/lessons/4/#l-linkedin"}, {"@type": "LearningResource", "name": "A look at the four tracks", "learningResourceType": "lesson", "url": "https://remoon.is-a.dev/en/codewithremoon/lessons/4/#l-overview"}, {"@type": "LearningResource", "name": "How to choose, and how to apply", "learningResourceType": "lesson", "url": "https://remoon.is-a.dev/en/codewithremoon/lessons/4/#l-choose"}]}</script>
+<style>
+:root{--bg:#0b1220;--ink:#e8eef8;--mut:#9db0c8;--acc:#7fe3ff;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.95}
+.wrap{max-width:820px;margin:0 auto;padding:28px 18px 60px}
+a{color:var(--acc);text-decoration:none}
+.toc a{border-bottom:0;padding:1px 3px;border-radius:6px;background:rgba(127,227,255,.10)}
+.toc a:hover{background:rgba(127,227,255,.18)}
+.back:hover{border-color:var(--acc)}
+.next a{font-weight:600}
+h1{font-size:clamp(26px,6vw,40px);line-height:1.3;margin:.2em 0 .3em;font-weight:800}
+.lead{color:var(--mut);font-size:15.5px;margin:0 0 18px}
+.back{display:inline-block;margin-bottom:18px;font-size:14.5px;text-decoration:none;border:1px solid var(--line);padding:7px 14px;border-radius:999px}
+.toc{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 30px}
+.toc h2{font-size:16px;margin:6px 0 10px;color:var(--mut);font-weight:600}
+.toc ol{margin:0;padding-inline-start:20px}
+.toc li{margin:5px 0;font-size:15px}
+.toc .c{color:var(--mut);font-size:12.5px}
+.mod{margin:34px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.mod h2{font-size:clamp(20px,4.6vw,26px);font-weight:800;display:flex;gap:10px;align-items:baseline;margin:0 0 4px}
+.mod h2 .n{color:var(--acc);font-size:14px;font-weight:600;min-width:26px}
+.sub{color:var(--mut);font-size:14.5px;margin:0 0 14px}
+.les{margin:18px 0 0}
+.les h3{font-size:17.5px;font-weight:700;margin:0 0 8px}
+.les h2{font-size:16.5px;font-weight:700;margin:14px 0 6px;color:var(--acc)}
+.les p,.les li{font-size:15.5px;color:#dbe6f5}
+.les pre{background:#07101c;border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow:auto;direction:ltr;text-align:left;font-size:13.5px}
+.les code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.next{margin:26px 0 0;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04)}
+.credit{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:13.5px;color:var(--mut)}
+.credit a{color:inherit}
+</style>
+<link rel="stylesheet" href="/premium.css?v=20261206">
+<style>a.legal-links,.legal-links a{color:inherit!important;opacity:.8;text-decoration:none;border-bottom:1px solid currentColor}</style>
+<meta property="og:image" content="https://remoon.is-a.dev/og-portfolio.jpg">
+<meta property="og:title" content="Every course lesson on one page (4) | CodeWithRemoon">
+<meta property="og:description" content="Nine programming lessons in 4 modules (13-16 of 16): AI for software engineers, interview questions, GitHub and LinkedIn, and the career tracks. Free, no sign-up.">
+<meta property="og:url" content="https://remoon.is-a.dev/en/codewithremoon/lessons/4/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Remoon Esam"><meta name="copyright" content="© 2026 Remoon Esam — Egypt. All rights reserved."><link rel="canonical" href="https://remoon.is-a.dev/en/codewithremoon/lessons/4/"><link rel="alternate" hreflang="en" href="https://remoon.is-a.dev/en/codewithremoon/lessons/4/"><link rel="alternate" hreflang="ar" href="https://remoon.is-a.dev/codewithremoon/lessons/4/"><link rel="alternate" hreflang="x-default" href="https://remoon.is-a.dev/en/codewithremoon/lessons/4/"><link rel="preload" href="/fonts/g/g1.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/g/g2.woff2" as="font" type="font/woff2" crossorigin></head>
+<body>
+<div class='wrap'>
+<a class='back' href='/en/codewithremoon/'>← Back to the platform</a>
+<h1>Every course lesson on one page</h1>
+<p class='lead'>Nine programming lessons in 4 modules (modules 13-16 of 16), all free and without sign-up. The full content is here so you can read it, print it, or find it in search.</p>
+<div class='toc'><h2>Modules</h2><ol><li><a href="#m-ai-swe">AI for software engineers</a> <span class="c">2 lessons</span></li><li><a href="#m-interview">Interview questions and preparation</a> <span class="c">2 lessons</span></li><li><a href="#m-github-linkedin">GitHub + LinkedIn</a> <span class="c">3 lessons</span></li><li><a href="#m-tracks">The tracks: web, mobile, cybersecurity, AI</a> <span class="c">2 lessons</span></li></ol></div>
+<section class="mod" id="m-ai-swe"><h2><span class="n">13</span>AI for software engineers</h2><p class="sub">Use AI as a powerful tool without letting it use you</p><article class="les" id="l-how-llms-work"><h3>How models work, and their limits</h3><h2>Understanding the tool</h2>
+<p>A large language model (LLM) is trained on an enormous amount of text and code, and generates the answer one word (or part of a word) at a time, picking the most likely next one. That means:</p>
+<ul>
+<li><strong>Strong</strong> at: writing boilerplate code, explaining concepts, suggesting ideas, converting one format into another, writing first-draft tests, explaining error messages.</li>
+<li><strong>Weak or dangerous</strong> at: absolute accuracy, very new or rare libraries, security details, long calculations, and saying &quot;I'm certain&quot; when it is wrong.</li>
+</ul>
+<p>Most important: the model <strong>can invent</strong> a function, a library or a version number that does not exist (a hallucination). A convincing shape is not proof that it is correct.</p>
+<p><aside class="callout warn"><div class="callout-title">The golden rule</div><div class="callout-body"><p>You are responsible for the code you ship, even when the AI wrote it. If you do not understand it, do not merge it.</p>
+</div></aside></p>
+<h2>When should you use it while you are learning?</h2>
+<p>If you are learning, using it well is a very different thing from cheating yourself:</p>
+<ul>
+<li>✅ Ask for an <strong>explanation</strong> of a concept with different examples, then explain it back in your own words.</li>
+<li>✅ Write your own solution first, then ask for a <strong>review</strong> and notes.</li>
+<li>✅ Ask it for <strong>practice questions</strong> on you.</li>
+<li>❌ Do not copy the ready-made solution in an exercise you are supposed to think through: you will feel like you understand when you do not, and that shows in interviews.</li>
+</ul>
+</article><article class="les" id="l-using-ai-well"><h3>Using it properly: prompts, verification and safety</h3><h2>Write a clear prompt</h2>
+<p>A good prompt has:</p>
+<ol>
+<li><strong>Context:</strong> the language and version (C++17), and the purpose.</li>
+<li><strong>Inputs and outputs</strong> with examples.</li>
+<li><strong>Constraints:</strong> no external libraries, O(n log n) complexity, and so on.</li>
+<li><strong>The shape you want:</strong> code only, or with an explanation.</li>
+</ol>
+<p>A weak example: &quot;write search code&quot;. A better example: &quot;Write a C++17 binary search function over a sorted vector&lt;int&gt;, returning an index or -1, with no external libraries, then write 5 test cases including the edge cases.&quot;</p>
+<h2>Always verify: the working workflow</h2>
+<ol>
+<li><strong>Understand</strong> the code line by line. If part of it is unclear, ask about it or go and learn it.</li>
+<li><strong>Run it</strong> and actually compile it. If it uses a function you do not know, look it up in the official documentation (such as cppreference).</li>
+<li><strong>Test it</strong> with edge cases (empty, a single element, negative values).</li>
+<li><strong>Review it</strong> for safety and performance.</li>
+<li><strong>Never paste</strong> secrets (API keys, passwords, customer data, a company's private code) into any external tool without checking the policy of the company and of the tool.</li>
+</ol>
+<p><aside class="callout tip"><div class="callout-title">Example: testing generated code</div><div class="callout-body"><p>Take the function the AI gave you and write <code>assert</code>s for ten cases of your own invention before you read its explanation. If one of them fails, that is a free lesson.</p>
+</div></aside></p>
+<h2>Safety: prompt injection and data leaks</h2>
+<p>If you use AI tools that read files or web pages, the text inside a file may contain hidden instructions trying to steer the tool. So do not give the tool wide permissions (running commands, reading sensitive files, sending data) without review, and review any command before you run it.</p>
+<h2>AI and your job</h2>
+<p>The core skills (understanding problems, design, testing, reading code, communication) are what let you use the tool properly and catch its mistakes. Someone who understands the fundamentals gets far more out of AI than someone who depends on it entirely.</p>
+</article></section><section class="mod" id="m-interview"><h2><span class="n">14</span>Interview questions and preparation</h2><p class="sub">C++, OOP and data structures questions, and how to answer them</p><article class="les" id="l-technical"><h3>Common technical questions with model answers</h3><h2>How to answer a technical question</h2>
+<ol>
+<li><strong>Repeat the question</strong> in your own words and make sure you understood it.</li>
+<li>Ask about the <strong>constraints</strong> (input size, duplicates, ordering).</li>
+<li>State a <strong>simple solution</strong> first (even if it is slow).</li>
+<li>Improve it and state the <strong>complexity</strong>.</li>
+<li>Write the code and walk through it with an example (a <strong>dry run</strong>).</li>
+<li>Mention the <strong>edge cases</strong>.</li>
+</ol>
+<h2>Common C++ and OOP questions</h2>
+<p><strong>1. What is the difference between a pointer and a reference?</strong>
+A reference has to be initialised when it is declared and cannot be reseated to another object, and there is no &quot;empty&quot; reference. A pointer can be <code>nullptr</code> and can be changed.</p>
+<p><strong>2. What is the difference between the stack and the heap?</strong>
+The stack holds local variables, its allocation and release are automatic and fast at the end of the scope. The heap is for dynamic allocation, you control its lifetime, and it has to be released (or held by a smart pointer).</p>
+<p><strong>3. What is a virtual destructor, and when do you need one?</strong>
+When a base class is going to be deleted through a pointer to the base, its destructor has to be virtual, otherwise the behaviour is undefined and the derived destructor never runs.</p>
+<p><strong>4. What is the difference between <code>vector</code> and <code>list</code>?</strong>
+<code>vector</code> keeps its elements contiguous in memory, index access is O(1), appending at the end is amortised O(1), and inserting in the middle is O(n). <code>list</code> is a doubly linked list: insertion and deletion are O(1) when you already hold the position, but there is no random access and cache performance is usually worse. In practice <code>vector</code> is the default choice.</p>
+<p><strong>5. Overloading and overriding?</strong>
+Overloading: the same function name with different signatures, resolved at compile time. Overriding: the derived class redefines a virtual function from the base, and it is resolved at run time.</p>
+<p><strong>6. What is RAII?</strong> The class acquires the resource in its constructor and releases it in its destructor, so nothing leaks even when exceptions are thrown.</p>
+<p><strong>7. What does <code>const</code> mean on a member function?</strong> The function does not modify the object's state.</p>
+<p><strong>8. What is the Rule of Three/Five/Zero?</strong> If you define a destructor, a copy or a move yourself, you probably need to define the rest. Better is the Rule of Zero: let your members be RAII types (vector, string, unique_ptr).</p>
+<h2>Coding practice: classic questions</h2>
+<p>The code below solves two-sum with a hash map in O(n):</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;unordered_map&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">vector</span>&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-com">// returns the positions of two numbers that add up to target, or {-1,-1}</span>
+pair&lt;<span class="tok-kw">int</span>, <span class="tok-kw">int</span>&gt; twoSum(<span class="tok-kw">const</span> <span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt;&amp; a, <span class="tok-kw">int</span> target) {
+    unordered_map&lt;<span class="tok-kw">int</span>, <span class="tok-kw">int</span>&gt; seen;  <span class="tok-com">// value -&gt; position</span>
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">0</span>; i &lt; (<span class="tok-kw">int</span>)a.size(); ++i) {
+        <span class="tok-kw">auto</span> it = seen.find(target - a[i]);
+        <span class="tok-kw">if</span> (it != seen.<span class="tok-kw">end</span>()) <span class="tok-kw">return</span> {it-&gt;second, i};
+        seen[a[i]] = i;
+    }
+    <span class="tok-kw">return</span> {-<span class="tok-num">1</span>, -<span class="tok-num">1</span>};
+}
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt; v{<span class="tok-num">2</span>, <span class="tok-num">7</span>, <span class="tok-num">11</span>, <span class="tok-num">15</span>};
+    <span class="tok-kw">auto</span> r = twoSum(v, <span class="tok-num">9</span>);
+    <span class="tok-kw">cout</span> &lt;&lt; r.first &lt;&lt; <span class="tok-str">" "</span> &lt;&lt; r.second &lt;&lt; <span class="tok-kw">endl</span>;      <span class="tok-com">// 0 1</span>
+    r = twoSum(v, <span class="tok-num">100</span>);
+    <span class="tok-kw">cout</span> &lt;&lt; r.first &lt;&lt; <span class="tok-str">" "</span> &lt;&lt; r.second &lt;&lt; <span class="tok-kw">endl</span>;      <span class="tok-com">// -1 -1</span>
+}</code></pre></figure><p>And the simpler O(n²) solution with two loops, which you state first and then improve on. That is exactly the shape of thinking they are looking for.</p>
+</article><article class="les" id="l-behavioral"><h3>Behavioural questions, the CV and negotiation</h3><h2>Behavioural questions</h2>
+<p>&quot;Tell me about a time you failed&quot;, &quot;about a time you disagreed with a colleague&quot;. Use <strong>STAR</strong>:</p>
+<ul>
+<li><strong>Situation:</strong> the situation, briefly.</li>
+<li><strong>Task:</strong> your role and your responsibility.</li>
+<li><strong>Action:</strong> what <strong>you</strong> did (not &quot;we&quot;).</li>
+<li><strong>Result:</strong> the outcome, ideally with a number, and what you learned from it.</li>
+</ul>
+<p>Prepare 4-5 real stories (a graduation project, a personal project, working with others, a hard problem you solved, a mistake you learned from). Do not make anything up: the interviewer asks follow-up questions.</p>
+<h2>Practical advice</h2>
+<ol>
+<li><strong>Think out loud.</strong> Your silence leaves the interviewer unsure where you have got to.</li>
+<li>If you get stuck: say what you have tried, and ask for a hint. That is normal and not a fault.</li>
+<li><strong>Test your code</strong> on a small example out loud before you say &quot;done&quot;.</li>
+<li>Ask the interviewer questions about the team, the stack and how they work. It shows interest.</li>
+<li>Never lie on your CV. Anything written there can be asked about in detail.</li>
+</ol>
+<h2>Preparing over one week</h2>
+<ul>
+<li><strong>Every day:</strong> two or three problems with a different technique (two pointers, hash, sort, recursion, tree).</li>
+<li><strong>Twice a week:</strong> a mock interview with a friend.</li>
+<li><strong>Before the interview:</strong> go over your projects, prepare your stories, and revise the basics of the language the job asks for.</li>
+</ul>
+<p><aside class="callout warn"><div class="callout-title">About this content</div><div class="callout-body"><p>The questions and answers here are teaching and practice examples. Every company asks in its own way, and there is no guarantee that a particular question will come up.</p>
+</div></aside></p>
+</article></section><section class="mod" id="m-github-linkedin"><h2><span class="n">15</span>GitHub + LinkedIn</h2><p class="sub">Git from zero, and a profile that shows your work</p><article class="les" id="l-git"><h3>Git from zero</h3><h2>The idea</h2>
+<p>Git keeps the <strong>history</strong> of your project. You can go back to any older version, try things without fear, and work with other people. Every programmer needs it.</p>
+<h2>The basic commands</h2>
+<p>Once only, on your machine (the name and the email are written into every commit):</p>
+<figure class="code"><figcaption><span class="code-lang">TEXT</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code>git config --global user.name <span class="tok-str">"your name"</span>
+git config --global user.email <span class="tok-str">"you@example.com"</span></code></pre></figure><p>Then, inside the project folder:</p>
+<figure class="code"><figcaption><span class="code-lang">TEXT</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code>git init                    # start a new repository
+git status                  # what has changed?
+git add main.cpp            # stage the file for the commit
+git commit -m <span class="tok-str">"Add main"</span>    # record a snapshot with a message
+git log --oneline           # the history of commits
+git diff                    # changes not staged yet</code></pre></figure><p>A commit is a journey through three areas: <strong>Working directory</strong> (your files) ← <code>git add</code> ← <strong>Staging</strong> ← <code>git commit</code> ← <strong>Repository</strong>.</p>
+<h2>Branches</h2>
+<figure class="code"><figcaption><span class="code-lang">TEXT</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code>git switch -c feature/login   # create a new branch and switch to it
+# ... work and make commits ...
+git switch main               # go back to main
+git merge feature/login       # merge the branch</code></pre></figure><p>If a conflict happens, Git marks the file with <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code> and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>. Open the file, choose the right code, delete the markers, <code>git add</code> and then <code>git commit</code>.</p>
+<h2>Good commit messages</h2>
+<ul>
+<li>A short sentence starting with a verb: <code>Fix off-by-one in binary search</code>.</li>
+<li>One commit for one logical change.</li>
+<li>Do not write just &quot;update&quot; or &quot;fix&quot;.</li>
+</ul>
+<h2>The .gitignore file</h2>
+<p>Examples for C++:</p>
+<figure class="code"><figcaption><span class="code-lang">TEXT</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code>*.o
+*.exe
+a.out
+build/
+.env</code></pre></figure><p><aside class="callout warn"><div class="callout-title">Secrets</div><div class="callout-body"><p>If you push a password or an API key to GitHub even for a few seconds, treat it as <strong>leaked</strong>: change it at its source immediately. Deleting it in a later commit is not enough, because the history still has it. Use <code>.gitignore</code> and <code>.env</code> for secrets.</p>
+</div></aside></p>
+</article><article class="les" id="l-github"><h3>GitHub + pull requests + your profile</h3><h2>Linking a local repository to GitHub</h2>
+<ol>
+<li>Create a new repository on GitHub (without adding a README if you already have a project ready).</li>
+<li>On your machine you connect the remote repository as origin and push (GitHub shows you the exact commands after creating the repository, copy them from there).</li>
+</ol>
+<p>After that <code>git push</code> uploads and <code>git pull</code> downloads the latest changes. <code>git clone URL</code> copies an existing repository.</p>
+<p>Authentication on GitHub needs a token or an SSH key. Never share the token with anyone and never put it in the code.</p>
+<h2>Pull request</h2>
+<p>Working in a team: you make a branch, <code>push</code> to it, and open a <strong>pull request</strong>. A colleague reviews the code and comments, and after approval it is merged. That improves the quality and it teaches you.</p>
+<h2>A README worth reading</h2>
+<p>A good README has:</p>
+<ol>
+<li>The project name and one sentence about what it does.</li>
+<li><strong>How to build and run it</strong> (real commands you have tried).</li>
+<li>A usage example or a screenshot.</li>
+<li>The technologies and the features.</li>
+<li>The licence if you publish it.</li>
+</ol>
+<p>A small project with an excellent README beats ten empty projects. And never copy someone else's project and put it under your name: that shows very quickly in an interview.</p>
+<h2>Your GitHub profile</h2>
+<ul>
+<li>A photo, a clear name and a short bio.</li>
+<li><strong>Pin</strong> your best 3-6 projects.</li>
+<li>Regular commits beat one huge commit.</li>
+</ul>
+</article><article class="les" id="l-linkedin"><h3>LinkedIn and building a professional presence</h3><h2>Your LinkedIn profile</h2>
+<ul>
+<li><strong>The photo and the headline:</strong> not just &quot;student&quot;. Write what you can actually do: &quot;Computer Science student | C++ &amp; Problem Solving | Learning Web Development&quot;.</li>
+<li><strong>About:</strong> 3-5 sentences: who you are, what you are learning, what interests you, how to reach you.</li>
+<li><strong>Projects:</strong> each one with a sentence about the problem it solves and a GitHub link.</li>
+<li><strong>Skills:</strong> what you genuinely know.</li>
+<li><strong>Education and courses:</strong> write exactly what you finished.</li>
+</ul>
+<p><aside class="callout warn"><div class="callout-title">Honesty</div><div class="callout-body"><p>Write your certificate exactly as it is. A CodeWithRemoon certificate is a <strong>completion certificate for a free educational project</strong>, not a certificate accredited by an official body. If you put it on LinkedIn, call it &quot;Course completion&quot; and do not say it is accredited.</p>
+</div></aside></p>
+<h2>Building a network</h2>
+<ol>
+<li>Connect with classmates, teachers and people in your field, and send a <strong>short message</strong> with the request explaining why.</li>
+<li>Share what you are learning (a small project, a lesson you learned). You do not have to be an expert.</li>
+<li>Follow the companies you would like to work for, and read the job descriptions so you know what is required.</li>
+<li>When you ask someone for help, be specific: &quot;Could you review my CV?&quot; beats &quot;Could you hire me?&quot;.</li>
+</ol>
+<h2>The CV</h2>
+<ul>
+<li>One page for a beginner.</li>
+<li>Projects with the technologies and a result: &quot;Built a library system in C++ (OOP, file handling)&quot;.</li>
+<li>Check the spelling, and make sure the links work.</li>
+<li>Do not put more personal information than necessary.</li>
+</ul>
+</article></section><section class="mod" id="m-tracks"><h2><span class="n">16</span>An introduction to the tracks: web, mobile, cybersecurity, AI</h2><p class="sub">What do you pick after the basics?</p><article class="les" id="l-overview"><h3>A look at the four tracks</h3><h2>The basics you learned help in every track</h2>
+<p>Problem solving, data structures, algorithms, OOP, databases, Git. That is the foundation. Now you pick a specialisation. There is no &quot;best&quot; track at all: the choice depends on your interest and on the job market around you.</p>
+<h2>1) Web development</h2>
+<ul>
+<li><strong>Frontend:</strong> HTML, CSS and JavaScript (and then TypeScript and a framework such as React or Vue).</li>
+<li><strong>Backend:</strong> a server language (Python, JavaScript/Node.js, Java, C#, PHP, Go), plus APIs and databases (which is where the SQL you learned comes in).</li>
+<li>You build something and see it working quickly, so motivation stays high.</li>
+<li>Start with: a personal site in HTML/CSS, then JavaScript, then a simple API with a database. And when you start publishing sites, take the <strong>web security</strong> course on this same site.</li>
+</ul>
+<h2>2) Mobile apps</h2>
+<ul>
+<li><strong>Android:</strong> Kotlin or Java.</li>
+<li><strong>iOS:</strong> Swift (and building and publishing iOS apps needs a Mac).</li>
+<li><strong>Cross-platform:</strong> Flutter (Dart) or React Native (JavaScript), one codebase for more than one platform.</li>
+<li>You need to understand UI, user interaction, app state and APIs.</li>
+</ul>
+<h2>3) Cybersecurity</h2>
+<p>A wide field: application security, network security, incident response, digital forensics and more. The foundation:</p>
+<ul>
+<li>Networking (TCP/IP, DNS, HTTP), operating systems (Linux) and programming.</li>
+<li>Start <strong>defensive</strong>: how systems are protected.</li>
+<li>Any hands-on work has to be on <strong>your own environment or one you have written permission for</strong>. Getting into other people's systems without permission is a crime, even &quot;for learning&quot;.</li>
+<li>In Egypt, the Anti-Cyber and Information Technology Crimes Law (175 of 2018) criminalises unauthorised access.</li>
+</ul>
+<h2>4) Artificial intelligence and machine learning</h2>
+<ul>
+<li>You need maths: linear algebra, probability and statistics, and basic calculus.</li>
+<li>The Python language and its libraries (NumPy, pandas, scikit-learn), and then deep learning frameworks (PyTorch or TensorFlow).</li>
+<li>A large part of the work is <strong>cleaning data and evaluating models</strong>, not only building a model.</li>
+<li>Start with small projects on open data, and learn to measure performance correctly (train/test).</li>
+</ul>
+<p><aside class="callout tip"><div class="callout-title">Choosing</div><div class="callout-body"><p>Try each track for a week or two with a very small project, and pick the one you enjoyed continuing and fighting its problems. Continuing matters more than the track itself.</p>
+</div></aside></p>
+</article><article class="les" id="l-choose"><h3>How to choose, and how to apply</h3><h2>Making the decision</h2>
+<p>Ask yourself:</p>
+<ol>
+<li><strong>What do you enjoy?</strong> Shape (interfaces)? Logic (server)? Numbers (data)? Protection?</li>
+<li><strong>What is available around you?</strong> Look at the local job adverts, and further away.</li>
+<li><strong>How much time do you have?</strong> Some fields (ML) need a longer maths background.</li>
+<li><strong>It is not a final decision:</strong> many people move between tracks, and the basics move with them.</li>
+</ol>
+<h2>A typical 8-week plan</h2>
+<ul>
+<li><strong>Weeks 1-2:</strong> the basics of the track, and a small project.</li>
+<li><strong>Weeks 3-4:</strong> a second project, a little bigger.</li>
+<li><strong>Weeks 5-6:</strong> a project that pulls together everything you learned.</li>
+<li><strong>Week 7:</strong> publishing it, the README, and your GitHub profile.</li>
+<li><strong>Week 8:</strong> review, and getting ready for interviews.</li>
+</ul>
+<h2>Keep going</h2>
+<ul>
+<li>Learn <strong>by building projects</strong>, not only by watching.</li>
+<li>Join local communities, and contribute to open source projects when you are ready.</li>
+<li>Revise the basics (data structures and algorithms) regularly, because they come up in interviews in every track.</li>
+</ul>
+</article></section>
+<div class='next'><a href='/en/codewithremoon/'>→ First page: modules 1-4</a></div>
+<div class='credit'>By <i aria-hidden="true" style="display:inline-block;width:8px;height:8px;background:#C9A961;transform:rotate(45deg);vertical-align:1px;margin:0 3px"></i> <b dir='ltr'>Remoon Esam</b> <i aria-hidden="true" style="display:inline-block;width:8px;height:8px;background:#C9A961;transform:rotate(45deg);vertical-align:1px;margin:0 3px"></i> · <a href='/en/sites/'>See every site</a> · <a href='/codewithremoon/lessons/4/' hreflang='ar' lang='ar' dir='rtl'>العربية</a></div>
+</div>
+<div style="text-align:center;padding:14px 0 22px"><div data-reviews></div>
+<script src="https://remoon.is-a.dev/reviews.js?v=3" data-site="codewithremoon" defer></script>
+<div class="rc-copy" dir="ltr" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate">© 2026 Remoon Esam — Egypt. All rights reserved. · <a href="/en/rights/">Rights &amp; Usage</a></div></div><script src="https://remoon-counter.pages.dev/counter.js" defer></script>
+<script src="/ig.js" defer></script>
+<footer style="padding:16px;text-align:center;font-size:12px;opacity:.75"><span class="legal-links"><a href="/en/privacy/">Privacy</a> · <a href="/en/terms/">Terms</a></span></footer>
+</body>
+</html>
