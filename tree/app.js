@@ -640,7 +640,7 @@ let mOff=false,mHintT=null;
 function mHintKill(){const d=document.getElementById('mHint');if(!d)return;d.classList.remove('on');clearTimeout(mHintT);setTimeout(()=>{try{d.remove()}catch(e){}},400)}
 function mHint(){if(document.getElementById('mHint'))return;const d=document.createElement('div');d.id='mHint';d.className='mhint';
  d.innerHTML='<span class="mh-ic" aria-hidden="true">\u266b</span><span class="mh-tx">'+(isEN()?'Music playing':'الموسيقى شغالة')+'</span><button type="button" id="mHintX" class="mh-x">'+(isEN()?'Stop':'إيقاف')+'</button>';
- d.dir=isEN()?'ltr':'rtl';document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('on'));
+ d.dir=isEN()?'ltr':'rtl';d.style.direction=isEN()?'ltr':'rtl';document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('on'));
  d.querySelector('#mHintX').onclick=ev=>{ev.preventDefault();ev.stopPropagation();mOff=true;mStop();mSave(0);mHintKill()};
  clearTimeout(mHintT);mHintT=setTimeout(mHintKill,8000)}
 function mAuto(){if(mOff||on||mPref==='0')return;
