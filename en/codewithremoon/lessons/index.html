@@ -1,0 +1,1151 @@
+<!doctype html>
+<!-- © 2026 Remoon Esam — Egypt. All rights reserved. -->
+<html lang='en' dir='ltr'>
+<head>
+<script src="/gh-noindex.js?v=1"></script><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; script-src 'self' https://remoon.is-a.dev https://remoon-counter.pages.dev 'sha256-WayttOwMhb7t3mOv64a7kEMEXglFUZFwEXZ5/wnnSDo='"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover'>
+<title>Every course lesson on one page (1) | CodeWithRemoon</title>
+<meta name="description" content="Seventeen programming lessons in 4 modules (1-4 of 16): getting started, C++ basics, arrays, strings and pointers, and the software lifecycle. Free, no sign-up.">
+<link rel='canonical' href='https://remoon.is-a.dev/en/codewithremoon/lessons/'>
+<meta name='robots' content='index,follow'>
+<meta name='author' content='Remoon Esam'>
+<meta name='theme-color' content='#0b1220'>
+<meta property='og:type' content='article'>
+<meta property='og:title' content='Every course lesson on one page (1) | CodeWithRemoon'>
+<meta property='og:description' content='Seventeen programming lessons, free.'>
+<meta property='og:url' content='https://remoon.is-a.dev/en/codewithremoon/lessons/'>
+<meta property='og:locale' content='en_US'>
+<meta property='og:site_name' content='Remoon Esam'>
+<link rel='icon' href='/icon.svg' type='image/svg+xml'>
+<link rel='apple-touch-icon' href='/apple-touch-icon.png'>
+<link href="/fonts/g/f2.css?v=4" rel='stylesheet'>
+<script type='application/ld+json'>{"@context": "https://schema.org", "@type": "Course", "name": "CodeWithRemoon: a complete free programming course", "description": "A free programming course: 16 modules and 50 lessons, no sign-up and no money.", "inLanguage": "en", "isAccessibleForFree": true, "provider": {"@type": "Person", "name": "Remoon Esam", "url": "https://remoon.is-a.dev/"}, "hasPart": [{"@type": "LearningResource", "name": "How to learn programming properly", "learningResourceType": "lesson", "url": "https://remoon.is-a.dev/en/codewithremoon/lessons/#l-how-to-learn"}, {"@type": "LearningResource", "name": "Set up your environment and your first program", "learningResourceType": "lesson", "url": "https://remoon.is-a.dev/en/codewithremoon/lessons/#l-setup"}, {"@type": "LearningResource", "name": "The 140-hour plan", "learningResourceType": "lesson", "url": "https://remoon.is-a.dev/en/codewithremoon/lessons/#l-plan"}, {"@type": "LearningResource", "name": "Your first program, line by line", "learningResourceType": "lesson", "url": "https://remoon.is-a.dev/en/codewithremoon/lessons/#l-hello"}, {"@type": "LearningResource", "name": "Variables and data types", "learningResourceType": "lesson", "url": "https://remoon.is-a.dev/en/codewithremoon/lessons/#l-variables"}, {"@type": "LearningResource", "name": "Input and arithmetic", "learningResourceType": "lesson", "url": "https://remoon.is-a.dev/en/codewithremoon/lessons/#l-io-operators"}, {"@type": "LearningResource", "name": "Conditions and decisions", "learningResourceType": "lesson", "url": "https://remoon.is-a.dev/en/codewithremoon/lessons/#l-conditions"}, {"@type": "LearningResource", "name": "Loops", "learningResourceType": "lesson", "url": "https://remoon.is-a.dev/en/codewithremoon/lessons/#l-loops"}, {"@type": "LearningResource", "name": "Functions and splitting a program", "learningResourceType": "lesson", "url": "https://remoon.is-a.dev/en/codewithremoon/lessons/#l-functions"}, {"@type": "LearningResource", "name": "Arrays and vector", "learningResourceType": "lesson", "url": "https://remoon.is-a.dev/en/codewithremoon/lessons/#l-arrays-vectors"}, {"@type": "LearningResource", "name": "Strings with std::string", "learningResourceType": "lesson", "url": "https://remoon.is-a.dev/en/codewithremoon/lessons/#l-strings"}, {"@type": "LearningResource", "name": "Pointers and references", "learningResourceType": "lesson", "url": "https://remoon.is-a.dev/en/codewithremoon/lessons/#l-pointers-refs"}, {"@type": "LearningResource", "name": "Dynamic memory and RAII", "learningResourceType": "lesson", "url": "https://remoon.is-a.dev/en/codewithremoon/lessons/#l-dynamic-memory"}, {"@type": "LearningResource", "name": "struct and grouping data", "learningResourceType": "lesson", "url": "https://remoon.is-a.dev/en/codewithremoon/lessons/#l-structs"}, {"@type": "LearningResource", "name": "The stages of the software lifecycle", "learningResourceType": "lesson", "url": "https://remoon.is-a.dev/en/codewithremoon/lessons/#l-sdlc"}, {"@type": "LearningResource", "name": "A method for solving problems", "learningResourceType": "lesson", "url": "https://remoon.is-a.dev/en/codewithremoon/lessons/#l-problem-solving"}, {"@type": "LearningResource", "name": "Debugging and code review", "learningResourceType": "lesson", "url": "https://remoon.is-a.dev/en/codewithremoon/lessons/#l-debugging-review"}]}</script>
+<style>
+:root{--bg:#0b1220;--ink:#e8eef8;--mut:#9db0c8;--acc:#7fe3ff;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.95}
+.wrap{max-width:820px;margin:0 auto;padding:28px 18px 60px}
+a{color:var(--acc);text-decoration:none}
+.toc a{border-bottom:0;padding:1px 3px;border-radius:6px;background:rgba(127,227,255,.10)}
+.toc a:hover{background:rgba(127,227,255,.18)}
+.back:hover{border-color:var(--acc)}
+.next a{font-weight:600}
+h1{font-size:clamp(26px,6vw,40px);line-height:1.3;margin:.2em 0 .3em;font-weight:800}
+.lead{color:var(--mut);font-size:15.5px;margin:0 0 18px}
+.back{display:inline-block;margin-bottom:18px;font-size:14.5px;text-decoration:none;border:1px solid var(--line);padding:7px 14px;border-radius:999px}
+.toc{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 30px}
+.toc h2{font-size:16px;margin:6px 0 10px;color:var(--mut);font-weight:600}
+.toc ol{margin:0;padding-inline-start:20px}
+.toc li{margin:5px 0;font-size:15px}
+.toc .c{color:var(--mut);font-size:12.5px}
+.mod{margin:34px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.mod h2{font-size:clamp(20px,4.6vw,26px);font-weight:800;display:flex;gap:10px;align-items:baseline;margin:0 0 4px}
+.mod h2 .n{color:var(--acc);font-size:14px;font-weight:600;min-width:26px}
+.sub{color:var(--mut);font-size:14.5px;margin:0 0 14px}
+.les{margin:18px 0 0}
+.les h3{font-size:17.5px;font-weight:700;margin:0 0 8px}
+.les h2{font-size:16.5px;font-weight:700;margin:14px 0 6px;color:var(--acc)}
+.les p,.les li{font-size:15.5px;color:#dbe6f5}
+.les pre{background:#07101c;border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow:auto;direction:ltr;text-align:left;font-size:13.5px}
+.les code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.next{margin:26px 0 0;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04)}
+.credit{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:13.5px;color:var(--mut)}
+.credit a{color:inherit}
+</style>
+<link rel="stylesheet" href="/premium.css?v=20261206">
+<style>a.legal-links,.legal-links a{color:inherit!important;opacity:.8;text-decoration:none;border-bottom:1px solid currentColor}</style>
+<meta property="og:image" content="https://remoon.is-a.dev/og-portfolio.jpg">
+<meta property="og:title" content="Every course lesson on one page (1) | CodeWithRemoon">
+<meta property="og:description" content="Seventeen programming lessons in 4 modules (1-4 of 16): getting started, C++ basics, arrays, strings and pointers, and the software lifecycle. Free, no sign-up.">
+<meta property="og:url" content="https://remoon.is-a.dev/en/codewithremoon/lessons/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Remoon Esam"><meta name="copyright" content="© 2026 Remoon Esam — Egypt. All rights reserved."><link rel="canonical" href="https://remoon.is-a.dev/en/codewithremoon/lessons/"><link rel="alternate" hreflang="en" href="https://remoon.is-a.dev/en/codewithremoon/lessons/"><link rel="alternate" hreflang="ar" href="https://remoon.is-a.dev/codewithremoon/lessons/"><link rel="alternate" hreflang="x-default" href="https://remoon.is-a.dev/codewithremoon/lessons/"><link rel="preload" href="/fonts/g/g1.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/g/g2.woff2" as="font" type="font/woff2" crossorigin><style>code{word-break:break-all;overflow-wrap:anywhere}pre{overflow-x:auto;max-width:100%}</style>
+</head>
+<body>
+<script>if (window.top !== window.self) { try { window.top.location = window.self.location; } catch(e) { document.documentElement.style.display='none'; } }</script>
+<div class='wrap'>
+<a class='back' href='/en/codewithremoon/'>← Back to the platform</a>
+<h1>Every course lesson on one page</h1>
+<p class='lead'>Seventeen programming lessons in 4 modules (modules 1-4 of 16), all free and without sign-up. The full content is here so you can read it, print it, or find it in search.</p>
+<div class='toc'><h2>Modules</h2><ol><li><a href="#m-intro">Getting the start right</a> <span class="c">3 lessons</span></li><li><a href="#m-cpp-basics">C++ basics</a> <span class="c">6 lessons</span></li><li><a href="#m-cpp-memory">Arrays, strings and pointers</a> <span class="c">5 lessons</span></li><li><a href="#m-sdlc-problem-solving">Software lifecycle and problem solving</a> <span class="c">3 lessons</span></li></ol></div>
+<section class="mod" id="m-intro"><h2><span class="n">1</span>Getting the start right</h2><p class="sub">How to learn programming for real, set up your environment, and plan your time</p><article class="les" id="l-how-to-learn"><h3>How to learn programming properly</h3><h2>Programming is a hand skill, not something you memorise</h2>
+<p>The biggest mistake a beginner makes is thinking that learning means reading or watching. Programming is like driving: however much you read about driving, you will not be able to drive until you drive. The difference between someone who finishes a course and someone who actually learns is the number of lines they wrote with their own hands and the number of errors they fixed.</p>
+<p>The rule to work by: <strong>60% of your time writing code, and 40% reading and understanding</strong>. If you find yourself reading for two hours and not writing, stop and write.</p>
+<h2>The learning cycle that works</h2>
+<ol>
+<li><strong>Read the idea</strong> once, quickly, without trying to memorise it.</li>
+<li><strong>Write the example by hand</strong> without copying. If you copy, your brain is not processing.</li>
+<li><strong>Change it</strong>: change the values, delete a line, see what happens.</li>
+<li><strong>Do the exercise</strong> before you look at the solution.</li>
+<li><strong>Come back a day later</strong> without looking, and try to write it from memory.</li>
+</ol>
+<p>The fifth step is the one that makes the difference. Memory is fixed by recall, not by re-reading.</p>
+<h2>An error is not a problem, the error is the lesson</h2>
+<p>Every professional programmer spends hours hunting for a semicolon or an extra letter. What matters is that you learn to read the error message instead of being afraid of it:</p>
+<ul>
+<li><code>error: expected &#39;;&#39; before &#39;}&#39; token</code> means a <code>;</code> is missing before the brace.</li>
+<li><code>error: &#39;x&#39; was not declared in this scope</code> means you are using a variable that is not defined in that place.</li>
+<li><code>warning</code> is not an error that stops the build, but it usually tells you something is not right.</li>
+</ul>
+<p><aside class="callout tip"><div class="callout-title">Read the message from the top</div><div class="callout-body"><p>The compiler gives you the exact line number. Start from the <strong>first</strong> error, not the last one, because the first error creates a chain of fake errors after it.</p>
+</div></aside></p>
+<h2>The rhythm of learning</h2>
+<p>Half an hour every day beats five hours every Friday. The brain fixes a skill through spaced repetition. If you have 140 hours ahead of you, spread them over 4-6 months at 6-8 hours a week, not one month of pressure.</p>
+<p><aside class="callout warn"><div class="callout-title">Do not collect courses</div><div class="callout-body"><p>If you open a new course every time you feel you do not understand, you will stay on the first lesson of every course. Close everything, and walk one path to the end.</p>
+</div></aside></p>
+<p><aside class="callout task"><div class="callout-title">Exercise</div><div class="callout-body"><p>Write in a notebook three things you want to build with programming (for example: a site for summaries, a WhatsApp bot, a small game). You will come back to them at the end of every stage, and they are what will keep you from quitting.</p>
+</div></aside></p>
+</article><article class="les" id="l-setup"><h3>Set up your environment and your first program</h3><h2>What you actually need</h2>
+<p>You need two things only: a <strong>compiler</strong> and a <strong>code editor</strong>. The rest is detail.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Who it suits</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>g++ on Linux / MinGW on Windows</td>
+<td>Anyone who wants to understand the basics</td>
+<td>Free, and runs from the terminal</td>
+</tr>
+<tr>
+<td>Visual Studio Community</td>
+<td>Windows, large projects</td>
+<td>Free for personal use</td>
+</tr>
+<tr>
+<td>VS Code + the C/C++ extension</td>
+<td>Most people</td>
+<td>A light editor plus a separate compiler</td>
+</tr>
+<tr>
+<td>An online compiler (OnlineGDB)</td>
+<td>Your first day, or a weak machine</td>
+<td>Free, but it needs internet</td>
+</tr>
+</tbody></table>
+<h2>Your first program: understand every line</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">std</span>::<span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"Hello, Remoon!"</span> &lt;&lt; <span class="tok-kw">std</span>::<span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><ul>
+<li><code>#include &lt;iostream&gt;</code>: we tell the compiler to bring in the input/output stream library.</li>
+<li><code>int main()</code>: the starting point. Every C++ program begins here. The <code>int</code> means the function returns a whole number.</li>
+<li><code>std::cout</code>: the standard output channel (the screen). <code>&lt;&lt;</code> puts whatever follows into the channel.</li>
+<li><code>std::endl</code>: a new line plus flushing the buffer.</li>
+<li><code>return 0;</code>: the exit code. Zero means &quot;finished successfully&quot;.</li>
+</ul>
+<h2>Compiling and running</h2>
+<figure class="code"><figcaption><span class="code-lang">BASH</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code>g++ main.cpp -o main
+./main</code></pre></figure><p>The first line compiles the file into a program called <code>main</code>. The second runs it. If you forget <code>-o main</code>, the compiler names the file <code>a.out</code>.</p>
+<p><aside class="callout note"><div class="callout-title">Why is C++ hard at the start?</div><div class="callout-body"><p>Because it makes you deal with the details of the machine: types, memory, files. That is not a flaw, it is the reason C++ is still used in systems, games and programs that need speed. That difficulty is what teaches you to think properly.</p>
+</div></aside></p>
+<p><aside class="callout task"><div class="callout-title">Exercise</div><div class="callout-body"><ol>
+<li>Write the program above, compile it, and run it.</li>
+<li>Change the text to your own name.</li>
+<li>Remove the <code>;</code> from the <code>return 0</code> line, and read the whole error message.</li>
+<li>Remove <code>#include &lt;iostream&gt;</code> and see what the error looks like.</li>
+</ol>
+</div></aside></p>
+</article><article class="les" id="l-plan"><h3>The 140-hour plan</h3><h2>How to split 140 hours across the curriculum</h2>
+<p>The curriculum ahead is built on the path of a complete programming diploma. A realistic split of the time (including exercises and projects) looks like this:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Suggested hours</th>
+<th>What you get</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C++ basics and logic</td>
+<td>25</td>
+<td>You write small programs yourself</td>
+</tr>
+<tr>
+<td>Arrays, pointers and functions</td>
+<td>15</td>
+<td>You understand memory and references</td>
+</tr>
+<tr>
+<td>OOP and SOLID</td>
+<td>20</td>
+<td>You design classes properly</td>
+</tr>
+<tr>
+<td>Algorithms and data structures</td>
+<td>30</td>
+<td>You analyse and pick the right solution</td>
+</tr>
+<tr>
+<td>Databases and SQL</td>
+<td>15</td>
+<td>You design a table and write a query</td>
+</tr>
+<tr>
+<td>STL, exceptions and files</td>
+<td>10</td>
+<td>You write professional C++ code</td>
+</tr>
+<tr>
+<td>Design patterns and testing</td>
+<td>10</td>
+<td>Code that can grow and be tested</td>
+</tr>
+<tr>
+<td>AI, interviews and career paths</td>
+<td>15</td>
+<td>You get ready for the market</td>
+</tr>
+</tbody></table>
+<h2>A simple weekly schedule</h2>
+<ul>
+<li><strong>45 minutes a day</strong>: one lesson plus its exercise.</li>
+<li><strong>Two hours twice a week</strong>: a small project or algorithm practice.</li>
+<li><strong>One hour every week</strong>: flash card review plus a module test.</li>
+</ul>
+<h2>How to take notes properly</h2>
+<p>Do not copy the explanation. Write only three things per lesson:</p>
+<ol>
+<li><strong>The idea in one line</strong>: &quot;a pointer stores an address in memory&quot;.</li>
+<li><strong>A small example</strong> you wrote yourself.</li>
+<li><strong>A mistake you made</strong> and how you fixed it.</li>
+</ol>
+<p>Those notes are what you will go back to before an interview, not the book.</p>
+<p><aside class="callout tip"><div class="callout-title">The project rule</div><div class="callout-body"><p>After every module, build something small that works. It does not have to be pretty. A program that runs and does one thing right is stronger on a CV than ten courses you finished.</p>
+</div></aside></p>
+</article></section>
+<section class="mod" id="m-cpp-basics"><h2><span class="n">2</span>C++ basics</h2><p class="sub">From your first line of code to loops and functions</p><article class="les" id="l-hello"><h3>Your first program, line by line</h3><h2>The first program line by line</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"Welcome to C++"</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><ul>
+<li><code>#include &lt;iostream&gt;</code>: a preprocessor instruction that pastes in the input/output library.</li>
+<li><code>using namespace std;</code>: lets you write <code>cout</code> instead of <code>std::cout</code>. Convenient while learning, but in large projects it is better to write <code>std::</code> explicitly.</li>
+<li><code>cout &lt;&lt; &quot;...&quot;</code>: printing. The <code>&lt;&lt;</code> sign sends the data to the screen.</li>
+<li><code>endl</code>: a new line.</li>
+<li><code>return 0;</code>: finish successfully.</li>
+</ul>
+<h2>Comments</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-com">// a one-line comment</span>
+<span class="tok-com">/* a comment
+   over more than one line */</span></code></pre></figure><p>Comments are for the people who will read the code later (including you in a month). Write <strong>why</strong> you did it, not <strong>what</strong> it does.</p>
+<h2>First-day errors</h2>
+<p><aside class="callout warn"><div class="callout-title">The five most common mistakes</div><div class="callout-body"><ol>
+<li>Forgetting the <code>;</code> at the end of the line.</li>
+<li>Using <code>&lt;&lt;</code> instead of <code>&gt;&gt;</code> (or the other way round).</li>
+<li>Writing <code>Main</code> with a capital letter (C++ is case sensitive).</li>
+<li>Forgetting <code>#include &lt;iostream&gt;</code>.</li>
+<li>Typing curly quotes instead of the straight English ones. These are not easy to spot.</li>
+</ol>
+</div></aside></p>
+<h2>A useful shortcut</h2>
+<p>If you do not want to write <code>std::</code> every time and do not want <code>using namespace std;</code> in the whole file, write this at the top of the file:</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">std</span>::<span class="tok-kw">cout</span>;
+<span class="tok-kw">using</span> <span class="tok-kw">std</span>::<span class="tok-kw">endl</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"Hello"</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><aside class="callout task"><div class="callout-title">Exercise</div><div class="callout-body"><p>Write a program that prints three lines: your name, your age, and the goal you want to reach with programming. Use <code>cout</code> once only, with several <code>&lt;&lt;</code>.</p>
+</div></aside></p>
+</article><article class="les" id="l-variables"><h3>Variables and data types</h3><h2>A variable is a box with a type</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-kw">int</span> age = <span class="tok-num">19</span>;          <span class="tok-com">// a whole number</span>
+<span class="tok-kw">double</span> price = <span class="tok-num">49.99</span>;  <span class="tok-com">// a decimal number</span>
+<span class="tok-kw">char</span> grade = <span class="tok-str">'A'</span>;      <span class="tok-com">// a single character</span>
+<span class="tok-kw">bool</span> isStudent = <span class="tok-kw">true</span>; <span class="tok-com">// true or false</span>
+<span class="tok-kw">string</span> name = <span class="tok-str">"Remoon"</span>; <span class="tok-com">// text (needs &lt;string&gt;)</span></code></pre></figure><p>Every type has a size in memory, and the size decides the largest value it can hold:</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Usual size</th>
+<th>Approximate range</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>int</code></td>
+<td>4 bytes</td>
+<td>±2.1 billion</td>
+</tr>
+<tr>
+<td><code>long long</code></td>
+<td>8 bytes</td>
+<td>±9.2 quintillion</td>
+</tr>
+<tr>
+<td><code>double</code></td>
+<td>8 bytes</td>
+<td>about 15 significant digits</td>
+</tr>
+<tr>
+<td><code>char</code></td>
+<td>1 byte</td>
+<td>one character or -128..127</td>
+</tr>
+<tr>
+<td><code>bool</code></td>
+<td>1 byte</td>
+<td>true/false</td>
+</tr>
+</tbody></table>
+<p>The size is not 100% guaranteed on every platform, which is why C++ gives us <code>sizeof</code> when we need to check:</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-kw">sizeof</span>(<span class="tok-kw">int</span>) &lt;&lt; <span class="tok-str">" bytes"</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-kw">sizeof</span>(<span class="tok-kw">double</span>) &lt;&lt; <span class="tok-str">" bytes"</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><h2>Initialising matters more than declaring</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-kw">int</span> a;        <span class="tok-com">// declared without a value — its value is undefined (garbage)</span>
+<span class="tok-kw">int</span> b = <span class="tok-num">0</span>;    <span class="tok-com">// copy initialisation</span>
+<span class="tok-kw">int</span> c{<span class="tok-num">0</span>};     <span class="tok-com">// brace initialisation — the best choice in modern C++</span></code></pre></figure><p>An uninitialised variable takes a random value from memory, and that is a source of strange bugs. <strong>Initialise every variable.</strong></p>
+<h2>const and auto</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-kw">const</span> <span class="tok-kw">double</span> <span class="tok-type">PI</span> = <span class="tok-num">3.14159</span>;  <span class="tok-com">// cannot be changed after this</span>
+<span class="tok-kw">auto</span> count = <span class="tok-num">10</span>;            <span class="tok-com">// the compiler works out the type (int)</span>
+<span class="tok-kw">auto</span> ratio = <span class="tok-num">1.5</span>;           <span class="tok-com">// double</span></code></pre></figure><p>Use <code>const</code> for any value that should never change. It prevents mistakes and tells the reader the value is fixed.</p>
+<h2>Names</h2>
+<ul>
+<li>A clear name: <code>totalPrice</code> is better than <code>tp</code>.</li>
+<li>Do not start with a digit.</li>
+<li>Do not use reserved words such as <code>int</code> or <code>return</code>.</li>
+<li>C++ is case sensitive: <code>total</code> and <code>Total</code> are different.</li>
+</ul>
+<p><aside class="callout warn"><div class="callout-title">Overflow</div><div class="callout-body"><p>If you put a number larger than the type's range, the value wraps around and gives you a wrong number with no error at all. For example: <code>int</code> reaches 2147483647, and adding one makes it -2147483648.</p>
+</div></aside></p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;climits&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">int</span> maxInt = <span class="tok-type">INT_MAX</span>;
+    <span class="tok-kw">cout</span> &lt;&lt; maxInt &lt;&lt; <span class="tok-kw">endl</span>;       <span class="tok-com">// 2147483647</span>
+    <span class="tok-kw">cout</span> &lt;&lt; maxInt + <span class="tok-num">1</span> &lt;&lt; <span class="tok-kw">endl</span>;   <span class="tok-com">// -2147483648 (overflow)</span>
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><aside class="callout task"><div class="callout-title">Exercise</div><div class="callout-body"><p>Declare variables for a person's details: name (string), age (int), height in metres (double), and whether they are a student (bool). Print them all on one line.</p>
+</div></aside></p>
+</article><article class="les" id="l-io-operators"><h3>Input and arithmetic</h3><h2>Reading from the user</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">string</span>&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">string</span> name;
+    <span class="tok-kw">int</span> age;
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"Your name? "</span>;
+    <span class="tok-kw">cin</span> &gt;&gt; name;
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"Your age? "</span>;
+    <span class="tok-kw">cin</span> &gt;&gt; age;
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"Hello "</span> &lt;&lt; name &lt;&lt; <span class="tok-str">", you are "</span> &lt;&lt; age &lt;&lt; <span class="tok-str">" years old"</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><code>cin &gt;&gt;</code> reads up to the first space. If you want to read a whole line that contains spaces, use <code>getline</code>:</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">string</span>&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">string</span> fullName;
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"Your full name? "</span>;
+    getline(<span class="tok-kw">cin</span>, fullName);
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"Hello "</span> &lt;&lt; fullName &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><aside class="callout warn"><div class="callout-title">cin followed by getline</div><div class="callout-body"><p>If you use <code>cin &gt;&gt;</code> and then <code>getline</code>, you will find that getline read an empty line. The reason is that <code>cin &gt;&gt;</code> left the newline character in the buffer. The fix: <code>cin.ignore()</code> before the getline.</p>
+</div></aside></p>
+<h2>Arithmetic</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-kw">int</span> a = <span class="tok-num">7</span>, b = <span class="tok-num">2</span>;
+<span class="tok-kw">cout</span> &lt;&lt; a + b &lt;&lt; <span class="tok-kw">endl</span>;  <span class="tok-com">// 9</span>
+<span class="tok-kw">cout</span> &lt;&lt; a - b &lt;&lt; <span class="tok-kw">endl</span>;  <span class="tok-com">// 5</span>
+<span class="tok-kw">cout</span> &lt;&lt; a * b &lt;&lt; <span class="tok-kw">endl</span>;  <span class="tok-com">// 14</span>
+<span class="tok-kw">cout</span> &lt;&lt; a / b &lt;&lt; <span class="tok-kw">endl</span>;  <span class="tok-com">// 3  ← integer division!</span>
+<span class="tok-kw">cout</span> &lt;&lt; a % b &lt;&lt; <span class="tok-kw">endl</span>;  <span class="tok-com">// 1  ← the remainder</span></code></pre></figure><h2>Integer division</h2>
+<p><code>7 / 2</code> equals <code>3</code>, not <code>3.5</code>, because both sides are <code>int</code>. To get the fraction, at least one side has to be a decimal type:</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">int</span> a = <span class="tok-num">7</span>, b = <span class="tok-num">2</span>;
+    <span class="tok-kw">cout</span> &lt;&lt; a / b &lt;&lt; <span class="tok-kw">endl</span>;              <span class="tok-com">// 3</span>
+    <span class="tok-kw">cout</span> &lt;&lt; (<span class="tok-kw">double</span>)a / b &lt;&lt; <span class="tok-kw">endl</span>;      <span class="tok-com">// 3.5</span>
+    <span class="tok-kw">cout</span> &lt;&lt; a / <span class="tok-num">2.0</span> &lt;&lt; <span class="tok-kw">endl</span>;            <span class="tok-com">// 3.5</span>
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><h2>Shortcuts</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-kw">int</span> x = <span class="tok-num">10</span>;
+x += <span class="tok-num">5</span>;   <span class="tok-com">// x = 15</span>
+x -= <span class="tok-num">3</span>;   <span class="tok-com">// x = 12</span>
+x *= <span class="tok-num">2</span>;   <span class="tok-com">// x = 24</span>
+x /= <span class="tok-num">4</span>;   <span class="tok-com">// x = 6</span>
+x++;      <span class="tok-com">// x = 7</span>
+x--;      <span class="tok-com">// x = 6</span></code></pre></figure><h2>Operator precedence</h2>
+<p>Multiplication and division come before addition and subtraction. Brackets change the order:</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-kw">int</span> r1 = <span class="tok-num">2</span> + <span class="tok-num">3</span> * <span class="tok-num">4</span>;    <span class="tok-com">// 14</span>
+<span class="tok-kw">int</span> r2 = (<span class="tok-num">2</span> + <span class="tok-num">3</span>) * <span class="tok-num">4</span>;  <span class="tok-com">// 20</span></code></pre></figure><p><aside class="callout task"><div class="callout-title">Exercise</div><div class="callout-body"><p>Write a program that reads the price of a meal and the number of people, works out the total, adds 14% tax, and prints the result with two decimal places. Use <code>#include &lt;iomanip&gt;</code> and <code>fixed &lt;&lt; setprecision(2)</code>.</p>
+</div></aside></p>
+</article><article class="les" id="l-conditions"><h3>Conditions and decisions</h3><h2>if / else</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">int</span> score;
+    <span class="tok-kw">cin</span> &gt;&gt; score;
+    <span class="tok-kw">if</span> (score &gt;= <span class="tok-num">90</span>) {
+        <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"Excellent"</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    } <span class="tok-kw">else</span> <span class="tok-kw">if</span> (score &gt;= <span class="tok-num">75</span>) {
+        <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"Very good"</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    } <span class="tok-kw">else</span> <span class="tok-kw">if</span> (score &gt;= <span class="tok-num">50</span>) {
+        <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"Pass"</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    } <span class="tok-kw">else</span> {
+        <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"Fail"</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    }
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p>The compiler tests the conditions in order, and the first true one runs while the rest are skipped. That is why the order matters: if you started with <code>score &gt;= 50</code>, anyone above 50 would get &quot;Pass&quot;, even with 95.</p>
+<h2>Comparison and logic operators</h2>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>==</code></td>
+<td>equal to</td>
+</tr>
+<tr>
+<td><code>!=</code></td>
+<td>not equal to</td>
+</tr>
+<tr>
+<td><code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code></td>
+<td>comparisons</td>
+</tr>
+<tr>
+<td><code>&amp;&amp;</code></td>
+<td>and (both must be true)</td>
+</tr>
+<tr>
+<td><code>||</code></td>
+<td>or (at least one is true)</td>
+</tr>
+<tr>
+<td><code>!</code></td>
+<td>not</td>
+</tr>
+</tbody></table>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-kw">int</span> age = <span class="tok-num">20</span>;
+<span class="tok-kw">bool</span> hasId = <span class="tok-kw">true</span>;
+<span class="tok-kw">if</span> (age &gt;= <span class="tok-num">18</span> &amp;&amp; hasId) {
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"Entry allowed"</span> &lt;&lt; <span class="tok-kw">endl</span>;
+}</code></pre></figure><p><aside class="callout warn"><div class="callout-title">= is not ==</div><div class="callout-body"><p><code>if (x = 5)</code> assigns 5 to x and returns 5 (so it is always true). The correct form is <code>if (x == 5)</code>. If the compiler warns you about it, listen.</p>
+</div></aside></p>
+<h2>switch</h2>
+<p>For when you compare one variable against several fixed values:</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">char</span> op;
+    <span class="tok-kw">cin</span> &gt;&gt; op;
+    <span class="tok-kw">switch</span> (op) {
+        <span class="tok-kw">case</span> <span class="tok-str">'+'</span>:
+            <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"addition"</span> &lt;&lt; <span class="tok-kw">endl</span>;
+            <span class="tok-kw">break</span>;
+        <span class="tok-kw">case</span> <span class="tok-str">'-'</span>:
+            <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"subtraction"</span> &lt;&lt; <span class="tok-kw">endl</span>;
+            <span class="tok-kw">break</span>;
+        <span class="tok-kw">default</span>:
+            <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"unknown operation"</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    }
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><code>break</code> matters: without it the execution falls through into the next case.</p>
+<h2>The ternary operator</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-kw">int</span> a = <span class="tok-num">5</span>, b = <span class="tok-num">9</span>;
+<span class="tok-kw">int</span> max = (a &gt; b) ? a : b;
+<span class="tok-kw">cout</span> &lt;&lt; max &lt;&lt; <span class="tok-kw">endl</span>;  <span class="tok-com">// 9</span></code></pre></figure><h2>Short-circuit evaluation</h2>
+<p>In <code>A &amp;&amp; B</code>, if A is false then B is not evaluated at all. That is useful for safety:</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-kw">if</span> (count != <span class="tok-num">0</span> &amp;&amp; total / count &gt; <span class="tok-num">10</span>) { <span class="tok-com">/* safe */</span> }</code></pre></figure><p><aside class="callout task"><div class="callout-title">Exercise</div><div class="callout-body"><p>Write a program that reads a year and says whether it is a leap year. The rule: divisible by 4, except when divisible by 100, except when divisible by 400.</p>
+</div></aside></p>
+</article><article class="les" id="l-loops"><h3>Loops</h3><h2>Why loops</h2>
+<p>If you want to print the numbers from 1 to 100, you are not going to write 100 <code>cout</code> lines. A loop repeats a block of code a number of times or until a condition is met.</p>
+<h2>for</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">1</span>; i &lt;= <span class="tok-num">5</span>; i++) {
+        <span class="tok-kw">cout</span> &lt;&lt; i &lt;&lt; <span class="tok-str">" "</span>;
+    }
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p>The <code>for</code> has three parts: <strong>start</strong> (<code>int i = 1</code>), <strong>condition</strong> (<code>i &lt;= 5</code>), <strong>step</strong> (<code>i++</code>). The condition is checked before every round.</p>
+<h2>while</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">int</span> n = <span class="tok-num">5</span>;
+    <span class="tok-kw">while</span> (n &gt; <span class="tok-num">0</span>) {
+        <span class="tok-kw">cout</span> &lt;&lt; n &lt;&lt; <span class="tok-str">" "</span>;
+        n--;
+    }
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><code>while</code> suits cases where the number of rounds is not known in advance, such as reading until the user enters 0.</p>
+<h2>do-while</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">int</span> x;
+    <span class="tok-kw">do</span> {
+        <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"Enter a number above zero: "</span>;
+        <span class="tok-kw">cin</span> &gt;&gt; x;
+    } <span class="tok-kw">while</span> (x &lt;= <span class="tok-num">0</span>);
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"Good: "</span> &lt;&lt; x &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p>The difference: <code>do-while</code> runs the block <strong>at least once</strong> before it checks the condition.</p>
+<h2>break and continue</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">1</span>; i &lt;= <span class="tok-num">10</span>; i++) {
+        <span class="tok-kw">if</span> (i == <span class="tok-num">7</span>) <span class="tok-kw">break</span>;
+        <span class="tok-kw">if</span> (i % <span class="tok-num">2</span> == <span class="tok-num">0</span>) <span class="tok-kw">continue</span>;
+        <span class="tok-kw">cout</span> &lt;&lt; i &lt;&lt; <span class="tok-str">" "</span>;
+    }
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p>The output: <code>1 3 5</code>. <code>break</code> leaves the loop, and <code>continue</code> skips the rest of the body and moves to the next round.</p>
+<h2>Nested loops</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">1</span>; i &lt;= <span class="tok-num">3</span>; i++) {
+        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> j = <span class="tok-num">1</span>; j &lt;= <span class="tok-num">3</span>; j++) {
+            <span class="tok-kw">cout</span> &lt;&lt; i &lt;&lt; <span class="tok-str">"x"</span> &lt;&lt; j &lt;&lt; <span class="tok-str">"="</span> &lt;&lt; i * j &lt;&lt; <span class="tok-str">"\t"</span>;
+        }
+        <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    }
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p>The inner loop runs a full round for every round of the outer one. The total number of rounds is their product.</p>
+<p><aside class="callout warn"><div class="callout-title">Infinite loop</div><div class="callout-body"><p>If the condition stays true forever (you forgot <code>i++</code>, for example), the program hangs. If that happens in the terminal, press Ctrl+C.</p>
+</div></aside></p>
+<p><aside class="callout task"><div class="callout-title">Exercise</div><div class="callout-body"><p>Write a program that prints the multiplication table from 1 to 10 in a tidy layout, then prints the sum of every even number from 1 to 100.</p>
+</div></aside></p>
+</article><article class="les" id="l-functions"><h3>Functions and splitting a program</h3><h2>Why functions</h2>
+<p>As the code grows, you need to split it into small named parts. A function takes inputs (parameters), does work, and returns a result (return value). The benefit: reuse, easier testing, and readable code.</p>
+<h2>Your first function</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> add(<span class="tok-kw">int</span> a, <span class="tok-kw">int</span> b) {
+    <span class="tok-kw">return</span> a + b;
+}
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">cout</span> &lt;&lt; add(<span class="tok-num">3</span>, <span class="tok-num">4</span>) &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">cout</span> &lt;&lt; add(<span class="tok-num">10</span>, <span class="tok-num">20</span>) &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><ul>
+<li><code>int</code> before the name: the type of the returned value.</li>
+<li><code>(int a, int b)</code>: the inputs.</li>
+<li><code>return</code>: sends back the value and ends the function.</li>
+</ul>
+<h2>A function that returns nothing</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">void</span> printLine(<span class="tok-kw">int</span> n) {
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">0</span>; i &lt; n; i++) <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"-"</span>;
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-kw">endl</span>;
+}
+
+<span class="tok-kw">int</span> main() {
+    printLine(<span class="tok-num">12</span>);
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><code>void</code> means &quot;no returned value&quot;.</p>
+<h2>The prototype</h2>
+<p>If the function is defined after <code>main</code>, you have to declare it before:</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> square(<span class="tok-kw">int</span> x);
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">cout</span> &lt;&lt; square(<span class="tok-num">5</span>) &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}
+
+<span class="tok-kw">int</span> square(<span class="tok-kw">int</span> x) {
+    <span class="tok-kw">return</span> x * x;
+}</code></pre></figure><h2>Pass by value vs pass by reference</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">void</span> byValue(<span class="tok-kw">int</span> x) { x = <span class="tok-num">100</span>; }
+<span class="tok-kw">void</span> byRef(<span class="tok-kw">int</span> &amp;x) { x = <span class="tok-num">100</span>; }
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">int</span> a = <span class="tok-num">5</span>, b = <span class="tok-num">5</span>;
+    byValue(a);
+    byRef(b);
+    <span class="tok-kw">cout</span> &lt;&lt; a &lt;&lt; <span class="tok-str">" "</span> &lt;&lt; b &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p>The output is <code>5 100</code>. <strong>By value</strong>: the function works on a copy. <strong>By reference</strong> (<code>&amp;</code>): the function works on the original.</p>
+<p>Use a reference when you need to modify, or when copying is expensive (like a large string), and <code>const &amp;</code> when you want to read without modifying.</p>
+<h2>Default values and overloading</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> power(<span class="tok-kw">int</span> base, <span class="tok-kw">int</span> exp = <span class="tok-num">2</span>) {
+    <span class="tok-kw">int</span> r = <span class="tok-num">1</span>;
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">0</span>; i &lt; exp; i++) r *= base;
+    <span class="tok-kw">return</span> r;
+}
+
+<span class="tok-kw">double</span> area(<span class="tok-kw">double</span> r) { <span class="tok-kw">return</span> <span class="tok-num">3.14159</span> * r * r; }
+<span class="tok-kw">int</span> area(<span class="tok-kw">int</span> w, <span class="tok-kw">int</span> h) { <span class="tok-kw">return</span> w * h; }
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">cout</span> &lt;&lt; power(<span class="tok-num">5</span>) &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">cout</span> &lt;&lt; power(<span class="tok-num">2</span>, <span class="tok-num">10</span>) &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">cout</span> &lt;&lt; area(<span class="tok-num">2.0</span>) &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">cout</span> &lt;&lt; area(<span class="tok-num">3</span>, <span class="tok-num">4</span>) &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><ul>
+<li><strong>Default value</strong>: if the caller does not pass it, the default is used.</li>
+<li><strong>Overloading</strong>: more than one function with the same name and different parameters.</li>
+</ul>
+<h2>Scope</h2>
+<p>A variable declared inside a function is local: it is born when the function runs and dies after it. Global variables exist, but it is better to avoid them because they make changes hard to trace.</p>
+<p><aside class="callout task"><div class="callout-title">Exercise</div><div class="callout-body"><p>Write a function <code>isPrime(int n)</code> that returns <code>true</code> if the number is prime, and use it in <code>main</code> to print every prime from 1 to 100.</p>
+</div></aside></p>
+</article></section>
+<section class="mod" id="m-cpp-memory"><h2><span class="n">3</span>Arrays, strings and pointers</h2><p class="sub">How C++ actually handles memory</p><article class="les" id="l-arrays-vectors"><h3>Arrays and vector</h3><h2>Why we need an array</h2>
+<p>If you want to store the marks of 30 students, you are not going to make 30 variables. An array reserves space for a number of elements of the same type, next to each other in memory, and you reach each one by its index.</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">int</span> marks[<span class="tok-num">5</span>] = {<span class="tok-num">70</span>, <span class="tok-num">85</span>, <span class="tok-num">90</span>, <span class="tok-num">60</span>, <span class="tok-num">100</span>};
+    <span class="tok-kw">int</span> sum = <span class="tok-num">0</span>;
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">0</span>; i &lt; <span class="tok-num">5</span>; i++) {
+        sum += marks[i];
+    }
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"Total: "</span> &lt;&lt; sum &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"Average: "</span> &lt;&lt; sum / <span class="tok-num">5.0</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p>The index starts at <strong>0</strong>. An array of 5 elements runs from <code>marks[0]</code> to <code>marks[4]</code>.</p>
+<p><aside class="callout warn"><div class="callout-title">The most common mistake</div><div class="callout-body"><p><code>marks[5]</code> is out of bounds. C++ will not stop the program and will not necessarily print a message. This is <strong>undefined behaviour</strong>: it might print a random value, it might corrupt other data, and it might &quot;work&quot; today and fail tomorrow. Most of the old security holes in C and C++ come from exactly this.</p>
+</div></aside></p>
+<h2>std::vector: the default choice</h2>
+<p>A raw array has a fixed size and does not know its own size. <code>std::vector</code> grows by itself and knows its size.</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">vector</span>&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt; v;
+    v.<span class="tok-kw">push_back</span>(<span class="tok-num">10</span>);
+    v.<span class="tok-kw">push_back</span>(<span class="tok-num">20</span>);
+    v.<span class="tok-kw">push_back</span>(<span class="tok-num">30</span>);
+
+    <span class="tok-kw">for</span> (<span class="tok-kw">size_t</span> i = <span class="tok-num">0</span>; i &lt; v.size(); i++) {
+        <span class="tok-kw">cout</span> &lt;&lt; v[i] &lt;&lt; <span class="tok-str">" "</span>;
+    }
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-kw">endl</span>;
+
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> x : v) {        <span class="tok-com">// range-based for</span>
+        <span class="tok-kw">cout</span> &lt;&lt; x * <span class="tok-num">2</span> &lt;&lt; <span class="tok-str">" "</span>;
+    }
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-kw">endl</span>;
+
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"first: "</span> &lt;&lt; v.front() &lt;&lt; <span class="tok-str">", last: "</span> &lt;&lt; v.back() &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"at(1) = "</span> &lt;&lt; v.at(<span class="tok-num">1</span>) &lt;&lt; <span class="tok-kw">endl</span>;   <span class="tok-com">// at() checks the bounds and throws</span>
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><aside class="callout tip"><div class="callout-title">The rule</div><div class="callout-body"><p>In any new code use <code>vector</code> unless you have a strong reason for a raw array. <code>at(i)</code> checks the bounds, and <code>[i]</code> is faster but does not check.</p>
+</div></aside></p>
+<h2>A two-dimensional array</h2>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">vector</span>&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">vector</span>&lt;<span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt;&gt; grid(<span class="tok-num">3</span>, <span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt;(<span class="tok-num">4</span>, <span class="tok-num">0</span>));   <span class="tok-com">// 3 rows × 4 columns, all zeros</span>
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> r = <span class="tok-num">0</span>; r &lt; <span class="tok-num">3</span>; r++)
+        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> c = <span class="tok-num">0</span>; c &lt; <span class="tok-num">4</span>; c++)
+            grid[r][c] = r * <span class="tok-num">4</span> + c;
+
+    <span class="tok-kw">for</span> (<span class="tok-kw">const</span> <span class="tok-kw">auto</span>&amp; row : grid) {
+        <span class="tok-kw">for</span> (<span class="tok-kw">int</span> x : row) <span class="tok-kw">cout</span> &lt;&lt; x &lt;&lt; <span class="tok-str">"\t"</span>;
+        <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    }
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><aside class="callout task"><div class="callout-title">Try it yourself</div><div class="callout-body"><ol>
+<li>Write a program that reads 10 numbers into a vector and prints the <strong>largest</strong> and the <strong>smallest</strong> without using <code>sort</code>.</li>
+<li>Write a function <code>reverseVector</code> that reverses the order in place (use two indexes: one from the start and one from the end).</li>
+<li>Build the 1 to 10 multiplication table in a two-dimensional array and print it.</li>
+</ol>
+</div></aside></p>
+</article><article class="les" id="l-strings"><h3>Strings with std::string</h3><h2>Text in C++</h2>
+<p><code>std::string</code> manages its own memory and comes with ready-made functions. (In old C a string was a char array ending with <code>&#39;\0&#39;</code>, and that was a source of many bugs. Avoid it in new code.)</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">string</span>&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">string</span> s = <span class="tok-str">"Hello, World"</span>;
+    <span class="tok-kw">cout</span> &lt;&lt; s.size() &lt;&lt; <span class="tok-kw">endl</span>;            <span class="tok-com">// 12</span>
+    <span class="tok-kw">cout</span> &lt;&lt; s[<span class="tok-num">0</span>] &lt;&lt; <span class="tok-kw">endl</span>;                <span class="tok-com">// H</span>
+    <span class="tok-kw">cout</span> &lt;&lt; s.substr(<span class="tok-num">7</span>, <span class="tok-num">5</span>) &lt;&lt; <span class="tok-kw">endl</span>;      <span class="tok-com">// World  (from position 7, 5 characters)</span>
+    <span class="tok-kw">cout</span> &lt;&lt; s.find(<span class="tok-str">"World"</span>) &lt;&lt; <span class="tok-kw">endl</span>;     <span class="tok-com">// 7</span>
+    <span class="tok-kw">cout</span> &lt;&lt; (s.find(<span class="tok-str">"xyz"</span>) == <span class="tok-kw">string</span>::npos ? <span class="tok-str">"not found"</span> : <span class="tok-str">"found"</span>) &lt;&lt; <span class="tok-kw">endl</span>;
+
+    s += <span class="tok-str">"!"</span>;
+    s.insert(<span class="tok-num">0</span>, <span class="tok-str">"&gt;&gt; "</span>);
+    <span class="tok-kw">cout</span> &lt;&lt; s &lt;&lt; <span class="tok-kw">endl</span>;
+
+    <span class="tok-kw">string</span> a = <span class="tok-str">"apple"</span>, b = <span class="tok-str">"banana"</span>;
+    <span class="tok-kw">cout</span> &lt;&lt; (a &lt; b) &lt;&lt; <span class="tok-kw">endl</span>;             <span class="tok-com">// 1: alphabetical comparison</span>
+    <span class="tok-kw">cout</span> &lt;&lt; (a == <span class="tok-str">"apple"</span>) &lt;&lt; <span class="tok-kw">endl</span>;      <span class="tok-com">// 1</span>
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><h2>Reading a whole line</h2>
+<p><code>cin &gt;&gt; s</code> reads one word only (it stops at the space). To read a whole line:</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">string</span>&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">int</span> age;
+    <span class="tok-kw">string</span> fullName;
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"Age: "</span>;
+    <span class="tok-kw">cin</span> &gt;&gt; age;
+    <span class="tok-kw">cin</span>.ignore();                 <span class="tok-com">// throws away the Enter left in the buffer</span>
+    <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"Full name: "</span>;
+    getline(<span class="tok-kw">cin</span>, fullName);
+    <span class="tok-kw">cout</span> &lt;&lt; fullName &lt;&lt; <span class="tok-str">" ("</span> &lt;&lt; age &lt;&lt; <span class="tok-str">")"</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><aside class="callout warn"><div class="callout-title">If you forget cin.ignore()</div><div class="callout-body"><p>After <code>cin &gt;&gt; age</code> the <code>\n</code> stays in the buffer, so the first <code>getline</code> reads it as an empty line and skips what you typed. This is one of the questions beginners ask most.</p>
+</div></aside></p>
+<h2>Passing a string to a function</h2>
+<p>Copying costs more as the string grows. If the function will not modify the string, pass it as <code>const string&amp;</code>:</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">string</span>&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">bool</span> isPalindrome(<span class="tok-kw">const</span> <span class="tok-kw">string</span>&amp; s) {
+    <span class="tok-kw">int</span> i = <span class="tok-num">0</span>, j = (<span class="tok-kw">int</span>)s.size() - <span class="tok-num">1</span>;
+    <span class="tok-kw">while</span> (i &lt; j) {
+        <span class="tok-kw">if</span> (s[i] != s[j]) <span class="tok-kw">return</span> <span class="tok-kw">false</span>;
+        i++; j--;
+    }
+    <span class="tok-kw">return</span> <span class="tok-kw">true</span>;
+}
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">cout</span> &lt;&lt; isPalindrome(<span class="tok-str">"level"</span>) &lt;&lt; isPalindrome(<span class="tok-str">"hello"</span>) &lt;&lt; <span class="tok-kw">endl</span>;   <span class="tok-com">// 10</span>
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><aside class="callout task"><div class="callout-title">Try it yourself</div><div class="callout-body"><ol>
+<li>Write a function that counts the vowels (a, e, i, o, u) in a string.</li>
+<li>Write a function that turns the string into capitals using <code>toupper</code> from <code>&lt;cctype&gt;</code>.</li>
+<li>Read a sentence and count the words in it.</li>
+<li>Write <code>isAnagram(a, b)</code> that says whether two strings have the same letters in a different order (hint: a counter per letter).</li>
+</ol>
+</div></aside></p>
+</article><article class="les" id="l-pointers-refs"><h3>Pointers and references</h3><h2>Memory and addresses</h2>
+<p>Every variable has an <strong>address</strong> in memory. A pointer is a variable that stores an address.</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">int</span> x = <span class="tok-num">42</span>;
+    <span class="tok-kw">int</span>* p = &amp;x;          <span class="tok-com">// p points at x</span>
+    <span class="tok-kw">cout</span> &lt;&lt; x &lt;&lt; <span class="tok-kw">endl</span>;    <span class="tok-com">// 42</span>
+    <span class="tok-kw">cout</span> &lt;&lt; *p &lt;&lt; <span class="tok-kw">endl</span>;   <span class="tok-com">// 42  (dereference: the value p points at)</span>
+    *p = <span class="tok-num">100</span>;             <span class="tok-com">// we change x through the pointer</span>
+    <span class="tok-kw">cout</span> &lt;&lt; x &lt;&lt; <span class="tok-kw">endl</span>;    <span class="tok-com">// 100</span>
+
+    <span class="tok-kw">int</span>* q = <span class="tok-kw">nullptr</span>;     <span class="tok-com">// a pointer that points at nothing</span>
+    <span class="tok-kw">if</span> (q == <span class="tok-kw">nullptr</span>) <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"q is empty"</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><ul>
+<li><code>&amp;x</code>: the address of x.</li>
+<li><code>int* p</code>: p is a pointer to an int.</li>
+<li><code>*p</code>: the value at that address.</li>
+<li>Never dereference <code>nullptr</code>: that is undefined behaviour and usually crashes the program.</li>
+</ul>
+<h2>References</h2>
+<p>A reference is another name for the same variable. Simpler and safer than a pointer in most cases.</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">void</span> addOne(<span class="tok-kw">int</span>&amp; n) { n++; }       <span class="tok-com">// by reference: changes the original</span>
+<span class="tok-kw">void</span> addOneCopy(<span class="tok-kw">int</span> n) { n++; }    <span class="tok-com">// by value: changes a copy</span>
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">int</span> a = <span class="tok-num">5</span>;
+    addOneCopy(a);
+    <span class="tok-kw">cout</span> &lt;&lt; a &lt;&lt; <span class="tok-kw">endl</span>;   <span class="tok-com">// 5</span>
+    addOne(a);
+    <span class="tok-kw">cout</span> &lt;&lt; a &lt;&lt; <span class="tok-kw">endl</span>;   <span class="tok-com">// 6</span>
+
+    <span class="tok-kw">int</span>&amp; alias = a;      <span class="tok-com">// alias is a itself</span>
+    alias = <span class="tok-num">50</span>;
+    <span class="tok-kw">cout</span> &lt;&lt; a &lt;&lt; <span class="tok-kw">endl</span>;   <span class="tok-com">// 50</span>
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><table>
+<thead>
+<tr>
+<th></th>
+<th>Pointer</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Can be empty (nullptr)</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Can be repointed to something else</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Must be bound when declared</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Common use</td>
+<td>dynamic memory, data structures</td>
+<td>passing parameters</td>
+</tr>
+</tbody></table>
+<h2>Pointers and arrays</h2>
+<p>An array name turns into a pointer to its first element in most places, and pointer arithmetic moves in units of the type's size:</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">int</span> a[<span class="tok-num">4</span>] = {<span class="tok-num">10</span>, <span class="tok-num">20</span>, <span class="tok-num">30</span>, <span class="tok-num">40</span>};
+    <span class="tok-kw">int</span>* p = a;                    <span class="tok-com">// same as &amp;a[0]</span>
+    <span class="tok-kw">cout</span> &lt;&lt; *p &lt;&lt; <span class="tok-str">" "</span> &lt;&lt; *(p + <span class="tok-num">1</span>) &lt;&lt; <span class="tok-str">" "</span> &lt;&lt; p[<span class="tok-num">2</span>] &lt;&lt; <span class="tok-kw">endl</span>;   <span class="tok-com">// 10 20 30</span>
+    p++;                           <span class="tok-com">// p now points at a[1]</span>
+    <span class="tok-kw">cout</span> &lt;&lt; *p &lt;&lt; <span class="tok-kw">endl</span>;            <span class="tok-com">// 20</span>
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><aside class="callout tip"><div class="callout-title">Which one to use</div><div class="callout-body"><p>A parameter you will not modify: <code>const T&amp;</code>. A parameter you will modify: <code>T&amp;</code>. Optional (might have no value): a pointer or <code>std::optional</code>. In modern code avoid raw owning pointers and let vector and the smart pointers manage memory.</p>
+</div></aside></p>
+<p><aside class="callout task"><div class="callout-title">Try it yourself</div><div class="callout-body"><ol>
+<li>Write <code>swapValues(int&amp; a, int&amp; b)</code> that swaps two values. Then write a pointer version <code>swapPtr(int* a, int* b)</code>.</li>
+<li>Print the addresses of the elements of a 4-element int array. Notice the difference between each address and the next is 4 bytes (on most systems). Why?</li>
+<li>Write a function that walks an array using only a pointer (no <code>[]</code>) and sums its elements.</li>
+</ol>
+</div></aside></p>
+</article><article class="les" id="l-dynamic-memory"><h3>Dynamic memory and RAII</h3><h2>Stack and heap</h2>
+<ul>
+<li><strong>Stack</strong>: local variables. Fast, and freed automatically when the function ends. Limited in size.</li>
+<li><strong>Heap</strong>: you allocate from it with <code>new</code> and you are responsible for freeing with <code>delete</code>. Large.</li>
+</ul>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">int</span>* p = <span class="tok-kw">new</span> <span class="tok-kw">int</span>(<span class="tok-num">7</span>);        <span class="tok-com">// allocate on the heap</span>
+    <span class="tok-kw">cout</span> &lt;&lt; *p &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">delete</span> p;                   <span class="tok-com">// free it</span>
+    p = <span class="tok-kw">nullptr</span>;                <span class="tok-com">// so it is not left dangling</span>
+
+    <span class="tok-kw">int</span> n = <span class="tok-num">5</span>;
+    <span class="tok-kw">int</span>* arr = <span class="tok-kw">new</span> <span class="tok-kw">int</span>[n];      <span class="tok-com">// a dynamic array</span>
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> i = <span class="tok-num">0</span>; i &lt; n; i++) arr[i] = i * i;
+    <span class="tok-kw">cout</span> &lt;&lt; arr[<span class="tok-num">4</span>] &lt;&lt; <span class="tok-kw">endl</span>;     <span class="tok-com">// 16</span>
+    <span class="tok-kw">delete</span>[] arr;               <span class="tok-com">// the [] is required with new[]</span>
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><h2>The classic mistakes</h2>
+<table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Forgetting delete</td>
+<td>Memory leak: the memory stays taken</td>
+</tr>
+<tr>
+<td>delete twice on the same pointer</td>
+<td>Double free: undefined behaviour</td>
+</tr>
+<tr>
+<td>Using the pointer after delete</td>
+<td>Dangling pointer</td>
+</tr>
+<tr>
+<td>new[] with delete (no [])</td>
+<td>Undefined behaviour</td>
+</tr>
+</tbody></table>
+<h2>The modern fix: RAII and smart pointers</h2>
+<p><strong>RAII</strong> means: the memory belongs to an object, and the object frees it in its destructor automatically. In modern C++ (C++11 and later) we use:</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;memory&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">vector</span>&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">auto</span> p = <span class="tok-kw">make_unique</span>&lt;<span class="tok-kw">int</span>&gt;(<span class="tok-num">7</span>);       <span class="tok-com">// unique_ptr: a single owner</span>
+    <span class="tok-kw">cout</span> &lt;&lt; *p &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-com">// no delete: it is freed on its own at the end of the scope</span>
+
+    <span class="tok-kw">auto</span> shared = make_shared&lt;<span class="tok-kw">int</span>&gt;(<span class="tok-num">99</span>); <span class="tok-com">// shared_ptr: several owners with a counter</span>
+    <span class="tok-kw">auto</span> other = shared;
+    <span class="tok-kw">cout</span> &lt;&lt; shared.use_count() &lt;&lt; <span class="tok-kw">endl</span>; <span class="tok-com">// 2</span>
+
+    <span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt; v(<span class="tok-num">1000</span>, <span class="tok-num">1</span>);             <span class="tok-com">// vector is RAII too: it frees itself</span>
+    <span class="tok-kw">cout</span> &lt;&lt; v.size() &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p><aside class="callout tip"><div class="callout-title">The practical rule</div><div class="callout-body"><ul>
+<li>Do not write <code>new</code> and <code>delete</code> in ordinary code. Use <code>vector</code>, <code>string</code> and <code>make_unique</code>.</li>
+<li><code>unique_ptr</code> is the first choice. <code>shared_ptr</code> only when ownership really is shared.</li>
+<li><code>make_unique</code> is available from C++14, and we compile with C++17, so it is fine.</li>
+</ul>
+</div></aside></p>
+<p><aside class="callout task"><div class="callout-title">Try it yourself</div><div class="callout-body"><ol>
+<li>Write a program that allocates a dynamic array with a size the user enters using new[], fills it, prints it and frees it. Then write the same program with a vector and compare.</li>
+<li>Deliberately forget the delete and run the program with <code>g++ -fsanitize=address -g</code> to see the memory leak message. (That is a way to learn on your own code.)</li>
+<li>Convert the new/delete example above to unique_ptr.</li>
+</ol>
+</div></aside></p>
+</article><article class="les" id="l-structs"><h3>struct and grouping data</h3><h2>Grouping different pieces of data</h2>
+<p>If you want to represent a student (name, age, GPA), a <code>struct</code> groups them into one type.</p>
+<figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">string</span>&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">vector</span>&gt;
+#<span class="tok-kw">include</span> &lt;algorithm&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+<span class="tok-kw">struct</span> <span class="tok-type">Student</span> {
+    <span class="tok-kw">string</span> name;
+    <span class="tok-kw">int</span> age;
+    <span class="tok-kw">double</span> gpa;
+};
+
+<span class="tok-kw">void</span> print(<span class="tok-kw">const</span> <span class="tok-type">Student</span>&amp; s) {
+    <span class="tok-kw">cout</span> &lt;&lt; s.name &lt;&lt; <span class="tok-str">" | "</span> &lt;&lt; s.age &lt;&lt; <span class="tok-str">" | "</span> &lt;&lt; s.gpa &lt;&lt; <span class="tok-kw">endl</span>;
+}
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">vector</span>&lt;<span class="tok-type">Student</span>&gt; students = {
+        {<span class="tok-str">"Mona"</span>, <span class="tok-num">19</span>, <span class="tok-num">3.6</span>},
+        {<span class="tok-str">"Omar"</span>, <span class="tok-num">20</span>, <span class="tok-num">3.1</span>},
+        {<span class="tok-str">"Salma"</span>, <span class="tok-num">18</span>, <span class="tok-num">3.9</span>},
+    };
+
+    <span class="tok-kw">sort</span>(students.<span class="tok-kw">begin</span>(), students.<span class="tok-kw">end</span>(),
+         [](<span class="tok-kw">const</span> <span class="tok-type">Student</span>&amp; a, <span class="tok-kw">const</span> <span class="tok-type">Student</span>&amp; b) { <span class="tok-kw">return</span> a.gpa &gt; b.gpa; });
+
+    <span class="tok-kw">for</span> (<span class="tok-kw">const</span> <span class="tok-kw">auto</span>&amp; s : students) print(s);
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p>The <code>sort</code> here takes a <strong>lambda</strong> that decides the order (highest GPA first). We come back to lambdas in the STL module.</p>
+<p><aside class="callout note"><div class="callout-title">struct vs class</div><div class="callout-body"><p>In C++ the two are almost identical. The only difference is that members of a <code>struct</code> are public by default and members of a <code>class</code> are private. We use <code>struct</code> for plain data and <code>class</code> when there is behaviour and rules, which is the OOP module.</p>
+</div></aside></p>
+<p><aside class="callout task"><div class="callout-title">Module project</div><div class="callout-body"><p>Build a grade book (described in the module outline): use a struct for the student, a vector for the students, and separate functions for the average, the highest and the lowest, and make every function take a const reference.</p>
+</div></aside></p>
+</article></section>
+<section class="mod" id="m-sdlc-problem-solving"><h2><span class="n">4</span>Software lifecycle and problem solving</h2><p class="sub">How to think like a programmer before you write any code</p><article class="les" id="l-sdlc"><h3>The stages of the software lifecycle</h3><h2>Why a &quot;lifecycle&quot; at all?</h2>
+<p>Real software is not written in a day. You have to know <strong>what is needed</strong> before you build it, make sure it <strong>works</strong> after you build it, and keep <strong>fixing and improving</strong> it once people use it. The lifecycle organises that.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>The question</th>
+<th>The output</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Planning</td>
+<td>Is this worth it? With what budget and time?</td>
+<td>A plan and a scope</td>
+</tr>
+<tr>
+<td>Requirements analysis</td>
+<td>What does the user actually need?</td>
+<td>A requirements document or user stories</td>
+</tr>
+<tr>
+<td>Design</td>
+<td>How will we build it?</td>
+<td>Architecture, diagrams, database design</td>
+</tr>
+<tr>
+<td>Implementation</td>
+<td>Writing the code</td>
+<td>Working code</td>
+</tr>
+<tr>
+<td>Testing</td>
+<td>Does it do what was asked?</td>
+<td>Tests and reports</td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td>Get it to the users</td>
+<td>A running version</td>
+</tr>
+<tr>
+<td>Maintenance</td>
+<td>Fixing and improving</td>
+<td>Updates</td>
+</tr>
+</tbody></table>
+<p><aside class="callout note"><div class="callout-title">The important fact</div><div class="callout-body"><p>Most of the cost of any program comes in <strong>maintenance</strong>, not in the first writing. That is why readable, organised code is not a luxury.</p>
+</div></aside></p>
+<h2>The main models</h2>
+<p><strong>Waterfall:</strong> each stage finishes before the next. Easy to manage, but if you discover a mistake in the requirements late it becomes expensive. It suits projects with fixed requirements (control systems, fixed-contract projects).</p>
+<p><strong>Agile:</strong> you build in short cycles (a week to four), each cycle produces something that works, and you take the user's feedback and adjust. It suits cases where the requirements are unclear or changing, which is most products.</p>
+<p><strong>Scrum (the best known Agile framework):</strong></p>
+<ul>
+<li><strong>Product backlog</strong>: a list of everything the product needs, ordered by priority.</li>
+<li><strong>Sprint</strong>: a fixed-length cycle in which the team picks part of the backlog.</li>
+<li><strong>Daily standup</strong>: 15 minutes a day: what did you do, what will you do, what is blocking you?</li>
+<li><strong>Sprint review</strong>: showing the work.</li>
+<li><strong>Retrospective</strong>: how do we work better next time.</li>
+</ul>
+<h2>User stories</h2>
+<p>The format: <strong>As a [type of user], I want [something], so that [benefit].</strong></p>
+<p>Example: &quot;As a student, I want to see my result after every exam, so that I know where I stand.&quot; Then you add <strong>acceptance criteria</strong>: clear conditions the story is checked against, such as &quot;the result shows within two seconds&quot; and &quot;nobody else can see my result&quot;.</p>
+<p><aside class="callout task"><div class="callout-title">Try it yourself</div><div class="callout-body"><p>Pick an app you use (WhatsApp, for example). Write 5 user stories for it, and for each one write 2 acceptance criteria. Then sort the requirements into functional and non-functional (a non-functional example: messages are encrypted, the app opens in under 3 seconds).</p>
+</div></aside></p>
+</article><article class="les" id="l-problem-solving"><h3>A method for solving problems</h3><h2>Fixed steps that work on any problem</h2>
+<ol>
+<li><strong>Understand the problem.</strong> Restate it in your own words. What are the inputs? What output is required? What are the constraints?</li>
+<li><strong>Work examples by hand.</strong> Take a small example and solve it yourself. If you cannot solve it by hand, you cannot program it.</li>
+<li><strong>Identify the edge cases.</strong> An empty input, zero, a negative, the largest value, repeated values.</li>
+<li><strong>Decompose the problem.</strong> A big problem is small problems, each one a function.</li>
+<li><strong>Write the solution as pseudocode.</strong> Without language details.</li>
+<li><strong>Implement.</strong> Test each part as you write it.</li>
+<li><strong>Test and review.</strong> Try the examples and the edge cases. Then ask: can I simplify it? can I speed it up?</li>
+</ol>
+<h2>A worked example: the second largest number</h2>
+<p><strong>The problem:</strong> given an array of numbers, return the second largest number that is <strong>different</strong> from the largest.</p>
+<ul>
+<li>Example: <code>[4, 9, 9, 2, 7]</code> gives 7 (because 9 is the largest and repeating it does not count as second).</li>
+<li>Edge cases: an array with one number, all numbers equal, negatives.</li>
+</ul>
+<p><strong>Pseudocode:</strong></p>
+<figure class="code"><figcaption><span class="code-lang">CODE</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code>largest = -infinity
+second = -infinity
+for each x in array:
+    if x &gt; largest:
+        second = largest
+        largest = x
+    else if x &lt; largest and x &gt; second:
+        second = x
+if second is still -infinity: no answer</code></pre></figure><figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
+#<span class="tok-kw">include</span> &lt;<span class="tok-kw">vector</span>&gt;
+#<span class="tok-kw">include</span> &lt;limits&gt;
+#<span class="tok-kw">include</span> &lt;optional&gt;
+<span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
+
+optional&lt;<span class="tok-kw">int</span>&gt; secondLargest(<span class="tok-kw">const</span> <span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt;&amp; a) {
+    <span class="tok-kw">long</span> <span class="tok-kw">long</span> largest = numeric_limits&lt;<span class="tok-kw">long</span> <span class="tok-kw">long</span>&gt;::min();
+    <span class="tok-kw">long</span> <span class="tok-kw">long</span> second = numeric_limits&lt;<span class="tok-kw">long</span> <span class="tok-kw">long</span>&gt;::min();
+    <span class="tok-kw">for</span> (<span class="tok-kw">int</span> x : a) {
+        <span class="tok-kw">if</span> (x &gt; largest) { second = largest; largest = x; }
+        <span class="tok-kw">else</span> <span class="tok-kw">if</span> (x &lt; largest &amp;&amp; x &gt; second) { second = x; }
+    }
+    <span class="tok-kw">if</span> (second == numeric_limits&lt;<span class="tok-kw">long</span> <span class="tok-kw">long</span>&gt;::min()) <span class="tok-kw">return</span> nullopt;
+    <span class="tok-kw">return</span> (<span class="tok-kw">int</span>)second;
+}
+
+<span class="tok-kw">int</span> main() {
+    <span class="tok-kw">vector</span>&lt;<span class="tok-kw">vector</span>&lt;<span class="tok-kw">int</span>&gt;&gt; tests = {{<span class="tok-num">4</span>, <span class="tok-num">9</span>, <span class="tok-num">9</span>, <span class="tok-num">2</span>, <span class="tok-num">7</span>}, {<span class="tok-num">5</span>}, {<span class="tok-num">3</span>, <span class="tok-num">3</span>, <span class="tok-num">3</span>}, {-<span class="tok-num">1</span>, -<span class="tok-num">5</span>, -<span class="tok-num">3</span>}};
+    <span class="tok-kw">for</span> (<span class="tok-kw">const</span> <span class="tok-kw">auto</span>&amp; t : tests) {
+        <span class="tok-kw">auto</span> r = secondLargest(t);
+        <span class="tok-kw">if</span> (r) <span class="tok-kw">cout</span> &lt;&lt; *r &lt;&lt; <span class="tok-kw">endl</span>; <span class="tok-kw">else</span> <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"no answer"</span> &lt;&lt; <span class="tok-kw">endl</span>;
+    }
+    <span class="tok-kw">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure><p>Notice that we <strong>tested the edge cases</strong> in the same program. The output is <code>7</code>, then <code>no answer</code>, then <code>no answer</code>, then <code>-3</code>.</p>
+<h2>When you get stuck: practical steps</h2>
+<ul>
+<li>Explain the problem out loud to anyone, or to a rubber duck. You will often find the mistake while explaining it.</li>
+<li>Simplify: shrink the input to the smallest case that fails.</li>
+<li>Go back to the last point you were sure worked.</li>
+<li>Search precisely: the exact error message plus the language name.</li>
+<li>Take a break. Most solutions arrive after you step away.</li>
+</ul>
+<p><aside class="callout tip"><div class="callout-title">The practice that really builds the skill</div><div class="callout-body"><p>Solve three problems a week on a free practice site (Codeforces, LeetCode or HackerRank), and after each one write in your own words: what was the idea? what is the complexity? which edge case would have broken my solution?</p>
+</div></aside></p>
+<p><aside class="callout task"><div class="callout-title">Try it yourself</div><div class="callout-body"><p>Solve these in pseudocode first, then in code:</p>
+<ol>
+<li>Does a string contain balanced brackets? (Hint: a stack, which we cover in data structures.)</li>
+<li>Print the first N numbers of the Fibonacci sequence.</li>
+<li>Find the number that repeats most often in an array.
+For each one write 5 test cases, two of them edge cases, before you write the code.</li>
+</ol>
+</div></aside></p>
+</article><article class="les" id="l-debugging-review"><h3>Debugging and code review</h3><h2>Debugging as a science</h2>
+<p>Debugging is not guessing. It is a <strong>scientific experiment</strong>:</p>
+<ol>
+<li><strong>Reproduce the error</strong> reliably. If it does not repeat, you cannot fix it.</li>
+<li><strong>Form a hypothesis</strong> about the cause.</li>
+<li><strong>Test it</strong>: with a print, a debugger, or a test.</li>
+<li><strong>Fix it</strong> and confirm the error is gone.</li>
+<li><strong>Write a test</strong> that stops it coming back.</li>
+</ol>
+<h3>C++ tools</h3>
+<ul>
+<li><code>cout</code>/<code>cerr</code> at chosen points: simple and effective.</li>
+<li><strong>gdb</strong>: set a breakpoint (<code>break main</code>), run (<code>run</code>), step (<code>next</code>), print a variable (<code>print x</code>).</li>
+<li><strong>Sanitizers</strong>: compile with <code>g++ -g -fsanitize=address,undefined</code> and you will catch memory errors (out-of-bounds, use-after-free) and undefined behaviour at run time.</li>
+<li><strong>Warnings</strong>: <code>-Wall -Wextra</code>. Treat them as errors.</li>
+</ul>
+<p><aside class="callout tip"><div class="callout-title">A tip</div><div class="callout-body"><p>The biggest time waster: assuming &quot;this code is definitely not the problem&quot;. The mistake is usually in the place you are sure about.</p>
+</div></aside></p>
+<h2>Code review</h2>
+<p>Before code is merged, someone else reads it. The benefit: catching mistakes, learning, and a consistent style. Rules for a respectful review:</p>
+<ul>
+<li>Review the <strong>code</strong>, not the person: &quot;could we name this variable more clearly?&quot; instead of &quot;your naming is bad&quot;.</li>
+<li>Ask questions instead of imposing.</li>
+<li>Focus on: correctness, edge cases, security, readability, tests.</li>
+<li>Keep changes small so they are easy to review.</li>
+</ul>
+<h2>Clean code</h2>
+<ul>
+<li>Expressive names: <code>calculateTotal</code>, not <code>ct</code>.</li>
+<li>A function that does one thing.</li>
+<li>Avoid magic numbers: <code>const int MAX_RETRIES = 3;</code>.</li>
+<li>A comment explains <strong>why</strong>, not <strong>what</strong> (the code explains the what).</li>
+<li>Do not repeat the same logic (DRY).</li>
+</ul>
+<p><aside class="callout task"><div class="callout-title">Try it yourself</div><div class="callout-body"><ol>
+<li>Write a program that deliberately goes out of bounds on an array, compile it with <code>-fsanitize=address -g</code>, and read the error message.</li>
+<li>Take code you wrote before and apply three improvements from the clean code list.</li>
+<li>Ask a friend to review your code (or review a small open source project) and write three respectful notes.</li>
+</ol>
+</div></aside></p>
+</article></section>
+<div class='next'><a href='/en/codewithremoon/lessons/2/'>Second page: modules 5-8 →</a></div>
+<div class='credit'>By<i aria-hidden="true" style="display:inline-block;width:8px;height:8px;background:#C9A961;transform:rotate(45deg);vertical-align:1px;margin:0 3px"></i> <b dir='ltr'>Remoon Esam</b> <i aria-hidden="true" style="display:inline-block;width:8px;height:8px;background:#C9A961;transform:rotate(45deg);vertical-align:1px;margin:0 3px"></i>·<a href='/sites/'>See every site</a> · <a href='/codewithremoon/lessons/' hreflang='ar' lang='ar' dir='rtl'>العربية</a></div>
+</div>
+<div style="text-align:center;padding:14px 0 22px"><div data-reviews></div>
+<script src="https://remoon.is-a.dev/reviews.js?v=3" data-site="codewithremoon" defer></script>
+<div class="rc-copy" dir="ltr" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate">© 2026 Remoon Esam — Egypt. All rights reserved. · <a href="/en/rights/">Rights &amp; Usage</a></div></div><script src="https://remoon-counter.pages.dev/counter.js" defer></script>
+<script src="/ig.js" defer></script>
+<footer style="padding:16px;text-align:center;font-size:12px;opacity:.75"><span class="legal-links"><a href="/en/privacy/">Privacy</a> · <a href="/en/terms/">Terms</a></span></footer>
+</body>
+    </html>
