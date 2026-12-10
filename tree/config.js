@@ -13,7 +13,7 @@ window.TREE_CONFIG = {
 };
 (function(){var C=window.TREE_CONFIG;
  try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";if(tz&&tz!=="Africa/Cairo"&&!/^Africa\/Cairo/.test(tz)&&C.COUNTRY==="")C._fb="USD"}catch(e){}
- try{(window.XT_CC||fetch("https://remoon-geo.pages.dev/geo").then(function(r){return r.json()})).then(function(j){if(j&&j.country)C.COUNTRY=j.country}).catch(function(){})}catch(e){}
+ try{var _cc=null;try{_cc=sessionStorage.getItem("xt_cc")}catch(e){}if(_cc){C.COUNTRY=_cc}else{(window.XT_CC||fetch("https://remoon-geo.pages.dev/geo").then(function(r){return r.json()})).then(function(j){if(j&&j.country){C.COUNTRY=j.country;try{sessionStorage.setItem("xt_cc",j.country)}catch(e){}}}).catch(function(){})}}catch(e){}
  C.cur=function(){if(!C.USD_ENABLED)return"EGP";var k=C.COUNTRY;if(k)return k==="EG"?"EGP":"USD";return C._fb==="USD"?"USD":"EGP"};
  C.curLabel=function(){return C.cur()==="USD"?"$":"جنيه"};
 })();
