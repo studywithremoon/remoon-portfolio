@@ -1,0 +1,286 @@
+<!doctype html>
+<!-- © 2026 Remoon Esam — Egypt. All rights reserved. -->
+<html lang="en" dir="ltr">
+<head>
+<script src="/gh-noindex.js?v=1"></script><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contrast Checker: Text You Can Actually Read | Today Skill</title>
+<meta name="description" content="A free contrast checker: paste two hex colours and see the ratio, whether it passes WCAG AA and AAA for body and large text, and a nearby colour that passes. Nothing is uploaded.">
+<link rel="canonical" href="https://remoon.is-a.dev/ra-k7f3q9/en/contrast/">
+<link rel="alternate" hreflang="en" href="https://remoon.is-a.dev/ra-k7f3q9/en/contrast/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Today Skill">
+<meta property="og:title" content="Contrast Checker: Text You Can Actually Read">
+<meta property="og:description" content="Two colours in, the WCAG ratio out: whether it passes for body text and large text, and the nearest colour that does. Free, no account, nothing uploaded.">
+<meta property="og:url" content="https://remoon.is-a.dev/ra-k7f3q9/en/contrast/">
+<meta property="og:image" content="https://remoon.is-a.dev/ra-k7f3q9/og-cover.jpg">
+<meta name="theme-color" content="#0a0f1f">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Contrast Checker", "description": "A free browser contrast checker for designers: two hex colours give the WCAG contrast ratio, the AA and AAA verdicts for body and large text, and the nearest passing colour.", "url": "https://remoon.is-a.dev/ra-k7f3q9/en/contrast/", "inLanguage": "en", "applicationCategory": "DesignApplication", "operatingSystem": "Any browser", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<style>
+:root{--bg:#0a0f1f;--card:#101a2e;--ink:#e8eefc;--mut:#9aa8c4;--acc:#c9a961;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--acc)}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);padding:14px 0}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px;color:var(--ink);text-decoration:none}
+.brand span{color:var(--acc)}
+header.top nav a{color:var(--mut);text-decoration:none;font-size:14px;margin-inline-start:14px}
+h1{font-size:33px;line-height:1.25;margin:36px 0 10px}
+.lede{font-size:18px;color:var(--mut);margin:0 0 22px}
+h2{font-size:23px;margin:34px 0 10px}
+h3{font-size:17px;margin:20px 0 6px}
+p{margin:0 0 12px}
+ul,ol{padding-inline-start:22px;margin:0 0 14px}
+li{margin:6px 0}
+.box{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;padding:12px 16px;margin:16px 0;font-size:15px}
+.box.warn{border-left-color:#fbbf24}
+.box.task{border-left-color:#a78bfa}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}@media(max-width:600px){table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+th{background:rgba(201,169,97,.10)}
+code{background:rgba(255,255,255,.07);padding:1px 5px;border-radius:5px;font-size:.93em}
+.builder{background:var(--card);border:1px solid var(--acc);border-radius:12px;padding:16px 18px;margin:20px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:2fr .7fr 1fr;gap:10px}
+@media(max-width:620px){.grid,.grid3{grid-template-columns:1fr}}
+.field label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;background:#0d1729;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;font-size:16px;padding:10px 12px}
+.field textarea{min-height:64px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+.field .hint{font-size:12.5px;color:var(--mut);margin-top:3px}
+.items{margin:16px 0 0}
+.items .head{display:grid;grid-template-columns:2fr .7fr 1fr;gap:10px;font-size:13px;color:var(--mut);margin-bottom:4px}
+@media(max-width:620px){.items .head{display:none}}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0 4px}
+button{background:var(--acc);color:#06231f;border:0;border-radius:10px;padding:13px 22px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}
+button.ghost{background:transparent;color:var(--mut);border:1px solid var(--line);font-weight:600}
+#sheet{background:#fff;color:#111;border-radius:10px;padding:28px 30px;margin:22px 0 6px;font-size:15px;line-height:1.6}
+#sheet h2{font-size:22px;margin:0 0 2px;color:#111;letter-spacing:.3px}
+#sheet .sub{color:#555;font-size:13px;margin:0 0 18px}
+#sheet .who{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 20px}
+@media(max-width:560px){#sheet .who{grid-template-columns:1fr}}
+#sheet .who div{font-size:14px}
+#sheet .who b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#666;margin-bottom:4px;font-weight:700}
+#sheet table{width:100%;border-collapse:collapse;font-size:14px;margin:0}
+#sheet th{background:#f2f4f8;border:0;border-bottom:1px solid #d7dce6;color:#333;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+#sheet td{border:0;border-bottom:1px solid #e7eaf1;padding:9px 8px}
+#sheet td.r,#sheet th.r{text-align:right;font-variant-numeric:tabular-nums}
+#sheet tfoot td{border:0;padding:6px 8px}
+#sheet tfoot tr.total td{border-top:2px solid #111;font-weight:800;font-size:16px;padding-top:10px}
+#sheet .note{margin-top:18px;font-size:13px;color:#444;white-space:pre-wrap}
+#sheet .empty{color:#9aa3b2}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 30px;font-size:13.5px;color:var(--mut)}
+a.legal-links,.legal-links a{color:inherit!important;opacity:.8;text-decoration:none;border-bottom:1px solid currentColor}
+@media print{
+  header.top,footer,.builder,.noprint,h1,.lede,.box,h2,h3,p,ul,ol,.items{display:none!important}
+  body{background:#fff;color:#000}
+  .wrap{max-width:none;padding:0}
+  #sheet{border-radius:0;padding:0;margin:0;box-shadow:none}
+}
+</style>
+<style>
+.tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:620px){.row2{grid-template-columns:1fr}}
+.field label{display:block;font-size:13px;color:var(--mut);margin-bottom:6px}
+.field .line{display:flex;gap:8px;align-items:center}
+.field input[type=color]{width:52px;height:42px;padding:2px;border:1px solid var(--line);border-radius:8px;background:transparent}
+.field input[type=text]{flex:1;min-width:0;background:#0b1424;border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:10px 12px;font:15px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
+.preview{margin-top:16px;border-radius:12px;padding:22px;border:1px solid var(--line)}
+.preview .ph{font-size:30px;font-weight:800;line-height:1.2;margin:0 0 8px}
+.preview .pb{font-size:16px;margin:0 0 8px}
+.preview .ps{font-size:12px;margin:0}
+.score{display:flex;align-items:baseline;gap:12px;margin-top:16px;flex-wrap:wrap}
+.score b{font-size:34px;line-height:1}
+.verdicts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media(max-width:620px){.verdicts{grid-template-columns:1fr}}
+.v{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+.v span{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.ok{border-left:3px solid #34d399}
+.no{border-left:3px solid #f87171}
+.fix{margin-top:14px;font-size:15px}
+.fix code{background:#0b1424;border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.presets button{background:#0b1424;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 12px;font:14px/1 inherit;cursor:pointer}
+.presets button:hover{border-color:var(--acc)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../">Today <span>Skill</span></a><nav><a href="../">All courses</a><a href="../design/">Design course</a></nav></div></header>
+<main class="wrap">
+<h1>Contrast checker: text you can actually read</h1>
+<p class="lede">Two colours in, the number out. This tells you whether the text on your post, slide or website is readable on a phone in daylight, and gives you the nearest colour that is. No account, no upload, nothing leaves this page.</p>
+<div class="box"><b>How to use it:</b> paste the text colour and the background colour, or pick them from the boxes. The preview and the ratio update as you type. If it fails, the last line gives you a colour a step darker or lighter that passes, ready to copy.</div>
+
+<h2>The checker</h2>
+<div class="tool">
+  <div class="row2">
+    <div class="field"><label for="fgHex">Text colour</label>
+      <div class="line"><input type="color" id="fgPick" value="#1c1b19" aria-label="Pick the text colour"><input type="text" id="fgHex" value="#1C1B19" spellcheck="false"></div></div>
+    <div class="field"><label for="bgHex">Background colour</label>
+      <div class="line"><input type="color" id="bgPick" value="#f6f1e7" aria-label="Pick the background colour"><input type="text" id="bgHex" value="#F6F1E7" spellcheck="false"></div></div>
+  </div>
+  <div class="preview" id="prev">
+    <p class="ph">Bakery open on Street 9</p>
+    <p class="pb">Sourdough, baked at six in the morning, every day of the week.</p>
+    <p class="ps">Open 8 am to 11 pm</p>
+  </div>
+  <div class="score"><b id="ratio">-</b><span id="ratioNote"></span></div>
+  <div class="verdicts">
+    <div class="v" id="vAA"><b>AA body</b><span>needs 4.5:1</span></div>
+    <div class="v" id="vAAl"><b>AA large</b><span>needs 3:1</span></div>
+    <div class="v" id="vAAA"><b>AAA body</b><span>needs 7:1</span></div>
+  </div>
+  <p class="fix" id="fix"></p>
+  <div class="presets" id="presets">
+    <button type="button" data-fg="#1C1B19" data-bg="#F6F1E7">warm off-white</button>
+    <button type="button" data-fg="#C25B3A" data-bg="#F6F1E7">burnt orange on cream</button>
+    <button type="button" data-fg="#777777" data-bg="#FFFFFF">grey on white</button>
+    <button type="button" data-fg="#FFFFFF" data-bg="#C9A961">white on gold</button>
+  </div>
+</div>
+
+<h2>What the numbers mean</h2>
+<table>
+<tr><th>Pair</th><th>Ratio</th><th>Verdict</th></tr>
+<tr><td><code>#1C1B19</code> on <code>#F6F1E7</code></td><td><b>15.29:1</b></td><td>passes AA body</td></tr>
+<tr><td><code>#C25B3A</code> on <code>#F6F1E7</code></td><td><b>3.85:1</b></td><td>large text only</td></tr>
+<tr><td><code>#2F6F5E</code> on <code>#F6F1E7</code></td><td><b>5.25:1</b></td><td>passes AA body</td></tr>
+<tr><td><code>#777777</code> on <code>#FFFFFF</code></td><td><b>4.48:1</b></td><td>large text only</td></tr>
+<tr><td><code>#767676</code> on <code>#FFFFFF</code></td><td><b>4.54:1</b></td><td>passes AA body</td></tr>
+<tr><td><code>#FFFFFF</code> on <code>#C9A961</code></td><td><b>2.25:1</b></td><td>fails</td></tr>
+<tr><td><code>#E8EEFC</code> on <code>#0A0F1F</code></td><td><b>16.41:1</b></td><td>passes AA body</td></tr>
+<tr><td><code>#9AA8C4</code> on <code>#0A0F1F</code></td><td><b>7.97:1</b></td><td>passes AA body</td></tr>
+<tr><td><code>#B4552F</code> on <code>#F3EADA</code></td><td><b>4.11:1</b></td><td>large text only</td></tr>
+</table>
+<p>Body text needs <b>4.5:1</b>. Large text, which means about 24 px, or 18.7 px when bold, needs <b>3:1</b>. A ratio of <b>7:1</b> is the stricter AAA level, and it is the one to aim for on anything read in daylight or by someone with weaker eyesight.</p>
+<p>The number comes from the WCAG formula: each colour is converted to a relative luminance between 0 and 1, then the lighter one plus 0.05 is divided by the darker one plus 0.05. Black on white is 21:1, the maximum. That is why a mid grey on white lands just under 4.5 and fails, while a slightly darker grey passes.</p>
+
+<h2>What a ratio cannot tell you</h2>
+<ul>
+<li><b>Thin fonts are harder to read</b> at the same ratio. A light weight needs more contrast than a bold one.</li>
+<li><b>Colour blindness.</b> Roughly one in twelve men has some red-green colour blindness, so never let colour alone carry meaning: add an icon or a word next to the red.</li>
+<li><b>Text on photos.</b> The ratio only covers flat colours. On a photo, put a dark layer behind the text and check the darkest and lightest parts of the photo separately.</li>
+<li><b>Two screens.</b> The same hex code looks different on a cheap phone and a good monitor. Check on a second screen before you send the design to a client.</li>
+</ul>
+
+<h2>How to fix a failing pair</h2>
+<ol>
+<li>Keep the background and move the text colour darker or lighter until it passes. The line under the checker gives you the nearest one.</li>
+<li>If the colour is part of a brand and cannot change, change the background instead: a dark ink on a light card is easier than a colour on a colour.</li>
+<li>Raise the size and weight before you fight the colour: 24 px bold needs only 3:1, and the same words at 30 px read better than a colour that barely passes.</li>
+</ol>
+<div class="box warn"><b>Watch out:</b> the page shows you a colour that passes, not a colour that is right for the brand. Change one step, look at it, and keep the pair you can live with for a year.</div>
+</main>
+<footer><div class="wrap">Free and complete, no account needed. Content and design by <b dir="ltr">Remoon Esam</b> · <a href="https://wa.me/201223352462" rel="noopener">WhatsApp</a> · <a href="https://remoon.is-a.dev/ra-k7f3q9/">Arabic platform</a> · <a href="/ra-k7f3q9/en/faq/">Questions</a></div><div style="margin-top:10px;font-size:12px;line-height:1.5;opacity:.72">© 2026 Remoon Esam. All rights reserved.</div><span class="legal-links"><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>
+</footer>
+<script>
+(function(){
+  function $(id){ return document.getElementById(id); }
+  function norm(v){
+    v=(v||'').trim();
+    if(!v) return null;
+    if(v[0]!=='#') v='#'+v;
+    if(/^#[0-9a-fA-F]{3}$/.test(v)) v='#'+v[1]+v[1]+v[2]+v[2]+v[3]+v[3];
+    if(!/^#[0-9a-fA-F]{6}$/.test(v)) return null;
+    return v.toUpperCase();
+  }
+  function lum(hex){
+    var h=hex.slice(1), out=0, w=[0.2126,0.7152,0.0722];
+    for(var i=0;i<3;i++){
+      var c=parseInt(h.substr(i*2,2),16)/255;
+      c = c<=0.03928 ? c/12.92 : Math.pow((c+0.055)/1.055,2.4);
+      out += w[i]*c;
+    }
+    return out;
+  }
+  function ratio(a,b){
+    var la=lum(a), lb=lum(b);
+    var hi=Math.max(la,lb), lo=Math.min(la,lb);
+    return (hi+0.05)/(lo+0.05);
+  }
+  function toHsl(hex){
+    var h=hex.slice(1), r=parseInt(h.substr(0,2),16)/255, g=parseInt(h.substr(2,2),16)/255, b=parseInt(h.substr(4,2),16)/255;
+    var max=Math.max(r,g,b), min=Math.min(r,g,b), d=max-min, l=(max+min)/2, s=0, hue=0;
+    if(d){ s = l>0.5 ? d/(2-max-min) : d/(max+min);
+      if(max===r) hue=((g-b)/d+(g<b?6:0))/6;
+      else if(max===g) hue=((b-r)/d+2)/6;
+      else hue=((r-g)/d+4)/6; }
+    return [hue,s,l];
+  }
+  function hslToHex(hue,s,l){
+    function f(p,q,t){ if(t<0)t+=1; if(t>1)t-=1; if(t<1/6) return p+(q-p)*6*t; if(t<1/2) return q; if(t<2/3) return p+(q-p)*(2/3-t)*6; return p; }
+    var r,g,b;
+    if(s===0){ r=g=b=l; }
+    else { var q = l<0.5 ? l*(1+s) : l+s-l*s, p=2*l-q;
+      r=f(p,q,hue+1/3); g=f(p,q,hue); b=f(p,q,hue-1/3); }
+    function hex(x){ var v=Math.round(x*255).toString(16); return v.length===1?'0'+v:v; }
+    return '#'+(hex(r)+hex(g)+hex(b)).toUpperCase();
+  }
+  function nearestPassing(fg,bg,target){
+    var hsl=toHsl(fg), dir = lum(bg) > 0.35 ? -1 : 1; // light bg: darken the text
+    var best=null;
+    for(var step=1; step<=100; step++){
+      var l = hsl[2] + dir*(step/100);
+      if(l<0||l>1) break;
+      var cand=hslToHex(hsl[0],hsl[1],l);
+      if(ratio(cand,bg)>=target){ best=cand; break; }
+    }
+    if(!best){ // try the opposite direction
+      for(var step2=1; step2<=100; step2++){
+        var l2 = hsl[2] - dir*(step2/100);
+        if(l2<0||l2>1) break;
+        var c2=hslToHex(hsl[0],hsl[1],l2);
+        if(ratio(c2,bg)>=target){ best=c2; break; }
+      }
+    }
+    return best;
+  }
+  function setVerdict(el,pass){
+    el.className='v '+(pass?'ok':'no');
+    var span=el.querySelector('span');
+    var base=span.getAttribute('data-base') || span.textContent;
+    if(!span.getAttribute('data-base')) span.setAttribute('data-base',base);
+    el.querySelector('b').textContent = el.querySelector('b').textContent.replace(/ ✓| ✗/,'') + (pass?' ✓':' ✗');
+  }
+  function render(){
+    var fg=norm($('fgHex').value), bg=norm($('bgHex').value);
+    if(!fg||!bg){ $('ratio').textContent='-'; $('ratioNote').textContent='Enter two hex colours like #1C1B19.'; return; }
+    $('fgHex').value=fg; $('bgHex').value=bg;
+    $('fgPick').value=fg.toLowerCase(); $('bgPick').value=bg.toLowerCase();
+    var r=ratio(fg,bg);
+    $('prev').style.background=bg; $('prev').style.color=fg;
+    $('ratio').textContent=r.toFixed(2)+':1';
+    $('ratio').style.color = r>=4.5 ? '#34d399' : (r>=3 ? '#fbbf24' : '#f87171');
+    $('ratioNote').textContent = r>=7 ? 'AAA for body text. Comfortable anywhere.'
+      : r>=4.5 ? 'Passes AA for body text. Good for posts and pages.'
+      : r>=3 ? 'Only large text passes. Raise the size or darken the colour.'
+      : 'Fails. Body text and large text both need more contrast.';
+    setVerdict($('vAA'), r>=4.5);
+    setVerdict($('vAAl'), r>=3);
+    setVerdict($('vAAA'), r>=7);
+    var fix=$('fix');
+    if(r>=4.5){ fix.innerHTML='This pair passes. Copy the two codes into your design and keep them together.'; }
+    else {
+      var cand=nearestPassing(fg,bg,4.5);
+      if(cand){ fix.innerHTML='Nearest text colour that reaches 4.5:1 on this background: <code>'+cand+'</code> ('+ratio(cand,bg).toFixed(2)+':1). One step, and the pair passes.'; }
+      else { fix.innerHTML='No shade of this colour reaches 4.5:1 on that background. Change the background, or raise the text size to 24 px bold, where 3:1 is enough.'; }
+    }
+  }
+  ['fgHex','bgHex'].forEach(function(id){
+    $(id).addEventListener('input',render);
+  });
+  $('fgPick').addEventListener('input',function(){ $('fgHex').value=this.value.toUpperCase(); render(); });
+  $('bgPick').addEventListener('input',function(){ $('bgHex').value=this.value.toUpperCase(); render(); });
+  [].forEach.call(document.querySelectorAll('#presets button'),function(b){
+    b.addEventListener('click',function(){ $('fgHex').value=b.getAttribute('data-fg'); $('bgHex').value=b.getAttribute('data-bg'); render(); });
+  });
+  render();
+})();
+</script>
+<script src="/ig.js" defer></script>
+</body>
+</html>
