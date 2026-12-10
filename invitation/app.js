@@ -65,7 +65,9 @@
   document.getElementById('share').addEventListener('click',function(){
     var data={title:'سارة ويوسف — دعوة زفاف',text:'بكل الحب، بنشارككم أجمل يوم في حياتنا.',url:location.href};
     if(navigator.share){navigator.share(data).catch(function(){})}
-    else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){toast('اتنسخ اللينك')})}
+    else if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(location.href).then(function(){toast('اتنسخ اللينك')}).catch(function(){toast(location.href)});
+    } else { toast(location.href); }
   });
   function toast(t){
     var el=document.createElement('div');
