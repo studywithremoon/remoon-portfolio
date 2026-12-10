@@ -83,9 +83,9 @@
   </section>
 
   <section class="grid" aria-label="أرقام المحتوى">
-    <div class="cell"><div class="n">١٧٧</div><div class="t">صفحة منشورة</div></div>
-    <div class="cell"><div class="n">٥٠</div><div class="t">درس برمجة</div></div>
-    <div class="cell"><div class="n">٤٢</div><div class="t">نموذج تصميم جاهز</div></div>
+    <div class="cell"><div class="n">174</div><div class="t">صفحة منشورة</div></div>
+    <div class="cell"><div class="n">50</div><div class="t">درس برمجة</div></div>
+    <div class="cell"><div class="n">42</div><div class="t">نموذج تصميم جاهز</div></div>
   </section>
 
   <div class="foot">
@@ -98,13 +98,13 @@
 (function(){
   var API='https://remoon-counter.pages.dev/stats?s=';
   var MIN=2000; // أي رقم تحت ٢٠٠٠ ميتعرضش
-  var fmt=new Intl.NumberFormat('ar-EG');
+  var fmt=new Intl.NumberFormat('en-US');
   var totalEl=document.getElementById('total'), meta=document.getElementById('meta'),
       note=document.getElementById('note'), btn=document.getElementById('again'),
       sitesEl=document.getElementById('sites');
   var rows=[].slice.call(sitesEl.querySelectorAll('.row'));
 
-  function timeStr(d){ try{return d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});}catch(e){return d.toTimeString().slice(0,5);} }
+  function timeStr(d){ try{return d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});}catch(e){return d.toTimeString().slice(0,5);} }
 
   function load(){
     btn.disabled=true; note.classList.remove('on'); meta.textContent='جارٍ التحميل…';
