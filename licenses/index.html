@@ -16,7 +16,9 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,"Segoe 
 h1{font-size:1.7rem;margin:0 0 6px;color:var(--gold)}
 h2{font-size:1.15rem;margin:34px 0 10px;color:var(--gold)}
 p{color:var(--dim);margin:0 0 14px}
-table{width:100%;border-collapse:collapse;font-size:.92rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem;display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.w{overflow-x:hidden}
+html,body{max-width:100%;overflow-x:hidden}
 th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:right;vertical-align:top}
 th{color:var(--gold);font-weight:700;font-size:.85rem}
 td a{color:var(--fg)}
