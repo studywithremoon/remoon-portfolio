@@ -71,7 +71,7 @@ idx = idx.replace('</head>', badge + '</head>', 1)
 if 'giftree.pages.dev' not in idx:
     idx = idx.replace("connect-src 'self'", "connect-src 'self' https://giftree.pages.dev", 1)
     print('csp: giftree stats allowed')
-idx = idx.replace('i18n.js?v=%s' % ver, 'i18n.js?v=%s-m1' % ver)
+idx = re.sub(r'i18n\.js\?v=%s(-m1)*' % re.escape(ver), 'i18n.js?v=%s-m1' % ver, idx)
 (OUT / 'index.html').write_text(idx, encoding='utf-8')
 # --- absolute endpoints: this copy is served by GitHub Pages, which has no /api ---
 for name in ('config.js', 'i18n.js'):
