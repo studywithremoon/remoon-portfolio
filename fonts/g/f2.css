@@ -136,4 +136,5 @@
 }
 
 /* metric-matched fallback so the swap to Cairo does not move the text */
-@font-face{font-family:'CairoFB';src:local('Segoe UI'),local('Tahoma'),local('DejaVu Sans'),local('Arial'),local('Liberation Sans');size-adjust:103.7%;ascent-override:130%;descent-override:57%;line-gap-override:0%}
+@font-face{font-family:'CairoFB';font-weight:400;src:local('Segoe UI'),local('Tahoma'),local('DejaVu Sans'),local('Arial'),local('Liberation Sans');size-adjust:96.4%;ascent-override:130%;descent-override:57%;line-gap-override:0%}
+@font-face{font-family:'CairoFB';font-weight:700;src:local('Segoe UI'),local('Tahoma'),local('DejaVu Sans'),local('Arial'),local('Liberation Sans');size-adjust:105.4%;ascent-override:130%;descent-override:57%;line-gap-override:0%}
