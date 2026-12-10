@@ -36,6 +36,9 @@ h3{font-size:18px;margin:22px 0 8px}
 ul,ol{padding-inline-start:22px}
 li{margin:6px 0}
 table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.tw{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+.tw table{margin:14px 0}
+@media (max-width:420px){.tw table{font-size:13.5px}.tw th,.tw td{padding:6px 7px}}
 th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
 th{background:rgba(94,234,212,.08)}
 code{background:rgba(255,255,255,.07);padding:1px 5px;border-radius:5px;font-size:.93em}
@@ -76,14 +79,14 @@ footer a{color:var(--mut)}
 <li>Produce a one-page report that someone can act on without calling you.</li>
 </ul>
 <h2>The path</h2>
-<table><tr><th>Stage</th><th>Lessons</th><th>You come out able to</th></tr>
+<div class="tw"><table><tr><th>Stage</th><th>Lessons</th><th>You come out able to</th></tr>
 <tr><td>1. Foundations</td><td>1-4</td><td>Turn a question into an answerable one, read the table, and stop averages from lying</td></tr>
 <tr><td>2. Why it moved</td><td>5-8</td><td>Split a number into segments, separate traffic from conversion, and handle gaps</td></tr>
 <tr><td>3. Evidence</td><td>9-12</td><td>Read a test, a funnel and a cohort table, and pin down what each metric means</td></tr>
 <tr><td>4. Communicating</td><td>13-16</td><td>Pick the headline, draw an honest chart, and write a one-page report</td></tr>
 <tr><td>5. A full piece</td><td>17-18</td><td>A real request answered end to end, with the checks and the recommendation</td></tr>
 <tr><td>6. Real work</td><td>19-20</td><td>The seven mistakes, a capstone on your own data, and a 21-day plan</td></tr>
-</table>
+</table></div>
 <h2>Contents</h2>
 <div class="toc"><ol>
 <li><a href="#l1">What analysis is: a question, a number, a decision</a></li>
@@ -113,11 +116,11 @@ footer a{color:var(--mut)}
 <p>Analysis is not a pile of charts. It is the shortest honest path from a question to a decision. The whole discipline fits in three steps: say the question precisely, find the number that answers it, and state what the number does not cover.</p>
 <p>Most weak analysis fails at step one. "How are sales doing?" has no answer, because there is nothing to compare and no decision attached. "Did the March push raise revenue enough to cover its cost?" does, and it tells you which numbers you need before you open any file.</p>
 <h3>Turn a vague question into an answerable one</h3>
-<table><tr><th>Vague</th><th>Answerable</th><th>Why it works</th></tr>
+<div class="tw"><table><tr><th>Vague</th><th>Answerable</th><th>Why it works</th></tr>
 <tr><td>How is the business doing?</td><td>Is revenue this month above last month, and is the change from more visitors or better conversion?</td><td>Names a comparison and splits the cause</td></tr>
 <tr><td>Are customers happy?</td><td>What share of orders had a second purchase within 30 days?</td><td>Defines the measure and the window</td></tr>
 <tr><td>Is the site slow?</td><td>Which step in checkout lost the most people last week?</td><td>Points at a place, not a feeling</td></tr>
-</table>
+</table></div>
 <h3>The three kinds of number</h3>
 <ul>
 <li><b>A metric</b> is a number that changes when something real changes: visits, orders, revenue, retention.</li>
@@ -138,7 +141,7 @@ footer a{color:var(--mut)}
 
 <p>Before any calculation, answer three questions about the table in front of you: what is one row, which column identifies it, and which columns are numbers you may add.</p>
 <p>Here is a weekly table from an online store, and it is the one this course uses throughout:</p>
-<table><tr><th>month</th><th>week</th><th>visits</th><th>orders</th><th>revenue</th></tr>
+<div class="tw"><table><tr><th>month</th><th>week</th><th>visits</th><th>orders</th><th>revenue</th></tr>
 <tr><td>Jan</td><td>W1</td><td>1000</td><td>28</td><td>12880</td></tr>
 <tr><td>Jan</td><td>W2</td><td>1200</td><td>39</td><td>17940</td></tr>
 <tr><td>Jan</td><td>W3</td><td>900</td><td>21</td><td>9450</td></tr>
@@ -150,14 +153,14 @@ footer a{color:var(--mut)}
 <tr><td>Mar</td><td>W1</td><td>1800</td><td>58</td><td>26680</td></tr>
 <tr><td>Mar</td><td>W2</td><td>1900</td><td>66</td><td>31020</td></tr>
 <tr><td>Mar</td><td>W3</td><td>1300</td><td>37</td><td>17390</td></tr>
-<tr><td>Mar</td><td>W4</td><td>2000</td><td>62</td><td>29140</td></tr></table>
+<tr><td>Mar</td><td>W4</td><td>2000</td><td>62</td><td>29140</td></tr></table></div>
 <p>One row is one week: visits, orders and revenue for that week. Nothing more. That sentence decides everything later, including which totals are legal.</p>
 <h3>The three questions</h3>
-<table><tr><th>Question</th><th>Answer here</th><th>Why it matters</th></tr>
+<div class="tw"><table><tr><th>Question</th><th>Answer here</th><th>Why it matters</th></tr>
 <tr><td>What is one row?</td><td>One week of activity</td><td>Decides whether a total means anything</td></tr>
 <tr><td>What identifies it?</td><td>month plus week, together</td><td>Neither column is unique on its own</td></tr>
 <tr><td>What can be added?</td><td>visits, orders, revenue</td><td>Adding a rate would be nonsense</td></tr>
-</table>
+</table></div>
 <p>That last row is the one people break. You can add revenue across weeks. You cannot add conversion rates: three weeks at 3 percent is not 9 percent. Rates are recomputed from the totals, never summed.</p>
 <h3>The checks worth running on every new table</h3>
 <pre>rows           12
@@ -182,11 +185,11 @@ totals         visits 17,400, orders 532, revenue 246,690</pre>
 <pre>2.80  3.25  2.33  3.00  3.20  2.81  2.73  3.29  3.22  3.47  2.85  3.10</pre>
 <p>The mean is 3.00 percent and the median is 3.05 percent. Close, because nothing here is extreme. Now imagine one week had a tracking bug and recorded 30 percent. The mean jumps to about 5.25 and the median barely moves. One bad row moved the average, and the average is the number people quote.</p>
 <h3>The three averages, and when each is right</h3>
-<table><tr><th>Measure</th><th>What it does</th><th>Use it when</th></tr>
+<div class="tw"><table><tr><th>Measure</th><th>What it does</th><th>Use it when</th></tr>
 <tr><td>Mean</td><td>Adds everything and divides</td><td>The values are balanced and every one matters</td></tr>
 <tr><td>Median</td><td>The middle value once sorted</td><td>There are outliers, or a long tail: income, order value, session time</td></tr>
 <tr><td>Mode</td><td>The most common value</td><td>The data is categories, or one value dominates</td></tr>
-</table>
+</table></div>
 <p>Order value is the classic case. Ten orders of 400 and one order of 40,000: the mean is about 4,000, which no customer actually paid. The median, 400, is the typical order. Report both when the tail matters, and say which one you quoted.</p>
 <h3>Spread matters as much as the middle</h3>
 <p>Two weeks can share a mean of 1,200 visits and be completely different: one steady at 1,200, the other 400, 400, 400, 3,600. The second has a spike and three quiet days, and any plan built on the average will be wrong at both ends.</p>
@@ -207,12 +210,12 @@ totals         visits 17,400, orders 532, revenue 246,690</pre>
 
 <p>Most of the numbers a business argues about are ratios: conversion rate, average order value, margin, cost per acquisition. Each one is a division, and each argument about them is usually an argument about the denominator.</p>
 <h3>Four ratios worth knowing by heart</h3>
-<table><tr><th>Ratio</th><th>Formula</th><th>On our twelve weeks</th></tr>
+<div class="tw"><table><tr><th>Ratio</th><th>Formula</th><th>On our twelve weeks</th></tr>
 <tr><td>Conversion rate</td><td>orders / visits</td><td>532 / 17,400 = 3.06 percent</td></tr>
 <tr><td>Average order value</td><td>revenue / orders</td><td>246,690 / 532 = 463.70</td></tr>
 <tr><td>Revenue per visit</td><td>revenue / visits</td><td>246,690 / 17,400 = 14.18</td></tr>
 <tr><td>Items per order</td><td>items / orders</td><td>needs an items column, which our weekly table does not have</td></tr>
-</table>
+</table></div>
 <p>Revenue per visit is the quiet one worth adopting. It combines the other two: more visitors, better conversion, or bigger orders all move it. One number, three causes, and you split the causes in the next step.</p>
 <h3>Never average a rate</h3>
 <p>Monthly conversion rates here are 2.89 percent in January, 3.03 in February and 3.19 in March. The average of those three is 3.04. The true overall rate is 3.06, computed from 532 orders over 17,400 visits.</p>
@@ -234,7 +237,7 @@ totals         visits 17,400, orders 532, revenue 246,690</pre>
 
 <p>A single number tells you what happened. A split tells you why. Segmentation is the habit of cutting the same metric by one dimension and comparing the pieces, and it is where most real findings come from.</p>
 <p>Here are eight orders from one week:</p>
-<table><tr><th>order_id</th><th>city</th><th>channel</th><th>items</th><th>revenue</th></tr>
+<div class="tw"><table><tr><th>order_id</th><th>city</th><th>channel</th><th>items</th><th>revenue</th></tr>
 <tr><td>1</td><td>Cairo</td><td>web</td><td>2</td><td>900</td></tr>
 <tr><td>2</td><td>Giza</td><td>web</td><td>5</td><td>600</td></tr>
 <tr><td>3</td><td>Cairo</td><td>store</td><td>1</td><td>3000</td></tr>
@@ -242,13 +245,13 @@ totals         visits 17,400, orders 532, revenue 246,690</pre>
 <tr><td>5</td><td>Giza</td><td>web</td><td>1</td><td>400</td></tr>
 <tr><td>6</td><td>Cairo</td><td>web</td><td>2</td><td>6400</td></tr>
 <tr><td>7</td><td>Alex</td><td>store</td><td>4</td><td>360</td></tr>
-<tr><td>8</td><td>Cairo</td><td>web</td><td>3</td><td>1350</td></tr></table>
+<tr><td>8</td><td>Cairo</td><td>web</td><td>3</td><td>1350</td></tr></table></div>
 <p>Total revenue is 13,370 from 8 orders, so average order value is 1,671. That average is misleading: look at what happens when you split by city.</p>
-<table><tr><th>City</th><th>Orders</th><th>Revenue</th><th>Avg order</th></tr>
+<div class="tw"><table><tr><th>City</th><th>Orders</th><th>Revenue</th><th>Avg order</th></tr>
 <tr><td>Cairo</td><td>4</td><td>11,650</td><td>2,912.50</td></tr>
 <tr><td>Giza</td><td>2</td><td>1,000</td><td>500</td></tr>
 <tr><td>Alex</td><td>2</td><td>720</td><td>360</td></tr>
-</table>
+</table></div>
 <p>Cairo is 87 percent of revenue on half the orders. The "average order" of 1,671 describes no city at all. Splitting by channel tells a different story again: web is 9,650 across 5 orders, store is 3,720 across 3.</p>
 <h3>How to segment without fooling yourself</h3>
 <ul>
@@ -270,11 +273,11 @@ totals         visits 17,400, orders 532, revenue 246,690</pre>
 
 <p>Almost every number in a business report is compared with something. The comparison you choose decides whether the number looks like growth or a problem.</p>
 <h3>The three comparisons, and what each is for</h3>
-<table><tr><th>Comparison</th><th>Answers</th><th>Watch out for</th></tr>
+<div class="tw"><table><tr><th>Comparison</th><th>Answers</th><th>Watch out for</th></tr>
 <tr><td>Previous period</td><td>Is it up or down right now?</td><td>Seasonality: December against November flatters almost anything</td></tr>
 <tr><td>Same period last year</td><td>Is it growing through the seasons?</td><td>Needs a full year of history</td></tr>
 <tr><td>Against plan or target</td><td>Are we where we said we would be?</td><td>The target may have been set on different assumptions</td></tr>
-</table>
+</table></div>
 <p>On our twelve weeks: January 59,590, February 82,870, March 104,230. February is up 39.1 percent on January, and March is up 25.8 percent on February. Both are month over month, and both are real growth in this data, with visits rising from 4,500 to 5,900 to 7,000.</p>
 <h3>The partial-period trap</h3>
 <p>If you run this report on the 10th of a month, the current month has ten days against the previous month's thirty. It will always look like a collapse. Two fixes, both honest:</p>
@@ -300,11 +303,11 @@ order value effect= 7,000 x 3.19% x (467.40 - 463.00) = +  980</pre>
 
 <p>Two things will always be in a real dataset: values that are absent, and values that are absurd. Both are information, and deleting them quietly is how a report ends up disagreeing with the system it came from.</p>
 <h3>Missing data comes in three flavours</h3>
-<table><tr><th>Flavour</th><th>Example</th><th>What it means</th></tr>
+<div class="tw"><table><tr><th>Flavour</th><th>Example</th><th>What it means</th></tr>
 <tr><td>Missing at random</td><td>A discount is blank because there was no discount</td><td>Fill with the neutral value: 0</td></tr>
 <tr><td>Missing for a reason</td><td>Churn date blank because the customer has not churned</td><td>The blank is a real category, keep it and label it</td></tr>
 <tr><td>Missing because of a fault</td><td>Half of yesterday's orders have no city</td><td>Do not fill: find the fault and say so</td></tr>
-</table>
+</table></div>
 <p>The first two are easy. The third is the one that gets papered over with a zero and produces a report that is wrong in a way nobody can see.</p>
 <h3>A working order for missing values</h3>
 <ol>
@@ -340,12 +343,12 @@ order value effect= 7,000 x 3.19% x (467.40 - 463.00) = +  980</pre>
 <h3>What a correlation number tells you</h3>
 <p>A correlation coefficient runs from -1 to +1. Zero means no straight-line relationship; one means a perfect upward line. It says nothing about cause, and it says nothing about the size of the effect in the units you care about: a correlation of 0.9 between visits and revenue does not tell you how many pounds one more visit is worth.</p>
 <h3>The questions that turn correlation into evidence</h3>
-<table><tr><th>Question</th><th>Why it matters</th></tr>
+<div class="tw"><table><tr><th>Question</th><th>Why it matters</th></tr>
 <tr><td>Which came first?</td><td>A cause cannot follow its effect</td></tr>
 <tr><td>Is there a mechanism?</td><td>A plausible story of how one moves the other</td></tr>
 <tr><td>Did anything else change at the same time?</td><td>The confounder check</td></tr>
 <tr><td>Did the effect appear when we changed only this?</td><td>The test, which is lesson 9</td></tr>
-</table>
+</table></div>
 <h3>What to say instead of "caused"</h3>
 <p>"Weeks with more traffic also had more revenue" is a fact. "More traffic drives revenue" is a claim that needs one of the four checks above. The first sentence is never wrong and still useful; the second one, said carelessly, is how a team spends a quarter on the wrong lever.</p>
 <div class="box warn"><b>Do not adjust for something that is on the path.</b> If ads increase visits and visits increase orders, then removing the effect of visits from the ad result removes the very thing you are trying to measure. Confounders are things that cause both sides, not things in the middle.</div>
@@ -369,13 +372,13 @@ order value effect= 7,000 x 3.19% x (467.40 - 463.00) = +  980</pre>
 <p>Say version A converted 3.00 percent of 5,000 visitors, and version B converted 3.30 percent of 5,000. That is 150 orders against 165, a difference of 15 orders. Is it real? With samples this size, a difference of 15 orders is within what chance produces regularly, so the honest answer is "no clear difference yet, keep running".</p>
 <p>This is what statistical significance means in plain words: the difference is bigger than the range that random noise alone would produce. It is not a certificate that the change works, and its absence is not proof that it does not.</p>
 <h3>The five ways tests mislead</h3>
-<table><tr><th>Mistake</th><th>What it looks like</th><th>Fix</th></tr>
+<div class="tw"><table><tr><th>Mistake</th><th>What it looks like</th><th>Fix</th></tr>
 <tr><td>Stopping early on a good day</td><td>"It hit 4 percent, ship it"</td><td>Decide the sample size before you start</td></tr>
 <tr><td>Too many variants</td><td>Twelve versions, one looks best</td><td>Test one or two changes at a time</td></tr>
 <tr><td>Peeking and re-deciding</td><td>Checking daily and stopping when it looks good</td><td>Fix the end date, or use a method built for peeking</td></tr>
 <tr><td>Unbalanced traffic</td><td>The new version gets the mobile users</td><td>Check the split and the mix before reading results</td></tr>
 <tr><td>Measuring the wrong thing</td><td>Clicks up, revenue flat</td><td>Decide the metric that matters first</td></tr>
-</table>
+</table></div>
 <div class="box warn"><b>A test with no difference is a result.</b> "No measurable change" saves you from shipping a complication for nothing. It is a finding, not a failure, and it belongs in the report.</div>
 <div class="box task"><b>Exercise.</b> A test shows A at 2.4 percent of 3,000 visitors and B at 2.9 percent of 3,000. Compute the orders for each and say what you would report, in two sentences.
 <details><summary>Show the answer</summary><p>A: 72 orders, B: 87 orders, a difference of 15 on 3,000 each. The rate moved from 2.4 to 2.9 percent, but on samples this size that gap is well within normal variation, so the honest report is: "B is ahead by 0.5 points, 87 orders against 72. That is not yet a clear difference at this sample size; continue to 10,000 visitors per side before deciding."</p></details></div>
@@ -386,19 +389,19 @@ order value effect= 7,000 x 3.19% x (467.40 - 463.00) = +  980</pre>
 <h2>Lesson 10: Funnels: where the people are lost</h2>
 
 <p>A funnel shows the steps between arriving and paying, and how many people survive each one. It is the fastest way to find where to work next.</p>
-<table><tr><th>step</th><th>people</th></tr>
+<div class="tw"><table><tr><th>step</th><th>people</th></tr>
 <tr><td>Visited the site</td><td>17400</td></tr>
 <tr><td>Viewed a product</td><td>6900</td></tr>
 <tr><td>Added to cart</td><td>1500</td></tr>
 <tr><td>Started checkout</td><td>900</td></tr>
-<tr><td>Paid</td><td>532</td></tr></table>
+<tr><td>Paid</td><td>532</td></tr></table></div>
 <h3>Two rates per step, and they answer different questions</h3>
-<table><tr><th>Step</th><th>From the previous step</th><th>From the start</th></tr>
+<div class="tw"><table><tr><th>Step</th><th>From the previous step</th><th>From the start</th></tr>
 <tr><td>Viewed a product</td><td>39.7 percent</td><td>39.7 percent</td></tr>
 <tr><td>Added to cart</td><td>21.7 percent</td><td>8.6 percent</td></tr>
 <tr><td>Started checkout</td><td>60.0 percent</td><td>5.2 percent</td></tr>
 <tr><td>Paid</td><td>59.1 percent</td><td>3.1 percent</td></tr>
-</table>
+</table></div>
 <p>The step rate tells you where the drop is sharpest. The overall rate tells you the size of the prize. Here the sharpest drop is product to cart: 6,900 people looked, 1,500 added something, so 78 percent left without adding. But the largest absolute loss is earlier: 10,500 people never opened a product at all.</p>
 <h3>Which drop to attack</h3>
 <p>Do not automatically pick the worst percentage. Multiply the drop by what a fixed step would be worth:</p>
@@ -424,21 +427,21 @@ order value effect= 7,000 x 3.19% x (467.40 - 463.00) = +  980</pre>
 <h2>Lesson 11: Retention and cohorts: is the product keeping people</h2>
 
 <p>Acquisition gets attention because it is visible. Retention decides whether the business survives, and it is read with a cohort table: one row per group of users who started together, columns for the weeks after.</p>
-<table><tr><th>cohort</th><th>users</th><th>week 0</th><th>week 1</th><th>week 2</th><th>week 3</th></tr>
+<div class="tw"><table><tr><th>cohort</th><th>users</th><th>week 0</th><th>week 1</th><th>week 2</th><th>week 3</th></tr>
 <tr><td>Jan</td><td>200</td><td>200</td><td>90</td><td>60</td><td>48</td></tr>
 <tr><td>Feb</td><td>250</td><td>250</td><td>125</td><td>88</td><td>70</td></tr>
-<tr><td>Mar</td><td>300</td><td>300</td><td>165</td><td>120</td><td>not yet</td></tr></table>
+<tr><td>Mar</td><td>300</td><td>300</td><td>165</td><td>120</td><td>not yet</td></tr></table></div>
 <h3>Read a cohort table by row, then by column</h3>
 <p>By row: the January cohort kept 45 percent into week 1, 30 percent into week 2 and 24 percent into week 3. By column: week-1 retention went from 45 percent in January to 50 percent in February to 55 percent in March.</p>
 <p>That column is the interesting one. Each newer cohort retains better, which means whatever changed between January and March is working, and it is worth finding out what it was.</p>
 <h3>Why cohorts beat an overall number</h3>
 <p>Overall "active users" mixes new and old. If acquisition doubles, active users rise even while every individual cohort gets worse. A cohort table holds the group fixed, so improvement and decline cannot hide behind growth.</p>
 <h3>The three shapes worth recognising</h3>
-<table><tr><th>Shape</th><th>What it means</th></tr>
+<div class="tw"><table><tr><th>Shape</th><th>What it means</th></tr>
 <tr><td>Flat after an early drop</td><td>A real habit: the people who stay, stay</td></tr>
 <tr><td>Straight decline to zero</td><td>No habit; the product is used once and abandoned</td></tr>
 <tr><td>Rising later weeks</td><td>Suspicious, usually a definition problem or a re-engagement campaign counted as retention</td></tr>
-</table>
+</table></div>
 <h3>Definitions decide everything</h3>
 <p>"Active" needs a rule: opened the app, placed an order, sent a message. "Retained in week 1" needs a window: active at any point in days 7 to 13, or active on day 7 exactly. Two teams can produce two different retention numbers from the same database and both be right about their own definition. Write the definition down and keep it.</p>
 <div class="box warn"><b>Do not compare a young cohort's early weeks with an old cohort's later weeks.</b> March has no week 3 yet. An empty cell is honest; a zero would claim everyone left.</div>
@@ -452,7 +455,7 @@ order value effect= 7,000 x 3.19% x (467.40 - 463.00) = +  980</pre>
 
 <p>Two people can disagree about a number for an hour and both be right, because they are measuring different things with the same name. A metric dictionary fixes that with one page.</p>
 <h3>What a metric entry needs</h3>
-<table><tr><th>Field</th><th>Example for revenue</th></tr>
+<div class="tw"><table><tr><th>Field</th><th>Example for revenue</th></tr>
 <tr><td>Name</td><td>Net revenue</td></tr>
 <tr><td>Plain definition</td><td>Money from paid orders, after discounts and refunds, before tax</td></tr>
 <tr><td>Formula</td><td>sum of order total minus refunds</td></tr>
@@ -461,7 +464,7 @@ order value effect= 7,000 x 3.19% x (467.40 - 463.00) = +  980</pre>
 <tr><td>Excludes</td><td>Cancelled orders, test orders, shipping fees</td></tr>
 <tr><td>Owner</td><td>Who to ask when it looks wrong</td></tr>
 <tr><td>Last changed</td><td>Date, and what changed</td></tr>
-</table>
+</table></div>
 <h3>The words that cause the most arguments</h3>
 <ul>
 <li><b>Customer.</b> One account, one person, or one email address. A family sharing an account is one customer or three.</li>
@@ -483,12 +486,12 @@ order value effect= 7,000 x 3.19% x (467.40 - 463.00) = +  980</pre>
 
 <p>Every report has a top line, whether you choose it or not. If you do not choose, the reader picks whatever is biggest or brightest and decides from that.</p>
 <h3>Four tests for a headline number</h3>
-<table><tr><th>Test</th><th>Question</th><th>Fails when</th></tr>
+<div class="tw"><table><tr><th>Test</th><th>Question</th><th>Fails when</th></tr>
 <tr><td>Decision</td><td>Would anyone act differently if it moved?</td><td>Total page views since launch</td></tr>
 <tr><td>Direction</td><td>Is up always good?</td><td>Cost per acquisition, churn, refund rate</td></tr>
 <tr><td>Ownership</td><td>Can the reader influence it?</td><td>Market-wide demand for a store manager</td></tr>
 <tr><td>Comparability</td><td>Is there something to compare it with?</td><td>A number with no target, plan or prior period</td></tr>
-</table>
+</table></div>
 <p>Our weekly table gives an obvious candidate: revenue. It passes all four. But for a marketing lead, revenue per visit is often better, because it separates their work from the store's. Same data, different headline, because the reader is different.</p>
 <h3>One headline, two supporting numbers</h3>
 <p>A page can carry one headline and two numbers that explain it. Three headline cards of equal size means the reader has to decide which matters, which is your job.</p>
@@ -513,13 +516,13 @@ Conversion rate            3.19%       +0.16 points</pre>
 
 <p>A chart is an argument made of shapes. Most misleading charts are not dishonest on purpose; they come from defaults nobody checked.</p>
 <h3>The five ways a chart misleads</h3>
-<table><tr><th>Problem</th><th>What it does</th><th>Fix</th></tr>
+<div class="tw"><table><tr><th>Problem</th><th>What it does</th><th>Fix</th></tr>
 <tr><td>Truncated axis on bars</td><td>Exaggerates small differences</td><td>Bars start at zero, always</td></tr>
 <tr><td>Two different units on one axis</td><td>Makes two series look related</td><td>Two charts, or a second axis labelled clearly</td></tr>
 <tr><td>Area used for a linear value</td><td>Doubling a radius quadruples the area</td><td>Bars for comparisons, circles only for maps</td></tr>
 <tr><td>Unsorted categories</td><td>Hides the ranking</td><td>Sort by the value unless order has meaning</td></tr>
 <tr><td>Time on a category axis</td><td>Irregular gaps look regular</td><td>Real dates on a date axis</td></tr>
-</table>
+</table></div>
 <h3>Match the chart to the question</h3>
 <p>Line for change over time, bar for comparison across categories, scatter for the relationship between two measures, table when the exact number matters. A pie chart is only readable with two or three slices, and never for comparing slices across two periods.</p>
 <h3>Labels instead of legends</h3>
@@ -537,12 +540,12 @@ Conversion rate            3.19%       +0.16 points</pre>
 
 <p>One page, four parts, in this order. It takes an hour to write and saves the reader twenty minutes, which is the trade every good report makes.</p>
 <h3>The four parts</h3>
-<table><tr><th>Part</th><th>Content</th><th>Length</th></tr>
+<div class="tw"><table><tr><th>Part</th><th>Content</th><th>Length</th></tr>
 <tr><td>Answer</td><td>The headline number, the comparison, the one-sentence conclusion</td><td>Two lines</td></tr>
 <tr><td>Evidence</td><td>Two or three numbers or one chart that support the answer</td><td>Half the page</td></tr>
 <tr><td>Caveat</td><td>What the data does not cover, what you assumed, what could change the picture</td><td>Two lines</td></tr>
 <tr><td>Next step</td><td>The decision you are asking for, with an owner and a date</td><td>One line</td></tr>
-</table>
+</table></div>
 <h3>A worked page</h3>
 <pre>Answer
 Revenue in March was 104,230, up 25.8 percent on February and the third
@@ -583,11 +586,11 @@ step loses the most people.</pre>
 <h3>The shape</h3>
 <pre>Number, comparison, cause if known, limit if it matters.</pre>
 <p>Three examples, from weak to strong:</p>
-<table><tr><th>Sentence</th><th>Problem</th></tr>
+<div class="tw"><table><tr><th>Sentence</th><th>Problem</th></tr>
 <tr><td>Sales are doing well.</td><td>No number, no comparison, no way to disagree</td></tr>
 <tr><td>Revenue is up 25.8 percent.</td><td>Up on what, and is that good?</td></tr>
 <tr><td>Revenue rose 25.8 percent from February to March, mostly from more visitors rather than better conversion, over three months with no year-ago comparison.</td><td>None: it can be checked, argued with, and used</td></tr>
-</table>
+</table></div>
 <h3>Words that weaken a finding</h3>
 <ul>
 <li><b>"Significant"</b> unless you mean statistically significant, and can show it.</li>
@@ -628,12 +631,12 @@ totals          visits 17,400, orders 532, revenue 246,690</pre>
 <pre>59,590 + 82,870 + 104,230 = 246,690</pre>
 <p>They do. If they did not, everything after this point would be built on a broken table.</p>
 <h3>What the data does not tell you</h3>
-<table><tr><th>Missing</th><th>Why it matters</th></tr>
+<div class="tw"><table><tr><th>Missing</th><th>Why it matters</th></tr>
 <tr><td>Cost per visit, campaign spend</td><td>Cannot compute profit or cost per order</td></tr>
 <tr><td>Refunds</td><td>Revenue is booked, not kept</td></tr>
 <tr><td>Last year</td><td>Cannot separate growth from seasonality</td></tr>
 <tr><td>Traffic source</td><td>Cannot say which channel brought the extra visits</td></tr>
-</table>
+</table></div>
 <p>Writing this list before the analysis is what stops you from making claims you cannot support. It is also the first thing to ask for when you request more data.</p>
 <div class="box warn"><b>A table that passes the checks is not a table you understand.</b> Print the first and last rows, look at them, and ask whether the numbers are plausible. Revenue of 246,690 across twelve weeks and 532 orders is an average of 463.70, which is believable for an electronics store and would be strange for a car dealer.</div>
 <div class="box task"><b>Exercise.</b> Do the data check on the orders table from lesson 5: rows, duplicates, missing values, types, and the total. Then list two things it cannot tell you.
@@ -646,11 +649,11 @@ totals          visits 17,400, orders 532, revenue 246,690</pre>
 
 <p>With a checked table, the analysis itself is short. Four steps, each one a number, and the last one is the recommendation.</p>
 <h3>Step 1: is the growth real</h3>
-<table><tr><th>Month</th><th>Revenue</th><th>Change</th></tr>
+<div class="tw"><table><tr><th>Month</th><th>Revenue</th><th>Change</th></tr>
 <tr><td>January</td><td>59,590</td><td>-</td></tr>
 <tr><td>February</td><td>82,870</td><td>+39.1 percent</td></tr>
 <tr><td>March</td><td>104,230</td><td>+25.8 percent</td></tr>
-</table>
+</table></div>
 <p>Growth is real in the numbers and slowing in rate. That second half matters: 39 percent then 26 percent is still growth, but the rate is falling, and a plan that assumes 39 percent continues is already wrong.</p>
 <h3>Step 2: where it came from</h3>
 <pre>visits      4,500 -> 5,900 -> 7,000     +55.6% over two months
@@ -677,7 +680,7 @@ which loses 41 percent of the people who start it.</pre>
 <h2>Lesson 19: Seven analysis mistakes, and how to catch each one</h2>
 
 <p>These are the errors that survive review because they look like ordinary numbers. Each one has a cheap check.</p>
-<table><tr><th>Mistake</th><th>What it looks like</th><th>Check</th></tr>
+<div class="tw"><table><tr><th>Mistake</th><th>What it looks like</th><th>Check</th></tr>
 <tr><td>1. Averaging an average</td><td>Conversion 3.04 instead of 3.06</td><td>Recompute from the two totals</td></tr>
 <tr><td>2. Comparing partial periods</td><td>A collapse every month on the 10th</td><td>Compare equal lengths</td></tr>
 <tr><td>3. Counting events as people</td><td>More carts than visitors</td><td>Count unique users per step</td></tr>
@@ -685,7 +688,7 @@ which loses 41 percent of the people who start it.</pre>
 <tr><td>5. Survivorship</td><td>"Customers who use feature X spend more"</td><td>Ask what happened to the ones who left</td></tr>
 <tr><td>6. Mixing units</td><td>Revenue in one currency, cost in another</td><td>Check the unit on every column</td></tr>
 <tr><td>7. Unstated definitions</td><td>Two teams, two numbers, one name</td><td>One line per metric in the dictionary</td></tr>
-</table>
+</table></div>
 <h3>The one-minute review</h3>
 <ol>
 <li>Pick the headline number and recompute it from the raw file.</li>
@@ -707,16 +710,16 @@ which loses 41 percent of the people who start it.</pre>
 <p>The capstone is one piece of analysis, end to end, on data you care about. Not a course exercise: a real question, a real file, a real one-page answer.</p>
 <h3>The brief</h3>
 <p>Pick a table you have access to, or export one from a tool you already use. Then produce:</p>
-<table><tr><th>Deliverable</th><th>Standard</th></tr>
+<div class="tw"><table><tr><th>Deliverable</th><th>Standard</th></tr>
 <tr><td>The question</td><td>One sentence, with the decision attached</td></tr>
 <tr><td>The data check</td><td>Rows, range, duplicates, missing, types, totals</td></tr>
 <tr><td>The headline</td><td>One number, one comparison, one cause</td></tr>
 <tr><td>The evidence</td><td>Two or three numbers or one chart</td></tr>
 <tr><td>The caveat</td><td>What the data does not cover</td></tr>
 <tr><td>The next step</td><td>One recommendation, one condition, one date</td></tr>
-</table>
+</table></div>
 <h3>The 21-day plan, 30 minutes a day</h3>
-<table><tr><th>Days</th><th>What you do</th></tr>
+<div class="tw"><table><tr><th>Days</th><th>What you do</th></tr>
 <tr><td>1 to 4</td><td>Lessons 1 to 4: questions, grain, averages, ratios. Redo the arithmetic on a report you already have</td></tr>
 <tr><td>5 to 8</td><td>Lessons 5 to 8: segments, time comparisons, missing data, correlation. Split one number you know into two segments</td></tr>
 <tr><td>9 to 12</td><td>Lessons 9 to 12: tests, funnels, cohorts, definitions. Write the dictionary entry for your main metric</td></tr>
@@ -724,7 +727,7 @@ which loses 41 percent of the people who start it.</pre>
 <tr><td>17 to 18</td><td>The project, parts 1 and 2, on your own file</td></tr>
 <tr><td>19</td><td>Run the seven-mistake check on your own page</td></tr>
 <tr><td>20 to 21</td><td>Show it to one person, watch them read it, and fix what confused them</td></tr>
-</table>
+</table></div>
 <h3>How you know you are done</h3>
 <ul>
 <li>You can defend every number on the page from the raw file.</li>

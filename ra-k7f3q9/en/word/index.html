@@ -36,6 +36,9 @@ h3{font-size:18px;margin:22px 0 8px}
 ul,ol{padding-inline-start:22px}
 li{margin:6px 0}
 table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.tw{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+.tw table{margin:14px 0}
+@media (max-width:420px){.tw table{font-size:13.5px}.tw th,.tw td{padding:6px 7px}}
 th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
 th{background:rgba(94,234,212,.08)}
 code{background:rgba(255,255,255,.07);padding:1px 5px;border-radius:5px;font-size:.93em}
@@ -76,14 +79,14 @@ footer a{color:var(--mut)}
 <li>Export a PDF that prints correctly and passes an accessibility check.</li>
 </ul>
 <h2>The path</h2>
-<table><tr><th>Stage</th><th>Lessons</th><th>You come out able to</th></tr>
+<div class="tw"><table><tr><th>Stage</th><th>Lessons</th><th>You come out able to</th></tr>
 <tr><td>1. Foundations</td><td>1-4</td><td>Know what Word is for, and stop hand formatting from fighting you</td></tr>
 <tr><td>2. Structure</td><td>5-8</td><td>Styles, an outline you can trust, sections, and page numbers that behave</td></tr>
 <tr><td>3. Objects</td><td>9-12</td><td>A contents page that updates, tables, images, captions and cross-references</td></tr>
 <tr><td>4. Working with people</td><td>13-16</td><td>Numbering that holds, tracked changes, comparisons and templates</td></tr>
 <tr><td>5. Output</td><td>17-19</td><td>Mail merge, live fields, and a PDF that prints and reads correctly</td></tr>
 <tr><td>6. Real work</td><td>20</td><td>A ten-page report built the right way, plus a 21-day plan</td></tr>
-</table>
+</table></div>
 <div class="box"><b>Want to check yourself first?</b> The <a href="#selftest">ten-question self-test</a> at the end scores your answers in the browser and explains every one. Free, no sign-up.</div>
 <h2>Contents</h2>
 <div class="toc"><ol>
@@ -113,11 +116,11 @@ footer a{color:var(--mut)}
 
 <p>Word is not a design program and it is not a notebook. It is a machine for producing a document that other people will edit, review, print or sign, and most of its behaviour makes sense once you accept that.</p>
 <h3>The three kinds of document</h3>
-<table><tr><th>Kind</th><th>Example</th><th>Right tool</th></tr>
+<div class="tw"><table><tr><th>Kind</th><th>Example</th><th>Right tool</th></tr>
 <tr><td>Short and final</td><td>A one-page letter, a memo</td><td>Word, typed and formatted directly</td></tr>
 <tr><td>Long and structured</td><td>A report, a proposal, a thesis</td><td>Word with styles, sections and an automatic table of contents</td></tr>
 <tr><td>Designed</td><td>A poster, a flyer, a social image</td><td>A design tool, not Word</td></tr>
-</table>
+</table></div>
 <p>The second row is where Word earns its place, and where most people fight it. A twenty-page report formatted by hand breaks the moment a paragraph is added. The same report built on styles survives editing, because the formatting is attached to the structure rather than to the text.</p>
 <h3>The idea that carries the whole course</h3>
 <p>Formatting should describe what a piece of text <b>is</b>, not what it looks like. "This is a heading" is structure. "This is 16 point bold with 20 points of space above" is a look. When you describe structure, Word can build a table of contents, a navigation pane, cross-references and consistent spacing for you. When you describe looks, you do all of that by hand, and you do it again after every edit.</p>
@@ -140,13 +143,13 @@ footer a{color:var(--mut)}
 
 <p>Word has hundreds of controls and you need about five of them for real work. Learn where those five live and ignore the rest until a document asks for them.</p>
 <h3>The five</h3>
-<table><tr><th>Control</th><th>Where</th><th>What it does</th></tr>
+<div class="tw"><table><tr><th>Control</th><th>Where</th><th>What it does</th></tr>
 <tr><td>Styles gallery</td><td>Home tab, left of centre</td><td>Applies Normal, Heading 1, Heading 2, Title</td></tr>
 <tr><td>Paragraph marks</td><td>Home tab, the pilcrow button</td><td>Shows spaces, tabs and paragraph ends</td></tr>
 <tr><td>Navigation pane</td><td>View tab, tick Navigation Pane</td><td>Jumps between headings, and reorders sections by dragging</td></tr>
 <tr><td>Ruler</td><td>View tab, tick Ruler</td><td>Shows margins, indents and tab stops</td></tr>
 <tr><td>Page layout dialog</td><td>Layout tab, the small arrow in the corner</td><td>Margins, orientation, section breaks</td></tr>
-</table>
+</table></div>
 <h3>Turn on the paragraph marks first</h3>
 <p>The pilcrow button shows a dot for every space and a symbol for every paragraph end, tab and page break. It looks noisy for an hour and then you cannot work without it, because it is the only way to see why a line jumped or why two paragraphs will not stay together.</p>
 <pre>What you see with marks on:
@@ -177,12 +180,12 @@ Replace with: one space
 Replace All:  safe, because a double space is never intentional</pre>
 <p>The dangerous part is Replace All with a pattern that also matches what you want to keep. "Replace 'Ali' with 'Ahmed'" will also hit "Alina" unless you tick <b>Match case</b> and <b>Find whole words only</b>. Before any Replace All on a long document, press Replace once, look at the result, then decide.</p>
 <h3>Special characters worth knowing</h3>
-<table><tr><th>What</th><th>How to insert</th><th>Use</th></tr>
+<div class="tw"><table><tr><th>What</th><th>How to insert</th><th>Use</th></tr>
 <tr><td>Non-breaking space</td><td>Ctrl+Shift+Space</td><td>Keeps "10 kg" or "Dr. Smith" on one line</td></tr>
 <tr><td>Non-breaking hyphen</td><td>Ctrl+Shift+Hyphen</td><td>Keeps "state-of-the-art" from splitting</td></tr>
 <tr><td>Em dash, en dash</td><td>Insert, Symbol, or Alt+Ctrl+Minus</td><td>Ranges and asides</td></tr>
 <tr><td>Manual line break</td><td>Shift+Enter</td><td>Breaks a line without starting a new paragraph</td></tr>
-</table>
+</table></div>
 <h3>Selection tricks that save minutes</h3>
 <ul>
 <li>Double-click a word, triple-click a paragraph.</li>
@@ -201,10 +204,10 @@ Replace All:  safe, because a double space is never intentional</pre>
 
 <p>Every format in Word applies either to the characters you selected or to the whole paragraph they sit in. Confusing the two is why formatting "jumps" to the next line you type.</p>
 <h3>The two levels</h3>
-<table><tr><th>Level</th><th>Examples</th><th>Applies to</th></tr>
+<div class="tw"><table><tr><th>Level</th><th>Examples</th><th>Applies to</th></tr>
 <tr><td>Character</td><td>Bold, italic, font, size, colour, highlight</td><td>Only the selected characters</td></tr>
 <tr><td>Paragraph</td><td>Alignment, indents, line spacing, space before and after, tabs, bullets</td><td>The entire paragraph, even with one word selected</td></tr>
-</table>
+</table></div>
 <p>Select one word in a paragraph and press Ctrl+E for centre: the whole paragraph centres. That is not a bug. Paragraph formatting lives in the paragraph mark at the end of the paragraph, which is why deleting that mark merges two paragraphs and their formatting.</p>
 <h3>Direct formatting versus style formatting</h3>
 <p>Pressing Bold on a heading is direct formatting. Applying the Heading 1 style is style formatting. Direct formatting wins over the style and stays behind when you change the style, which is how a document ends up with three slightly different heading looks that nobody can fix in one go.</p>
@@ -231,12 +234,12 @@ heading 3: 15pt bold, space before 20  (typed by hand, again)</pre>
 
 <p>A style is a saved set of formatting with a name. Apply the style instead of the formatting, and every heading in the document changes when you change the style.</p>
 <h3>The four styles that do the work</h3>
-<table><tr><th>Style</th><th>Use for</th><th>Shortcut</th></tr>
+<div class="tw"><table><tr><th>Style</th><th>Use for</th><th>Shortcut</th></tr>
 <tr><td>Title</td><td>The document title, once</td><td>Gallery</td></tr>
 <tr><td>Heading 1</td><td>Chapters or main sections</td><td>Ctrl+Alt+1</td></tr>
 <tr><td>Heading 2</td><td>Subsections</td><td>Ctrl+Alt+2</td></tr>
 <tr><td>Normal</td><td>Body text</td><td>Ctrl+Shift+N</td></tr>
-</table>
+</table></div>
 <h3>Changing a style, not the text</h3>
 <pre>1. Put the cursor in a heading (or right-click the style in the gallery)
 2. Modify Style
@@ -275,11 +278,11 @@ Result: every Heading 1 in the document updates at once</pre>
 <h3>Outline view and the navigation pane</h3>
 <p>The View tab also has Outline view, which shows levels as indents and lets you promote or demote with Tab and Shift+Tab. Use it when a document has more than about six headings and the order is wrong. The navigation pane is enough for everything else.</p>
 <h3>Finding the structural mistakes</h3>
-<table><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr>
+<div class="tw"><table><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr>
 <tr><td>Heading 3 used before any Heading 2</td><td>Skipped a level</td><td>Change to Heading 2 or add the missing level</td></tr>
 <tr><td>Two Heading 1s in a row with no text</td><td>Empty section</td><td>Merge or write the missing paragraph</td></tr>
 <tr><td>A heading that is really body text</td><td>Style used as emphasis</td><td>Back to Normal, use bold if needed</td></tr>
-</table>
+</table></div>
 <div class="box warn"><b>Heading levels are structure, not size.</b> If a section should be smaller than a Heading 1, it is a Heading 2, not a Heading 1 made smaller by hand.</div>
 <div class="box task"><b>Exercise.</b> Give practice.docx three headings: one Heading 1 and two Heading 2s. Open the navigation pane and drag the second Heading 2 above the first. What happened to the text under it?
 <details><summary>Show the answer</summary><p>The whole section moved, because dragging a heading in the pane moves everything until the next heading of the same or higher level. This is the fastest way to reorder a report, and it is only possible because the headings are styles rather than formatted text.</p></details></div>
@@ -296,11 +299,11 @@ Result: every Heading 1 in the document updates at once</pre>
 Top 2 cm, Bottom 2 cm, Left 2.5 cm, Right 2 cm
 Gutter 0 (unless the document will be bound)</pre>
 <h3>Page break versus section break</h3>
-<table><tr><th>Break</th><th>What it does</th><th>When</th></tr>
+<div class="tw"><table><tr><th>Break</th><th>What it does</th><th>When</th></tr>
 <tr><td>Page break (Ctrl+Enter)</td><td>Starts a new page, same section</td><td>Ending a chapter inside one layout</td></tr>
 <tr><td>Section break, Next Page</td><td>Starts a new page with its own layout</td><td>Changing orientation, margins or page numbering</td></tr>
 <tr><td>Section break, Continuous</td><td>Same page, new section</td><td>One-column and two-column mix on a page</td></tr>
-</table>
+</table></div>
 <p>Headers, footers, page numbering and margins all belong to a section. If you change orientation halfway through a report, you need a section break, not a page break, or the whole document turns sideways.</p>
 <h3>The landscape page inside a portrait report</h3>
 <pre>1. Place the cursor before the wide table
@@ -356,11 +359,11 @@ Then: References > Update Table > Update entire table</pre>
 <h3>Controlling which levels appear</h3>
 <p>Insert > Table of Contents > Custom Table of Contents lets you set "Show levels" to 2, which is right for most reports: chapters and sections, not every sub-subsection. Three levels turns the contents page into a second document.</p>
 <h3>Page numbers that do not match</h3>
-<table><tr><th>What you see</th><th>Cause</th><th>Fix</th></tr>
+<div class="tw"><table><tr><th>What you see</th><th>Cause</th><th>Fix</th></tr>
 <tr><td>All entries say 1</td><td>Numbers typed by hand</td><td>Insert the automatic table</td></tr>
 <tr><td>Numbers are two pages out</td><td>The contents page was added after updating</td><td>Update the whole table again</td></tr>
 <tr><td>Contents starts at page 3 but shows 1</td><td>Section numbering</td><td>Set the start value or accept roman numerals for front matter</td></tr>
-</table>
+</table></div>
 <h3>Updating before you send</h3>
 <p>Word asks whether to update page numbers only or the entire table. Choose the entire table if any heading text changed. Then press Ctrl+Home and read the contents page as a reader would: if the entries do not describe the document, fix the headings, not the contents.</p>
 <h3>Front matter numbering, briefly</h3>
@@ -406,10 +409,10 @@ And back: Table Layout > Convert to Text > Tabs</pre>
 
 <p>An image in Word is either in the line of text or floating over it. Choosing the wrong one is the cause of almost every "the picture moved" complaint.</p>
 <h3>The two behaviours</h3>
-<table><tr><th>Behaviour</th><th>How it sits</th><th>Use for</th></tr>
+<div class="tw"><table><tr><th>Behaviour</th><th>How it sits</th><th>Use for</th></tr>
 <tr><td>In line with text</td><td>Like a very large character</td><td>Screenshots and figures in a report</td></tr>
 <tr><td>Floating, with wrapping</td><td>Over the text, text flows around it</td><td>Logos on a cover, a small image beside a paragraph</td></tr>
-</table>
+</table></div>
 <p>For a report, keep figures in line with text. They then move with the paragraph they belong to, and they cannot land on top of a heading three pages later.</p>
 <h3>Resizing without distorting</h3>
 <p>Drag a corner handle, never an edge handle, or the image stretches. Hold Shift while dragging to lock the proportions. For precision, use Picture Format > Size and set the height, with "Lock aspect ratio" ticked.</p>
@@ -475,11 +478,11 @@ Result: Figure 2, which updates if the figure is renumbered</pre>
 Result: headings number themselves, and the numbering follows the structure</pre>
 <p>Now adding a section renumbers everything, and the table of contents picks up the numbers automatically because it is built from the same styles.</p>
 <h3>Lists in body text</h3>
-<table><tr><th>Need</th><th>Do</th><th>Avoid</th></tr>
+<div class="tw"><table><tr><th>Need</th><th>Do</th><th>Avoid</th></tr>
 <tr><td>Bullets</td><td>Home > Bullets, one style for the document</td><td>Typing a dash and a space, then mixing</td></tr>
 <tr><td>Numbers that restart</td><td>Right-click > Restart at 1</td><td>Deleting and retyping the list</td></tr>
 <tr><td>Nested items</td><td>Tab to demote, Shift+Tab to promote</td><td>Spaces to fake an indent</td></tr>
-</table>
+</table></div>
 <h3>When numbering is beyond saving</h3>
 <p>If a document inherited from someone else keeps restarting, the clean fix is to clear the numbering (Home > Numbering, off), reapply the style, and rebuild the list. Ten minutes of rebuilding beats an hour of nudging numbers that will break again on the next edit.</p>
 <div class="box warn"><b>Typing numbers by hand looks fine until someone inserts a section.</b> Attach numbering to the heading styles once, and never touch it again.</div>
@@ -508,11 +511,11 @@ Review > Show Markup: tick Comments, Insertions, Deletions, Formatting as needed
 Review > Reject > Reject This Change</pre>
 <p>Accept All is fast and occasionally destroys an edit you wanted to keep. Read each change in a short document; use Accept All only in a long one you have already read in the markup view.</p>
 <h3>What the author should do before sending</h3>
-<table><tr><th>Check</th><th>Why</th></tr>
+<div class="tw"><table><tr><th>Check</th><th>Why</th></tr>
 <tr><td>No comments left open</td><td>An unanswered comment looks like an ignored request</td></tr>
 <tr><td>No tracked changes left</td><td>The recipient sees every draft edit, including the embarrassing ones</td></tr>
 <tr><td>Document Inspector run</td><td>Removes hidden metadata and author names</td></tr>
-</table>
+</table></div>
 <div class="box warn"><b>File > Info > Check for Issues > Inspect Document before sending outside your organisation.</b> Word keeps author names, edit times and deleted text in the file.</div>
 <div class="box task"><b>Exercise.</b> Open practice.docx, turn tracking on, change three sentences, add one comment, then accept two changes and reject one. Finally turn tracking off and check that no marks remain.
 <details><summary>Show the answer</summary><p>After accepting and rejecting, the document contains only the version you chose. Turning tracking off stops new marks but does not remove existing ones, so the final check is Review > Markup: No Markup, and then Inspect Document to confirm nothing is left in the file.</p></details></div>
@@ -532,12 +535,12 @@ Result: a third document showing every difference as tracked changes</pre>
 <h3>Combine, when both sides edited</h3>
 <p>Combine works like Compare but merges two sets of revisions into one document, keeping both authors' changes. It is the right tool when two reviewers edited copies of the same file. Expect conflicts where both edited the same sentence, and resolve those by reading, not by accepting.</p>
 <h3>Version habits that save a day</h3>
-<table><tr><th>Habit</th><th>Why</th></tr>
+<div class="tw"><table><tr><th>Habit</th><th>Why</th></tr>
 <tr><td>Name files with a date: report-2026-12-03.docx</td><td>Sorting works, and the newest is obvious</td></tr>
 <tr><td>Never edit the file you sent</td><td>You can always compare against it</td></tr>
 <tr><td>One file per review round, not per reviewer</td><td>Combine works on two, not five</td></tr>
 <tr><td>Keep the sent PDF</td><td>It proves what the recipient received</td></tr>
-</table>
+</table></div>
 <h3>Restoring a previous version</h3>
 <p>If the file is on OneDrive or SharePoint, File > Info > Version History lists saved versions with times. Word for the web keeps versions automatically. Local files keep nothing, which is the argument for saving to a cloud location even when you work alone.</p>
 <div class="box warn"><b>Do not email "final", "final2" and "final-final".</b> Date the file and keep the sent copy; then Compare answers every question about what changed.</div>
@@ -580,12 +583,12 @@ Name it, then insert it from the same menu later</pre>
 
 <p>Mail merge turns one document and one list into a hundred personal letters, labels or emails. It is the highest-leverage feature in Word for anyone who sends the same thing to many people.</p>
 <h3>The four parts</h3>
-<table><tr><th>Part</th><th>What it is</th></tr>
+<div class="tw"><table><tr><th>Part</th><th>What it is</th></tr>
 <tr><td>Main document</td><td>The letter with placeholders</td></tr>
 <tr><td>Data source</td><td>A spreadsheet or table with one row per recipient</td></tr>
 <tr><td>Fields</td><td>Placeholders such as First Name, Amount, Due Date</td></tr>
 <tr><td>Output</td><td>Merged documents, a print run, or emails</td></tr>
-</table>
+</table></div>
 <h3>The data source rules</h3>
 <pre>Row 1: headers, one word each, no spaces: FirstName, LastName, Amount, DueDate
 Row 2 onwards: one recipient per row, no merged cells, no blank rows
@@ -612,13 +615,13 @@ Preview Results to check three records, not one</pre>
 
 <p>A field is a live value Word calculates: a page number, a date, a cross-reference, a file name. Fields update, which is good, and they update late, which is the trap.</p>
 <h3>Where fields appear</h3>
-<table><tr><th>Field</th><th>Inserted by</th><th>Updates when</th></tr>
+<div class="tw"><table><tr><th>Field</th><th>Inserted by</th><th>Updates when</th></tr>
 <tr><td>Page number</td><td>Insert > Page Number</td><td>On repagination</td></tr>
 <tr><td>Date and time</td><td>Insert > Date &amp; Time, with "Update automatically"</td><td>On open and print</td></tr>
 <tr><td>Cross-reference</td><td>References > Cross-reference</td><td>F9, or print</td></tr>
 <tr><td>Table of contents</td><td>References > Table of Contents</td><td>F9, or when asked</td></tr>
 <tr><td>Filename</td><td>Insert > Quick Parts > Field</td><td>F9</td></tr>
-</table>
+</table></div>
 <h3>See the codes</h3>
 <pre>Alt+F9 toggles field codes
 { PAGE } { DATE \@ "d MMMM yyyy" } { REF _Ref12345 \h }</pre>
@@ -656,11 +659,11 @@ Errors: missing alt text, merged table cells, headings out of order
 Warnings: unclear link text, repeated blank characters</pre>
 <p>Alt text is one sentence describing what the image shows and why it matters. "Screenshot" is not alt text. "Monthly revenue rising from 59,590 to 104,230 over three months" is.</p>
 <h3>The three checks in one pass</h3>
-<table><tr><th>Check</th><th>Pass looks like</th></tr>
+<div class="tw"><table><tr><th>Check</th><th>Pass looks like</th></tr>
 <tr><td>Print preview</td><td>No orphan headings, no split tables, right page count</td></tr>
 <tr><td>PDF</td><td>Opens on a phone, text selectable, links work</td></tr>
 <tr><td>Accessibility</td><td>Zero errors, every image described, headings in order</td></tr>
-</table>
+</table></div>
 <div class="box warn"><b>A PDF without structure tags is unreadable to assistive technology.</b> Tick the option every time; it costs one click.</div>
 <div class="box task"><b>Exercise.</b> Export practice.docx to PDF with structure tags, open the PDF on a phone, and run the accessibility checker. Fix one error it finds.
 <details><summary>Show the answer</summary><p>Typical findings are a missing alt text on the image and a heading that skipped a level. Adding alt text and changing the skipped heading to the correct style clears both. Re-export after the fix: the PDF carries the structure from the document, so it is only as good as the document.</p></details></div>
@@ -684,7 +687,7 @@ Warnings: unclear link text, repeated blank characters</pre>
 <li><b>Finish.</b> Update fields, run the accessibility checker, export the PDF with structure tags.</li>
 </ol>
 <h3>The 21-day plan</h3>
-<table><tr><th>Days</th><th>Focus</th><th>Output</th></tr>
+<div class="tw"><table><tr><th>Days</th><th>Focus</th><th>Output</th></tr>
 <tr><td>1 to 3</td><td>Text and styles</td><td>Three pages written, headings applied, outline reads well</td></tr>
 <tr><td>4 to 6</td><td>Sections and page setup</td><td>Cover, contents and body as separate sections, margins set</td></tr>
 <tr><td>7 to 9</td><td>Headers, footers, contents</td><td>Page numbers correct, contents updates itself</td></tr>
@@ -692,7 +695,7 @@ Warnings: unclear link text, repeated blank characters</pre>
 <tr><td>13 to 15</td><td>Images and captions</td><td>One figure, in line, captioned, cross-referenced</td></tr>
 <tr><td>16 to 18</td><td>Review tools</td><td>Tracked changes and comments used on a friend's draft</td></tr>
 <tr><td>19 to 21</td><td>Finish and ship</td><td>Accessibility clean, PDF exported, template saved for next time</td></tr>
-</table>
+</table></div>
 <h3>How to know you are getting better</h3>
 <ul>
 <li>You never press Enter to reach a new page.</li>
