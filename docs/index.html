@@ -1,0 +1,116 @@
+<!doctype html>
+<!-- © 2026 ريمون عصام — مصر. جميع الحقوق محفوظة. -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://remoon-counter.pages.dev 'sha256-WayttOwMhb7t3mOv64a7kEMEXglFUZFwEXZ5/wnnSDo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://remoon-counter.pages.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1020">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>كيف بُني هذا الموقع — Remoon Esam</title>
+<meta name="description" content="صفحة تقنية عامة: كيف بُني الموقع، سياسة الأمان، الخصوصية، والأداء. مكتوبة لأي حد عايز يفهم الشغل من جوه.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://remoon.is-a.dev/docs/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Remoon Esam"><meta property="og:title" content="كيف بُني هذا الموقع — Remoon Esam"><meta property="og:description" content="صفحة تقنية عامة: البناء، الأمان، الخصوصية، والأداء."><meta property="og:url" content="https://remoon.is-a.dev/docs/"><meta property="og:image" content="https://remoon.is-a.dev/og-portfolio.jpg">
+<style>
+:root{--bg:#0b1020;--fg:#e8eefc;--mut:#93a4c4;--acc:#c9a961;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.85 system-ui,"Segoe UI",Tahoma,sans-serif;text-align:start}
+.wrap{max-width:820px;margin:0 auto;padding:48px 18px 64px}
+h1{font-size:clamp(26px,6vw,42px);line-height:1.3;margin:0 0 12px;letter-spacing:-.5px}
+p.lead{color:var(--mut);font-size:17px;margin:0 0 24px;max-width:640px}
+h2{font-size:19px;margin:34px 0 10px;color:var(--acc)}
+h3{font-size:16px;margin:20px 0 6px}
+p,li{color:#cdd8ee}
+ul{padding-inline-start:22px;margin:8px 0}
+li{margin:0 0 7px}
+code{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:7px;padding:1px 6px;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;direction:ltr;display:inline-block}
+.box{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:rgba(255,255,255,.04);margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+th,td{text-align:start;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--acc);font-weight:700}
+td code{font-size:12px}
+a{color:var(--acc)}
+footer{margin-top:38px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;text-align:center;line-height:1.9}
+footer a{color:inherit;text-decoration:underline}
+.skip:not(:focus){position:absolute!important;left:0!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;padding:0!important;border:0!important;margin:0!important}
+.skip:focus{top:0}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+</style>
+<style>a.legal-links,.legal-links a{color:inherit!important;opacity:.8;text-decoration:none;border-bottom:1px solid currentColor}</style>
+<meta name="author" content="Remoon Esam"><meta name="copyright" content="© 2026 ريمون عصام — مصر. جميع الحقوق محفوظة."><script src="/lang.js?v=17"></script></head>
+<body>
+<script>if (window.top !== window.self) { try { window.top.location = window.self.location; } catch(e) { document.documentElement.style.display='none'; } }</script>
+<main id="main" class="wrap">
+<h1>كيف بُني هذا الموقع</h1>
+<p class="lead">صفحة تقنية عامة، مكتوبة بلغة واضحة: إيه اللي الموقع بيعمله، إزاي مبني، وإيه اللي عملته عشان يبقى آمن وسريع. من غير أي تفاصيل داخلية أو بيانات حد.</p>
+
+<h2>١. الموقع بيعمل إيه</h2>
+<p>ده موقع أعمال شخصي: صفحة تعريف، معرض شغل، وعدد من المواقع الكاملة اللي بنيتها لأصحاب مشاريع صغيرة (مطاعم، عيادات، محلات، أكاديميات). كل مشروع صفحة مستقلة بتصميمها ومحتواها، وكلها شغالة لايف ومتاحة للزائر إنه يفتحها ويجرّبها.</p>
+<p>فيه كمان صفحات محتوى مكتوبة من الشغل نفسه: <a href="/guides/">أدلة عملية</a> لأصحاب المحلات، و<a href="/codewithremoon/">كورس برمجة كامل مجانًا</a>.</p>
+
+<h2>٢. إزاي مبني</h2>
+<ul>
+<li>صفحات ثابتة بـHTML وCSS وJavaScript عادي، من غير أطر عمل ولا حزم ثقيلة.</li>
+<li>مفيش خادم تطبيقي بيعالج طلبات الزوار: الملفات بتتقدّم كما هي من شبكة توزيع محتوى عالمية، فالرد بييجي من أقرب نقطة للزائر.</li>
+<li>الصور بصيغة WebP، والخطوط مستضافة على نفس الموقع بدل ما تتحمّل من خدمة خارجية.</li>
+<li>الملفات المشتركة (التنسيقات، الترجمة، العدّاد) نسخة واحدة بتتخدم على كل الصفحات، عشان التعديل يتحسب مرة واحدة.</li>
+<li>كل صفحة مستقلة في تصميمها، فلو صفحة اتغيّرت مش لازم الباقي يتغيّر معاها.</li>
+</ul>
+
+<h2>٣. الأمان</h2>
+<p>كل صفحة بتقول للمتصفح بالظبط إيه اللي مسموح له يشتغل فيها، عن طريق سياسة أمان محتوى (CSP):</p>
+<ul>
+<li>السكربتات: بس السكربتات اللي من نفس الموقع، وأي كود مكتوب جوه الصفحة لازم يطابق بصمة (hash) معروفة قبلها. يعني سكربت غريب اتحقن في الصفحة مش هيتنفّذ.</li>
+<li>الملفات الخارجية المسموحة محدودة بأصل واحد بس، وهو عدّاد الزيارات.</li>
+<li>مفيش <code>unsafe-inline</code> للسكربتات، وده اللي بيمنع أشهر نوع من الحقن.</li>
+<li>مفيش <code>eval</code> ولا كود بيتبني من نص جاي من المستخدم.</li>
+</ul>
+<p>وفوق ده، الاستضافة بتبعت هيدرز حماية مع كل رد:</p>
+<table>
+<tr><th>الهيدر</th><th>بيمنع إيه</th></tr>
+<tr><td><code>Strict-Transport-Security</code></td><td>أي محاولة تفتح الموقع على HTTP بدل HTTPS، ولمدة سنة كاملة.</td></tr>
+<tr><td><code>X-Frame-Options: DENY</code></td><td>إن أي موقع تاني يحط صفحاتي جوه إطار ويخدع الزوار (clickjacking).</td></tr>
+<tr><td><code>X-Content-Type-Options: nosniff</code></td><td>إن المتصفح يفسّر ملف على إنه نوع تاني غير اللي هو عليه.</td></tr>
+<tr><td><code>Referrer-Policy</code></td><td>تسريب روابط الصفحات اللي جاي منها الزائر لمواقع تانية.</td></tr>
+<tr><td><code>Permissions-Policy</code></td><td>الكاميرا والمايك واللوكيشن والدفع: مقفولين على كل الصفحات.</td></tr>
+<tr><td><code>Cross-Origin-Opener-Policy</code></td><td>إن صفحة تفتح نافذة على موقعي وتتحكم فيها.</td></tr>
+</table>
+
+<h2>٤. الخصوصية</h2>
+<p>مفيش كوكيز تتبع، ومفيش إعلانات، ومفيش بيع بيانات. اللي موجود عدّاد زيارات بسيط بيقولي الصفحة دي اتفتحت كام مرة:</p>
+<ul>
+<li>بيبعت مسار الصفحة بس، من غير أي معرّف للزائر ولا عنوان IP مخزّن مع الزيارة.</li>
+<li>بيحترم إعداد "لا تتبع" (Do Not Track) و"التحكم العالمي في الخصوصية" في المتصفح، ولو مفعّلين مش بيعدّ خالص.</li>
+<li>بيتجاهل تكرار نفس الصفحة في نفس الجلسة، عشان الرقم يبقى زيارة مش تحديث صفحة.</li>
+<li>البيانات اللي بيدخلها الزائر في أي صفحة تجريبية بتفضل في متصفحه، مش بتترفع لحد.</li>
+</ul>
+
+<h2>٥. الأداء</h2>
+<ul>
+<li>صور WebP وحدود أبعاد معروفة، عشان الصفحة متقفزش وأنت بتقرأ (مفيش layout shift).</li>
+<li>تحميل مسبق للخطوط و<code>preconnect</code> للأصل الخارجي الوحيد، فالاتصال يبدأ بدري.</li>
+<li>سكربتات مشتركة صغيرة بتتحمّل بـ<code>defer</code>، والصفحة بتظهر قبل ما تخلص.</li>
+<li>مفيش مكتبات UI جاهزة ولا خطوط من شبكات خارجية، فالوزن كله محسوب.</li>
+</ul>
+
+<h2>٦. تتحقق بنفسك</h2>
+<div class="box">
+<p style="margin:0">افتح أي صفحة، ودوس <code>Ctrl+Shift+I</code> (أو <code>Cmd+Option+I</code> على ماك)، وروح على تبويب <b>Network</b> وافتح أول طلب: هتلاقي الهيدرز اللي فوق. وفي تبويب <b>Console</b> هتلاقي صفر أخطاء وصفر تحذيرات مخالفة للسياسة.</p>
+</div>
+
+<h2>٧. صفحات مهمة</h2>
+<ul>
+<li><a href="/sites/">كل المواقع</a> — المشاريع اللي بنيتها وحالتها.</li>
+<li><a href="/all-work/">معرض الشغل</a> — الأعمال مرتبة.</li>
+<li><a href="/status/">حالة المواقع</a> — فحص مباشر إن كل صفحة شغالة.</li>
+<li><a href="/guides/">أدلة عملية</a> — مقالات لأصحاب المحلات.</li>
+<li><a href="/codewithremoon/">الكورس المجاني</a> — دروس برمجة من الصفر.</li>
+<li><a href="/contact/">تواصل</a> — لو حابب موقع لمشروعك.</li>
+</ul>
+
+<footer><a href="/sites/">كل المواقع</a> · إعداد <b dir="ltr">Remoon Esam</b><div class="rc-copy" dir="rtl" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;margin:8px 0 0">© 2026 ريمون عصام — مصر. جميع الحقوق محفوظة. · <a href="/rights/">الحقوق والاستخدام</a> · <a href="/privacy/">الخصوصية</a></div>
+</footer>
+</main>
+<script src="https://remoon-counter.pages.dev/counter.js" defer></script>
+</body>
+</html>
