@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Site numbers — real traffic and content counts</title>
-<meta name="description" content="Real numbers read from their sources: traffic for each site, plus published pages, lessons and ready-made designs.">
+<meta name="description" content="Real numbers read from their sources: site visits and Wishing Tree visits, plus published pages, lessons and ready-made designs.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://remoon.is-a.dev/en/stats/">
 <link rel="alternate" hreflang="ar" href="https://remoon.is-a.dev/stats/">
@@ -14,35 +14,33 @@
 <meta property="og:site_name" content="Site numbers">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Site numbers — real traffic and content counts">
-<meta property="og:description" content="Traffic for each site, plus published pages, lessons and ready-made designs. Every number is read from its source.">
+<meta property="og:description" content="Site visits and Wishing Tree visits, plus published pages, lessons and ready-made designs. Every number is read from its source.">
 <meta property="og:url" content="https://remoon.is-a.dev/en/stats/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Site numbers — real traffic and content counts">
-<meta name="twitter:description" content="Traffic for each site, plus published pages, lessons and ready-made designs. Every number is read from its source.">
+<meta name="twitter:description" content="Site visits and Wishing Tree visits, plus published pages, lessons and ready-made designs. Every number is read from its source.">
 <meta name="theme-color" content="#0a0b0f">
 <link rel="stylesheet" href="/fonts/g/f2.css?v=4">
 <style>
-  :root{--bg:#0a0b0f;--line:rgba(255,255,255,.10);--ink:#f2efe6;--dim:#a2a7b4;--gold:#d8b866;--gold2:#f3dda2;--bad:#ff8a7a;--ok:#5cd6a3}
+  :root{--bg:#0a0b0f;--line:rgba(255,255,255,.10);--ink:#f2efe6;--dim:#a2a7b4;--gold:#d8b866;--gold2:#f3dda2;--bad:#ff8a7a}
   *{box-sizing:border-box}
   html{height:100%}
   body{margin:0;min-height:100vh;background:radial-gradient(1000px 560px at 80% -10%,#1a2233 0%,#0a0b0f 60%);color:var(--ink);
        font-family:"Cairo",Tahoma,system-ui,sans-serif;display:flex;justify-content:center;padding:24px 14px 34px}
-  .wrap{width:100%;max-width:680px}
-  header{margin-bottom:20px}
+  .wrap{width:100%;max-width:700px}
+  header{margin-bottom:18px}
   h1{margin:0 0 6px;font-size:clamp(22px,6.4vw,28px);font-weight:800;letter-spacing:.2px}
-  .sub{margin:0;color:var(--dim);font-size:14px;line-height:1.6}
-  .hero{background:linear-gradient(180deg,#171d29,#101420);border:1px solid rgba(216,184,102,.24);border-radius:20px;
-        padding:22px 20px 18px;margin-bottom:14px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
-  .hero .lbl{color:var(--gold);font-size:13.5px;font-weight:700;margin-bottom:6px}
-  .hero .num{font-size:clamp(42px,13vw,58px);font-weight:800;line-height:1.02;color:var(--gold2);
-             font-variant-numeric:tabular-nums;letter-spacing:-1px;word-break:break-word}
-  .hero .hint{margin-top:8px;color:var(--dim);font-size:12.5px}
+  .sub{margin:0;color:var(--dim);font-size:14px;line-height:1.65}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+  .stat{background:linear-gradient(180deg,#171d29,#101420);border:1px solid rgba(216,184,102,.22);border-radius:18px;
+        padding:18px 16px 15px;box-shadow:0 22px 55px rgba(0,0,0,.42)}
+  .stat .lbl{color:var(--gold);font-size:13px;font-weight:700;margin-bottom:6px;line-height:1.4}
+  .stat .num{font-size:clamp(30px,9.4vw,42px);font-weight:800;line-height:1.04;color:var(--gold2);
+             font-variant-numeric:tabular-nums;letter-spacing:-.8px;word-break:break-word}
+  .stat .hint{margin-top:6px;color:var(--dim);font-size:12px;line-height:1.5}
+  .stat.na .num{font-size:15px;color:var(--bad);font-weight:700}
+  .note-line{margin:0 0 16px;color:var(--dim);font-size:12.5px;line-height:1.6;text-align:center}
   .card{background:#12151d;border:1px solid var(--line);border-radius:18px;padding:6px 18px;margin-bottom:14px}
-  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
-  .row:last-child{border-bottom:0}
-  .row .site{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;color:#cfd4df;direction:ltr;text-align:left;word-break:break-all}
-  .row .v{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
-  .row.na .v{font-size:13px;font-weight:700;color:var(--dim)}
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
   .cell{background:#12151d;border:1px solid var(--line);border-radius:16px;padding:14px 12px;text-align:center}
   .cell .n{font-size:clamp(24px,7.4vw,30px);font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}
@@ -56,9 +54,10 @@
   .note{display:none;margin:0 0 14px;padding:12px 14px;border:1px solid rgba(255,138,122,.32);background:rgba(255,138,122,.08);
         border-radius:12px;color:var(--bad);font-size:13.5px;font-weight:700}
   .note.on{display:block}
-  .skel{display:inline-block;width:110px;height:34px;border-radius:8px;background:linear-gradient(90deg,#1a1f2b,#232a39,#1a1f2b);
+  .skel{display:inline-block;width:104px;height:34px;border-radius:8px;background:linear-gradient(90deg,#1a1f2b,#232a39,#1a1f2b);
         background-size:200% 100%;animation:sh 1.2s linear infinite;vertical-align:middle}
   @keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+  @media(max-width:430px){.duo{grid-template-columns:1fr}}
   @media(max-width:360px){.grid{grid-template-columns:1fr 1fr}.cell:last-child{grid-column:1/-1}}
 </style>
 </head>
@@ -66,21 +65,24 @@
 <div class="wrap">
   <header>
     <h1>Site numbers</h1>
-    <p class="sub">Every number here is read from its source the moment the page opens. No estimates, no padded figures.</p>
+    <p class="sub">Every number here is read from its source the moment the page opens. No estimates.</p>
   </header>
-
-  <section class="hero">
-    <div class="lbl">Total visits</div>
-    <div class="num" id="total"><span class="skel" aria-hidden="true"></span></div>
-    <div class="hint" id="hint">Sum of the sites listed below.</div>
-  </section>
 
   <div class="note" id="note">Could not load the numbers right now. Try the refresh button.</div>
 
-  <section class="card" id="sites" aria-label="Site traffic">
-    <div class="row"><span class="site">remoon.is-a.dev</span><span class="v"><span class="skel" aria-hidden="true"></span></span></div>
-    <div class="row"><span class="site">giftree.pages.dev</span><span class="v"><span class="skel" aria-hidden="true"></span></span></div>
+  <section class="duo">
+    <div class="stat" id="s-remoon">
+      <div class="lbl">Site visits</div>
+      <div class="num"><span class="skel" aria-hidden="true"></span></div>
+      <div class="hint">remoon.is-a.dev</div>
+    </div>
+    <div class="stat" id="s-tree">
+      <div class="lbl">Wishing Tree visits</div>
+      <div class="num"><span class="skel" aria-hidden="true"></span></div>
+      <div class="hint">giftree.pages.dev</div>
+    </div>
   </section>
+  <p class="note-line">The two figures come from two separate counters that count differently, so they are not added into a single total.</p>
 
   <section class="grid" aria-label="Content numbers">
     <div class="cell"><div class="n">174</div><div class="t">published pages</div></div>
@@ -96,46 +98,36 @@
 
 <script>
 (function(){
-  var API='https://remoon-counter.pages.dev/stats?s=';
-  var MIN=2000; // anything below 2000 is not shown
+  var SRC={
+    remoon:{url:'https://remoon-counter.pages.dev/stats?s=remoon.is-a.dev', pick:function(j){return j && j.ok===true && typeof j.total==='number' ? j.total : null;}},
+    tree:{url:'https://giftree.pages.dev/api/stats', pick:function(j){return j && typeof j.views==='number' ? j.views : null;}}
+  };
   var fmt=new Intl.NumberFormat('en-US');
-  var totalEl=document.getElementById('total'), meta=document.getElementById('meta'),
-      note=document.getElementById('note'), btn=document.getElementById('again'),
-      sitesEl=document.getElementById('sites');
-  var rows=[].slice.call(sitesEl.querySelectorAll('.row'));
+  var meta=document.getElementById('meta'), note=document.getElementById('note'), btn=document.getElementById('again');
+  var ids=Object.keys(SRC);
 
   function timeStr(d){ try{return d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});}catch(e){return d.toTimeString().slice(0,5);} }
 
   function load(){
     btn.disabled=true; note.classList.remove('on'); meta.textContent='Loading…';
-    var pending=rows.length, shown=[], failed=false;
-
-    rows.forEach(function(row){
-      var site=row.querySelector('.site').textContent.trim();
-      fetch(API+encodeURIComponent(site),{cache:'no-store'}).then(function(r){
+    var pending=ids.length, failed=0;
+    ids.forEach(function(id){
+      var el=document.getElementById('s-'+id);
+      fetch(SRC[id].url,{cache:'no-store'}).then(function(r){
         if(!r.ok) throw new Error('http '+r.status);
         return r.json();
       }).then(function(j){
-        if(!j || j.ok!==true || typeof j.total!=='number') throw new Error('bad payload');
-        if(j.total<MIN){ row.style.display='none'; return; }
-        row.style.display='';
-        row.querySelector('.v').textContent=fmt.format(j.total);
-        shown.push(j.total);
+        var v=SRC[id].pick(j);
+        if(v===null) throw new Error('bad payload');
+        el.classList.remove('na');
+        el.querySelector('.num').textContent=fmt.format(v);
       }).catch(function(){
-        failed=true;
-        row.classList.add('na');
-        row.querySelector('.v').textContent='unavailable';
+        failed++;
+        el.classList.add('na');
+        el.querySelector('.num').textContent='unavailable';
       }).then(function(){
         pending--;
         if(pending) return;
-        if(shown.length){
-          var sum=shown.reduce(function(a,b){return a+b;},0);
-          totalEl.textContent=fmt.format(sum);
-          document.getElementById('hint').textContent='Sum of the '+fmt.format(shown.length)+' sites listed below.';
-        }else{
-          totalEl.textContent='—';
-          document.getElementById('hint').textContent='';
-        }
         if(failed) note.classList.add('on');
         meta.textContent = failed ? 'Some numbers are unavailable right now' : 'Last updated: '+timeStr(new Date());
         btn.disabled=false;
