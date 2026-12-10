@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="preload" href="cairo.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Cairo';font-style:normal;font-weight:400 800;font-display:swap;src:url(cairo.woff2) format('woff2')}
+<link rel="preconnect" href="https://iteczyffjacaxernesqf.supabase.co" crossorigin><link rel="dns-prefetch" href="https://iteczyffjacaxernesqf.supabase.co"><link rel="preload" href="cairo.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Cairo';font-style:normal;font-weight:400 800;font-display:swap;src:url(cairo.woff2) format('woff2')}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 
 .skip:not(:focus){position:absolute!important;left:0!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;padding:0!important;border:0!important;margin:0!important}
@@ -140,9 +140,16 @@ function route(){
 async function welcome(mode='in'){
   $('#ttl').textContent='اجتماع الشباب';
   if(OFFLINE){app.innerHTML='<div class="card" style="text-align:center"><h2>الموقع تحت التجهيز</h2><p class="mut" style="margin:0">التسجيل والحضور متوقفين مؤقتًا وهيرجعوا قريب. تقدر تقرا الكتاب المقدس وتلعب اللعبة من القايمة.</p></div>';return;}
-  let regOpen=true; try{const s=await rpc('reg_status',{});regOpen=!!s.open;}catch(e){}
+  /* the two calls are independent: run them together, so the screen does not wait for one
+     round trip after the other before it can draw anything. */
+  let regOpen=true,dc='';
+  try{
+    const _w=await Promise.all([rpc('reg_status',{}).catch(()=>null),rpc('daily_info',{}).catch(()=>null)]);
+    const s=_w[0],di=_w[1];
+    if(s)regOpen=!!s.open;
+    if(di&&(di.verse||di.saint))dc=`<div class="card" style="border:1px solid var(--ok)">${di.verse?`<p style="margin:0 0 6px">📖 ${esc(di.verse)}</p>`:''}${di.saint?`<p class="mut" style="margin:0">⛪ ${esc(di.saint)}</p>`:''}</div>`;
+  }catch(e){}
   if(!regOpen) mode='in';
-  let dc=''; try{const di=await rpc('daily_info',{});if(di&&(di.verse||di.saint))dc=`<div class="card" style="border:1px solid var(--ok)">${di.verse?`<p style="margin:0 0 6px">📖 ${esc(di.verse)}</p>`:''}${di.saint?`<p class="mut" style="margin:0">⛪ ${esc(di.saint)}</p>`:''}</div>`;}catch(e){}
   app.innerHTML=`<p class="mut" style="text-align:center;margin:0 0 10px">⏰ ${cdTxt()}</p>`+dc+`<div class="card">${regOpen?`<div class="tabs"><button id="t1" class="${mode=='in'?'on':''}">دخول</button><button id="t2" class="${mode=='up'?'on':''}">حساب جديد</button></div>`:'<div class="err">التسجيل مقفول دلوقتي. الأعضاء المسجلين بس يقدروا يدخلوا.</div>'}
   <label>الاسم</label><input id="nm" autocomplete="off" placeholder="مثلاً: مينا سامي">
   <label>${mode=='in'?'الكود (4 أرقام)':'اختار كود من 4 أرقام وافتكره'}</label><input id="cd" inputmode="numeric" maxlength="4" type="password" autocomplete="off" placeholder="••••">
