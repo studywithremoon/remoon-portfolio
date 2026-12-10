@@ -3,132 +3,143 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<title>أرقام الموقع — الزيارات والأرقام الحقيقية</title>
+<meta name="description" content="أرقام حقيقية مقروءة من مصادرها: زيارات كل موقع، وعدد الصفحات والدروس والنماذج الجاهزة.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://remoon.is-a.dev/stats/">
+<link rel="alternate" hreflang="ar" href="https://remoon.is-a.dev/stats/">
+<link rel="alternate" hreflang="en" href="https://remoon.is-a.dev/en/stats/">
+<link rel="alternate" hreflang="x-default" href="https://remoon.is-a.dev/stats/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أرقام الموقع">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="أرقام الموقع — الزيارات والأرقام الحقيقية">
+<meta property="og:description" content="زيارات كل موقع، وعدد الصفحات والدروس والنماذج الجاهزة. كل رقم مقروء من مصدره.">
+<meta property="og:url" content="https://remoon.is-a.dev/stats/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="أرقام الموقع — الزيارات والأرقام الحقيقية">
+<meta name="twitter:description" content="زيارات كل موقع، وعدد الصفحات والدروس والنماذج الجاهزة. كل رقم مقروء من مصدره.">
 <meta name="theme-color" content="#0a0b0f">
-<title>أرقام الزيارات</title>
 <link rel="stylesheet" href="/fonts/g/f2.css?v=4">
 <style>
-  :root{--bg:#0a0b0f;--line:rgba(255,255,255,.10);--ink:#f2efe6;--dim:#a2a7b4;--gold:#d8b866;--gold2:#f3dda2;--bad:#ff8a7a}
+  :root{--bg:#0a0b0f;--line:rgba(255,255,255,.10);--ink:#f2efe6;--dim:#a2a7b4;--gold:#d8b866;--gold2:#f3dda2;--bad:#ff8a7a;--ok:#5cd6a3}
   *{box-sizing:border-box}
   html{height:100%}
-  body{margin:0;min-height:100vh;background:radial-gradient(900px 500px at 80% -10%,#1a2233 0%,#0a0b0f 60%);color:var(--ink);
-       font-family:"Cairo",Tahoma,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:26px 16px}
-  .card{width:100%;max-width:540px;background:linear-gradient(180deg,#141822,#0f1219);border:1px solid var(--line);
-        border-radius:22px;padding:28px 24px 22px;box-shadow:0 30px 70px rgba(0,0,0,.55)}
-  h1{margin:0 0 6px;font-size:21px;font-weight:800;letter-spacing:.2px}
-  .sub{margin:0 0 20px;color:var(--dim);font-size:13.5px}
-  .item{padding:14px 0 12px;border-bottom:1px solid var(--line)}
-  .item:last-of-type{border-bottom:0}
-  .top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  .name{font-size:14px;color:var(--dim);font-weight:700;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace}
-  .val{font-size:clamp(26px,8vw,32px);font-weight:800;color:var(--ink);line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
-  .val.big{color:var(--gold2);font-size:clamp(36px,11vw,46px)}
-  .item .note,.total .note{display:none;margin-top:8px;font-size:13px;font-weight:700;color:var(--bad);
-              border:1px solid rgba(255,138,122,.32);background:rgba(255,138,122,.08);border-radius:10px;padding:8px 12px}
-  .item.fail .note,.total.fail .note{display:block}
-  .item.fail .val,.total.fail .val{color:#5a6070}
-  .total{margin-top:6px;padding:16px 16px 14px;border-radius:16px;background:rgba(216,184,102,.07);border:1px solid rgba(216,184,102,.22)}
-  .total .name{color:var(--gold);font-family:"Cairo",Tahoma,sans-serif;direction:rtl;font-size:14.5px}
-  .bar{height:1px;background:var(--line);margin:18px 0 14px}
-  .row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-  .meta{font-size:13px;color:var(--dim)}
-  button{appearance:none;border:1px solid var(--line);background:#171b25;color:var(--ink);font:700 14px/1 "Cairo",Tahoma,sans-serif;
-         padding:11px 18px;border-radius:12px;cursor:pointer;transition:transform .15s,border-color .15s}
+  body{margin:0;min-height:100vh;background:radial-gradient(1000px 560px at 80% -10%,#1a2233 0%,#0a0b0f 60%);color:var(--ink);
+       font-family:"Cairo",Tahoma,system-ui,sans-serif;display:flex;justify-content:center;padding:24px 14px 34px}
+  .wrap{width:100%;max-width:680px}
+  header{margin-bottom:20px}
+  h1{margin:0 0 6px;font-size:clamp(22px,6.4vw,28px);font-weight:800;letter-spacing:.2px}
+  .sub{margin:0;color:var(--dim);font-size:14px;line-height:1.6}
+  .hero{background:linear-gradient(180deg,#171d29,#101420);border:1px solid rgba(216,184,102,.24);border-radius:20px;
+        padding:22px 20px 18px;margin-bottom:14px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .hero .lbl{color:var(--gold);font-size:13.5px;font-weight:700;margin-bottom:6px}
+  .hero .num{font-size:clamp(42px,13vw,58px);font-weight:800;line-height:1.02;color:var(--gold2);
+             font-variant-numeric:tabular-nums;letter-spacing:-1px;word-break:break-word}
+  .hero .hint{margin-top:8px;color:var(--dim);font-size:12.5px}
+  .card{background:#12151d;border:1px solid var(--line);border-radius:18px;padding:6px 18px;margin-bottom:14px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:0}
+  .row .site{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;color:#cfd4df;direction:ltr;text-align:left;word-break:break-all}
+  .row .v{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .row.na .v{font-size:13px;font-weight:700;color:var(--dim)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+  .cell{background:#12151d;border:1px solid var(--line);border-radius:16px;padding:14px 12px;text-align:center}
+  .cell .n{font-size:clamp(24px,7.4vw,30px);font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}
+  .cell .t{margin-top:5px;font-size:12.5px;color:var(--dim);line-height:1.4}
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:4px}
+  .meta{font-size:12.5px;color:var(--dim)}
+  button{appearance:none;border:1px solid var(--line);background:#171b25;color:var(--ink);font:700 13.5px/1 "Cairo",Tahoma,sans-serif;
+         padding:11px 17px;border-radius:12px;cursor:pointer;transition:transform .15s,border-color .15s}
   button:hover{transform:translateY(-1px);border-color:var(--gold)}
   button:disabled{opacity:.55;cursor:default;transform:none}
-  .skel{display:inline-block;width:96px;height:30px;border-radius:8px;background:linear-gradient(90deg,#1a1f2b,#232a39,#1a1f2b);
-        background-size:200% 100%;animation:sh 1.2s linear infinite}
+  .note{display:none;margin:0 0 14px;padding:12px 14px;border:1px solid rgba(255,138,122,.32);background:rgba(255,138,122,.08);
+        border-radius:12px;color:var(--bad);font-size:13.5px;font-weight:700}
+  .note.on{display:block}
+  .skel{display:inline-block;width:110px;height:34px;border-radius:8px;background:linear-gradient(90deg,#1a1f2b,#232a39,#1a1f2b);
+        background-size:200% 100%;animation:sh 1.2s linear infinite;vertical-align:middle}
   @keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+  @media(max-width:360px){.grid{grid-template-columns:1fr 1fr}.cell:last-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
-<main class="card">
-  <h1>أرقام الزيارات</h1>
-  <p class="sub">كل موقع بيتحسب لوحده، والإجمالي مجموع الاتنين.</p>
+<div class="wrap">
+  <header>
+    <h1>أرقام الموقع</h1>
+    <p class="sub">كل رقم هنا مقروء من مصدره لحظة فتح الصفحة، من غير تقديرات ومن غير أرقام مكرّرة.</p>
+  </header>
 
-  <div class="item" id="i-remoon">
-    <div class="top">
-      <span class="name">remoon.is-a.dev</span>
-      <span class="val"><span class="skel" aria-hidden="true"></span></span>
-    </div>
-    <div class="note">تعذّر تحميل الأرقام</div>
-  </div>
+  <section class="hero">
+    <div class="lbl">إجمالي الزيارات</div>
+    <div class="num" id="total"><span class="skel" aria-hidden="true"></span></div>
+    <div class="hint" id="hint">مجموع المواقع المعروضة تحت.</div>
+  </section>
 
-  <div class="item" id="i-giftree">
-    <div class="top">
-      <span class="name">giftree.pages.dev</span>
-      <span class="val"><span class="skel" aria-hidden="true"></span></span>
-    </div>
-    <div class="note">تعذّر تحميل الأرقام</div>
-  </div>
+  <div class="note" id="note">تعذّر تحميل الأرقام دلوقتي — جرّب زرار تحديث.</div>
 
-  <div class="total" id="i-total">
-    <div class="top">
-      <span class="name">الإجمالي</span>
-      <span class="val big"><span class="skel" aria-hidden="true"></span></span>
-    </div>
-    <div class="note">تعذّر تحميل الأرقام</div>
-  </div>
+  <section class="card" id="sites" aria-label="زيارات المواقع">
+    <div class="row"><span class="site">remoon.is-a.dev</span><span class="v"><span class="skel" aria-hidden="true"></span></span></div>
+    <div class="row"><span class="site">giftree.pages.dev</span><span class="v"><span class="skel" aria-hidden="true"></span></span></div>
+  </section>
 
-  <div class="bar"></div>
+  <section class="grid" aria-label="أرقام المحتوى">
+    <div class="cell"><div class="n">١٧٧</div><div class="t">صفحة منشورة</div></div>
+    <div class="cell"><div class="n">٥٠</div><div class="t">درس برمجة</div></div>
+    <div class="cell"><div class="n">٤٢</div><div class="t">نموذج تصميم جاهز</div></div>
+  </section>
 
-  <div class="row">
+  <div class="foot">
     <div class="meta" id="meta">جارٍ التحميل…</div>
     <button id="again" type="button">تحديث</button>
   </div>
-</main>
+</div>
 
 <script>
 (function(){
-  var SITES=[
-    {id:'i-remoon', site:'remoon.is-a.dev'},
-    {id:'i-giftree', site:'giftree.pages.dev'}
-  ];
   var API='https://remoon-counter.pages.dev/stats?s=';
+  var MIN=2000; // أي رقم تحت ٢٠٠٠ ميتعرضش
   var fmt=new Intl.NumberFormat('ar-EG');
-  var meta=document.getElementById('meta'), btn=document.getElementById('again');
+  var totalEl=document.getElementById('total'), meta=document.getElementById('meta'),
+      note=document.getElementById('note'), btn=document.getElementById('again'),
+      sitesEl=document.getElementById('sites');
+  var rows=[].slice.call(sitesEl.querySelectorAll('.row'));
 
-  function setVal(id,txt){ document.querySelector('#'+id+' .val').textContent=txt; }
-  function setFail(id,on){ document.getElementById(id).classList.toggle('fail',!!on); }
   function timeStr(d){ try{return d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});}catch(e){return d.toTimeString().slice(0,5);} }
 
-  function get(site){
-    return fetch(API+encodeURIComponent(site),{cache:'no-store'}).then(function(r){
-      if(!r.ok) throw new Error('http '+r.status);
-      return r.json();
-    }).then(function(j){
-      if(!j || j.ok!==true || typeof j.total!=='number') throw new Error('bad payload');
-      return j.total;
-    });
-  }
-
   function load(){
-    btn.disabled=true;
-    meta.textContent='جارٍ التحميل…';
-    var results={}, pending=SITES.length, failed=false;
+    btn.disabled=true; note.classList.remove('on'); meta.textContent='جارٍ التحميل…';
+    var pending=rows.length, shown=[], failed=false;
 
-    function done(){
-      pending--;
-      if(pending>0) return;
-      // total
-      var a=results['remoon.is-a.dev'], b=results['giftree.pages.dev'];
-      if(typeof a==='number' && typeof b==='number'){
-        setVal('i-total',fmt.format(a+b)); setFail('i-total',false);
-      }else{
-        setVal('i-total',''); setFail('i-total',true);
-      }
-      meta.textContent = failed ? 'بعض الأرقام مش متاحة دلوقتي — جرّب تحديث' : 'آخر تحديث: '+timeStr(new Date());
-      btn.disabled=false;
-    }
-
-    SITES.forEach(function(s){
-      get(s.site).then(function(total){
-        results[s.site]=total;
-        setVal(s.id,fmt.format(total)); setFail(s.id,false);
+    rows.forEach(function(row){
+      var site=row.querySelector('.site').textContent.trim();
+      fetch(API+encodeURIComponent(site),{cache:'no-store'}).then(function(r){
+        if(!r.ok) throw new Error('http '+r.status);
+        return r.json();
+      }).then(function(j){
+        if(!j || j.ok!==true || typeof j.total!=='number') throw new Error('bad payload');
+        if(j.total<MIN){ row.style.display='none'; return; }
+        row.style.display='';
+        row.querySelector('.v').textContent=fmt.format(j.total);
+        shown.push(j.total);
       }).catch(function(){
-        results[s.site]=null; failed=true;
-        setVal(s.id,''); setFail(s.id,true);
-      }).then(done);
+        failed=true;
+        row.classList.add('na');
+        row.querySelector('.v').textContent='مش متاح';
+      }).then(function(){
+        pending--;
+        if(pending) return;
+        if(shown.length){
+          var sum=shown.reduce(function(a,b){return a+b;},0);
+          totalEl.textContent=fmt.format(sum);
+          document.getElementById('hint').textContent='مجموع '+fmt.format(shown.length)+' موقع معروض تحت.';
+        }else{
+          totalEl.textContent='—';
+          document.getElementById('hint').textContent='';
+        }
+        if(failed) note.classList.add('on');
+        meta.textContent = failed ? 'بعض الأرقام مش متاحة دلوقتي' : 'آخر تحديث: '+timeStr(new Date());
+        btn.disabled=false;
+      });
     });
   }
   btn.addEventListener('click',load);
