@@ -8,30 +8,35 @@
 <title>أرقام الزيارات</title>
 <link rel="stylesheet" href="/fonts/g/f2.css?v=4">
 <style>
-  :root{--bg:#0a0b0f;--card:#111319;--line:rgba(255,255,255,.10);--ink:#f2efe6;--dim:#a2a7b4;--gold:#d8b866;--gold2:#f3dda2;--ok:#5cd6a3;--bad:#ff8a7a}
+  :root{--bg:#0a0b0f;--line:rgba(255,255,255,.10);--ink:#f2efe6;--dim:#a2a7b4;--gold:#d8b866;--gold2:#f3dda2;--bad:#ff8a7a}
   *{box-sizing:border-box}
   html{height:100%}
   body{margin:0;min-height:100vh;background:radial-gradient(900px 500px at 80% -10%,#1a2233 0%,#0a0b0f 60%);color:var(--ink);
-       font-family:"Cairo",Tahoma,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:28px 16px}
-  .card{width:100%;max-width:520px;background:linear-gradient(180deg,#141822,#0f1219);border:1px solid var(--line);
-        border-radius:22px;padding:30px 26px 26px;box-shadow:0 30px 70px rgba(0,0,0,.55)}
-  h1{margin:0 0 6px;font-size:22px;font-weight:800;letter-spacing:.2px}
-  .sub{margin:0 0 22px;color:var(--dim);font-size:14px}
-  .num{font-size:clamp(44px,13vw,64px);font-weight:800;line-height:1.05;color:var(--gold2);letter-spacing:-1px;
-       font-variant-numeric:tabular-nums;word-break:break-word}
-  .lbl{margin-top:6px;color:var(--dim);font-size:14.5px}
-  .bar{height:1px;background:var(--line);margin:22px 0 16px}
+       font-family:"Cairo",Tahoma,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:26px 16px}
+  .card{width:100%;max-width:540px;background:linear-gradient(180deg,#141822,#0f1219);border:1px solid var(--line);
+        border-radius:22px;padding:28px 24px 22px;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+  h1{margin:0 0 6px;font-size:21px;font-weight:800;letter-spacing:.2px}
+  .sub{margin:0 0 20px;color:var(--dim);font-size:13.5px}
+  .item{padding:14px 0 12px;border-bottom:1px solid var(--line)}
+  .item:last-of-type{border-bottom:0}
+  .top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .name{font-size:14px;color:var(--dim);font-weight:700;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace}
+  .val{font-size:clamp(26px,8vw,32px);font-weight:800;color:var(--ink);line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+  .val.big{color:var(--gold2);font-size:clamp(36px,11vw,46px)}
+  .item .note,.total .note{display:none;margin-top:8px;font-size:13px;font-weight:700;color:var(--bad);
+              border:1px solid rgba(255,138,122,.32);background:rgba(255,138,122,.08);border-radius:10px;padding:8px 12px}
+  .item.fail .note,.total.fail .note{display:block}
+  .item.fail .val,.total.fail .val{color:#5a6070}
+  .total{margin-top:6px;padding:16px 16px 14px;border-radius:16px;background:rgba(216,184,102,.07);border:1px solid rgba(216,184,102,.22)}
+  .total .name{color:var(--gold);font-family:"Cairo",Tahoma,sans-serif;direction:rtl;font-size:14.5px}
+  .bar{height:1px;background:var(--line);margin:18px 0 14px}
   .row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-  .meta{font-size:13.5px;color:var(--dim)}
+  .meta{font-size:13px;color:var(--dim)}
   button{appearance:none;border:1px solid var(--line);background:#171b25;color:var(--ink);font:700 14px/1 "Cairo",Tahoma,sans-serif;
          padding:11px 18px;border-radius:12px;cursor:pointer;transition:transform .15s,border-color .15s}
   button:hover{transform:translateY(-1px);border-color:var(--gold)}
   button:disabled{opacity:.55;cursor:default;transform:none}
-  .err{display:none;margin-top:18px;padding:14px 16px;border:1px solid rgba(255,138,122,.35);background:rgba(255,138,122,.08);
-       border-radius:14px;color:var(--bad);font-size:14.5px;font-weight:700}
-  .err.on{display:block}
-  #num:empty{min-height:58px}
-  .skel{display:inline-block;width:150px;height:52px;border-radius:10px;background:linear-gradient(90deg,#1a1f2b,#232a39,#1a1f2b);
+  .skel{display:inline-block;width:96px;height:30px;border-radius:8px;background:linear-gradient(90deg,#1a1f2b,#232a39,#1a1f2b);
         background-size:200% 100%;animation:sh 1.2s linear infinite}
   @keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
 </style>
@@ -39,10 +44,31 @@
 <body>
 <main class="card">
   <h1>أرقام الزيارات</h1>
-  <p class="sub">عدد الزيارات المسجّلة على الموقع.</p>
+  <p class="sub">كل موقع بيتحسب لوحده، والإجمالي مجموع الاتنين.</p>
 
-  <div class="num" id="num"><span class="skel" aria-hidden="true"></span></div>
-  <div class="lbl" id="lbl">إجمالي الزيارات</div>
+  <div class="item" id="i-remoon">
+    <div class="top">
+      <span class="name">remoon.is-a.dev</span>
+      <span class="val"><span class="skel" aria-hidden="true"></span></span>
+    </div>
+    <div class="note">تعذّر تحميل الأرقام</div>
+  </div>
+
+  <div class="item" id="i-giftree">
+    <div class="top">
+      <span class="name">giftree.pages.dev</span>
+      <span class="val"><span class="skel" aria-hidden="true"></span></span>
+    </div>
+    <div class="note">تعذّر تحميل الأرقام</div>
+  </div>
+
+  <div class="total" id="i-total">
+    <div class="top">
+      <span class="name">الإجمالي</span>
+      <span class="val big"><span class="skel" aria-hidden="true"></span></span>
+    </div>
+    <div class="note">تعذّر تحميل الأرقام</div>
+  </div>
 
   <div class="bar"></div>
 
@@ -50,32 +76,60 @@
     <div class="meta" id="meta">جارٍ التحميل…</div>
     <button id="again" type="button">تحديث</button>
   </div>
-
-  <div class="err" id="err">تعذّر تحميل الأرقام. جرّب تاني بعد شوية.</div>
 </main>
 
 <script>
 (function(){
-  var API='https://remoon-counter.pages.dev/stats?s=remoon.is-a.dev';
-  var num=document.getElementById('num'), meta=document.getElementById('meta'), err=document.getElementById('err'), btn=document.getElementById('again');
+  var SITES=[
+    {id:'i-remoon', site:'remoon.is-a.dev'},
+    {id:'i-giftree', site:'giftree.pages.dev'}
+  ];
+  var API='https://remoon-counter.pages.dev/stats?s=';
   var fmt=new Intl.NumberFormat('ar-EG');
-  function timeStr(d){
-    try{ return d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}); }catch(e){ return d.toTimeString().slice(0,5); }
-  }
-  function load(){
-    btn.disabled=true; err.classList.remove('on');
-    fetch(API,{cache:'no-store'}).then(function(r){
+  var meta=document.getElementById('meta'), btn=document.getElementById('again');
+
+  function setVal(id,txt){ document.querySelector('#'+id+' .val').textContent=txt; }
+  function setFail(id,on){ document.getElementById(id).classList.toggle('fail',!!on); }
+  function timeStr(d){ try{return d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});}catch(e){return d.toTimeString().slice(0,5);} }
+
+  function get(site){
+    return fetch(API+encodeURIComponent(site),{cache:'no-store'}).then(function(r){
       if(!r.ok) throw new Error('http '+r.status);
       return r.json();
     }).then(function(j){
       if(!j || j.ok!==true || typeof j.total!=='number') throw new Error('bad payload');
-      num.textContent=fmt.format(j.total);
-      meta.textContent='آخر تحديث: '+timeStr(new Date());
-    }).catch(function(){
-      num.textContent='';
-      meta.textContent='';
-      err.classList.add('on');
-    }).then(function(){ btn.disabled=false; });
+      return j.total;
+    });
+  }
+
+  function load(){
+    btn.disabled=true;
+    meta.textContent='جارٍ التحميل…';
+    var results={}, pending=SITES.length, failed=false;
+
+    function done(){
+      pending--;
+      if(pending>0) return;
+      // total
+      var a=results['remoon.is-a.dev'], b=results['giftree.pages.dev'];
+      if(typeof a==='number' && typeof b==='number'){
+        setVal('i-total',fmt.format(a+b)); setFail('i-total',false);
+      }else{
+        setVal('i-total',''); setFail('i-total',true);
+      }
+      meta.textContent = failed ? 'بعض الأرقام مش متاحة دلوقتي — جرّب تحديث' : 'آخر تحديث: '+timeStr(new Date());
+      btn.disabled=false;
+    }
+
+    SITES.forEach(function(s){
+      get(s.site).then(function(total){
+        results[s.site]=total;
+        setVal(s.id,fmt.format(total)); setFail(s.id,false);
+      }).catch(function(){
+        results[s.site]=null; failed=true;
+        setVal(s.id,''); setFail(s.id,true);
+      }).then(done);
+    });
   }
   btn.addEventListener('click',load);
   load();
