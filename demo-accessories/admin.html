@@ -1,7 +1,7 @@
 <!doctype html><!-- © 2026 ريمون عصام — مصر. جميع الحقوق محفوظة. -->
 <html lang="ar" dir="rtl"><head>
 <script src="/gh-noindex.js?v=1"></script><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://remoon-counter.pages.dev https://remoon-counter.pages.dev; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://giftree.pages.dev https://*.supabase.co https://remoon-counter.pages.dev; media-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://remoon-counter.pages.dev https://remoon-counter.pages.dev 'sha256-Rb+24FKqYifmmGmE5TBAH9N4f3D99xz1jci8qL6AXws='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://giftree.pages.dev https://*.supabase.co https://remoon-counter.pages.dev; media-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>إدارة المتجر</title><link rel="icon" href="/icon.svg" type="image/svg+xml"><meta name="description" content="لوحة إدارة المتجر: إضافة المنتجات ومراجعة الطلبات.">
 <style>
 *{box-sizing:border-box;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
@@ -30,7 +30,7 @@ label{font-size:12.5px;font-weight:700;color:#6b6257;display:block;margin-top:6p
 <div id="login" class="box hide">
   <div style="font-size:13.5px;line-height:1.8;margin-bottom:10px">اكتب إيميلك، هنبعتلك رابط دخول على الإيميل. من غير باسورد.</div>
   <label>الإيميل</label><input id="em" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
-  <button onclick="sendLink()">ابعتلي رابط الدخول</button>
+  <button data-act="sendLink">ابعتلي رابط الدخول</button>
   <div class="msg" id="lm"></div>
 </div>
 
@@ -41,7 +41,7 @@ label{font-size:12.5px;font-weight:700;color:#6b6257;display:block;margin-top:6p
 
 <div id="denied" class="box hide">
   <div class="msg err" id="dm"></div>
-  <button class="s" onclick="signOut()">إيميل تاني</button>
+  <button class="s" data-act="signOut">إيميل تاني</button>
 </div>
 
 <div id="app" class="hide">
@@ -53,11 +53,11 @@ label{font-size:12.5px;font-weight:700;color:#6b6257;display:block;margin-top:6p
     <label>السعر (ج)</label><input id="pp" type="number" inputmode="numeric">
     <label>السعر قبل الخصم (اختياري)</label><input id="po" type="number" inputmode="numeric">
     <label>الصورة</label><img id="prev" alt=""><input id="pf" type="file" accept="image/*">
-    <div style="margin-top:10px"><button onclick="save()">حفظ</button> <button class="s" onclick="resetForm()">جديد</button></div>
+    <div style="margin-top:10px"><button data-act="save">حفظ</button> <button class="s" data-act="resetForm">جديد</button></div>
     <div class="msg" id="am"></div>
   </div>
   <div id="list"></div>
-  <div style="text-align:center;margin:18px 0"><button class="s" onclick="signOut()">خروج</button></div>
+  <div style="text-align:center;margin:18px 0"><button class="s" data-act="signOut">خروج</button></div>
 </div>
 
 <script>
@@ -129,7 +129,7 @@ async function boot(){
 async function load(){
   ROWS=await rpc('lm_admin_list',{});
   $('#cl').innerHTML=[...new Set(ROWS.map(r=>r.cat))].map(c=>'<option value="'+c+'">').join('');
-  $('#list').innerHTML=ROWS.map(r=>'<div class="card"><img src="'+r.img+'" alt=""><div class="i"><b>'+r.name+'</b>'+r.cat+' · '+r.price+' ج'+(r.active?'':' · <span style="color:#b3261e">مخفي</span>')+'</div><div><button class="s" onclick="edit('+r.id+')">تعديل</button></div></div>').join('');
+  $('#list').innerHTML=ROWS.map(r=>'<div class="card"><img src="'+r.img+'" alt=""><div class="i"><b>'+r.name+'</b>'+r.cat+' · '+r.price+' ج'+(r.active?'':' · <span style="color:#b3261e">مخفي</span>')+'</div><div><button class="s" data-act="edit" data-v="'+r.id+'">تعديل</button></div></div>').join('');
 }
 function resetForm(){
   ['pid','pn','pc','pp','po'].forEach(i=>$('#'+i).value='');$('#pf').value='';IMG='';CUR=null;
@@ -141,7 +141,7 @@ function edit(id){
   IMG=r.img;$('#prev').src=r.img;$('#prev').style.display='block';$('#ft').textContent='تعديل: '+r.name;
   window.scrollTo(0,0);
   $('#am').className='msg';
-  $('#am').innerHTML='<button class="s" onclick="toggle()">'+(r.active?'إخفاء المنتج':'إظهار المنتج')+'</button> <button class="d" onclick="del()">حذف</button>';
+  $('#am').innerHTML='<button class="s" data-act="toggle">'+(r.active?'إخفاء المنتج':'إظهار المنتج')+'</button> <button class="d" data-act="del">حذف</button>';
 }
 $('#pf').onchange=e=>{
   const f=e.target.files[0];if(!f)return;
@@ -173,6 +173,9 @@ async function del(){
   catch(e){$('#am').className='msg err';$('#am').textContent='فشل: '+e.message}
 }
 boot();
+
+document.addEventListener('click',function(e){var el=e.target.closest('[data-act]');if(!el)return;var a=el.getAttribute('data-act'),v=el.getAttribute('data-v');
+switch(a){case'sendLink':sendLink();break;case'signOut':signOut();break;case'save':save();break;case'resetForm':resetForm();break;case'edit':edit(v);break;case'toggle':toggle();break;case'del':del();break;}});
 </script><div style="text-align:center;padding:14px 0 22px"><div class="rc-copy" dir="rtl" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate">© 2026 ريمون عصام — مصر. جميع الحقوق محفوظة. · <a href="/rights/">الحقوق والاستخدام</a></div></div><script src="https://remoon-counter.pages.dev/counter.js" defer></script>
 <script src="/ig.js" defer></script>
 <footer style="padding:16px;text-align:center;font-size:12px;opacity:.75"><span class="legal-links"><a href="/privacy/">الخصوصية</a> · <a href="/terms/">الشروط</a></span></footer>

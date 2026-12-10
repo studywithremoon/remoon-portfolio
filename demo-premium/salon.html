@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 
-<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; connect-src 'self' https://giftree.pages.dev https://jwxgewsmiltfhysbtpvn.supabase.co https://remoon-counter.pages.dev https://remoon-counter.pages.dev">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; connect-src 'self' https://giftree.pages.dev https://jwxgewsmiltfhysbtpvn.supabase.co https://remoon-counter.pages.dev https://remoon-counter.pages.dev; script-src 'self' https://remoon.is-a.dev https://remoon-counter.pages.dev 'sha256-oT6QhikO4W+V4ur55ybnepkmVXIy5WFgONGXiZCg2Gc=' 'sha256-0jTytWbb8ccgXWx60dKjhzf9dqSNrR9hDW6W7pYz/4c='">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 
@@ -217,14 +217,14 @@ footer .cr{border-top:1px solid rgba(255,255,255,.12);margin-top:34px;padding-to
     <h2>من شغلنا</h2>
     <p class="sub" style="margin-bottom:26px">صور توضيحية من مكتبة عامة — بتتغيّر لصور شغلك.</p>
     <div class="gal">
-      <a href="#" onclick="return false"><img src="/img/u/u42.webp" alt="تصفيف شعر" loading="lazy" width="700" height="467"></a>
-      <a href="#" onclick="return false"><img src="/img/u/u9.webp" alt="مانيكير" loading="lazy" width="700" height="467"></a>
-      <a href="#" onclick="return false"><img src="/img/u/u48.webp" alt="مكياج" loading="lazy" width="700" height="1050"></a>
-      <a href="#" onclick="return false"><img src="/img/u/u47.webp" alt="سشوار" loading="lazy" width="700" height="1050"></a>
-      <a href="#" onclick="return false"><img src="/img/u/u7.webp" alt="منتجات" loading="lazy" width="700" height="933"></a>
-      <a href="#" onclick="return false"><img src="/img/u/u41.webp" alt="عناية بالأظافر" loading="lazy" width="700" height="467"></a>
-      <a href="#" onclick="return false"><img src="/img/u/u53.webp" alt="تسريحة" loading="lazy" width="700" height="1050"></a>
-      <a href="#" onclick="return false"><img src="/img/u/u30.webp" alt="مكياج سهرة" loading="lazy" width="700" height="875"></a>
+      <a href="#" data-noop><img src="/img/u/u42.webp" alt="تصفيف شعر" loading="lazy" width="700" height="467"></a>
+      <a href="#" data-noop><img src="/img/u/u9.webp" alt="مانيكير" loading="lazy" width="700" height="467"></a>
+      <a href="#" data-noop><img src="/img/u/u48.webp" alt="مكياج" loading="lazy" width="700" height="1050"></a>
+      <a href="#" data-noop><img src="/img/u/u47.webp" alt="سشوار" loading="lazy" width="700" height="1050"></a>
+      <a href="#" data-noop><img src="/img/u/u7.webp" alt="منتجات" loading="lazy" width="700" height="933"></a>
+      <a href="#" data-noop><img src="/img/u/u41.webp" alt="عناية بالأظافر" loading="lazy" width="700" height="467"></a>
+      <a href="#" data-noop><img src="/img/u/u53.webp" alt="تسريحة" loading="lazy" width="700" height="1050"></a>
+      <a href="#" data-noop><img src="/img/u/u30.webp" alt="مكياج سهرة" loading="lazy" width="700" height="875"></a>
     </div>
   </div>
 </section>
@@ -345,6 +345,8 @@ document.getElementById('bkf').addEventListener('submit',function(e){
   var s=sel.value.split('|');
   window.open(wa('عايزة أحجز في صالون أوركيد.\nالاسم: '+nm+'\nالخدمة: '+s[0]+' ('+s[1]+' جنيه)\nاليوم: '+day+'\nالساعة: '+chosen+'\nرقمي: '+ph),'_blank');
 });
+
+document.addEventListener('click',function(e){var a=e.target.closest('[data-noop]');if(a)e.preventDefault();});
 </script>
 <script src="https://remoon.is-a.dev/demo-badge.js" defer></script><div class="rs-credit" dir="rtl" style="max-width:760px;margin:22px auto 26px;padding:14px 18px 0;border-top:1px solid rgba(128,128,128,.3);font-size:13.5px;line-height:1.9;text-align:center;color:inherit;opacity:.9;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif">إعداد <svg class="spk" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.12em;fill:currentColor"><path d="M12 1.6l2.3 6.9 7.2 2.1-7.2 2.1L12 19.6l-2.3-6.9L2.5 10.6l7.2-2.1z"/></svg> <b dir="ltr">Remoon Esam</b> <svg class="spk" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.12em;fill:currentColor"><path d="M12 1.6l2.3 6.9 7.2 2.1-7.2 2.1L12 19.6l-2.3-6.9L2.5 10.6l7.2-2.1z"/></svg> · <a href="https://remoon.is-a.dev/sites/" style="color:inherit;text-decoration:underline">شوف كل المواقع</a></div>
 <script>
