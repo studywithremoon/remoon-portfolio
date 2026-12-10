@@ -84,6 +84,10 @@ var AR=['EG','SA','AE','KW','QA','BH','OM','JO','LB','SY','IQ','YE','PS','LY','T
 var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 var manual=LS.get('xt_lang');
 var lang=manual||null;
+/* tree pages speak the tree's language (set by app.js after it loads the tree) */
+var TL='';try{var _tm=location.pathname.match(/^\/t\/([A-Z0-9]{8})/i);if(_tm){TL=(sessionStorage.getItem('xt_tl_'+_tm[1].toUpperCase())||'')}}catch(e){}
+if(!manual&&(TL==='ar'||TL==='en'))lang=TL;
+window.XT_SET_LANG=function(l){lang=l;window.XT_LANG=l;try{document.documentElement.lang=l;document.documentElement.dir=(l==='en'?'ltr':'rtl')}catch(e){}};
 function guess(){var c=LS.get('xt_cc');if(c)return AR.indexOf(c)>=0?'ar':'en';
  var nl=(navigator.language||'').toLowerCase(),tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
  return (nl.indexOf('ar')==0||/^(Africa\/(Cairo|Tripoli|Tunis|Algiers|Casablanca|Khartoum)|Asia\/(Riyadh|Dubai|Kuwait|Qatar|Bahrain|Muscat|Amman|Beirut|Damascus|Baghdad|Aden|Gaza|Hebron))/.test(tz))?'ar':'en'}
@@ -118,11 +122,11 @@ function doNode(n){if(n.nodeType===3){var v=n.nodeValue,t=tr(v);if(t!==v)n.nodeV
  if(tg==='META'&&n.getAttribute('content')){var c=n.getAttribute('content'),t3=tr(c);if(t3!==c)n.setAttribute('content',t3)}
  for(var k=n.firstChild;k;k=k.nextSibling)doNode(k)}
 function button(){var f=document.querySelector('.ft'),b=document.createElement('button');b.type='button';b.id='langBtn';
- b.textContent=lang==='en'?'العربية':'English';b.setAttribute('aria-label',lang==='en'?'Switch to Arabic':'التبديل إلى الإنجليزية');
+ b.textContent=lang==='en'?'العربية':'إنجليزي';b.setAttribute('aria-label',lang==='en'?'Switch to Arabic':'التبديل إلى الإنجليزية');
  b.style.cssText='background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:inherit;border-radius:999px;padding:3px 11px;font:inherit;font-size:.78rem;cursor:pointer;margin:0 8px;position:relative;z-index:9;pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;touch-action:manipulation';
  b.onclick=function(){LS.set('xt_lang',lang==='en'?'ar':'en');try{sessionStorage.removeItem('xt_lg_fix')}catch(e){}location.reload()};
  if(f){f.appendChild(b);/* keep the footer above the ornament layer so a hanging ornament can never sit on top of the language button */var st2=document.createElement('style');st2.textContent='.ft{position:relative;z-index:9}';document.head.appendChild(st2)}else{b.style.cssText+=';position:fixed;bottom:10px;left:10px;z-index:30';document.body.appendChild(b)}}
-function start(){button();if(lang!=='en')return;var st=document.createElement('style');st.textContent='html[dir=ltr] #gBack svg,html[dir=ltr] .sh .circ svg.bk{transform:scaleX(-1)}';document.head.appendChild(st);
+function start(){button();if(lang!=='en'){var fs=document.querySelector('.ft span[dir=ltr]');if(fs&&/Egypt/.test(fs.textContent))fs.textContent=fs.textContent.replace('Egypt','مصر');return}var st=document.createElement('style');st.textContent='html[dir=ltr] #gBack svg,html[dir=ltr] .sh .circ svg.bk{transform:scaleX(-1)}';document.head.appendChild(st);
  doNode(document.documentElement);
  new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='characterData')doNode(m.target);else if(m.type==='attributes')doNode(m.target);else for(var j=0;j<m.addedNodes.length;j++)doNode(m.addedNodes[j])}}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});}
 function begin(){if(lang==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}
