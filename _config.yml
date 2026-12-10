@@ -1,2 +1,7 @@
 include:
   - .well-known
+exclude:
+  - README.md
+  - CHANGELOG.md
+  - LICENSE
+  - LICENSE.txt
