@@ -120,7 +120,7 @@ h1{font-size:clamp(26px,6vw,40px);line-height:1.3;margin:.2em 0 .3em;font-weight
 <td>—</td>
 </tr>
 </tbody></table></div>
-<p><aside class="callout tip"><div class="callout-title">Golden rule</div><div class="callout-body"><p>Start with<code>vector</code>. Change it only if profiling proves it is a problem.</p>
+<p><aside class="callout tip"><div class="callout-title">Golden rule</div><div class="callout-body"><p>Start with <code>vector</code>. Change it only if profiling proves it is a problem.</p>
 </div></aside></p>
 <figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
 #<span class="tok-kw">include</span> &lt;<span class="tok-kw">map</span>&gt;
@@ -147,12 +147,12 @@ h1{font-size:clamp(26px,6vw,40px);line-height:1.3;margin:.2em 0 .3em;font-weight
     pair&lt;<span class="tok-kw">string</span>, <span class="tok-kw">int</span>&gt; p = {<span class="tok-str">"x"</span>, <span class="tok-num">1</span>};
     <span class="tok-kw">cout</span> &lt;&lt; p.first &lt;&lt; p.second &lt;&lt; <span class="tok-kw">endl</span>;
     <span class="tok-kw">return</span> <span class="tok-num">0</span>;
-}</code></pre></figure><p><aside class="callout warn"><div class="callout-title">Invalidating iterators</div><div class="callout-body"><p>If you change the size of a vector (push_back/erase) while holding an iterator or a reference to an element inside it, that iterator may become<strong>invalidated</strong>, and using it is undefined behaviour. After erasing inside a loop, use the value returned by<code>erase</code>: <code>it = v.erase(it);</code>.</p>
+}</code></pre></figure><p><aside class="callout warn"><div class="callout-title">Invalidating iterators</div><div class="callout-body"><p>If you change the size of a vector (push_back/erase) while holding an iterator or a reference to an element inside it, that iterator may become <strong>invalidated</strong>, and using it is undefined behaviour. After erasing inside a loop, use the value returned by <code>erase</code>: <code>it = v.erase(it);</code>.</p>
 </div></aside></p>
 <p><aside class="callout task"><div class="callout-title">Try it yourself</div><div class="callout-body"><ol>
-<li>Use<code>map&lt;string,int&gt;</code> to count how often each word appears in a sentence.</li>
-<li>Use<code>set</code> to remove duplicates from a vector and sort it.</li>
-<li>Write a program that removes every even number from a vector, both with a loop and with<code>erase</code> correctly (watch the iterator).</li>
+<li>Use <code>map&lt;string,int&gt;</code> to count how often each word appears in a sentence.</li>
+<li>Use <code>set</code> to remove duplicates from a vector and sort it.</li>
+<li>Write a program that removes every even number from a vector, both with a loop and with <code>erase</code> correctly (watch the iterator).</li>
 </ol>
 </div></aside></p>
 </article><article class="les" id="l-algorithms-lambdas"><h3>Algorithms, lambdas and templates</h3><h2>Do not hand-write loops when an algorithm already exists</h2>
@@ -189,7 +189,7 @@ h1{font-size:clamp(26px,6vw,40px);line-height:1.3;margin:.2em 0 .3em;font-weight
     <span class="tok-kw">return</span> <span class="tok-num">0</span>;
 }</code></pre></figure><h2>Lambdas</h2>
 <figure class="code"><figcaption><span class="code-lang">CODE</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code>[captures](parameters) { body }</code></pre></figure><ul>
-<li><code>[]</code> captures nothing.<code>[=]</code> copies the variables it uses.<code>[&amp;]</code> takes references.<code>[x, &amp;y]</code> explicit capture.</li>
+<li><code>[]</code> captures nothing. <code>[=]</code> copies the variables it uses. <code>[&amp;]</code> takes references. <code>[x, &amp;y]</code> explicit capture.</li>
 </ul>
 <figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;algorithm&gt;
 #<span class="tok-kw">include</span> &lt;iostream&gt;
@@ -233,10 +233,10 @@ h1{font-size:clamp(26px,6vw,40px);line-height:1.3;margin:.2em 0 .3em;font-weight
     <span class="tok-kw">cout</span> &lt;&lt; b.get() &lt;&lt; <span class="tok-kw">endl</span>;
     <span class="tok-kw">return</span> <span class="tok-num">0</span>;
 }</code></pre></figure><p><aside class="callout task"><div class="callout-title">Try it yourself</div><div class="callout-body"><ol>
-<li>Using<code>sort</code> and a lambda, sort a vector of struct Student by grade descending and then by name.</li>
-<li>Using<code>accumulate</code> compute the product of the elements of a vector.</li>
-<li>Write a template<code>Stack&lt;T&gt;</code> on top of a vector (push/pop/top/empty).</li>
-<li>Using<code>transform</code> convert a vector<string> of strings to upper case.</li>
+<li>Using <code>sort</code> and a lambda, sort a vector of struct Student by grade descending and then by name.</li>
+<li>Using <code>accumulate</code> compute the product of the elements of a vector.</li>
+<li>Write a template <code>Stack&lt;T&gt;</code> on top of a vector (push/pop/top/empty).</li>
+<li>Using <code>transform</code> convert a vector<string> of strings to upper case.</li>
 </ol>
 </div></aside></p>
 </article><article class="les" id="l-exceptions"><h3>Exceptions</h3><h2>Why exceptions?</h2>
@@ -272,21 +272,21 @@ h1{font-size:clamp(26px,6vw,40px);line-height:1.3;margin:.2em 0 .3em;font-weight
 }</code></pre></figure><h2>Practical rules</h2>
 <ul>
 <li><strong>Throw by value, catch by const reference:</strong> <code>throw X(); catch (const X&amp; e)</code>.</li>
-<li>Order<code>catch</code> from the most specific to the most general.<code>catch(const exception&amp;)</code> last.</li>
+<li>Order <code>catch</code> from the most specific to the most general. <code>catch(const exception&amp;)</code> last.</li>
 <li><code>catch (...)</code> catches anything (for a final cleanup or logging).</li>
-<li>Exceptions are for<strong>exceptional</strong> cases (a missing file, a dropped connection), not for normal program flow (for example, do not use them instead of<code>if</code> for an expected condition).</li>
+<li>Exceptions are for <strong>exceptional</strong> cases (a missing file, a dropped connection), not for normal program flow (for example, do not use them instead of <code>if</code> for an expected condition).</li>
 <li>Never throw an exception out of a destructor.</li>
 </ul>
 <h2>RAII and exception safety</h2>
-<p>When an exception is thrown, C++ unwinds the stack and calls the destructors of the local objects. So if your resources live in RAII objects (vector, string, unique_ptr, ifstream) they are released on their own even when an exception happens. If you manage them by hand with<code>new/delete</code> you can leak.</p>
+<p>When an exception is thrown, C++ unwinds the stack and calls the destructors of the local objects. So if your resources live in RAII objects (vector, string, unique_ptr, ifstream) they are released on their own even when an exception happens. If you manage them by hand with <code>new/delete</code> you can leak.</p>
 <figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
 #<span class="tok-kw">include</span> &lt;stdexcept&gt;
 <span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
 
 <span class="tok-kw">class</span> <span class="tok-type">Resource</span> {
 <span class="tok-kw">public</span>:
-    <span class="tok-type">Resource</span>() { <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"فتح"</span> &lt;&lt; <span class="tok-kw">endl</span>; }
-    ~<span class="tok-type">Resource</span>() { <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"قفل"</span> &lt;&lt; <span class="tok-kw">endl</span>; }
+    <span class="tok-type">Resource</span>() { <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"open"</span> &lt;&lt; <span class="tok-kw">endl</span>; }
+    ~<span class="tok-type">Resource</span>() { <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"closed"</span> &lt;&lt; <span class="tok-kw">endl</span>; }
 };
 
 <span class="tok-kw">void</span> work() {
@@ -298,7 +298,7 @@ h1{font-size:clamp(26px,6vw,40px);line-height:1.3;margin:.2em 0 .3em;font-weight
     <span class="tok-kw">try</span> { work(); }
     <span class="tok-kw">catch</span> (<span class="tok-kw">const</span> exception&amp; e) { <span class="tok-kw">cout</span> &lt;&lt; e.what() &lt;&lt; <span class="tok-kw">endl</span>; }
     <span class="tok-kw">return</span> <span class="tok-num">0</span>;
-}</code></pre></figure><p>Output: open, close, error happened. The destructor ran<strong>before</strong> the catch runs.</p>
+}</code></pre></figure><p>Output: open, close, error happened. The destructor ran <strong>before</strong> the catch runs.</p>
 <h2>A custom exception class</h2>
 <figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
 #<span class="tok-kw">include</span> &lt;stdexcept&gt;
@@ -320,17 +320,17 @@ h1{font-size:clamp(26px,6vw,40px);line-height:1.3;margin:.2em 0 .3em;font-weight
 <span class="tok-kw">int</span> main() {
     <span class="tok-kw">try</span> { withdraw(<span class="tok-num">100</span>, <span class="tok-num">150</span>); }
     <span class="tok-kw">catch</span> (<span class="tok-kw">const</span> <span class="tok-type">InsufficientFunds</span>&amp; e) {
-        <span class="tok-kw">cout</span> &lt;&lt; e.what() &lt;&lt; <span class="tok-str">"، ناقص "</span> &lt;&lt; e.shortBy() &lt;&lt; <span class="tok-kw">endl</span>;
+        <span class="tok-kw">cout</span> &lt;&lt; e.what() &lt;&lt; <span class="tok-str">", short by "</span> &lt;&lt; e.shortBy() &lt;&lt; <span class="tok-kw">endl</span>;
     }
     <span class="tok-kw">return</span> <span class="tok-num">0</span>;
 }</code></pre></figure><p><aside class="callout task"><div class="callout-title">Try it yourself</div><div class="callout-body"><ol>
-<li>Write a function<code>readAge()</code> that reads a number from the user and throws if it is not a number or is outside 0-120, and keeps asking until the input is valid.</li>
-<li>Convert the bank account project so that it throws<code>InsufficientFunds</code> on withdrawal.</li>
+<li>Write a function <code>readAge()</code> that reads a number from the user and throws if it is not a number or is outside 0-120, and keeps asking until the input is valid.</li>
+<li>Convert the bank account project so that it throws <code>InsufficientFunds</code> on withdrawal.</li>
 <li>Throw an exception from inside 3 nested functions and watch how the stack unwinds (put a Tracer in each function).</li>
 </ol>
 </div></aside></p>
 </article><article class="les" id="l-files"><h3>Working with files</h3><h2>Reading and writing</h2>
-<p><code>&lt;fstream&gt;</code>: <code>ofstream</code> for writing,<code>ifstream</code> for reading. The file is closed automatically in the destructor (RAII).</p>
+<p><code>&lt;fstream&gt;</code>: <code>ofstream</code> for writing, <code>ifstream</code> for reading. The file is closed automatically in the destructor (RAII).</p>
 <figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;fstream&gt;
 #<span class="tok-kw">include</span> &lt;iostream&gt;
 #<span class="tok-kw">include</span> &lt;<span class="tok-kw">string</span>&gt;
@@ -340,7 +340,7 @@ h1{font-size:clamp(26px,6vw,40px);line-height:1.3;margin:.2em 0 .3em;font-weight
     {
         ofstream out(<span class="tok-str">"notes.txt"</span>);
         <span class="tok-kw">if</span> (!out) { cerr &lt;&lt; <span class="tok-str">"could not open the file for writing"</span> &lt;&lt; <span class="tok-kw">endl</span>; <span class="tok-kw">return</span> <span class="tok-num">1</span>; }
-        out &lt;&lt; <span class="tok-str">"سطر 1\n"</span> &lt;&lt; <span class="tok-str">"سطر 2\n"</span> &lt;&lt; <span class="tok-num">42</span> &lt;&lt; <span class="tok-str">"\n"</span>;
+        out &lt;&lt; <span class="tok-str">"line 1\n"</span> &lt;&lt; <span class="tok-str">"line 2\n"</span> &lt;&lt; <span class="tok-num">42</span> &lt;&lt; <span class="tok-str">"\n"</span>;
     }                                           <span class="tok-com">// closed here</span>
 
     ifstream in(<span class="tok-str">"notes.txt"</span>);
@@ -386,17 +386,17 @@ h1{font-size:clamp(26px,6vw,40px);line-height:1.3;margin:.2em 0 .3em;font-weight
     <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"Average grade: "</span> &lt;&lt; sum / count &lt;&lt; <span class="tok-kw">endl</span>;      <span class="tok-com">// 3.53333</span>
     <span class="tok-kw">return</span> <span class="tok-num">0</span>;
 }</code></pre></figure><h2>Binary files, briefly</h2>
-<p>For raw data: open with<code>ios::binary</code> and use<code>read</code>/<code>write</code>. Careful: writing a struct that holds pointers or a<code>string</code> directly is not safe. To exchange data between programs use text formats (CSV, JSON) or a serialisation library.</p>
-<p><aside class="callout warn"><div class="callout-title">Security</div><div class="callout-body"><p>When a file name or a path comes from a user (in any real program), do not trust it: a path like<code>../../etc/passwd</code> can reach files outside the intended folder. Any path that comes from outside has to be validated and confined to an allowed folder. We come back to this idea in the web security course.</p>
+<p>For raw data: open with <code>ios::binary</code> and use <code>read</code>/<code>write</code>. Careful: writing a struct that holds pointers or a <code>string</code> directly is not safe. To exchange data between programs use text formats (CSV, JSON) or a serialisation library.</p>
+<p><aside class="callout warn"><div class="callout-title">Security</div><div class="callout-body"><p>When a file name or a path comes from a user (in any real program), do not trust it: a path like <code>../../etc/passwd</code> can reach files outside the intended folder. Any path that comes from outside has to be validated and confined to an allowed folder. We come back to this idea in the web security course.</p>
 </div></aside></p>
-<p><aside class="callout task"><div class="callout-title">Module project</div><div class="callout-body"><p>Build the &quot;text file statistics&quot; project (in the module description): reuse<code>unordered_map</code> for the counting, move (word,count) into a vector of pairs and then<code>sort</code> with a lambda, and print the first 10. Handle errors with try/catch and throw if the file does not exist.</p>
+<p><aside class="callout task"><div class="callout-title">Module project</div><div class="callout-body"><p>Build the &quot;text file statistics&quot; project (in the module description): reuse <code>unordered_map</code> for the counting, move (word,count) into a vector of pairs and then <code>sort</code> with a lambda, and print the first 10. Handle errors with try/catch and throw if the file does not exist.</p>
 </div></aside></p>
 </article></section><section class="mod" id="m-databases"><h2><span class="n">10</span>Introduction to databases and SQL</h2><p class="sub">Designing tables and writing the queries you use every day</p><article class="les" id="l-db-intro"><h3>What a database is, and relationships</h3><h2>Why a database, and not just a file?</h2>
-<p>A text file can work for a small app. But once thousands of users read and write at the same time, you need: fast search, no duplication, a guarantee that an operation finishes or rolls back, and permissions. That is the job of a<strong>DBMS</strong>.</p>
-<p><strong>Relational databases:</strong>MySQL, PostgreSQL, SQLite, SQL Server. Data in tables and relationships.<strong>NoSQL:</strong>MongoDB, Redis and others. Other models (documents, key-value). Not always a replacement: you choose according to the problem.</p>
-<p>In this course we work with<strong>SQLite</strong>because it is free and needs no install (it ships with Python and with most systems, and you can try it online). The core SQL is the same in most databases, with small differences.</p>
+<p>A text file can work for a small app. But once thousands of users read and write at the same time, you need: fast search, no duplication, a guarantee that an operation finishes or rolls back, and permissions. That is the job of a <strong>DBMS</strong>.</p>
+<p><strong>Relational databases:</strong> MySQL, PostgreSQL, SQLite, SQL Server. Data in tables and relationships. <strong>NoSQL:</strong> MongoDB, Redis and others. Other models (documents, key-value). Not always a replacement: you choose according to the problem.</p>
+<p>In this course we work with <strong>SQLite</strong> because it is free and needs no install (it ships with Python and with most systems, and you can try it online). The core SQL is the same in most databases, with small differences.</p>
 <h2>The table and the primary key</h2>
-<p>Every table represents a &quot;thing&quot;: students, books. Every row is a record.<strong>Primary Key</strong> identifies a row uniquely.</p>
+<p>Every table represents a &quot;thing&quot;: students, books. Every row is a record. <strong>Primary Key</strong> identifies a row uniquely.</p>
 <figure class="code"><figcaption><span class="code-lang">SQL</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code>CREATE TABLE authors (
     id    INTEGER PRIMARY KEY,
     name  TEXT NOT NULL
@@ -411,9 +411,9 @@ CREATE TABLE books (
     FOREIGN KEY (author_id) REFERENCES authors(id)
 );</code></pre></figure><h2>Relationships</h2>
 <ul>
-<li><strong>One to many (1:N):</strong>one author has many books. The foreign key lives in the &quot;many&quot; table (<code>books.author_id</code>).</li>
-<li><strong>Many to many (M:N):</strong>a book can be written by more than one author, and an author can write more than one book. We solve it with a junction table that holds two foreign keys.</li>
-<li><strong>One to one (1:1):</strong>rare. Usually merged into a single table.</li>
+<li><strong>One to many (1:N):</strong> one author has many books. The foreign key lives in the &quot;many&quot; table (<code>books.author_id</code>).</li>
+<li><strong>Many to many (M:N):</strong> a book can be written by more than one author, and an author can write more than one book. We solve it with a junction table that holds two foreign keys.</li>
+<li><strong>One to one (1:1):</strong> rare. Usually merged into a single table.</li>
 </ul>
 <figure class="code"><figcaption><span class="code-lang">SQL</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-com">-- junction table for a many-to-many relation: book <-> category</span>
 CREATE TABLE categories (id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE);
@@ -431,12 +431,12 @@ INSERT INTO books (id, title, author_id, year, price) VALUES
  (<span class="tok-num">2</span>, <span class="tok-str">'Sugar Street'</span>, <span class="tok-num">1</span>, <span class="tok-num">1957</span>, <span class="tok-num">110.0</span>),
  (<span class="tok-num">3</span>, <span class="tok-str">'Utopia'</span>, <span class="tok-num">2</span>, <span class="tok-num">2008</span>, <span class="tok-num">90.0</span>),
  (<span class="tok-num">4</span>, <span class="tok-str">'The Days'</span>, <span class="tok-num">3</span>, <span class="tok-num">1929</span>, <span class="tok-num">80.0</span>),
- (<span class="tok-num">5</span>, <span class="tok-str">'Children of Gebelawi'</span>, <span class="tok-num">1</span>, <span class="tok-num">1959</span>, <span class="tok-num">100.0</span>);</code></pre></figure><p><aside class="callout note"><div class="callout-title">Constraints protect you</div><div class="callout-body"><p><code>NOT NULL</code> و <code>UNIQUE</code> و <code>CHECK</code> و <code>FOREIGN KEY</code> are rules the database itself enforces even when the code is wrong. That is an important line of defence: do not rely on the application alone.</p>
+ (<span class="tok-num">5</span>, <span class="tok-str">'Children of Gebelawi'</span>, <span class="tok-num">1</span>, <span class="tok-num">1959</span>, <span class="tok-num">100.0</span>);</code></pre></figure><p><aside class="callout note"><div class="callout-title">Constraints protect you</div><div class="callout-body"><p><code>NOT NULL</code>, <code>UNIQUE</code>, <code>CHECK</code> and <code>FOREIGN KEY</code> are rules the database itself enforces even when the code is wrong. That is an important line of defence: do not rely on the application alone.</p>
 </div></aside></p>
 <p><aside class="callout task"><div class="callout-title">Try it yourself</div><div class="callout-body"><ol>
-<li>Try SQLite: if you have Python, run<code>python3 -c &quot;import sqlite3&quot;</code> and that means it is installed. Or use any free online tool that runs SQLite.</li>
+<li>Try SQLite: if you have Python, run <code>python3 -c &quot;import sqlite3&quot;</code> and that means it is installed. Or use any free online tool that runs SQLite.</li>
 <li>Create the tables and the data above.</li>
-<li>Try inserting a book with<code>author_id</code> that does not exist and read the error message (in SQLite you have to enable<code>PRAGMA foreign_keys = ON;</code> first).</li>
+<li>Try inserting a book with <code>author_id</code> that does not exist and read the error message (in SQLite you have to enable <code>PRAGMA foreign_keys = ON;</code> first).</li>
 <li>Design the tables for a &quot;school system&quot; on paper: students, teachers, subjects, enrolment. Mark the relationships and the keys.</li>
 </ol>
 </div></aside></p>
@@ -451,11 +451,11 @@ SELECT title FROM books WHERE title LIKE <span class="tok-str">'%Street%'</span>
 
 SELECT DISTINCT author_id FROM books;
 
-SELECT title, price FROM books ORDER BY price DESC LIMIT <span class="tok-num">2</span>;</code></pre></figure><p>The order the clause is written in:<code>SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ... ORDER BY ... LIMIT</code>.</p>
+SELECT title, price FROM books ORDER BY price DESC LIMIT <span class="tok-num">2</span>;</code></pre></figure><p>The order the clause is written in: <code>SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ... ORDER BY ... LIMIT</code>.</p>
 <h2>NULL</h2>
 <figure class="code"><figcaption><span class="code-lang">SQL</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code>INSERT INTO books (id, title, author_id, year, price) VALUES (<span class="tok-num">6</span>, <span class="tok-str">'Unknown Year Book'</span>, <span class="tok-num">3</span>, NULL, <span class="tok-num">50.0</span>);
 SELECT title FROM books WHERE year = NULL;     <span class="tok-com">-- ❌ will never return anything</span>
-SELECT title FROM books WHERE year IS NULL;    <span class="tok-com">-- ✅</span></code></pre></figure><p>NULL means &quot;unknown&quot;, so any comparison with it using<code>=</code> returns unknown (not true). Use<code>IS NULL</code> و <code>IS NOT NULL</code>.</p>
+SELECT title FROM books WHERE year IS NULL;    <span class="tok-com">-- ✅</span></code></pre></figure><p>NULL means &quot;unknown&quot;, so any comparison with it using <code>=</code> returns unknown (not true). Use <code>IS NULL</code> and <code>IS NOT NULL</code>.</p>
 <h2>JOIN: combining tables</h2>
 <figure class="code"><figcaption><span class="code-lang">SQL</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code>SELECT b.title, a.name AS author
 FROM books AS b
@@ -477,9 +477,9 @@ SELECT author_id, COUNT(*) AS n, ROUND(AVG(price), <span class="tok-num">2</span
 FROM books
 GROUP BY author_id
 HAVING COUNT(*) &gt; <span class="tok-num">1</span>;</code></pre></figure><ul>
-<li><code>WHERE</code> filters<strong>rows</strong> before the grouping.</li>
-<li><code>HAVING</code> filters<strong>groups</strong> after the grouping.</li>
-<li>Aggregate functions:<code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>.</li>
+<li><code>WHERE</code> filters <strong>rows</strong> before the grouping.</li>
+<li><code>HAVING</code> filters <strong>groups</strong> after the grouping.</li>
+<li>Aggregate functions: <code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>.</li>
 </ul>
 <h2>Subquery</h2>
 <figure class="code"><figcaption><span class="code-lang">SQL</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-com">-- books priced above the average</span>
@@ -497,31 +497,31 @@ WHERE price &gt; (SELECT AVG(price) FROM books);</code></pre></figure><p><aside 
 </div></aside></p>
 </article><article class="les" id="l-modify-design"><h3>Changing data, design and safety</h3><h2>UPDATE and DELETE</h2>
 <figure class="code"><figcaption><span class="code-lang">SQL</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code>UPDATE books SET price = price * <span class="tok-num">1.1</span> WHERE id = <span class="tok-num">3</span>;
-DELETE FROM books WHERE id = <span class="tok-num">6</span>;</code></pre></figure><p><aside class="callout warn"><div class="callout-title">The most dangerous beginner mistake</div><div class="callout-body"><p><code>UPDATE</code> أو <code>DELETE</code> <strong>without WHERE</strong> without a WHERE<code>SELECT</code> touches every row. Before any change, run the same condition in a</p>
+DELETE FROM books WHERE id = <span class="tok-num">6</span>;</code></pre></figure><p><aside class="callout warn"><div class="callout-title">The most dangerous beginner mistake</div><div class="callout-body"><p><code>UPDATE</code> or <code>DELETE</code> <strong>without WHERE</strong> without a WHERE <code>SELECT</code> touches every row. Before any change, run the same condition in a</p>
 </div></aside></p>
 <h2> first and check what will be affected. And in real work, take a backup and run inside a transaction.</h2>
-<p>Transactions and ACID<strong>A set of operations that run</strong>all together, or not at all</p>
+<p>Transactions and ACID <strong>A set of operations that run</strong> all together, or not at all</p>
 <figure class="code"><figcaption><span class="code-lang">. A classic example: moving money from one account to another.</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code>CREATE TABLE accounts (id INTEGER PRIMARY KEY, owner TEXT, balance REAL CHECK (balance &gt;= <span class="tok-num">0</span>));
 INSERT INTO accounts VALUES (<span class="tok-num">1</span>, <span class="tok-str">'Mona'</span>, <span class="tok-num">500</span>), (<span class="tok-num">2</span>, <span class="tok-str">'Omar'</span>, <span class="tok-num">100</span>);
 
 BEGIN;
 UPDATE accounts SET balance = balance - <span class="tok-num">200</span> WHERE id = <span class="tok-num">1</span>;
 UPDATE accounts SET balance = balance + <span class="tok-num">200</span> WHERE id = <span class="tok-num">2</span>;
-COMMIT;</code></pre></figure><p>If an error happens halfway through (say the balance would go negative),<code>ROLLBACK</code> puts everything back.<strong>ACID</strong>: Atomicity (all or nothing), Consistency (the rules always hold), Isolation (concurrent operations do not interleave incorrectly), Durability (what is saved stays saved).</p>
+COMMIT;</code></pre></figure><p>If an error happens halfway through (say the balance would go negative), <code>ROLLBACK</code> puts everything back. <strong>ACID</strong>: Atomicity (all or nothing), Consistency (the rules always hold), Isolation (concurrent operations do not interleave incorrectly), Durability (what is saved stays saved).</p>
 <h2>Index</h2>
 <p>Without an index, a search scans the whole table (O(n)). An index (usually a B-tree) brings the search down to O(log n).</p>
 <figure class="code"><figcaption><span class="code-lang">SQL</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code>CREATE INDEX idx_books_author ON books(author_id);</code></pre></figure><p>At a cost: space, and slower inserts and updates (because the index has to be maintained). Put an index on the columns you search or JOIN on often, not on everything.</p>
 <h2>Normalisation, briefly</h2>
 <p>The problem: an orders table that repeats the customer's name and address with every order. If the address changes you have to edit hundreds of rows, and if you miss one the data contradicts itself.</p>
 <ul>
-<li><strong>1NF:</strong>every cell holds one value (not a list like &quot;a,b,c&quot;).</li>
-<li><strong>2NF:</strong>every non-key column depends on the whole key.</li>
-<li><strong>3NF:</strong>no non-key column depends on another non-key column.</li>
+<li><strong>1NF:</strong> every cell holds one value (not a list like &quot;a,b,c&quot;).</li>
+<li><strong>2NF:</strong> every non-key column depends on the whole key.</li>
+<li><strong>3NF:</strong> no non-key column depends on another non-key column.</li>
 </ul>
-<p>The practical idea:<strong>every fact is stored in one place</strong>. (Sometimes we denormalise on purpose to speed up reads, but that is a conscious decision, not the default.)</p>
+<p>The practical idea: <strong>every fact is stored in one place</strong>. (Sometimes we denormalise on purpose to speed up reads, but that is a conscious decision, not the default.)</p>
 <h2>SQL injection: the most dangerous mistake when connecting an app</h2>
 <p>If you build the query by concatenating user text:</p>
-<figure class="code"><figcaption><span class="code-lang">CODE</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code>query = <span class="tok-str">"SELECT * FROM users WHERE name = '"</span> + input + <span class="tok-str">"'"</span></code></pre></figure><p>and the user typed<code>&#39; OR &#39;1&#39;=&#39;1</code> then the query returns<strong>every</strong> user. That happens because the input was treated as<strong>code</strong>and not as<strong>data</strong>.</p>
+<figure class="code"><figcaption><span class="code-lang">CODE</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code>query = <span class="tok-str">"SELECT * FROM users WHERE name = '"</span> + input + <span class="tok-str">"'"</span></code></pre></figure><p>and the user typed <code>&#39; OR &#39;1&#39;=&#39;1</code> then the query returns <strong>every</strong> user. That happens because the input was treated as <strong>code</strong> and not as <strong>data</strong>.</p>
 <p><strong>The fix: parameterised queries (prepared statements)</strong>, which separate the code from the data completely:</p>
 <figure class="code"><figcaption><span class="code-lang">PYTHON</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code>import sqlite3
 con = sqlite3.connect(<span class="tok-str">":memory:"</span>)
@@ -530,27 +530,27 @@ con.execute(<span class="tok-str">"INSERT INTO users VALUES ('mona', 's1'), ('om
 
 user_input = <span class="tok-str">"' OR '1'='1"</span>
 rows = con.execute(<span class="tok-str">"SELECT * FROM users WHERE name = ?"</span>, (user_input,)).fetchall()
-print(rows)   # [] : the input was treated as plain text, not code</code></pre></figure><p>The rule:<strong>never concatenate user input into SQL text. Always use parameters.</strong>(we come back to this in the web security course.)</p>
+print(rows)   # [] : the input was treated as plain text, not code</code></pre></figure><p>The rule: <strong>never concatenate user input into SQL text. Always use parameters.</strong>(we come back to this in the web security course.)</p>
 <p><aside class="callout task"><div class="callout-title">Module project</div><div class="callout-body"><p>Build the &quot;library&quot; database (in the module description): tables for books, authors, members and loans, at least 5 rows in each table, and 10 queries. Add an index on the most important search column, and write a transaction that records a loan and decrements the available copies.</p>
 </div></aside></p>
 </article></section><section class="mod" id="m-patterns"><h2><span class="n">11</span>Introduction to design patterns</h2><p class="sub">Ready-made solutions to recurring design problems</p><article class="les" id="l-why-patterns"><h3>What patterns are, and when to use them</h3><h2>The idea</h2>
-<p>Over time programmers noticed that the same design problems keep coming back: &quot;how do I swap the algorithm at run time?&quot;, &quot;how do I notify several objects of a change?&quot;. Design patterns are agreed names and solutions for problems like these. The best-known reference is the book<strong>Design Patterns</strong> (Gamma, Helm, Johnson, Vlissides, 1994), which holds 23 patterns in 3 categories:<strong>Creational</strong>,<strong>Structural</strong> and<strong>Behavioral</strong>.</p>
+<p>Over time programmers noticed that the same design problems keep coming back: &quot;how do I swap the algorithm at run time?&quot;, &quot;how do I notify several objects of a change?&quot;. Design patterns are agreed names and solutions for problems like these. The best-known reference is the book <strong>Design Patterns</strong> (Gamma, Helm, Johnson, Vlissides, 1994), which holds 23 patterns in 3 categories: <strong>Creational</strong>, <strong>Structural</strong> and <strong>Behavioral</strong>.</p>
 <h2>What they are really for</h2>
 <ol>
-<li><strong>A shared language:</strong>you say &quot;this is an Observer&quot; and the whole team understands the design.</li>
+<li><strong>A shared language:</strong> you say &quot;this is an Observer&quot; and the whole team understands the design.</li>
 <li><strong>Tested solutions</strong> instead of inventing from scratch.</li>
 <li>They apply the SOLID principles in practice (especially OCP and DIP).</li>
 </ol>
-<p><aside class="callout warn"><div class="callout-title">Do not memorise patterns and force them in</div><div class="callout-body"><p>The most common mistake: cramming a pattern into simple code. If the simple solution (a function, a<code>if</code>) is enough, use it. Patterns are for real pain when things change, as we said in SOLID.</p>
+<p><aside class="callout warn"><div class="callout-title">Do not memorise patterns and force them in</div><div class="callout-body"><p>The most common mistake: cramming a pattern into simple code. If the simple solution (a function, a <code>if</code>) is enough, use it. Patterns are for real pain when things change, as we said in SOLID.</p>
 </div></aside></p>
 <h2>Patterns already inside C++ itself</h2>
 <ul>
-<li><code>std::function</code> and lambdas play the role of<strong>Strategy</strong> without classes.</li>
+<li><code>std::function</code> and lambdas play the role of <strong>Strategy</strong> without classes.</li>
 <li><code>std::sort(v.begin(), v.end(), comparator)</code>: the comparator is a Strategy.</li>
-<li>Iterators in the STL are the<strong>Iterator</strong>.</li>
+<li>Iterators in the STL are the <strong>Iterator</strong>.</li>
 </ul>
 </article><article class="les" id="l-strategy-factory"><h3>Strategy + Factory</h3><h2>Strategy</h2>
-<p>The problem: you have a function that computes a discount, and the discount varies (normal, seasonal, VIP). Instead of one huge<code>if/else</code>, each discount becomes a Strategy behind one interface.</p>
+<p>The problem: you have a function that computes a discount, and the discount varies (normal, seasonal, VIP). Instead of one huge <code>if/else</code>, each discount becomes a Strategy behind one interface.</p>
 <figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
 #<span class="tok-kw">include</span> &lt;memory&gt;
 #<span class="tok-kw">include</span> &lt;<span class="tok-kw">string</span>&gt;
@@ -580,7 +580,7 @@ print(rows)   # [] : the input was treated as plain text, not code</code></pre><
     <span class="tok-kw">cout</span> &lt;&lt; checkout(<span class="tok-num">200</span>, none) &lt;&lt; <span class="tok-kw">endl</span>;  <span class="tok-com">// 200</span>
     <span class="tok-kw">cout</span> &lt;&lt; checkout(<span class="tok-num">200</span>, ten) &lt;&lt; <span class="tok-kw">endl</span>;   <span class="tok-com">// 180</span>
     <span class="tok-kw">cout</span> &lt;&lt; checkout(<span class="tok-num">200</span>, vip) &lt;&lt; <span class="tok-kw">endl</span>;   <span class="tok-com">// 150</span>
-}</code></pre></figure><p>To add a new discount: a new class, without changing<code>checkout</code> (that is OCP).</p>
+}</code></pre></figure><p>To add a new discount: a new class, without changing <code>checkout</code> (that is OCP).</p>
 <h3>The same idea with a lambda</h3>
 <figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;functional&gt;
 #<span class="tok-kw">include</span> &lt;iostream&gt;
@@ -627,8 +627,8 @@ print(rows)   # [] : the input was treated as plain text, not code</code></pre><
     <span class="tok-kw">if</span> (n) n-&gt;send(<span class="tok-str">"hello"</span>);  <span class="tok-com">// [upper] HELLO</span>
     <span class="tok-kw">auto</span> bad = makeNotifier(<span class="tok-str">"sms"</span>);
     <span class="tok-kw">cout</span> &lt;&lt; (bad ? <span class="tok-str">"found"</span> : <span class="tok-str">"unknown kind"</span>) &lt;&lt; <span class="tok-kw">endl</span>;  <span class="tok-com">// unknown kind</span>
-}</code></pre></figure><p>Notice that we return<code>unique_ptr&lt;Notifier&gt;</code>: ownership is clear and the cleanup is automatic (RAII from the memory module).</p>
-<p><aside class="callout task"><div class="callout-title">Try it yourself</div><div class="callout-body"><p>Add<code>FileNotifier</code> that prints<code>[file]</code> and register it in the Factory. Notice that you only changed the Factory, not the code that uses<code>Notifier</code>.</p>
+}</code></pre></figure><p>Notice that we return <code>unique_ptr&lt;Notifier&gt;</code>: ownership is clear and the cleanup is automatic (RAII from the memory module).</p>
+<p><aside class="callout task"><div class="callout-title">Try it yourself</div><div class="callout-body"><p>Add <code>FileNotifier</code> that prints <code>[file]</code> and register it in the Factory. Notice that you only changed the Factory, not the code that uses <code>Notifier</code>.</p>
 </div></aside></p>
 </article><article class="les" id="l-observer-singleton"><h3>Observer + Singleton + other patterns</h3><h2>Observer</h2>
 <p>The problem: when the state of an object changes (a share price, an exam result) several objects want to know. Instead of the object knowing every interested party by name, it keeps a list of listeners.</p>
@@ -654,7 +654,7 @@ print(rows)   # [] : the input was treated as plain text, not code</code></pre><
     exams.publish(<span class="tok-str">"results out"</span>);
     <span class="tok-com">// student sees: results out</span>
     <span class="tok-com">// teacher log: results out</span>
-}</code></pre></figure><p><aside class="callout warn"><div class="callout-title">Careful</div><div class="callout-body"><p>In real systems watch out for: how a listener unsubscribes, and for a listener destroyed before the source (a dangling reference). Usually we use a<code>weak_ptr</code> or a subscription token.</p>
+}</code></pre></figure><p><aside class="callout warn"><div class="callout-title">Careful</div><div class="callout-body"><p>In real systems watch out for: how a listener unsubscribes, and for a listener destroyed before the source (a dangling reference). Usually we use a <code>weak_ptr</code> or a subscription token.</p>
 </div></aside></p>
 <h2>Singleton, and a warning not to overuse it</h2>
 <p>One instance only of the class. In C++11 and later the safe way (thread-safe initialisation):</p>
@@ -679,21 +679,21 @@ print(rows)   # [] : the input was treated as plain text, not code</code></pre><
 }</code></pre></figure><p>Its downsides: it behaves like a global variable and makes testing harder (because the dependency is hidden). When you can, pass the dependency in from outside (dependency injection). Use it rarely.</p>
 <h2>Decorator and Adapter, briefly</h2>
 <ul>
-<li><strong>Decorator:</strong>you add behaviour (logging, caching, encryption) by wrapping the object in another object with the same interface.</li>
-<li><strong>Adapter:</strong>you convert an old library's interface into the interface your code expects.</li>
-<li><strong>RAII</strong>is itself a pattern in C++: the class acquires the resource in the constructor and releases it in the destructor.</li>
+<li><strong>Decorator:</strong> you add behaviour (logging, caching, encryption) by wrapping the object in another object with the same interface.</li>
+<li><strong>Adapter:</strong> you convert an old library's interface into the interface your code expects.</li>
+<li><strong>RAII</strong> is itself a pattern in C++: the class acquires the resource in the constructor and releases it in the destructor.</li>
 </ul>
 </article></section><section class="mod" id="m-testing"><h2><span class="n">12</span>Introduction to unit testing</h2><p class="sub">How to check that your code works, and stay sure of it</p><article class="les" id="l-basics"><h3>The basics of testing and AAA</h3><h2>Why test?</h2>
 <p>Every time you change code you can break something that used to work. Testing by hand is tiring and nobody repeats it. An automated unit test runs in seconds and tells you at once &quot;what you broke&quot;. That is what lets you change code with confidence (refactoring).</p>
 <h2>The shape of a good test</h2>
 <ol>
-<li><strong>Arrange:</strong>set up the inputs.</li>
-<li><strong>Act:</strong>run the function.</li>
-<li><strong>Assert:</strong>check the result.</li>
+<li><strong>Arrange:</strong> set up the inputs.</li>
+<li><strong>Act:</strong> run the function.</li>
+<li><strong>Assert:</strong> check the result.</li>
 </ol>
-<p>The properties of a good test:<strong>fast</strong>، <strong>independent</strong> (it does not depend on another test),<strong>repeatable</strong> with the same result,<strong>it says clearly why it failed</strong>, and it tests<strong>one behaviour</strong>.</p>
+<p>The properties of a good test: <strong>fast</strong>, <strong>independent</strong> (it does not depend on another test), <strong>repeatable</strong> with the same result, <strong>it says clearly why it failed</strong>, and it tests <strong>one behaviour</strong>.</p>
 <h2>A first test with no library at all</h2>
-<p>We start with<code>assert</code>, which is built into C++, so that the idea is clear:</p>
+<p>We start with <code>assert</code>, which is built into C++, so that the idea is clear:</p>
 <figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;cassert&gt;
 #<span class="tok-kw">include</span> &lt;iostream&gt;
 <span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
@@ -710,7 +710,7 @@ print(rows)   # [] : the input was treated as plain text, not code</code></pre><
     assert(clamp(<span class="tok-num">99</span>, <span class="tok-num">0</span>, <span class="tok-num">10</span>) == <span class="tok-num">10</span>);  <span class="tok-com">// above the limit</span>
     assert(clamp(<span class="tok-num">0</span>, <span class="tok-num">0</span>, <span class="tok-num">10</span>) == <span class="tok-num">0</span>);    <span class="tok-com">// exactly the limit (edge)</span>
     <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"all passed"</span> &lt;&lt; <span class="tok-kw">endl</span>;    <span class="tok-com">// all passed</span>
-}</code></pre></figure><p><aside class="callout warn"><div class="callout-title">Watch out</div><div class="callout-body"><p><code>assert</code> is dropped when you compile with<code>-DNDEBUG</code> (release mode). That is why real tests use a testing framework, which is what we do now.</p>
+}</code></pre></figure><p><aside class="callout warn"><div class="callout-title">Watch out</div><div class="callout-body"><p><code>assert</code> is dropped when you compile with <code>-DNDEBUG</code> (release mode). That is why real tests use a testing framework, which is what we do now.</p>
 </div></aside></p>
 <h2>A small test framework of your own</h2>
 <p>To see what happens inside GoogleTest, here is a miniature framework:</p>
@@ -751,9 +751,9 @@ print(rows)   # [] : the input was treated as plain text, not code</code></pre><
 <span class="tok-num">1</span> failure(s)</code></pre></figure><p>The number 25 can differ if you change the file. The point is the idea: every test is registered, it runs, and a failure prints with its line.</p>
 </article><article class="les" id="l-tdd-mocks"><h3>TDD and testable design</h3><h2>TDD: Red, Green, Refactor</h2>
 <ol>
-<li><strong>Red:</strong>write a failing test for a behaviour that does not exist yet.</li>
-<li><strong>Green:</strong>write the least code that makes it pass.</li>
-<li><strong>Refactor:</strong>clean up the code while the tests are still green.</li>
+<li><strong>Red:</strong> write a failing test for a behaviour that does not exist yet.</li>
+<li><strong>Green:</strong> write the least code that makes it pass.</li>
+<li><strong>Refactor:</strong> clean up the code while the tests are still green.</li>
 </ol>
 <p>What it gives you: it forces you to think about the usage first, and it produces a simpler design.</p>
 <h2>Testable code</h2>
@@ -768,9 +768,9 @@ print(rows)   # [] : the input was treated as plain text, not code</code></pre><
 
 <span class="tok-kw">string</span> greeting(<span class="tok-kw">const</span> <span class="tok-type">Clock</span>&amp; c) {
     <span class="tok-kw">int</span> h = c.hour();
-    <span class="tok-kw">if</span> (h &lt; <span class="tok-num">12</span>) <span class="tok-kw">return</span> <span class="tok-str">"صباح الخير"</span>;
-    <span class="tok-kw">if</span> (h &lt; <span class="tok-num">18</span>) <span class="tok-kw">return</span> <span class="tok-str">"مساء الخير"</span>;
-    <span class="tok-kw">return</span> <span class="tok-str">"ليلة سعيدة"</span>;
+    <span class="tok-kw">if</span> (h &lt; <span class="tok-num">12</span>) <span class="tok-kw">return</span> <span class="tok-str">"Good morning"</span>;
+    <span class="tok-kw">if</span> (h &lt; <span class="tok-num">18</span>) <span class="tok-kw">return</span> <span class="tok-str">"Good evening"</span>;
+    <span class="tok-kw">return</span> <span class="tok-str">"Good night"</span>;
 }
 
 <span class="tok-com">// Fake for the test: we control the time</span>
@@ -781,19 +781,19 @@ print(rows)   # [] : the input was treated as plain text, not code</code></pre><
 };
 
 <span class="tok-kw">int</span> main() {
-    assert(greeting(<span class="tok-type">FakeClock</span>(<span class="tok-num">9</span>)) == <span class="tok-str">"صباح الخير"</span>);
-    assert(greeting(<span class="tok-type">FakeClock</span>(<span class="tok-num">12</span>)) == <span class="tok-str">"مساء الخير"</span>);   <span class="tok-com">// the limit</span>
-    assert(greeting(<span class="tok-type">FakeClock</span>(<span class="tok-num">20</span>)) == <span class="tok-str">"ليلة سعيدة"</span>);
+    assert(greeting(<span class="tok-type">FakeClock</span>(<span class="tok-num">9</span>)) == <span class="tok-str">"Good morning"</span>);
+    assert(greeting(<span class="tok-type">FakeClock</span>(<span class="tok-num">12</span>)) == <span class="tok-str">"Good evening"</span>);   <span class="tok-com">// the limit</span>
+    assert(greeting(<span class="tok-type">FakeClock</span>(<span class="tok-num">20</span>)) == <span class="tok-str">"Good night"</span>);
     <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"ok"</span> &lt;&lt; <span class="tok-kw">endl</span>;  <span class="tok-com">// ok</span>
-}</code></pre></figure><p>If<code>greeting</code> called the real clock inside, you could only test it by running the test at the right time. A fake solves the problem.</p>
+}</code></pre></figure><p>If <code>greeting</code> called the real clock inside, you could only test it by running the test at the right time. A fake solves the problem.</p>
 <h2>GoogleTest in real life</h2>
 <p>In real projects you use a library. A test looks like this:</p>
 <figure class="code"><figcaption><span class="code-lang">TEXT</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code>TEST(ClampTest, BelowRange) {
     EXPECT_EQ(clamp(-<span class="tok-num">3</span>, <span class="tok-num">0</span>, <span class="tok-num">10</span>), <span class="tok-num">0</span>);
-}</code></pre></figure><p><code>EXPECT_*</code> continues after a failure and<code>ASSERT_*</code> stops the test. You install it through CMake or a package manager. (This is only the shape of it, not code we run here.)</p>
+}</code></pre></figure><p><code>EXPECT_*</code> continues after a failure and <code>ASSERT_*</code> stops the test. You install it through CMake or a package manager. (This is only the shape of it, not code we run here.)</p>
 <h2>When do you write tests? And what does not get tested?</h2>
 <ul>
-<li>Test the<strong>behaviour</strong> (inputs and outputs), not the internal details.</li>
+<li>Test the <strong>behaviour</strong> (inputs and outputs), not the internal details.</li>
 <li>If a test breaks every time you refactor without the behaviour changing, it is tied to the implementation too tightly.</li>
 <li><strong>Coverage</strong>100% is not a guarantee: a line can run without its result ever being checked.</li>
 </ul>
@@ -801,7 +801,8 @@ print(rows)   # [] : the input was treated as plain text, not code</code></pre><
 </div></aside></p>
 </article></section>
 <p class="plain" style="margin:20px 0 0"><a href="/en/codewithremoon/lessons/">All English lessons on one page &rarr;</a></p>
-<div class='next'><a href='/en/codewithremoon/lessons/4/'>Fourth page: modules 13-16 →</a></div>
+<div class='next' style='margin:26px 0 0'><a href='/en/codewithremoon/lessons/2/'>← Second page: modules 5-8</a></div>
+<div class='next' style='margin:10px 0 0'><a href='/en/codewithremoon/lessons/4/'>Fourth page: modules 13-16 →</a></div>
 <div class='credit'>By<i aria-hidden="true" style="display:inline-block;width:8px;height:8px;background:#C9A961;transform:rotate(45deg);vertical-align:1px;margin:0 3px"></i> <b dir='ltr'>Remoon Esam</b> <i aria-hidden="true" style="display:inline-block;width:8px;height:8px;background:#C9A961;transform:rotate(45deg);vertical-align:1px;margin:0 3px"></i> · <a href='/sites/'>See every site</a> · <a href='/codewithremoon/lessons/3/' hreflang='ar' lang='ar' dir='rtl'>العربية</a></div>
 </div>
 <div style="text-align:center;padding:14px 0 22px"><div data-reviews></div>

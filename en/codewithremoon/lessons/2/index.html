@@ -71,7 +71,7 @@ h1{font-size:clamp(26px,6vw,40px);line-height:1.3;margin:.2em 0 .3em;font-weight
 <p class='lead'>Twelve programming lessons in 4 modules (modules 5-8 of 16), all free and without sign-up. The full content is here so you can read it, print it, or find it in search.</p>
 <div class='toc'><h2>Modules</h2><ol><li><a href="#m-oop">Object-oriented programming (OOP)</a> <span class="c">4 lessons</span></li><li><a href="#m-solid">The SOLID principles</a> <span class="c">2 lessons</span></li><li><a href="#m-algorithms">Algorithm analysis and design</a> <span class="c">3 lessons</span></li><li><a href="#m-data-structures">Data structures</a> <span class="c">3 lessons</span></li></ol></div>
 <section class="mod" id="m-oop"><h2><span class="n">5</span>Object-oriented programming (OOP)</h2><p class="sub">Class, encapsulation, inheritance and polymorphism in C++</p><article class="les" id="l-classes"><h3>The class, the object and encapsulation</h3><h2>Why OOP?</h2>
-<p>As a program grows, scattered functions and exposed data turn into a mess. OOP brings<strong>the data</strong>and<strong>the functions that work on it</strong>into one unit (the class), and hides the internal details. What you get: code that is easier to understand, change and test.</p>
+<p>As a program grows, scattered functions and exposed data turn into a mess. OOP brings <strong>the data</strong> and <strong>the functions that work on it</strong> into one unit (the class), and hides the internal details. What you get: code that is easier to understand, change and test.</p>
 <figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
 #<span class="tok-kw">include</span> &lt;<span class="tok-kw">string</span>&gt;
 <span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
@@ -109,13 +109,13 @@ h1{font-size:clamp(26px,6vw,40px);line-height:1.3;margin:.2em 0 .3em;font-weight
     <span class="tok-com">// a.balance_ = 1000000;              // compile error: private</span>
     <span class="tok-kw">return</span> <span class="tok-num">0</span>;
 }</code></pre></figure><h2>Encapsulation: the most important idea</h2>
-<p>The<code>balance_</code> <strong>private</strong> means nobody outside can write<code>a.balance_ = 1000000</code>. Changes go through<code>deposit</code>and<code>withdraw</code> which enforce the rules (no negative balance on a withdrawal). If you allow direct access, any code anywhere can break the rule.</p>
-<p><aside class="callout note"><div class="callout-title">Note</div><div class="callout-body"><p><code>const</code> at the end of a<code>balance() const</code> tells the compiler that this function does not modify the object, so it can be called on a<code>const</code>. Use it on every read-only function.</p>
+<p>The <code>balance_</code> <strong>private</strong> means nobody outside can write <code>a.balance_ = 1000000</code>. Changes go through <code>deposit</code> and <code>withdraw</code> which enforce the rules (no negative balance on a withdrawal). If you allow direct access, any code anywhere can break the rule.</p>
+<p><aside class="callout note"><div class="callout-title">Note</div><div class="callout-body"><p><code>const</code> at the end of a <code>balance() const</code> tells the compiler that this function does not modify the object, so it can be called on a <code>const</code>. Use it on every read-only function.</p>
 </div></aside></p>
 <h2>Constructors and destructors</h2>
 <ul>
 <li>The constructor turns the object into a valid state from the first moment. Its name is the class name.</li>
-<li><strong>The initialiser list</strong>(<code>: owner_(owner), balance_(initial)</code>) is better than assigning inside the body, and it is required for<code>const</code> members and for references.</li>
+<li><strong>The initialiser list</strong>(<code>: owner_(owner), balance_(initial)</code>) is better than assigning inside the body, and it is required for <code>const</code> members and for references.</li>
 <li>The destructor (<code>~BankAccount()</code>) is called automatically when the object leaves its scope. Use it to release resources (files, connections).</li>
 </ul>
 <figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
@@ -137,9 +137,9 @@ h1{font-size:clamp(26px,6vw,40px);line-height:1.3;margin:.2em 0 .3em;font-weight
     <span class="tok-kw">return</span> <span class="tok-num">0</span>;               <span class="tok-com">// A destroyed here</span>
 }</code></pre></figure><p>The order: A is constructed, B is constructed, B is destroyed, main ends, A is destroyed. Local objects are destroyed in the reverse of the order they were created in.</p>
 <p><aside class="callout task"><div class="callout-title">Try it yourself</div><div class="callout-body"><ol>
-<li>Write a class called<code>Rectangle</code> with a width and a height (private), a constructor that rejects negative values (make them 0), and<code>area()</code> and<code>perimeter()</code> functions marked const.</li>
-<li>Write a class<code>Counter</code> that holds<code>increment()</code> and<code>value()</code>, with no way to decrease or reset the value from outside.</li>
-<li>Write a class<code>Stopwatch</code> whose constructor records the time (<code>&lt;chrono&gt;</code>) and whose destructor prints the duration. Use it to time a function.</li>
+<li>Write a class called <code>Rectangle</code> with a width and a height (private), a constructor that rejects negative values (make them 0), and <code>area()</code> and <code>perimeter()</code> functions marked const.</li>
+<li>Write a class <code>Counter</code> that holds <code>increment()</code> and <code>value()</code>, with no way to decrease or reset the value from outside.</li>
+<li>Write a class <code>Stopwatch</code> whose constructor records the time (<code>&lt;chrono&gt;</code>) and whose destructor prints the duration. Use it to time a function.</li>
 </ol>
 </div></aside></p>
 </article><article class="les" id="l-inheritance"><h3>Inheritance</h3><h2>Inheritance: an &quot;is-a&quot; relationship</h2>
@@ -156,25 +156,25 @@ h1{font-size:clamp(26px,6vw,40px);line-height:1.3;margin:.2em 0 .3em;font-weight
     <span class="tok-kw">virtual</span> ~<span class="tok-type">Animal</span>() = <span class="tok-kw">default</span>;                 <span class="tok-com">// important! a virtual destructor</span>
     <span class="tok-kw">virtual</span> <span class="tok-kw">string</span> sound() <span class="tok-kw">const</span> { <span class="tok-kw">return</span> <span class="tok-str">"..."</span>; }
     <span class="tok-kw">void</span> introduce() <span class="tok-kw">const</span> {
-        <span class="tok-kw">cout</span> &lt;&lt; name_ &lt;&lt; <span class="tok-str">" بيقول "</span> &lt;&lt; sound() &lt;&lt; <span class="tok-kw">endl</span>;
+        <span class="tok-kw">cout</span> &lt;&lt; name_ &lt;&lt; <span class="tok-str">" says "</span> &lt;&lt; sound() &lt;&lt; <span class="tok-kw">endl</span>;
     }
 };
 
 <span class="tok-kw">class</span> <span class="tok-type">Dog</span> : <span class="tok-kw">public</span> <span class="tok-type">Animal</span> {
 <span class="tok-kw">public</span>:
     <span class="tok-kw">explicit</span> <span class="tok-type">Dog</span>(<span class="tok-kw">const</span> <span class="tok-kw">string</span>&amp; n) : <span class="tok-type">Animal</span>(n) {}
-    <span class="tok-kw">string</span> sound() <span class="tok-kw">const</span> <span class="tok-kw">override</span> { <span class="tok-kw">return</span> <span class="tok-str">"هاو هاو"</span>; }
+    <span class="tok-kw">string</span> sound() <span class="tok-kw">const</span> <span class="tok-kw">override</span> { <span class="tok-kw">return</span> <span class="tok-str">"Woof woof"</span>; }
 };
 
 <span class="tok-kw">class</span> <span class="tok-type">Cat</span> : <span class="tok-kw">public</span> <span class="tok-type">Animal</span> {
 <span class="tok-kw">public</span>:
     <span class="tok-kw">explicit</span> <span class="tok-type">Cat</span>(<span class="tok-kw">const</span> <span class="tok-kw">string</span>&amp; n) : <span class="tok-type">Animal</span>(n) {}
-    <span class="tok-kw">string</span> sound() <span class="tok-kw">const</span> <span class="tok-kw">override</span> { <span class="tok-kw">return</span> <span class="tok-str">"مياو"</span>; }
+    <span class="tok-kw">string</span> sound() <span class="tok-kw">const</span> <span class="tok-kw">override</span> { <span class="tok-kw">return</span> <span class="tok-str">"Meow"</span>; }
 };
 
 <span class="tok-kw">int</span> main() {
-    <span class="tok-type">Dog</span> d(<span class="tok-str">"ريكس"</span>);
-    <span class="tok-type">Cat</span> c(<span class="tok-str">"لولو"</span>);
+    <span class="tok-type">Dog</span> d(<span class="tok-str">"Rex"</span>);
+    <span class="tok-type">Cat</span> c(<span class="tok-str">"Lulu"</span>);
     d.introduce();
     c.introduce();
     <span class="tok-kw">return</span> <span class="tok-num">0</span>;
@@ -183,7 +183,7 @@ h1{font-size:clamp(26px,6vw,40px);line-height:1.3;margin:.2em 0 .3em;font-weight
 <li><code>protected</code>: the members are visible to derived classes but not to the outside world.</li>
 <li><code>override</code>: the compiler checks that you are really overriding an existing virtual function. If you get the signature wrong it reports an error.</li>
 </ul>
-<p><aside class="callout warn"><div class="callout-title">Inheritance is not only for saving code</div><div class="callout-body"><p>Ask yourself: &quot;is the derived class<strong>a kind of</strong>the base?&quot; If not, use composition (the class<strong>contains</strong> an object). For example<code>Car</code> has a<code>Engine</code> (has-a), and is not<code>Car : Engine</code>. Deep inheritance produces tangled code.</p>
+<p><aside class="callout warn"><div class="callout-title">Inheritance is not only for saving code</div><div class="callout-body"><p>Ask yourself: &quot;is the derived class <strong>a kind of</strong> the base?&quot; If not, use composition (the class <strong>contains</strong> an object). For example <code>Car</code> has a <code>Engine</code> (has-a), and is not <code>Car : Engine</code>. Deep inheritance produces tangled code.</p>
 </div></aside></p>
 <h2>Composition</h2>
 <figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
@@ -200,7 +200,7 @@ h1{font-size:clamp(26px,6vw,40px);line-height:1.3;margin:.2em 0 .3em;font-weight
     <span class="tok-kw">string</span> model_;
 <span class="tok-kw">public</span>:
     <span class="tok-kw">explicit</span> <span class="tok-type">Car</span>(<span class="tok-kw">const</span> <span class="tok-kw">string</span>&amp; m) : model_(m) {}
-    <span class="tok-kw">void</span> drive() <span class="tok-kw">const</span> { engine_.start(); <span class="tok-kw">cout</span> &lt;&lt; model_ &lt;&lt; <span class="tok-str">" ماشية"</span> &lt;&lt; <span class="tok-kw">endl</span>; }
+    <span class="tok-kw">void</span> drive() <span class="tok-kw">const</span> { engine_.start(); <span class="tok-kw">cout</span> &lt;&lt; model_ &lt;&lt; <span class="tok-str">" is moving"</span> &lt;&lt; <span class="tok-kw">endl</span>; }
 };
 
 <span class="tok-kw">int</span> main() {
@@ -208,13 +208,13 @@ h1{font-size:clamp(26px,6vw,40px);line-height:1.3;margin:.2em 0 .3em;font-weight
     c.drive();
     <span class="tok-kw">return</span> <span class="tok-num">0</span>;
 }</code></pre></figure><p><aside class="callout task"><div class="callout-title">Try it yourself</div><div class="callout-body"><ol>
-<li>Build a hierarchy with<code>Shape</code> (the base) and<code>Circle</code> and<code>Rectangle</code> (derived): all of them have<code>area()</code>. Print the areas of a vector of shapes (wait for the polymorphism lesson).</li>
-<li>Make<code>Employee</code> and<code>Manager : Employee</code> that adds<code>teamSize</code>.</li>
-<li>Explain in your own words why<code>Stack</code> is better off containing a<code>vector</code> (composition) than inheriting from<code>vector</code>.</li>
+<li>Build a hierarchy with <code>Shape</code> (the base) and <code>Circle</code> and <code>Rectangle</code> (derived): all of them have <code>area()</code>. Print the areas of a vector of shapes (wait for the polymorphism lesson).</li>
+<li>Make <code>Employee</code> and <code>Manager : Employee</code> that adds <code>teamSize</code>.</li>
+<li>Explain in your own words why <code>Stack</code> is better off containing a <code>vector</code> (composition) than inheriting from <code>vector</code>.</li>
 </ol>
 </div></aside></p>
 </article><article class="les" id="l-polymorphism"><h3>Polymorphism and abstract classes</h3><h2>Polymorphism</h2>
-<p>The real power: you deal with a group of objects of different types through<strong>one interface</strong>.</p>
+<p>The real power: you deal with a group of objects of different types through <strong>one interface</strong>.</p>
 <figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
 #<span class="tok-kw">include</span> &lt;memory&gt;
 #<span class="tok-kw">include</span> &lt;<span class="tok-kw">vector</span>&gt;
@@ -253,25 +253,25 @@ h1{font-size:clamp(26px,6vw,40px);line-height:1.3;margin:.2em 0 .3em;font-weight
         <span class="tok-kw">cout</span> &lt;&lt; s-&gt;name() &lt;&lt; <span class="tok-str">": "</span> &lt;&lt; s-&gt;area() &lt;&lt; <span class="tok-kw">endl</span>;   <span class="tok-com">// the function is chosen at run time</span>
     <span class="tok-kw">return</span> <span class="tok-num">0</span>;
 }</code></pre></figure><ul>
-<li><code>= 0</code> means pure virtual. Any class that has one cannot be instantiated directly: it is an<strong>interface</strong>.</li>
-<li>We store<code>unique_ptr&lt;Shape&gt;</code> because the objects are different sizes. If you stored a<code>Shape</code> by value you would get<strong>slicing</strong> and lose the part that belongs to the derived class.</li>
-<li>The call<code>s-&gt;area()</code> is resolved at run time through the virtual function table (vtable). It costs a little, but not nothing.</li>
+<li><code>= 0</code> means pure virtual. Any class that has one cannot be instantiated directly: it is an <strong>interface</strong>.</li>
+<li>We store <code>unique_ptr&lt;Shape&gt;</code> because the objects are different sizes. If you stored a <code>Shape</code> by value you would get <strong>slicing</strong> and lose the part that belongs to the derived class.</li>
+<li>The call <code>s-&gt;area()</code> is resolved at run time through the virtual function table (vtable). It costs a little, but not nothing.</li>
 </ul>
-<p><aside class="callout tip"><div class="callout-title">If you want to add a new shape</div><div class="callout-body"><p>You add one new class. The code that loops over<code>shapes</code> does not change. That is exactly the Open/Closed principle we look at in SOLID.</p>
+<p><aside class="callout tip"><div class="callout-title">If you want to add a new shape</div><div class="callout-body"><p>You add one new class. The code that loops over <code>shapes</code> does not change. That is exactly the Open/Closed principle we look at in SOLID.</p>
 </div></aside></p>
 <h2>Overloading versus overriding</h2>
 <ul>
 <li><strong>Overloading</strong>: the same function name in the same class with different parameters (resolved at compile time).</li>
 <li><strong>Overriding</strong>: the derived class redefines a virtual function from the base (resolved at run time).</li>
 </ul>
-<p><aside class="callout warn"><div class="callout-title">About M_PI</div><div class="callout-body"><p><code>M_PI</code> is not part of the C++ standard itself but is available on g++/Linux/Mac. If you compile on Windows with MSVC, define<code>#define _USE_MATH_DEFINES</code> before<code>&lt;cmath&gt;</code>, or define the constant yourself:<code>constexpr double PI = 3.14159265358979323846;</code>.</p>
+<p><aside class="callout warn"><div class="callout-title">About M_PI</div><div class="callout-body"><p><code>M_PI</code> is not part of the C++ standard itself but is available on g++/Linux/Mac. If you compile on Windows with MSVC, define <code>#define _USE_MATH_DEFINES</code> before <code>&lt;cmath&gt;</code>, or define the constant yourself: <code>constexpr double PI = 3.14159265358979323846;</code>.</p>
 </div></aside></p>
-<p><aside class="callout task"><div class="callout-title">Module project</div><div class="callout-body"><p>Build the &quot;bank accounts system&quot; (in the module description):<code>Account</code> as just a function<code>monthlyUpdate()</code>, and<code>Savings</code> that adds interest, and<code>Checking</code> that charges a fee. Put 3 accounts in a<code>vector&lt;unique_ptr&lt;Account&gt;&gt;</code> and call<code>monthlyUpdate()</code> on all of them.</p>
+<p><aside class="callout task"><div class="callout-title">Module project</div><div class="callout-body"><p>Build the &quot;bank accounts system&quot; (in the module description): <code>Account</code> as just a function <code>monthlyUpdate()</code>, and <code>Savings</code> that adds interest, and <code>Checking</code> that charges a fee. Put 3 accounts in a <code>vector&lt;unique_ptr&lt;Account&gt;&gt;</code> and call <code>monthlyUpdate()</code> on all of them.</p>
 </div></aside></p>
 </article><article class="les" id="l-operators-special"><h3>Rule of Zero/Three/Five + operator overloading</h3><h2>Copying objects</h2>
-<p>When you write<code>B b = a;</code> C++ copies the members one by one. That is fine when the members are<code>vector</code> and<code>string</code>. But if the class owns a<strong>raw pointer</strong> to memory allocated with<code>new</code>, copying produces two pointers to the same memory (a shallow copy) and then both of them delete it:<strong>a double free</strong>.</p>
-<p><strong>Rule of Three:</strong>if you write a destructor, a copy constructor or a copy assignment, you probably need all three. (C++11 added move, so it became the Rule of Five.)</p>
-<p><strong>Rule of Zero (the best one):</strong>write none of them, and use<code>vector</code> and<code>string</code> and<code>unique_ptr</code> as members.</p>
+<p>When you write <code>B b = a;</code> C++ copies the members one by one. That is fine when the members are <code>vector</code> and <code>string</code>. But if the class owns a <strong>raw pointer</strong> to memory allocated with <code>new</code>, copying produces two pointers to the same memory (a shallow copy) and then both of them delete it: <strong>a double free</strong>.</p>
+<p><strong>Rule of Three:</strong> if you write a destructor, a copy constructor or a copy assignment, you probably need all three. (C++11 added move, so it became the Rule of Five.)</p>
+<p><strong>Rule of Zero (the best one):</strong> write none of them, and use <code>vector</code> and <code>string</code> and <code>unique_ptr</code> as members.</p>
 <figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
 #<span class="tok-kw">include</span> &lt;<span class="tok-kw">string</span>&gt;
 #<span class="tok-kw">include</span> &lt;<span class="tok-kw">vector</span>&gt;
@@ -313,20 +313,20 @@ ostream&amp; <span class="tok-kw">operator</span>&lt;&lt;(ostream&amp; os, <span
     <span class="tok-kw">cout</span> &lt;&lt; a + b &lt;&lt; <span class="tok-kw">endl</span>;           <span class="tok-com">// (4, 6)</span>
     <span class="tok-kw">cout</span> &lt;&lt; (a == b) &lt;&lt; <span class="tok-kw">endl</span>;        <span class="tok-com">// 0</span>
     <span class="tok-kw">return</span> <span class="tok-num">0</span>;
-}</code></pre></figure><p><aside class="callout tip"><div class="callout-title">Advice</div><div class="callout-body"><p>Do not overload an operator whose meaning is unclear (for example<code>+</code> to merge users). The usual uses: arithmetic operators for maths types,<code>==</code> for comparison, and<code>&lt;&lt;</code> for printing.</p>
+}</code></pre></figure><p><aside class="callout tip"><div class="callout-title">Advice</div><div class="callout-body"><p>Do not overload an operator whose meaning is unclear (for example <code>+</code> to merge users). The usual uses: arithmetic operators for maths types, <code>==</code> for comparison, and <code>&lt;&lt;</code> for printing.</p>
 </div></aside></p>
 <p><aside class="callout task"><div class="callout-title">Try it yourself</div><div class="callout-body"><ol>
-<li>Write a class<code>Fraction</code> (numerator and denominator) with<code>+</code> and<code>*</code> and<code>&lt;&lt;</code> that simplifies the fraction after every operation (gcd).</li>
-<li>Write a class that owns a<code>int*</code> with new[] and apply the Rule of Three, then change it to<code>vector&lt;int&gt;</code> (Rule of Zero) and compare the size of the code.</li>
+<li>Write a class <code>Fraction</code> (numerator and denominator) with <code>+</code> and <code>*</code> and <code>&lt;&lt;</code> that simplifies the fraction after every operation (gcd).</li>
+<li>Write a class that owns a <code>int*</code> with new[] and apply the Rule of Three, then change it to <code>vector&lt;int&gt;</code> (Rule of Zero) and compare the size of the code.</li>
 </ol>
 </div></aside></p>
 </article></section><section class="mod" id="m-solid"><h2><span class="n">6</span>The SOLID principles</h2><p class="sub">Five rules for code that is easy to change</p><article class="les" id="l-srp-ocp"><h3>SRP + OCP</h3><h2>SOLID in one sentence</h2>
-<p>Five principles put forward by Robert C. Martin and others, with the goal of code that is<strong>easy to change</strong>. They are not sacred laws: they are guidelines, and you apply them when the pain (difficulty of changing things) shows up, not from day one and not to excess.</p>
+<p>Five principles put forward by Robert C. Martin and others, with the goal of code that is <strong>easy to change</strong>. They are not sacred laws: they are guidelines, and you apply them when the pain (difficulty of changing things) shows up, not from day one and not to excess.</p>
 <h2>S: Single Responsibility</h2>
 <blockquote>
 <p>A class should have one reason only to change.</p>
 </blockquote>
-<p><strong>Before:</strong>one class that computes the invoice, prints it and saves it.</p>
+<p><strong>Before:</strong> one class that computes the invoice, prints it and saves it.</p>
 <figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
 #<span class="tok-kw">include</span> &lt;<span class="tok-kw">string</span>&gt;
 #<span class="tok-kw">include</span> &lt;<span class="tok-kw">vector</span>&gt;
@@ -357,7 +357,7 @@ ostream&amp; <span class="tok-kw">operator</span>&lt;&lt;(ostream&amp; os, <span
 <span class="tok-kw">public</span>:
     <span class="tok-kw">void</span> print(<span class="tok-kw">const</span> <span class="tok-type">Invoice</span>&amp; inv) <span class="tok-kw">const</span> {
         <span class="tok-kw">for</span> (<span class="tok-kw">auto</span>&amp; i : inv.items()) <span class="tok-kw">cout</span> &lt;&lt; i.name &lt;&lt; <span class="tok-str">" x"</span> &lt;&lt; i.qty &lt;&lt; <span class="tok-kw">endl</span>;
-        <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"الإجمالي: "</span> &lt;&lt; inv.total() &lt;&lt; <span class="tok-kw">endl</span>;
+        <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"Total: "</span> &lt;&lt; inv.total() &lt;&lt; <span class="tok-kw">endl</span>;
     }
 };
 
@@ -369,12 +369,12 @@ ostream&amp; <span class="tok-kw">operator</span>&lt;&lt;(ostream&amp; os, <span
     <span class="tok-type">InvoiceBad</span> bad;
     (<span class="tok-kw">void</span>)bad;
     <span class="tok-kw">return</span> <span class="tok-num">0</span>;
-}</code></pre></figure><p>If the print layout changes, you edit<code>InvoicePrinter</code> only. The total calculation is untouched.</p>
+}</code></pre></figure><p>If the print layout changes, you edit <code>InvoicePrinter</code> only. The total calculation is untouched.</p>
 <h2>O: Open/Closed</h2>
 <blockquote>
 <p>Open for extension, closed for modification.</p>
 </blockquote>
-<p>Example: discounts. The bad solution:<code>if (type == &quot;student&quot;) ... else if (type == &quot;vip&quot;) ...</code> and every new discount edits the function and risks breaking the old ones. The fix: an interface.</p>
+<p>Example: discounts. The bad solution: <code>if (type == &quot;student&quot;) ... else if (type == &quot;vip&quot;) ...</code> and every new discount edits the function and risks breaking the old ones. The fix: an interface.</p>
 <figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
 #<span class="tok-kw">include</span> &lt;memory&gt;
 #<span class="tok-kw">include</span> &lt;<span class="tok-kw">vector</span>&gt;
@@ -410,14 +410,14 @@ ostream&amp; <span class="tok-kw">operator</span>&lt;&lt;(ostream&amp; os, <span
     <span class="tok-kw">cout</span> &lt;&lt; checkout(<span class="tok-num">200</span>, <span class="tok-type">Percent</span>(<span class="tok-num">10</span>)) &lt;&lt; <span class="tok-kw">endl</span>;    <span class="tok-com">// 180</span>
     <span class="tok-kw">cout</span> &lt;&lt; checkout(<span class="tok-num">200</span>, <span class="tok-type">FixedOff</span>(<span class="tok-num">50</span>)) &lt;&lt; <span class="tok-kw">endl</span>;   <span class="tok-com">// 150</span>
     <span class="tok-kw">return</span> <span class="tok-num">0</span>;
-}</code></pre></figure><p>A new discount? A new class.<code>checkout</code> does not change.</p>
-<p><aside class="callout task"><div class="callout-title">Try it yourself</div><div class="callout-body"><p>Take your &quot;salary calculator&quot; program with<code>if</code> varying by employee type (full time, part time, contractor) and turn it into an OCP design so that adding a new type means a new class, without editing the calculation function.</p>
+}</code></pre></figure><p>A new discount? A new class. <code>checkout</code> does not change.</p>
+<p><aside class="callout task"><div class="callout-title">Try it yourself</div><div class="callout-body"><p>Take your &quot;salary calculator&quot; program with <code>if</code> varying by employee type (full time, part time, contractor) and turn it into an OCP design so that adding a new type means a new class, without editing the calculation function.</p>
 </div></aside></p>
 </article><article class="les" id="l-lsp-isp-dip"><h3>LSP + ISP + DIP</h3><h2>L: Liskov Substitution</h2>
 <blockquote>
 <p>If S is a subtype of T, then any place that uses T has to work correctly with S.</p>
 </blockquote>
-<p>The classic example:<code>Square</code> inherits from<code>Rectangle</code>. Mathematically a square is a rectangle, but in code, if<code>Rectangle</code> has<code>setWidth</code> and<code>setHeight</code> as independent setters,<code>Square</code> has to change both together, so code that expects changing the width alone not to change the height gets the wrong result.</p>
+<p>The classic example: <code>Square</code> inherits from <code>Rectangle</code>. Mathematically a square is a rectangle, but in code, if <code>Rectangle</code> has <code>setWidth</code> and <code>setHeight</code> as independent setters, <code>Square</code> has to change both together, so code that expects changing the width alone not to change the height gets the wrong result.</p>
 <figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
 <span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
 
@@ -447,7 +447,7 @@ ostream&amp; <span class="tok-kw">operator</span>&lt;&lt;(ostream&amp; os, <span
     <span class="tok-type">Rectangle</span> r; test(r);   <span class="tok-com">// 20</span>
     <span class="tok-type">Square</span> s;    test(s);   <span class="tok-com">// 16 !!</span>
     <span class="tok-kw">return</span> <span class="tok-num">0</span>;
-}</code></pre></figure><p>The fix: do not let Square inherit from Rectangle. Make them separate shapes behind a<code>Shape::area()</code> interface.<strong>The sign of a violation:</strong>the derived class throws a &quot;not supported&quot; exception for a function in the base, or changes what the function means.</p>
+}</code></pre></figure><p>The fix: do not let Square inherit from Rectangle. Make them separate shapes behind a <code>Shape::area()</code> interface. <strong>The sign of a violation:</strong> the derived class throws a &quot;not supported&quot; exception for a function in the base, or changes what the function means.</p>
 <h2>I: Interface Segregation</h2>
 <p>A huge interface forces classes to implement functions they do not need.</p>
 <figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
@@ -459,19 +459,19 @@ ostream&amp; <span class="tok-kw">operator</span>&lt;&lt;(ostream&amp; os, <span
 
 <span class="tok-kw">class</span> <span class="tok-type">SimplePrinter</span> : <span class="tok-kw">public</span> <span class="tok-type">Printer</span> {
 <span class="tok-kw">public</span>:
-    <span class="tok-kw">void</span> print() <span class="tok-kw">override</span> { <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"طباعة"</span> &lt;&lt; <span class="tok-kw">endl</span>; }
+    <span class="tok-kw">void</span> print() <span class="tok-kw">override</span> { <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"print"</span> &lt;&lt; <span class="tok-kw">endl</span>; }
 };
 <span class="tok-kw">class</span> <span class="tok-type">AllInOne</span> : <span class="tok-kw">public</span> <span class="tok-type">Printer</span>, <span class="tok-kw">public</span> <span class="tok-type">Scanner</span> {
 <span class="tok-kw">public</span>:
-    <span class="tok-kw">void</span> print() <span class="tok-kw">override</span> { <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"طباعة"</span> &lt;&lt; <span class="tok-kw">endl</span>; }
-    <span class="tok-kw">void</span> scan() <span class="tok-kw">override</span> { <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"مسح"</span> &lt;&lt; <span class="tok-kw">endl</span>; }
+    <span class="tok-kw">void</span> print() <span class="tok-kw">override</span> { <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"print"</span> &lt;&lt; <span class="tok-kw">endl</span>; }
+    <span class="tok-kw">void</span> scan() <span class="tok-kw">override</span> { <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-str">"scan"</span> &lt;&lt; <span class="tok-kw">endl</span>; }
 };
 
 <span class="tok-kw">int</span> main() {
     <span class="tok-type">SimplePrinter</span> p; p.print();
     <span class="tok-type">AllInOne</span> a; a.print(); a.scan();
     <span class="tok-kw">return</span> <span class="tok-num">0</span>;
-}</code></pre></figure><p>If there were one<code>Machine</code> interface with print, scan and fax,<code>SimplePrinter</code> would have to implement scan and fax for no reason.</p>
+}</code></pre></figure><p>If there were one <code>Machine</code> interface with print, scan and fax, <code>SimplePrinter</code> would have to implement scan and fax for no reason.</p>
 <h2>D: Dependency Inversion</h2>
 <blockquote>
 <p>High-level code (the business logic) does not depend on details (a database, a file, the network); both depend on an interface.</p>
@@ -498,7 +498,7 @@ ostream&amp; <span class="tok-kw">operator</span>&lt;&lt;(ostream&amp; os, <span
     <span class="tok-type">Notifier</span>&amp; notifier_;              <span class="tok-com">// dependency injection through the constructor</span>
 <span class="tok-kw">public</span>:
     <span class="tok-kw">explicit</span> <span class="tok-type">OrderService</span>(<span class="tok-type">Notifier</span>&amp; n) : notifier_(n) {}
-    <span class="tok-kw">void</span> placeOrder(<span class="tok-kw">int</span> id) { notifier_.send(<span class="tok-str">"تم تأكيد الطلب "</span> + to_string(id)); }
+    <span class="tok-kw">void</span> placeOrder(<span class="tok-kw">int</span> id) { notifier_.send(<span class="tok-str">"Order confirmed "</span> + to_string(id)); }
 };
 
 <span class="tok-kw">int</span> main() {
@@ -506,18 +506,18 @@ ostream&amp; <span class="tok-kw">operator</span>&lt;&lt;(ostream&amp; os, <span
     <span class="tok-type">OrderService</span>(e).placeOrder(<span class="tok-num">1</span>);
     <span class="tok-type">OrderService</span>(s).placeOrder(<span class="tok-num">2</span>);
     <span class="tok-kw">return</span> <span class="tok-num">0</span>;
-}</code></pre></figure><p><code>OrderService</code> does not know how it sends, and that makes<strong>testing easy</strong>: you can pass a<code>FakeNotifier</code> in a test instead of sending real messages.</p>
-<p><aside class="callout warn"><div class="callout-title">Do not overdo it</div><div class="callout-body"><p>SOLID does not mean creating an interface for every class from day one. That produces complicated code for nothing. Apply the principle when you meet the pain: a change that breaks distant things, difficulty testing, or a<code>if/else</code> that keeps growing.</p>
+}</code></pre></figure><p><code>OrderService</code> does not know how it sends, and that makes <strong>testing easy</strong>: you can pass a <code>FakeNotifier</code> in a test instead of sending real messages.</p>
+<p><aside class="callout warn"><div class="callout-title">Do not overdo it</div><div class="callout-body"><p>SOLID does not mean creating an interface for every class from day one. That produces complicated code for nothing. Apply the principle when you meet the pain: a change that breaks distant things, difficulty testing, or a <code>if/else</code> that keeps growing.</p>
 </div></aside></p>
 <p><aside class="callout task"><div class="callout-title">Module project</div><div class="callout-body"><p>Take the &quot;monster&quot; version of OrderProcessor (in the module description) and apply the five principles. In a README file, write one sentence per principle: what changed and what it bought you.</p>
 </div></aside></p>
 </article></section><section class="mod" id="m-algorithms"><h2><span class="n">7</span>Algorithm analysis and design</h2><p class="sub">Big-O, searching, sorting, recursion, and problem-solving approaches</p><article class="les" id="l-big-o"><h3>Big-O complexity analysis</h3><h2>Why analyse algorithms?</h2>
-<p>With a small input any solution works. When n becomes a million, the difference between O(n) and O(n²) is the difference between a second and a day.<strong>Big-O</strong> describes<strong>the rate of growth</strong>, not the time in seconds.</p>
+<p>With a small input any solution works. When n becomes a million, the difference between O(n) and O(n²) is the difference between a second and a day. <strong>Big-O</strong> describes <strong>the rate of growth</strong>, not the time in seconds.</p>
 <h2>Rules for working out Big-O</h2>
 <ol>
 <li>Count the operations as a function of n.</li>
 <li><strong>Ignore the constants:</strong>5n and n are both O(n).</li>
-<li><strong>Keep the largest term:</strong>n² + n + 100 is O(n²).</li>
+<li><strong>Keep the largest term:</strong> n² + n + 100 is O(n²).</li>
 <li>Sequential loops add up, nested loops multiply.</li>
 </ol>
 <figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
@@ -549,7 +549,7 @@ ostream&amp; <span class="tok-kw">operator</span>&lt;&lt;(ostream&amp; os, <span
 <thead>
 <tr>
 <th>Big-O</th>
-<th>مثال</th>
+<th>Example</th>
 <th>at n = 1,000,000, roughly</th>
 </tr>
 </thead>
@@ -584,20 +584,20 @@ ostream&amp; <span class="tok-kw">operator</span>&lt;&lt;(ostream&amp; os, <span
 <td>practically impossible</td>
 </tr>
 </tbody></table></div>
-<p><aside class="callout note"><div class="callout-title">Worst case and average case</div><div class="callout-body"><p>With Big-O we usually talk about the<strong>worst case</strong>. Some algorithms do far better on average (Quick Sort is O(n log n) on average and O(n²) in the worst case). You have to say which case you mean.</p>
+<p><aside class="callout note"><div class="callout-title">Worst case and average case</div><div class="callout-body"><p>With Big-O we usually talk about the <strong>worst case</strong>. Some algorithms do far better on average (Quick Sort is O(n log n) on average and O(n²) in the worst case). You have to say which case you mean.</p>
 </div></aside></p>
 <h2>Space complexity</h2>
 <p>Some solutions buy speed with memory: storing every element in a hash set to detect duplicates in O(n) instead of O(n²), at the cost of O(n) extra memory.</p>
 <p><aside class="callout task"><div class="callout-title">Try it yourself</div><div class="callout-body"><p>Work out the Big-O of each piece of code in your head:</p>
 <ol>
-<li>A loop<code>for (i=1; i&lt;n; i*=2)</code>.</li>
+<li>A loop <code>for (i=1; i&lt;n; i*=2)</code>.</li>
 <li>A for loop inside a for loop, where the inner one starts at i.</li>
 <li>A function that calls itself twice with n-1.
 Then write real code and count the number of iterations for n = 10, 100, 1000 and see the pattern yourself.</li>
 </ol>
 </div></aside></p>
 </article><article class="les" id="l-searching-sorting"><h3>Searching and sorting</h3><h2>Linear search and binary search</h2>
-<p><strong>Linear search</strong> walks the elements one by one: O(n).<strong>Binary search</strong> works only on a<strong>sorted</strong> array, and halves it each time: O(log n).</p>
+<p><strong>Linear search</strong> walks the elements one by one: O(n). <strong>Binary search</strong> works only on a <strong>sorted</strong> array, and halves it each time: O(log n).</p>
 <figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
 #<span class="tok-kw">include</span> &lt;<span class="tok-kw">vector</span>&gt;
 <span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
@@ -618,10 +618,10 @@ Then write real code and count the number of iterations for n = 10, 100, 1000 an
     <span class="tok-kw">cout</span> &lt;&lt; binarySearch(a, <span class="tok-num">23</span>) &lt;&lt; <span class="tok-kw">endl</span>;   <span class="tok-com">// 5</span>
     <span class="tok-kw">cout</span> &lt;&lt; binarySearch(a, <span class="tok-num">7</span>) &lt;&lt; <span class="tok-kw">endl</span>;    <span class="tok-com">// -1</span>
     <span class="tok-kw">return</span> <span class="tok-num">0</span>;
-}</code></pre></figure><p><aside class="callout warn"><div class="callout-title">A famous bug</div><div class="callout-body"><p><code>(lo + hi) / 2</code> can overflow an integer when lo and hi are very large. The safer form is<code>lo + (hi - lo) / 2</code>. That bug survived in well-known libraries for years.</p>
+}</code></pre></figure><p><aside class="callout warn"><div class="callout-title">A famous bug</div><div class="callout-body"><p><code>(lo + hi) / 2</code> can overflow an integer when lo and hi are very large. The safer form is <code>lo + (hi - lo) / 2</code>. That bug survived in well-known libraries for years.</p>
 </div></aside></p>
 <h2>Sorting algorithms</h2>
-<p><strong>Selection / Insertion / Bubble: O(n²).</strong>Simple and useful for learning and for small inputs.</p>
+<p><strong>Selection / Insertion / Bubble: O(n²).</strong> Simple and useful for learning and for small inputs.</p>
 <figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
 #<span class="tok-kw">include</span> &lt;<span class="tok-kw">vector</span>&gt;
 <span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
@@ -644,7 +644,7 @@ Then write real code and count the number of iterations for n = 10, 100, 1000 an
     <span class="tok-kw">for</span> (<span class="tok-kw">int</span> x : a) <span class="tok-kw">cout</span> &lt;&lt; x &lt;&lt; <span class="tok-str">" "</span>;
     <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-kw">endl</span>;                          <span class="tok-com">// 1 2 5 5 6 9</span>
     <span class="tok-kw">return</span> <span class="tok-num">0</span>;
-}</code></pre></figure><p><strong>Merge Sort: O(n log n)</strong>always, and it is stable, but it needs O(n) extra memory.</p>
+}</code></pre></figure><p><strong>Merge Sort: O(n log n)</strong> always, and it is stable, but it needs O(n) extra memory.</p>
 <figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
 #<span class="tok-kw">include</span> &lt;<span class="tok-kw">vector</span>&gt;
 <span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
@@ -674,14 +674,14 @@ Then write real code and count the number of iterations for n = 10, 100, 1000 an
     <span class="tok-kw">for</span> (<span class="tok-kw">int</span> x : a) <span class="tok-kw">cout</span> &lt;&lt; x &lt;&lt; <span class="tok-str">" "</span>;
     <span class="tok-kw">cout</span> &lt;&lt; <span class="tok-kw">endl</span>;                          <span class="tok-com">// 3 9 10 27 38 43 82</span>
     <span class="tok-kw">return</span> <span class="tok-num">0</span>;
-}</code></pre></figure><p><strong>Quick Sort:</strong>it picks a pivot and partitions around it. O(n log n) on average and O(n²) in the worst case (when the pivot is always bad). It is not stable.</p>
-<p><aside class="callout tip"><div class="callout-title">In practice</div><div class="callout-body"><p>In real code you do not write sorting by hand. Use<code>std::sort</code> (O(n log n) in the worst case in C++11 and later) or<code>std::stable_sort</code> if you need stability. Writing it by hand is for learning and for interviews.</p>
+}</code></pre></figure><p><strong>Quick Sort:</strong> it picks a pivot and partitions around it. O(n log n) on average and O(n²) in the worst case (when the pivot is always bad). It is not stable.</p>
+<p><aside class="callout tip"><div class="callout-title">In practice</div><div class="callout-body"><p>In real code you do not write sorting by hand. Use <code>std::sort</code> (O(n log n) in the worst case in C++11 and later) or <code>std::stable_sort</code> if you need stability. Writing it by hand is for learning and for interviews.</p>
 </div></aside></p>
 <p><aside class="callout task"><div class="callout-title">Try it yourself</div><div class="callout-body"><ol>
 <li>Write Selection Sort and Bubble Sort and compare the number of comparisons on the same input.</li>
-<li>Write binary search<strong>recursively</strong> and then use<code>lower_bound</code> from<code>&lt;algorithm&gt;</code> and compare the result.</li>
+<li>Write binary search <strong>recursively</strong> and then use <code>lower_bound</code> from <code>&lt;algorithm&gt;</code> and compare the result.</li>
 <li>Do the module project (measuring with chrono) and write the results down.</li>
-<li>Binary search on the &quot;answer&quot;: the smallest value x such that<code>x*x &gt;= n</code> (an integer square root).</li>
+<li>Binary search on the &quot;answer&quot;: the smallest value x such that <code>x*x &gt;= n</code> (an integer square root).</li>
 </ol>
 </div></aside></p>
 </article><article class="les" id="l-recursion-paradigms"><h3>Recursion and design approaches</h3><h2>Recursion</h2>
@@ -702,7 +702,7 @@ Then write real code and count the number of iterations for n = 10, 100, 1000 an
     <span class="tok-kw">cout</span> &lt;&lt; factorial(<span class="tok-num">5</span>) &lt;&lt; <span class="tok-kw">endl</span>;      <span class="tok-com">// 120</span>
     <span class="tok-kw">cout</span> &lt;&lt; factorial(<span class="tok-num">20</span>) &lt;&lt; <span class="tok-kw">endl</span>;     <span class="tok-com">// 2432902008176640000</span>
     <span class="tok-kw">return</span> <span class="tok-num">0</span>;
-}</code></pre></figure><p><aside class="callout warn"><div class="callout-title">Limits</div><div class="callout-body"><p>Every call takes stack space. Very deep recursion (say 1 million calls) causes a stack overflow. And in<code>factorial(21)</code>, the result goes past the limits of<code>long long</code>.</p>
+}</code></pre></figure><p><aside class="callout warn"><div class="callout-title">Limits</div><div class="callout-body"><p>Every call takes stack space. Very deep recursion (say 1 million calls) causes a stack overflow. And in <code>factorial(21)</code>, the result goes past the limits of <code>long long</code>.</p>
 </div></aside></p>
 <h2>The problem: slow Fibonacci</h2>
 <figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
@@ -722,14 +722,14 @@ Then write real code and count the number of iterations for n = 10, 100, 1000 an
     <span class="tok-kw">vector</span>&lt;<span class="tok-kw">long</span> <span class="tok-kw">long</span>&gt; memo(<span class="tok-num">91</span>, -<span class="tok-num">1</span>);
     <span class="tok-kw">cout</span> &lt;&lt; fibMemo(<span class="tok-num">90</span>, memo) &lt;&lt; <span class="tok-kw">endl</span>;            <span class="tok-com">// 2880067194370816120</span>
     <span class="tok-kw">return</span> <span class="tok-num">0</span>;
-}</code></pre></figure><p><code>fibSlow</code> recomputes the same values thousands of times.<strong>Memoisation</strong> stores the result the first time. That is exactly the heart of<strong>dynamic programming</strong>: if the problem has<strong>overlapping subproblems</strong>and<strong>an optimal structure</strong>, store the results.</p>
+}</code></pre></figure><p><code>fibSlow</code> recomputes the same values thousands of times. <strong>Memoisation</strong> stores the result the first time. That is exactly the heart of <strong>dynamic programming</strong>: if the problem has <strong>overlapping subproblems</strong> and <strong>an optimal structure</strong>, store the results.</p>
 <h2>Design approaches</h2>
 <div class="tw" style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table>
 <thead>
 <tr>
-<th>الأسلوب</th>
-<th>الفكرة</th>
-<th>مثال</th>
+<th>Approach</th>
+<th>Idea</th>
+<th>Example</th>
 </tr>
 </thead>
 <tbody><tr>
@@ -758,16 +758,16 @@ Then write real code and count the number of iterations for n = 10, 100, 1000 an
 <td>Try, and go back if it fails</td>
 </tr>
 </tbody></table></div>
-<p>Solving Sudoku, N-Queens<strong>An example of greedy: giving change with 1, 5, 10 and 25 coins using the fewest coins. Greedy (start with the largest coin) works correctly here, but with the coins {1, 3, 4} and the amount 6, greedy gives 4+1+1 (3 coins) while the best is 3+3 (2 coins).</strong>Greedy does not always guarantee the best solution</p>
+<p>Solving Sudoku, N-Queens <strong>An example of greedy: giving change with 1, 5, 10 and 25 coins using the fewest coins. Greedy (start with the largest coin) works correctly here, but with the coins {1, 3, 4} and the amount 6, greedy gives 4+1+1 (3 coins) while the best is 3+3 (2 coins).</strong> Greedy does not always guarantee the best solution</p>
 <p><aside class="callout task"><div class="callout-title">, so you have to prove that it works for the problem.</div><div class="callout-body"><ol>
-<li>Try it yourself<code>power(base, exp)</code>Write a recursive function that computes</li>
-<li> in O(log exp) (halving the exponent).<code>hanoi(n, from, to, via)</code>Write</li>
+<li>Try it yourself <code>power(base, exp)</code> Write a recursive function that computes</li>
+<li> in O(log exp) (halving the exponent). <code>hanoi(n, from, to, via)</code> Write</li>
 <li> and print the moves for n = 3 and count them: you will find 2ⁿ - 1.</li>
 <li>Do a DP for &quot;the number of ways to climb a staircase of n steps taking one or two steps at a time&quot;.</li>
 </ol>
 </div></aside></p>
 </article></section><section class="mod" id="m-data-structures"><h2><span class="n">8</span>Data structures</h2><p class="sub">Linked list, stack, queue, hash table, tree, heap, graph</p><article class="les" id="l-linked-list"><h3>The linked list</h3><h2>The idea</h2>
-<p>An array needs contiguous memory, and inserting in the middle shifts everything after it (O(n)). In a<strong>linked list</strong> every node holds a value and a pointer to the next one, so inserting and deleting become a matter of changing pointers.</p>
+<p>An array needs contiguous memory, and inserting in the middle shifts everything after it (O(n)). In a <strong>linked list</strong> every node holds a value and a pointer to the next one, so inserting and deleting become a matter of changing pointers.</p>
 <figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
 <span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
 
@@ -839,7 +839,7 @@ Then write real code and count the number of iterations for n = 10, 100, 1000 an
 }</code></pre></figure><p><aside class="callout note"><div class="callout-title">A quick comparison</div><div class="callout-body"><div class="tw" style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table>
 <thead>
 <tr>
-<th>العملية</th>
+<th>Operation</th>
 <th>Array/vector</th>
 <th>Linked List</th>
 </tr>
@@ -851,8 +851,8 @@ Then write real code and count the number of iterations for n = 10, 100, 1000 an
 </tr>
 <tr>
 <td>append at the end</td>
-<td>O(1) متوسط</td>
-<td>O(n) (أو O(1) لو معاك tail)</td>
+<td>O(1) on average</td>
+<td>O(n) (or O(1) if you keep a tail pointer)</td>
 </tr>
 <tr>
 <td>insert at the front</td>
@@ -870,17 +870,17 @@ Then write real code and count the number of iterations for n = 10, 100, 1000 an
 <td>usually slower, because the memory is scattered</td>
 </tr>
 </tbody></table></div>
-<p>In practice<code>vector</code> wins in most cases even when the Big-O says otherwise, because contiguous memory is very fast on the processor. Use a list when you genuinely need a lot of insertion and deletion at known positions.</p>
+<p>In practice <code>vector</code> wins in most cases even when the Big-O says otherwise, because contiguous memory is very fast on the processor. Use a list when you genuinely need a lot of insertion and deletion at known positions.</p>
 </div></aside></p>
 <p><aside class="callout task"><div class="callout-title">Try it yourself</div><div class="callout-body"><ol>
-<li>Add<code>pushBack</code> (without a tail it is O(n); add a tail to make it O(1)).</li>
-<li>Write a function that finds the<strong>middle element</strong> with two pointers (slow and fast) without counting the length.</li>
-<li>Write a function that detects whether there is a<strong>cycle</strong> in a list (Floyd's algorithm).</li>
-<li>Write<code>mergeSorted(a, b)</code> that merges two sorted lists.</li>
+<li>Add <code>pushBack</code> (without a tail it is O(n); add a tail to make it O(1)).</li>
+<li>Write a function that finds the <strong>middle element</strong> with two pointers (slow and fast) without counting the length.</li>
+<li>Write a function that detects whether there is a <strong>cycle</strong> in a list (Floyd's algorithm).</li>
+<li>Write <code>mergeSorted(a, b)</code> that merges two sorted lists.</li>
 </ol>
 </div></aside></p>
 </article><article class="les" id="l-stack-queue-hash"><h3>Stack + queue + hash table</h3><h2>Stack: last in, first out</h2>
-<p>Like a pile of plates. Operations:<code>push</code> and<code>pop</code> and<code>top</code>. All O(1).</p>
+<p>Like a pile of plates. Operations: <code>push</code> and <code>pop</code> and <code>top</code>. All O(1).</p>
 <p>Uses: the Back button in a browser, Undo, evaluating expressions, tracking function calls, checking brackets.</p>
 <figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
 #<span class="tok-kw">include</span> &lt;stack&gt;
@@ -905,7 +905,7 @@ Then write real code and count the number of iterations for n = 10, 100, 1000 an
     <span class="tok-kw">cout</span> &lt;&lt; balanced(<span class="tok-str">"{[()]}"</span>) &lt;&lt; balanced(<span class="tok-str">"([)]"</span>) &lt;&lt; balanced(<span class="tok-str">"(("</span>) &lt;&lt; <span class="tok-kw">endl</span>;   <span class="tok-com">// 100</span>
     <span class="tok-kw">return</span> <span class="tok-num">0</span>;
 }</code></pre></figure><h2>Queue: first in, first out</h2>
-<p>Like a queue.<code>push</code> at the back and<code>pop</code> at the front. Uses: task queues, printing, BFS.</p>
+<p>Like a queue. <code>push</code> at the back and <code>pop</code> at the front. Uses: task queues, printing, BFS.</p>
 <figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
 #<span class="tok-kw">include</span> &lt;queue&gt;
 <span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
@@ -924,7 +924,7 @@ Then write real code and count the number of iterations for n = 10, 100, 1000 an
     <span class="tok-kw">cout</span> &lt;&lt; pq.top() &lt;&lt; <span class="tok-kw">endl</span>;                      <span class="tok-com">// 8</span>
     <span class="tok-kw">return</span> <span class="tok-num">0</span>;
 }</code></pre></figure><h2>Hash table: search in O(1) on average</h2>
-<p>The idea: a hash function turns the key into a slot number.<code>unordered_map</code> in C++ does this.</p>
+<p>The idea: a hash function turns the key into a slot number. <code>unordered_map</code> in C++ does this.</p>
 <figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
 #<span class="tok-kw">include</span> &lt;<span class="tok-kw">string</span>&gt;
 #<span class="tok-kw">include</span> &lt;unordered_map&gt;
@@ -938,7 +938,7 @@ Then write real code and count the number of iterations for n = 10, 100, 1000 an
 
     <span class="tok-kw">if</span> (age.count(<span class="tok-str">"Omar"</span>)) <span class="tok-kw">cout</span> &lt;&lt; age[<span class="tok-str">"Omar"</span>] &lt;&lt; <span class="tok-kw">endl</span>;      <span class="tok-com">// 22</span>
     <span class="tok-kw">auto</span> it = age.find(<span class="tok-str">"Zed"</span>);
-    <span class="tok-kw">cout</span> &lt;&lt; (it == age.<span class="tok-kw">end</span>() ? <span class="tok-str">"مش موجود"</span> : <span class="tok-str">"موجود"</span>) &lt;&lt; <span class="tok-kw">endl</span>;
+    <span class="tok-kw">cout</span> &lt;&lt; (it == age.<span class="tok-kw">end</span>() ? <span class="tok-str">"not found"</span> : <span class="tok-str">"found"</span>) &lt;&lt; <span class="tok-kw">endl</span>;
 
     <span class="tok-com">// counting word frequency: the classic use</span>
     unordered_map&lt;<span class="tok-kw">string</span>, <span class="tok-kw">int</span>&gt; freq;
@@ -948,20 +948,20 @@ Then write real code and count the number of iterations for n = 10, 100, 1000 an
 }</code></pre></figure><ul>
 <li><strong>Collision</strong>: two keys land in the same slot. Solved by chaining (a list in each slot) or by open addressing.</li>
 <li>O(1) on average, but O(n) in the worst case (many collisions).</li>
-<li><code>operator[]</code> <strong> adds</strong>the key if it is not there. Use<code>find</code> or<code>count</code> if you do not want that.</li>
-<li><code>unordered_map</code> is unordered. If you need order use<code>map</code> (a tree, O(log n)).</li>
+<li><code>operator[]</code> <strong> adds</strong> the key if it is not there. Use <code>find</code> or <code>count</code> if you do not want that.</li>
+<li><code>unordered_map</code> is unordered. If you need order use <code>map</code> (a tree, O(log n)).</li>
 </ul>
-<p><aside class="callout tip"><div class="callout-title">The magic solution for duplicates</div><div class="callout-body"><p>The question &quot;is there a duplicate in the array?&quot;: instead of two loops, O(n²), put the elements in a<code>unordered_set</code> and check in O(n).</p>
+<p><aside class="callout tip"><div class="callout-title">The magic solution for duplicates</div><div class="callout-body"><p>The question &quot;is there a duplicate in the array?&quot;: instead of two loops, O(n²), put the elements in a <code>unordered_set</code> and check in O(n).</p>
 </div></aside></p>
 <p><aside class="callout task"><div class="callout-title">Try it yourself</div><div class="callout-body"><ol>
-<li>Implement a Stack on a dynamic array (without<code>&lt;stack&gt;</code>).</li>
-<li>Write a postfix expression evaluator:<code>&quot;3 4 + 2 *&quot;</code> equals 14.</li>
+<li>Implement a Stack on a dynamic array (without <code>&lt;stack&gt;</code>).</li>
+<li>Write a postfix expression evaluator: <code>&quot;3 4 + 2 *&quot;</code> equals 14.</li>
 <li>Make a Queue with a linked list and a tail.</li>
 <li>Solve Two Sum: given an array and a target, return the indices of two elements that add up to the target in O(n) with an unordered_map.</li>
 </ol>
 </div></aside></p>
 </article><article class="les" id="l-trees-graphs"><h3>Trees, the heap and graphs</h3><h2>The binary tree and the BST</h2>
-<p>A node with a value, a left child and a right child. In a<strong>BST</strong>: every value on the left is smaller than the node and every value on the right is larger.</p>
+<p>A node with a value, a left child and a right child. In a <strong>BST</strong>: every value on the left is smaller than the node and every value on the right is larger.</p>
 <figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
 #<span class="tok-kw">include</span> &lt;memory&gt;
 <span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-kw">std</span>;
@@ -1009,13 +1009,13 @@ Then write real code and count the number of iterations for n = 10, 100, 1000 an
     <span class="tok-kw">cout</span> &lt;&lt; t.height() &lt;&lt; <span class="tok-kw">endl</span>;                     <span class="tok-com">// 3</span>
     <span class="tok-kw">return</span> <span class="tok-num">0</span>;
 }</code></pre></figure><ul>
-<li><strong>Inorder traversal</strong> of a BST prints the values<strong>in order</strong>.</li>
-<li>Search and insert are O(h). If the tree is balanced h = log n, but if you insert sorted numbers (1,2,3,...) the tree becomes a chain and h = n. That is why we use self-balancing trees (AVL / Red-Black).<code>std::map</code> and<code>std::set</code> use a Red-Black tree.</li>
+<li><strong>Inorder traversal</strong> of a BST prints the values <strong>in order</strong>.</li>
+<li>Search and insert are O(h). If the tree is balanced h = log n, but if you insert sorted numbers (1,2,3,...) the tree becomes a chain and h = n. That is why we use self-balancing trees (AVL / Red-Black). <code>std::map</code> and <code>std::set</code> use a Red-Black tree.</li>
 </ul>
 <h2>The heap and the priority queue</h2>
-<p>A complete tree with one property: the parent is larger than its children (a max-heap). The largest element is always at the root. Insert and remove-root are O(log n). In C++:<code>priority_queue</code>. Uses: scheduling tasks by priority, shortest path (Dijkstra), &quot;the largest K elements&quot;.</p>
+<p>A complete tree with one property: the parent is larger than its children (a max-heap). The largest element is always at the root. Insert and remove-root are O(log n). In C++: <code>priority_queue</code>. Uses: scheduling tasks by priority, shortest path (Dijkstra), &quot;the largest K elements&quot;.</p>
 <h2>Graphs</h2>
-<p>Nodes and links. We represent it as an<strong>adjacency list</strong>:<code>vector&lt;vector&lt;int&gt;&gt;</code>.</p>
+<p>Nodes and links. We represent it as an <strong>adjacency list</strong>: <code>vector&lt;vector&lt;int&gt;&gt;</code>.</p>
 <figure class="code"><figcaption><span class="code-lang">CPP</span><button class="copy-btn" type="button" aria-label="Copy the code">Copy</button></figcaption><pre dir="ltr"><code><span class="tok-pre">#include</span> &lt;iostream&gt;
 #<span class="tok-kw">include</span> &lt;queue&gt;
 #<span class="tok-kw">include</span> &lt;<span class="tok-kw">vector</span>&gt;
@@ -1065,11 +1065,12 @@ Then write real code and count the number of iterations for n = 10, 100, 1000 an
 <li><strong>DFS</strong> is good for finding cycles, connected components and a topological order.</li>
 <li>Both are O(V + E) with an adjacency list.</li>
 </ul>
-<p><aside class="callout task"><div class="callout-title">Module project</div><div class="callout-body"><p>Build the linked list + stack (in the module description), then challenge yourself: map a maze as a 2D array with walls<code>#</code> and open cells<code>.</code>, and use BFS to get the shortest path from S to E.</p>
+<p><aside class="callout task"><div class="callout-title">Module project</div><div class="callout-body"><p>Build the linked list + stack (in the module description), then challenge yourself: map a maze as a 2D array with walls <code>#</code> and open cells <code>.</code>, and use BFS to get the shortest path from S to E.</p>
 </div></aside></p>
 </article></section>
 <p class="plain" style="margin:20px 0 0"><a href="/en/codewithremoon/lessons/">All English lessons on one page &rarr;</a></p>
-<div class='next'><a href='/en/codewithremoon/lessons/3/'>Third page: modules 9-12 →</a></div>
+<div class='next' style='margin:26px 0 0'><a href='/en/codewithremoon/lessons/'>← First page: modules 1-4</a></div>
+<div class='next' style='margin:10px 0 0'><a href='/en/codewithremoon/lessons/3/'>Third page: modules 9-12 →</a></div>
 <div class='credit'>By<i aria-hidden="true" style="display:inline-block;width:8px;height:8px;background:#C9A961;transform:rotate(45deg);vertical-align:1px;margin:0 3px"></i> <b dir='ltr'>Remoon Esam</b> <i aria-hidden="true" style="display:inline-block;width:8px;height:8px;background:#C9A961;transform:rotate(45deg);vertical-align:1px;margin:0 3px"></i>·<a href='/sites/'>See every site</a> · <a href='/codewithremoon/lessons/2/' hreflang='ar' lang='ar' dir='rtl'>العربية</a></div>
 </div>
 <div style="text-align:center;padding:14px 0 22px"><div data-reviews></div>
