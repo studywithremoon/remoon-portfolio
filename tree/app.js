@@ -206,7 +206,7 @@ function paintTree(){document.querySelectorAll('.hang').forEach(e=>e.remove());c
   h.style.animationDelay=(-(i%7)*.7)+'s';
   h.innerHTML='<img '+oi(g.ornament)+' alt="زينة الشجرة">';
   const im=h.querySelector('img');if(im&&im.decode){im.decode().catch(()=>{}).then(()=>{if(window.__pg===gen)tb.appendChild(h)})}else tb.appendChild(h)})}
-function head(){const t=T;$('tSmall').textContent=t.owner_name?('هدايا '+t.owner_name):'';$('tBig').innerHTML=(t.emoji?'<em class="emoI"><img src="'+(ORN[EMO_ORN[t.emoji]||'star']||'')+'" alt=""></em>':'')+esc(t.title||('شجرة '+(t.owner_name||'')));$('tSub').innerHTML=(G.length?((cdEN()?String(G.length):cdNum(G.length))+' هدية على الشجرة <a href="#" id="cntSh" class="cntSh">شارك العدد</a>'):'لا توجد هدايا بعد، كن أول من يهدي');{const cs=$('cntSh');if(cs)cs.onclick=e=>{e.preventDefault();shareCount()}}window._wasLocked=locked()?1:0;}
+function head(){const t=T;$('tSmall').textContent=t.owner_name?((isEN()?'Gifts for ':'هدايا ')+t.owner_name):'';$('tBig').innerHTML=(t.emoji?'<em class="emoI"><img src="'+(ORN[EMO_ORN[t.emoji]||'star']||'')+'" alt=""></em>':'')+esc(t.title||('شجرة '+(t.owner_name||'')));$('tSub').innerHTML=(G.length?((cdEN()?String(G.length):cdNum(G.length))+' هدية على الشجرة <a href="#" id="cntSh" class="cntSh">شارك العدد</a>'):'لا توجد هدايا بعد، كن أول من يهدي');{const cs=$('cntSh');if(cs)cs.onclick=e=>{e.preventDefault();shareCount()}}window._wasLocked=locked()?1:0;}
 function shareCount(){const n=G.length,ttl=T.title||'شجرتي',msg=isEN()?(n+(n===1?' gift so far on this tree. Leave yours: ':' gifts so far on this tree. Leave yours: ')+url(T.id)):(ttl+' — وصلت '+n+' هدية\nاترك هديتك: '+url(T.id));try{if(navigator.share){navigator.share({title:T.title||'شجرتي',text:msg}).catch(()=>{})}else{const w=window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');if(w)w.opener=null}}catch(e){}}
 function ownerLinkSheet(){const k=myKey(T.id);if(!k){alert('مفيش مفتاح على الجهاز ده');return}
  const payload=btoa(unescape(encodeURIComponent(JSON.stringify([{id:T.id,key:k}])))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -635,12 +635,24 @@ function mUI(v){const b=$('bMusic');if(!b)return;b.style.opacity=v?1:.6;b.style.
 function mStart(){if(on)return;on=true;mUI(1);musicOn()}
 function mStop(){on=false;mUI(0);clearTimeout(mt);if(au){try{au.close()}catch(e){}au=null;bus=null}}
 function mSave(v){try{localStorage.setItem(MKEY,v?'1':'0')}catch(e){}}
-function mBind(){const b=$('bMusic');if(!b||b.__mb)return;b.__mb=1;b.onclick=()=>{if(on){mStop();mSave(0)}else{mStart();mSave(1)}}}
+function mBind(){const b=$('bMusic');if(!b||b.__mb)return;b.__mb=1;b.onclick=()=>{if(on){mOff=true;mStop();mSave(0);mHintKill()}else{mOff=false;mStart();mSave(1);mHint()}}}
+let mOff=false,mHintT=null;
+function mHintKill(){const d=document.getElementById('mHint');if(!d)return;d.classList.remove('on');clearTimeout(mHintT);setTimeout(()=>{try{d.remove()}catch(e){}},400)}
+function mHint(){if(document.getElementById('mHint'))return;const d=document.createElement('div');d.id='mHint';d.className='mhint';
+ d.innerHTML='<span class="mh-ic" aria-hidden="true">\u266b</span><span class="mh-tx">'+(isEN()?'Music playing':'الموسيقى شغالة')+'</span><button type="button" id="mHintX" class="mh-x">'+(isEN()?'Stop':'إيقاف')+'</button>';
+ d.dir=isEN()?'ltr':'rtl';document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('on'));
+ d.querySelector('#mHintX').onclick=ev=>{ev.preventDefault();ev.stopPropagation();mOff=true;mStop();mSave(0);mHintKill()};
+ clearTimeout(mHintT);mHintT=setTimeout(mHintKill,8000)}
+function mAuto(){if(mOff||on||mPref==='0')return;
+ const evs=['pointerdown','touchstart','keydown','wheel'],detach=()=>evs.forEach(t=>{try{document.removeEventListener(t,go,true)}catch(e){}});
+ function go(){if(mOff||on){detach();return}mStart();mHint();detach();
+  setTimeout(()=>{if(on&&au&&au.state!=='running'){on=false;mUI(0);mHintKill();try{document.addEventListener('pointerdown',go,true)}catch(e){}}},700)}
+ evs.forEach(t=>{try{document.addEventListener(t,go,{capture:true,passive:true})}catch(e){document.addEventListener(t,go,true)}})}
 mBind();mUI(false);
-/* continuity: if the visitor had music on last time, it resumes on their first tap (never autoplays) */
-if(mPref==='1'){const go=()=>{document.removeEventListener('pointerdown',go,true);document.removeEventListener('keydown',go,true);if(!on){mStart()}};try{document.addEventListener('pointerdown',go,true);document.addEventListener('keydown',go,true)}catch(e){}}
+/* autoplay: sound starts on the visitor's first interaction (browser rule), never after they turned it off */
+mAuto();
 /* music-engine:end */
-/* no autoplay: sound only starts when the visitor presses the music button */
+/* keep the audio context alive across tab switches */
 document.addEventListener('visibilitychange',()=>{if(!au||!on)return;if(document.hidden){au.suspend()}else{au.resume().then(()=>{nextT=Math.max(nextT,au.currentTime+.1)})}});
 /* dust */
 (function(){const cv=$('fx');if(reduce)return;const x=cv.getContext('2d');let w,h,P=[];function rs(){w=cv.width=innerWidth;h=cv.height=innerHeight}rs();addEventListener('resize',rs);for(let i=0;i<34;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.4,v:Math.random()*.0004+.0001,p:Math.random()*6});
