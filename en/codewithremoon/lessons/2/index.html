@@ -341,7 +341,7 @@ ostream&amp; <span class="tok-kw">operator</span>&lt;&lt;(ostream&amp; os, <span
     <span class="tok-kw">void</span> add(<span class="tok-type">Item</span> i) { items_.<span class="tok-kw">push_back</span>(i); }
     <span class="tok-kw">double</span> total() <span class="tok-kw">const</span> { <span class="tok-kw">double</span> t = <span class="tok-num">0</span>; <span class="tok-kw">for</span> (<span class="tok-kw">auto</span>&amp; i : items_) t += i.price * i.qty; <span class="tok-kw">return</span> t; }
     <span class="tok-kw">void</span> print() <span class="tok-kw">const</span> { <span class="tok-kw">for</span> (<span class="tok-kw">auto</span>&amp; i : items_) <span class="tok-kw">cout</span> &lt;&lt; i.name &lt;&lt; <span class="tok-str">" x"</span> &lt;&lt; i.qty &lt;&lt; <span class="tok-kw">endl</span>; <span class="tok-kw">cout</span> &lt;&lt; total() &lt;&lt; <span class="tok-kw">endl</span>; }
-    <span class="tok-kw">void</span> saveToFile() <span class="tok-kw">const</span> { <span class="tok-com">/* ... كود ملفات ... */</span> }
+    <span class="tok-kw">void</span> saveToFile() <span class="tok-kw">const</span> { <span class="tok-com">/* ... file code ... */</span> }
 };
 
 <span class="tok-com">// ✅ every responsibility in its own place</span>
