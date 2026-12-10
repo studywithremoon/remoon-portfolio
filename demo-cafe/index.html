@@ -402,7 +402,7 @@ const cart=new Map();
 
 function cardHTML(it,cls){
   return `<div class="${cls}" data-id="${it.id}">
-    <div class="ph"><img src="${it.img}" alt="${it.name}" loading="lazy">${it.best?'<span class="tag">الأكثر طلبًا</span>':''}</div>
+    <div class="ph"><img src="${it.img}" srcset="${it.img.replace('.webp','-360.webp')} 360w, ${it.img} 640w" sizes="(max-width:700px) 45vw, 220px" alt="${it.name}" width="640" height="427" loading="lazy" decoding="async">${it.best?'<span class="tag">الأكثر طلبًا</span>':''}</div>
     <div class="bd">
       <h3>${it.name}</h3>
       <p class="d">${it.d}</p>
