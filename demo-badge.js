@@ -1,17 +1,38 @@
 /* © 2026 Remoon Esam. All rights reserved. */
+/* Demo badge: a fixed "demo sample" strip at the top of every sample page, plus the small
+   "see my work" pill at the bottom. Both are injected here so every sample page gets the
+   same wording without touching each page's own markup. */
 (function(){
   if(window.__demoBadge)return;window.__demoBadge=1;
   var en=(document.documentElement.lang||'').toLowerCase().indexOf('en')==0;
-  var T=en?{b:'Live site',s:'A live website',f:'Live website designed by',p:'Portfolio',c:'CV',h:'Want one like it? WhatsApp me'}
-          :{b:'موقع شغّال',s:'موقع شغّال',f:'موقع شغّال من تصميم',p:'أعمالي',c:'السيرة الذاتية',h:'اعمل لي زيه'};
+  var T=en?{b:'Demo sample',s:'Demo sample',f:'Demo design by',p:'Portfolio',c:'CV',h:'Want one like this? Message me',
+            strip:'Demo sample — this page shows a design. The business, the address and the phone number are placeholders, not a real business.'}
+          :{b:'نموذج تجريبي',s:'نموذج تجريبي',f:'نموذج من تصميم',p:'أعمالي',c:'السيرة الذاتية',h:'عايز موقع زي ده؟ كلّمني',
+            strip:'نموذج تجريبي — الصفحة دي لعرض التصميم. اسم النشاط والعنوان ورقم التليفون للعرض بس، مش نشاط حقيقي.'};
   var base='https://remoon.is-a.dev/';
   var st=document.createElement('style');
-  st.textContent='.dmb{position:fixed;z-index:2147483000;bottom:12px;left:8px;white-space:nowrap;display:flex;align-items:center;gap:8px;background:#0b1511ee;color:#f1ecdf;border:1px solid #e8bd62;border-radius:99px;padding:7px 14px 7px 10px;font:700 12px/1.2 Tahoma,system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px #0007;direction:ltr}.dmb{transition:opacity .25s,transform .25s}.dmb.hid{opacity:0;transform:translateY(24px);pointer-events:none}.dmb i{width:8px;height:8px;border-radius:50%;background:#e8bd62;box-shadow:0 0 0 3px #e8bd6233}.dmb span{opacity:.7;font-weight:500}.dmf{background:#08100d;color:#a5b4ad;text-align:center;padding:22px 16px 74px;font:13px/1.9 Tahoma,system-ui,sans-serif;border-top:1px solid #1f3029;position:relative;z-index:2}.dmf a{color:#e8bd62;text-decoration:none;margin:0 8px;font-weight:700}.dmf b{color:#f1ecdf}@media(max-width:520px){.dmb span{display:none}}';
+  st.textContent='.dmb{position:fixed;z-index:2147483000;bottom:12px;left:8px;white-space:nowrap;display:flex;align-items:center;gap:8px;background:#0b1511ee;color:#f1ecdf;border:1px solid #e8bd62;border-radius:99px;padding:7px 14px 7px 10px;font:700 12px/1.2 Tahoma,system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px #0007;direction:ltr}.dmb{transition:opacity .25s,transform .25s}'
+    +'.dmt{position:fixed;top:0;left:0;right:0;z-index:2147483005;background:#171105;color:#f6e7bd;border-bottom:1px solid #e8bd62;padding:8px 14px;font:700 12.5px/1.5 Tahoma,system-ui,sans-serif;text-align:center;box-shadow:0 6px 18px #0006}'
+    +'.dmt b{color:#ffd479}'
+    +'@media(max-width:480px){.dmt{font-size:11.5px;padding:7px 10px;line-height:1.45}}';
   document.head.appendChild(st);
+
+  var strip=document.createElement('div');
+  strip.className='dmt';
+  strip.setAttribute('dir',en?'ltr':'rtl');
+  strip.setAttribute('role','note');
+  strip.innerHTML='<b>'+(en?'Demo sample':'نموذج تجريبي')+'</b> · '+(en?'this page shows a design. The business, the address and the phone number are placeholders, not a real business.':'الصفحة دي لعرض التصميم. اسم النشاط والعنوان ورقم التليفون للعرض بس، مش نشاط حقيقي.');
+  function place(){
+    if(!strip.parentNode) document.body.insertBefore(strip,document.body.firstChild);
+    var h=strip.getBoundingClientRect().height||34;
+    if(document.body.style.paddingTop!==h+'px') document.body.style.paddingTop=h+'px';
+  }
+  place();
+
   var a=document.createElement('a');a.className='dmb';a.href=base+'all-work/';a.setAttribute('aria-label',T.s);a.innerHTML='<i></i>'+T.b+'<span>· '+T.p+'</span>';
   document.body.appendChild(a);
-  function lift(){a.style.bottom='12px';var r=a.getBoundingClientRect(),need=0,els=document.querySelectorAll('body *');for(var i=0;i<els.length;i++){var e=els[i];if(e===a||a.contains(e))continue;var cs=getComputedStyle(e);if(cs.position!=='fixed'&&cs.position!=='sticky')continue;if(cs.visibility==='hidden'||cs.display==='none')continue;var q=e.getBoundingClientRect();if(q.width<40||q.height<18)continue;if(q.top<window.innerHeight*0.55)continue;if(!(r.right<=q.left||r.left>=q.right||r.bottom<=q.top||r.top>=q.bottom))need=Math.max(need,window.innerHeight-q.top+10);}if(need)a.style.bottom=Math.round(need)+'px';}
-  lift();setTimeout(lift,300);setTimeout(lift,1200);setTimeout(lift,2500);setTimeout(lift,4000);window.addEventListener('resize',lift);window.addEventListener('scroll',function(){lift()},{passive:true,once:true});
+  function lift(){a.style.bottom='12px';var r=a.getBoundingClientRect(),need=0,els=document.querySelectorAll('body *');for(var i=0;i<els.length;i++){var e=els[i];if(e===a||a.contains(e)||e===strip)continue;var cs=getComputedStyle(e);if(cs.position!=='fixed'&&cs.position!=='sticky')continue;if(cs.visibility==='hidden'||cs.display==='none')continue;var q=e.getBoundingClientRect();if(q.width<40||q.height<18)continue;if(q.bottom>window.innerHeight-8||q.left<window.innerWidth/2&&q.bottom>window.innerHeight-70){need=Math.max(need,window.innerHeight-q.top+8)}}if(need>0)a.style.bottom=need+'px'}
+  lift();setTimeout(lift,300);setTimeout(lift,1200);setTimeout(lift,2500);setTimeout(lift,4000);window.addEventListener('resize',lift);window.addEventListener('load',place);
   var __dmbScroll=0,tm;window.addEventListener('scroll',function(){a.classList.add('hid');clearTimeout(tm);tm=setTimeout(function(){a.classList.remove('hid')},700)},{passive:true});
   var f=document.createElement('div');f.className='dmf';f.dir=en?'ltr':'rtl';
   f.innerHTML=T.s+'<br>'+T.f+' <b>Remoon Esam</b><br><a href="'+base+'all-work/">'+T.p+'</a><a href="'+base+'cv/">'+T.c+'</a><a href="https://wa.me/201223352462" rel="noopener">'+T.h+'</a>';
