@@ -4,7 +4,7 @@
 <base href="/demo-clothing/"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://remoon.is-a.dev https://remoon-counter.pages.dev https://remoon-counter.pages.dev; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://remoon.is-a.dev; connect-src 'self' https://giftree.pages.dev https://jwxgewsmiltfhysbtpvn.supabase.co https://remoon-counter.pages.dev; media-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://remoon.is-a.dev https://remoon-counter.pages.dev https://remoon-counter.pages.dev 'sha256-WayttOwMhb7t3mOv64a7kEMEXglFUZFwEXZ5/wnnSDo=' 'sha256-OfEsuDvsZSO9w0r8uWLHNJ//4mb6oPt5THwwylKe5d4='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://remoon.is-a.dev; connect-src 'self' https://giftree.pages.dev https://jwxgewsmiltfhysbtpvn.supabase.co https://remoon-counter.pages.dev; media-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
 :root{--gold:#f5c451;--gold2:#e09b2d;--bg:#0a0a10;--card:#15151f;--line:#26263a;--mut:#9b98b3}
@@ -163,22 +163,22 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(600px 
 </style>
 <meta name="author" content="Remoon Esam"><script src="/lang.js?v=17"></script><link rel="preload" as="image" type="image/avif" href="/demo-clothing/img/photo-1549298916-b41d501d3772.avif"><style id="lg-strip">@media(max-width:619px){body{padding-top:41px}#lgbar{position:fixed!important;left:0!important;right:0!important;top:0!important;z-index:99!important}}</style></head><body>
 <script>if (window.top !== window.self) { try { window.top.location = window.self.location; } catch(e) { document.documentElement.style.display='none'; } }</script><div class="wrap">
-<div class="top"><div class="brand">◆ STYLE MODE</div><a class="langlink" href="/demo-clothing/" style="font-size:13px;font-weight:800;color:inherit;text-decoration:none;border:1px solid rgba(128,128,128,.45);border-radius:10px;padding:8px 12px;margin-left:auto;margin-right:8px;flex:none">AR</a><div class="cart" onclick="openCart()"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H6"/></svg><i id="cart-n">0</i></div></div>
+<div class="top"><div class="brand">◆ STYLE MODE</div><a class="langlink" href="/demo-clothing/" style="font-size:13px;font-weight:800;color:inherit;text-decoration:none;border:1px solid rgba(128,128,128,.45);border-radius:10px;padding:8px 12px;margin-left:auto;margin-right:8px;flex:none">AR</a><div class="cart" data-act="openCart"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H6"/></svg><i id="cart-n">0</i></div></div>
 <div class="hero"><picture><source srcset="/demo-clothing/img/photo-1549298916-b41d501d3772.avif" type="image/avif"><img id="hero-img" src="/demo-clothing/img/photo-1549298916-b41d501d3772.webp" alt="Clothing store hero" fetchpriority="high" decoding="async"></picture><div class="ov"><span class="tag">New in</span><h1>A new collection of clothes and shoes</h1><p>Free shipping on orders over EGP 1,000 · cash on delivery</p></div></div>
-<div class="search"><input id="q" placeholder="Search a brand or a model..." oninput="render()"><button onclick="render()" aria-label="Refresh the view"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" style="vertical-align:-.12em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button></div>
+<div class="search"><input id="q" placeholder="Search a brand or a model..." data-oninput><button data-act="render" aria-label="Refresh the view"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" style="vertical-align:-.12em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button></div>
 <div class="cats" id="cats"></div>
 <div class="sec"><b><svg class="sv" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg> Flash offers</b><span>Limited time</span></div>
 <div class="flash"><div class="ic"><svg class="sv" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9"/></svg></div><div><b>Up to 40% off sneakers</b><div class="mut">Offer ends in:</div></div><div class="timer" id="timer"><i>05</i><i>:</i><i>42</i><i>:</i><i>18</i></div></div>
 <div class="grid" id="grid"></div>
 <div class="empty" id="empty">No matching results - try another word</div>
-<div class="banner"><div class="big">Extra <em>20%</em> off your first order</div><p>For new customers - tap the code to copy it, and we apply it when we confirm</p><span class="code" onclick="copyCode(this)">AHLAN20</span></div>
-<div class="req"><b>Can't find what you're after?</b><p>Describe any product you have in mind - brand, model, size, colour - and we will source it at the best price and reply on WhatsApp.</p><textarea id="req-t" placeholder="e.g. white Adidas sneakers, size 43..."></textarea><button onclick="sendReq()">Send the request on WhatsApp</button></div>
+<div class="banner"><div class="big">Extra <em>20%</em> off your first order</div><p>For new customers - tap the code to copy it, and we apply it when we confirm</p><span class="code" data-act="copy">AHLAN20</span></div>
+<div class="req"><b>Can't find what you're after?</b><p>Describe any product you have in mind - brand, model, size, colour - and we will source it at the best price and reply on WhatsApp.</p><textarea id="req-t" placeholder="e.g. white Adidas sneakers, size 43..."></textarea><button data-act="sendReq">Send the request on WhatsApp</button></div>
 <div class="trust"><div><b><svg viewBox="0 0 24 24" aria-hidden="true" width="1em" height="1em" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V7h11v9M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.5"/><circle cx="17" cy="18" r="1.5"/></svg></b>Fast shipping<br>2-4 days</div><div><b><svg class="sv" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7 4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12"/></svg></b>Free returns<br>within 14 days</div><div><b></b>Cash on<br>delivery</div><div><b></b>Secure<br>payment</div></div>
 <div class="foot">Remoon Esam</div>
 </div>
-<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="overlay" id="overlay" data-act="closeCart"></div>
 <div class="drawer" id="drawer">
-<div class="dh"><b>Your cart</b><button onclick="closeCart()" aria-label="Close"><svg class="sv" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="dh"><b>Your cart</b><button data-act="closeCart" aria-label="Close"><svg class="sv" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <div class="ditems" id="ditems"></div>
 <div class="dfoot" id="dfoot">
 <div class="drow"><span>Subtotal</span><span id="d-sub"></span></div>
@@ -190,7 +190,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(600px 
 <label>Address</label><input id="o-addr" placeholder="Governorate - area - street">
 <label>Notes (optional)</label><input id="o-notes" placeholder="Specific size, colour, delivery date...">
 </div>
-<button class="wabtn" onclick="checkout()">Confirm the order on WhatsApp</button>
+<button class="wabtn" data-act="checkout">Confirm the order on WhatsApp</button>
 <div class="note">Your order becomes a WhatsApp message with every detail - payment on delivery.</div>
 </div>
 </div>
@@ -220,10 +220,10 @@ function stars(r){return '★'.repeat(r)+'☆'.repeat(5-r)}
 function save(){localStorage.setItem('stylemode_cart',JSON.stringify(cart));localStorage.setItem('stylemode_fav',JSON.stringify(favs))}
 function render(){
  setTimeout(()=>{window.twemoji&&twemoji.parse(document.body)},50);
- $('#cats').innerHTML=CATS.map(c=>`<span class="${c===cat?'on':''}" onclick="cat='${c}';render()">${c}</span>`).join('');
+ $('#cats').innerHTML=CATS.map(c=>`<span class="${c===cat?'on':''}" data-act="cat" data-v="${c}">${c}</span>`).join('');
  const q=$('#q').value.trim();
  const list=P.filter(x=>(cat==='All'||x.c===cat)&&(!q||x.n.includes(q)||x.c.includes(q)));
- $('#grid').innerHTML=list.map(x=>`<div class="prod"><div class="ph"><span class="off-tag">-${Math.round((1-x.p/x.o)*100)}%</span><button class="fav" onclick="fav(${x.id})">${favs[x.id]?'<svg class="sv" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>':'<svg class="sv" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>'}</button><img src="${im(x.img)}" alt="${x.n}" loading="lazy" decoding="async"></div><div class="info"><div class="cat">${x.c}</div><b>${x.n}</b><div class="rate">${stars(x.r)} <span>(${x.rc})</span></div><div class="pr"><b>${fmt(x.p)}</b><s>${x.o.toLocaleString('en-US')}</s></div><button class="add" onclick="add(${x.id})">Add to cart</button></div></div>`).join('');
+ $('#grid').innerHTML=list.map(x=>`<div class="prod"><div class="ph"><span class="off-tag">-${Math.round((1-x.p/x.o)*100)}%</span><button class="fav" data-act="fav" data-v="${x.id}">${favs[x.id]?'<svg class="sv" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>':'<svg class="sv" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>'}</button><img src="${im(x.img)}" alt="${x.n}" loading="lazy" decoding="async"></div><div class="info"><div class="cat">${x.c}</div><b>${x.n}</b><div class="rate">${stars(x.r)} <span>(${x.rc})</span></div><div class="pr"><b>${fmt(x.p)}</b><s>${x.o.toLocaleString('en-US')}</s></div><button class="add" data-act="add" data-v="${x.id}">Add to cart</button></div></div>`).join('');
  $('#empty').style.display=list.length?'none':'block';
  const n=Object.values(cart).reduce((a,b)=>a+b,0);$('#cart-n').textContent=n;var _cn=$('#cart-n');if(_cn)_cn.style.display=n?'flex':'none';
  renderCart();
@@ -236,7 +236,7 @@ function renderCart(){
  const ids=Object.keys(cart);
  if(!ids.length){$('#ditems').innerHTML='<div class="dempty">Your cart is empty<br>Add products and come back</div>';$('#dfoot').style.display='none';return}
  $('#dfoot').style.display='block';
- $('#ditems').innerHTML=ids.map(id=>{const p=P.find(x=>x.id==id);return `<div class="ditem"><img src="${im(p.img)}" alt="${p.n}" loading="lazy" decoding="async"><div class="di"><b>${p.n}</b><div class="p">${fmt(p.p)}</div></div><div class="qty"><button onclick="setQ(${id},1)">+</button><span>${cart[id]}</span><button onclick="setQ(${id},-1)">−</button></div></div>`}).join('');
+ $('#ditems').innerHTML=ids.map(id=>{const p=P.find(x=>x.id==id);return `<div class="ditem"><img src="${im(p.img)}" alt="${p.n}" loading="lazy" decoding="async"><div class="di"><b>${p.n}</b><div class="p">${fmt(p.p)}</div></div><div class="qty"><button data-act="setq" data-v="${id}" data-v2="1">+</button><span>${cart[id]}</span><button data-act="setq" data-v="${id}" data-v2="-1">−</button></div></div>`}).join('');
  const t=totals();
  $('#d-sub').textContent=fmt(t.s);$('#d-ship').textContent=t.ship?'EGP '+t.ship:'Free';$('#d-tot').textContent=fmt(t.t);
 }
@@ -263,6 +263,9 @@ function sendReq(){
 let end=Date.now()+(5*3600+42*60+18)*1000;
 setInterval(()=>{let d=Math.max(0,end-Date.now());const h=Math.floor(d/3.6e6),m=Math.floor(d%3.6e6/6e4),s=Math.floor(d%6e4/1e3);const e=$('#timer');if(e)e.innerHTML=`<i>${String(h).padStart(2,'0')}</i><i>:</i><i>${String(m).padStart(2,'0')}</i><i>:</i><i>${String(s).padStart(2,'0')}</i>`},1000);
 render();document.getElementById('hero-img').src=IMGS['photo-1549298916-b41d501d3772'];
+document.addEventListener('click',function(e){var el=e.target.closest('[data-act]');if(!el)return;var a=el.getAttribute('data-act'),v=el.getAttribute('data-v'),w=el.getAttribute('data-v2');
+switch(a){case'openCart':openCart();break;case'render':render();break;case'closeCart':closeCart();break;case'checkout':checkout();break;case'copy':copyCode(el);break;case'sendReq':sendReq();break;case'cat':cat=v;render();break;case'fav':fav(+v);break;case'add':add(+v);break;case'setq':setQ(+v,+w);break;}});
+document.addEventListener('input',function(e){var t=e.target;if(t&&t.hasAttribute&&t.hasAttribute('data-oninput'))render();});
 </script>
 
 <script src="https://remoon.is-a.dev/demo-badge.js" defer></script><script data-lang="en" src="/reviews.js?v=3" data-site="demo-clothing" defer></script>
