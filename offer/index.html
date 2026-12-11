@@ -220,7 +220,7 @@ document.querySelectorAll("[data-p]").forEach(function(e){var v=PRICES[e.getAttr
 (function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver'in window)){els.forEach(function(e){e.classList.add('in')});return}
 var o=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}})},{threshold:.12});els.forEach(function(e){if(e.getBoundingClientRect().top<window.innerHeight){e.style.transition='none';e.classList.add('in')}else{o.observe(e)}})})();
 </script>
-<script src="https://remoon-counter.pages.dev/counter.js" defer></script>
+<script src="/counter.js?v=2" defer></script>
 <script src="/ig.js" defer></script>
 <style id="visualfix">
 /* one button height on the whole page */
