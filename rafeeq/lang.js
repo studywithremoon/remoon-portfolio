@@ -67,6 +67,9 @@
       if (d) d.setAttribute('content', 'Free study app: add your material or upload a PDF and Rafeeq builds a summary, review cards, quizzes and a study plan on your phone.');
       var t = document.querySelector('meta[name="theme-color"]');
       if (t) t.setAttribute('content', '#4c1d95');
+      document.title = 'Rafeeq — a free study app by Remoon Esam';
+    } else {
+      document.title = 'رفيق — تطبيق مذاكرة مجاني من ريمون عصام';
     }
   }
 
