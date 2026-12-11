@@ -2468,12 +2468,15 @@
     } else go(v);
   }
 
+  const ASK_NUM = /(احسب|احسبلي|المطلوب|قيد|نسبة|إهلاك|اهلاك|مخصص|قسط|فايدة|فائدة|ضريبة|رصيد|معدل|احسبلي|كم|قد إيه|كام)/;
+  function askIsNumeric(q) { return /[0-9\u0660-\u0669]/.test(String(q)) || ASK_NUM.test(String(q)); }
+
   async function askRun(m, q, prev, prevQ) {
     q = String(q || '').trim();
     if (q.length < 2) return;
     const display = String(prevQ || q).trim();
     const ctx = askContext(m, prevQ || q);
-    askState = { id: m.id, q: display, lastQ: q, prev: prev || '', prevQ: prevQ || '', a: '', err: '', busy: true, src: ctx.src };
+    askState = { id: m.id, q: display, lastQ: q, prev: prev || '', prevQ: prevQ || '', a: '', err: '', busy: true, src: ctx.src, numeric: askIsNumeric(prevQ || q) };
     mark(); route();
     if (!ctx.passages.length) { askState.busy = false; askState.err = 'none'; return route(); }
     const ck = askKey(m, q, prev);
@@ -2484,7 +2487,7 @@
       const r = await fetch(ASK_API, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ q: q.slice(0, 400), l: L.lang === 'en' ? 'en' : 'ar', p: ctx.passages, prev: (prev || '').slice(0, 900) })
+        body: JSON.stringify({ q: q.slice(0, 400), l: L.lang === 'en' ? 'en' : 'ar', p: ctx.passages, prev: (prev || '').slice(0, 900), n: askIsNumeric(prevQ || q) ? 1 : 0 })
       });
       const d = await r.json().catch(() => null);
       if (d && d.a) { askState.a = d.a; askMemSet(ck, d.a); askUse(); }
@@ -2522,6 +2525,7 @@
       answer = `<div class="card askans" id="askans">
         <div class="askhead"><span class="askdot"></span>${T('جواب من مادتك', 'Answer from your material')}</div>
         <div class="askbody" dir="auto">${askFmt(st.a)}</div>
+        ${st.numeric ? `<p class="askwarn">${T('ده شرح للحل — راجع الأرقام مع مادتك.', 'This explains the solution - check the numbers against your material.')}</p>` : ''}
         ${src.length ? `<details class="asksrc"><summary>${T('الكلام ده فين في المادة', 'Where this is in the material')}</summary><ol>${src.map(s => `<li><span class="askloc">${s.sec ? esc(s.sec) : T('من المادة', 'From the material')}${s.page ? ' · ' + T('صفحة ', 'page ') + ar(s.page) : ''}</span><span class="askqt" dir="auto">${esc(s.s)}</span></li>`).join('')}</ol></details>` : ''}
         <div class="asklisten">
           <button class="btn alt asklistenbtn${st.playing ? ' on' : ''}" data-a="askSay">${ic('vol', 18)} ${st.playing ? T('وقف الشرح', 'Stop') : T('اسمع الشرح', 'Listen')}</button>

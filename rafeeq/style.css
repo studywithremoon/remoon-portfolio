@@ -612,3 +612,5 @@ html[dir="ltr"] .nav a span{letter-spacing:.1px}
 [data-theme=dark] .tabs button.asktab{color:var(--p4); background:color-mix(in srgb,var(--p3) 16%,var(--card))}
 [data-theme=dark] .tabs button.asktab.on{background:var(--p3); color:#12091f}
 .asklistenbtn.on{background:var(--p2); border-color:var(--p2); color:#fff}
+
+.askwarn{margin:12px 0 0; padding:8px 12px; border-radius:12px; background:color-mix(in srgb,var(--amber) 12%,var(--card)); color:var(--amber); font-size:12.5px; font-weight:700; line-height:1.7}
