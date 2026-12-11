@@ -1,4 +1,4 @@
-/* © 2026 Remoon Esam. All rights reserved. */
+/* REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam — Egypt. All rights reserved. · Original work: https://remoon.is-a.dev/ */
 /* رفيق — قسم الآراء. إعداد Remoon Esam
    الآراء بتتخزن في قاعدة بيانات محمية: الزائر بيبعت رأيه، وبيظهر بس بعد موافقة صاحب الموقع.
    مفيش أي مفتاح سري هنا — المفتاح المستخدم عام ومحمي بصلاحيات على مستوى قاعدة البيانات. */

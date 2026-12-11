@@ -1,4 +1,4 @@
-/* © 2026 Remoon Esam. All rights reserved. */
+/* REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam — Egypt. All rights reserved. · Original work: https://remoon.is-a.dev/ */
 /* Exact audio path for every lesson: course-index -> file. Generated from the audio folder. */
 var AUDIO_MAP={
   "canva-1":"audio/8-aud-canva-1.mp3","canva-2":"audio/9-aud-canva-2.mp3","canva-3":"audio/10-aud-canva-3.mp3","canva-4":"audio/11-aud-canva-4.mp3","canva-5":"audio/12-aud-canva-5.mp3","canva-6":"audio/13-aud-canva-6.mp3",

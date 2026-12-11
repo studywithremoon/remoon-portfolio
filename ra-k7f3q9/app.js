@@ -1,4 +1,4 @@
-/* © 2026 Remoon Esam. All rights reserved. */
+/* REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam — Egypt. All rights reserved. · Original work: https://remoon.is-a.dev/ */
 (function(){
 var app=document.getElementById('app');
 document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-v','a');document.documentElement.setAttribute('data-p','baby');

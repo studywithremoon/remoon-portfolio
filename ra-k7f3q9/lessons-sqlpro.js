@@ -1,4 +1,4 @@
-/* © 2026 Remoon Esam. All rights reserved. */
+/* REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam — Egypt. All rights reserved. · Original work: https://remoon.is-a.dev/ */
 COURSES.sqlpro={title:'مسار SQL للتحليل',icon:'SQL+',grad:'linear-gradient(135deg,#C9A961,#C9A961)',time:'حوالي ٤ ساعات',desc:'استعلامات متقدمة، تمارين محلولة جوّه الموقع، ومشاريع صغيرة تطبق بيها على كل اللي اتعلمته.'};
 COURSES.sqlpro.lessons=[
 {title:'فكّر كمحلل قبل ما تكتب',sub:'من سؤال الشغل لخطة الاستعلام',

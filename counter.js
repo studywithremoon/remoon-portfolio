@@ -1,4 +1,4 @@
-/* © 2026 Remoon Esam. All rights reserved. */
+/* REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam — Egypt. All rights reserved. · Original work: https://remoon.is-a.dev/ */
 /* Remoon Esam - visitor counter loader.
    The counter itself lives on our own server: https://remoon-counter.pages.dev/counter.js
    Nothing personal is collected: no cookies, no IP, no user agent. Page path + site name only. */

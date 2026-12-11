@@ -1,4 +1,4 @@
-/* © 2026 Remoon Esam. All rights reserved. */
+/* REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam — Egypt. All rights reserved. · Original work: https://remoon.is-a.dev/ */
 /* Phones only: no floating UI over content. Fixed buttons (WhatsApp bubbles, back-to-top,
    live-site badge) are hidden, and the WhatsApp link lives in the header/footer instead. */
 (function(){

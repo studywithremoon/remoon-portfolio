@@ -1,4 +1,4 @@
-/* © 2026 Remoon Esam. All rights reserved. */
+/* REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam — Egypt. All rights reserved. · Original work: https://remoon.is-a.dev/ */
 /* Demo badge: a fixed "demo sample" strip at the top of every sample page, plus the small
    "see my work" pill at the bottom. Both are injected here so every sample page gets the
    same wording without touching each page's own markup. */

@@ -1,6 +1,4 @@
-/* Remoon Esam - Instagram link in the page footer.
-   Only on remoon.is-a.dev (never on giftree or any other site, never on /tree/).
-   Usage: <script src="/ig.js" defer></script> */
+/* REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam — Egypt. All rights reserved. · Original work: https://remoon.is-a.dev/ */
 (function () {
   try {
     if (window.top !== window.self) return;

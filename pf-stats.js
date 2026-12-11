@@ -1,4 +1,4 @@
-/* © 2026 Remoon Esam. All rights reserved. */
+/* REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam — Egypt. All rights reserved. · Original work: https://remoon.is-a.dev/ */
 /* Live numbers for the work cards. Reads remoon-counter.pages.dev at load.
    Nothing is hard-coded: if a fetch fails or a site has no rows, its numbers stay hidden. */
 (function () {

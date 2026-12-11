@@ -1,4 +1,4 @@
-/* © 2026 Remoon Esam. All rights reserved. */
+/* REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam — Egypt. All rights reserved. · Original work: https://remoon.is-a.dev/ */
 var V = 'sd32', VV = 'sd4v';
 var CORE = ["favicon.ico","app.css","app.js","feat.js","essay.js","font.css","icon.svg","vbtn.js","welcome.js","index.html","dash.html","contact.html","practice.html","cards.html","mock.html","search.html","law.html","pf.html","corp.html","crisis.html","ops.html","report.html","tips.html","words.html","revsheet.html"];
 self.addEventListener('install', function (e) {

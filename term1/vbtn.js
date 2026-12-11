@@ -1,4 +1,4 @@
-/* © 2026 Remoon Esam. All rights reserved. */
+/* REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam — Egypt. All rights reserved. · Original work: https://remoon.is-a.dev/ */
 (function(){
 var V={"pf3|تعريف الضريبة": "1-tax-definition.mp4", "corp1|تعريف الشركة": "17-A1_corp_company.mp4", "corp1|تعريف شركة التضامن": "18-A2_corp_tadamon.mp4", "law1|أولًا: تعريف القانون التجاري": "9-A3_law_commercial.mp4", "law2|أولًا: المقصود بالعمل التجاري": "10-A4_law_commercial_act.mp4", "law3|تعريف التاجر في قانون التجارة (المادة 10)": "11-A5_law_merchant.mp4", "pfb1|تعريف الموازنة العامة للدولة": "19-A6_pf_budget.mp4", "pfb1|تعريفات المالية العامة": "12-A7_pf_definitions.mp4", "pfb2|تعريف النفقات العامة": "13-A8_pf_expenditure.mp4", "pfb3|مفهوم الضريبة": "14-A9_pf_tax_concept.mp4", "pfb3|الشبه والاختلاف بين الضريبة والرسم": "16-A10_pf_tax_fee_royalty.mp4"};
 var pg=location.pathname.split("/").pop().replace(".html","")||"index";

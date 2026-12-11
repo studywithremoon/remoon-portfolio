@@ -1,3 +1,4 @@
+/* REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam — Egypt. All rights reserved. · Original work: https://remoon.is-a.dev/ */
 /* Country-based language on the home pair. Free, no dependencies.
    Rules: a country of EG gets Arabic; anywhere else gets English.
    A choice the visitor makes himself wins for the whole session. */

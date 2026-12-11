@@ -1,4 +1,4 @@
-/* © 2026 Remoon Esam. All rights reserved. */
+/* REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam — Egypt. All rights reserved. · Original work: https://remoon.is-a.dev/ */
 /* الدولار للزوار اللي بيفتحوا الموقع من بره مصر.
    السعر الرسمي بالجنيه. الرقمين اللي تحت هما سعر الصرف وتاريخه بس.
    عدّلهم من هنا لما سعر الصرف يتغير. */

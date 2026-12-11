@@ -1,4 +1,5 @@
-<!doctype html><!-- © 2026 ريمون عصام — مصر. جميع الحقوق محفوظة. -->
+<!-- REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam — Egypt. All rights reserved. · Original work: https://remoon.is-a.dev/ · Unauthorized copying, reuse or redistribution is prohibited. -->
+<!doctype html><!-- © 2026 Remoon Esam — Egypt. All rights reserved. -->
 <html lang="ar" dir="rtl"><head>
 <script src="/gh-noindex.js?v=1"></script><meta charset="utf-8"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
@@ -8,7 +9,7 @@
 <style>body{font-family:system-ui,Tahoma;background:#0b1220;color:#eef2f7;margin:0;padding:16px}textarea{width:100%;min-height:200px;background:#131c30;color:#eef2f7;border:1px solid #ffffff22;border-radius:12px;padding:10px;font-size:.95em}button{background:linear-gradient(90deg,#14b8a6,#ff9f1c);border:0;border-radius:12px;padding:12px 18px;font-weight:700;margin:6px 0}.m{color:#93a1b8}</style><meta property="og:site_name" content="أداة ريمون: إضافة طلاب ومحتوى"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://remoon.is-a.dev/#website","url":"https://remoon.is-a.dev/","name":"Remoon Esam","alternateName":"ريمون عصام","inLanguage":"ar","publisher":{"@type":"Person","name":"Remoon Esam","alternateName":"ريمون عصام","url":"https://remoon.is-a.dev/"}}</script><link rel="stylesheet" href="/premium.css?v=20261206">
 <style>a.legal-links,.legal-links a{color:inherit!important;opacity:.8;text-decoration:none;border-bottom:1px solid currentColor}</style>
 <meta name="author" content="Remoon Esam">
-</head><body>
+<meta name="copyright" content="© 2026 Remoon Esam — Egypt. All rights reserved."><meta name="owner-fingerprint" content="REM-OWN-2026-7Q4N2"></head><body>
 <h2>أداة ريمون (للمسؤول)</h2><p class="m">الأداة دي بتجهّز ملف data.json مشفّر من المحتوى والطلاب. كل شغلها على موبايلك ومفيش حاجة بتتبعت. بعد ما تجهّزه ابعته لي وأنا أنشره.</p>
 <h3>1) المحتوى</h3><p class="m">الشكل: <code># مادة: الاسم</code> ثم <code>## فصل: الاسم</code> أو <code>## امتحان: الاسم</code> ثم <code>س: السؤال</code> و<code>ج: الحل</code>. اكتب <code>[نموذج]</code> بجانب اسم المادة لو تجريبية.</p><textarea id="c" dir="rtl"></textarea>
 <h3>2) الطلاب (سطر لكل طالب: كود,باسورد,الاسم)</h3><textarea id="s" dir="ltr" style="min-height:100px">demo,demo123,طالب تجريبي</textarea>
@@ -17,7 +18,7 @@
 $('b').onclick=async()=>{const c=parse($('c').value);const st=$('s').value.split('\n').filter(x=>x.trim()).map(l=>{const [code,pw,...n]=l.split(',');return{code,pw:pw||'',name:n.join(',')}});
 if(!c.subjects.length||!st.length){$('r').textContent='لازم محتوى وطالب واحد على الأقل';return}
 $('r').textContent='جاري التجهيز...';$('o').value=JSON.stringify(await build(c,st));$('r').textContent=`تم: ${c.subjects.length} مادة، ${st.length} طالب`};
-$('cp').onclick=()=>navigator.clipboard.writeText($('o').value);</script><div style="text-align:center;padding:14px 0 22px"><div class="rc-copy" dir="rtl" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate">© 2026 ريمون عصام — مصر. جميع الحقوق محفوظة. · <a href="/rights/">الحقوق والاستخدام</a></div></div><script src="https://remoon-counter.pages.dev/counter.js" defer></script>
+$('cp').onclick=()=>navigator.clipboard.writeText($('o').value);</script><div style="text-align:center;padding:14px 0 22px"><div class="rc-copy" dir="rtl" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate"><bdi>© 2026 Remoon Esam — Egypt. All rights reserved.</bdi> · <a href="/rights/">الحقوق والاستخدام</a></div></div><script src="https://remoon-counter.pages.dev/counter.js" defer></script>
 <script src="/ig.js" defer></script>
 <footer style="padding:16px;text-align:center;font-size:12px;opacity:.75"><span class="legal-links"><a href="/privacy/">الخصوصية</a> · <a href="/terms/">الشروط</a> · <a href="/licenses/">التراخيص</a></span></footer>
-</body></html>
+<span data-rem-own="REM-OWN-2026-7Q4N2" aria-hidden="true" hidden></span></body></html>

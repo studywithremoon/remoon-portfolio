@@ -1,3 +1,4 @@
+/* REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam — Egypt. All rights reserved. · Original work: https://remoon.is-a.dev/ */
 
 /* pointer caustic on the hero glass (desktop only) */
 (function(){var n=document.getElementById('name');if(!n||!matchMedia('(hover:hover)').matches)return;

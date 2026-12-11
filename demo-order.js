@@ -1,4 +1,4 @@
-/* © 2026 Remoon Esam. All rights reserved. */
+/* REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam — Egypt. All rights reserved. · Original work: https://remoon.is-a.dev/ */
 /* Demo pages: never send a visitor's order/booking to a real WhatsApp number.
    The numbers and the flow are placeholders until the business confirms its own number.
    Agency CTA ("عايز موقع زي ده؟") keeps working. */

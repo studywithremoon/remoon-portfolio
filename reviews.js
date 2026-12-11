@@ -1,4 +1,4 @@
-/* © 2026 Remoon Esam. All rights reserved. */
+/* REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam — Egypt. All rights reserved. · Original work: https://remoon.is-a.dev/ */
 /* Remoon Esam - reviews block (shared backend on Supabase).
    Usage: <div data-reviews></div>
           <script src="https://remoon.is-a.dev/reviews.js" data-site="studywithremoon.github.io" defer></script>

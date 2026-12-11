@@ -1,4 +1,4 @@
-/* © 2026 Remoon Esam. All rights reserved. */
+/* REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam — Egypt. All rights reserved. · Original work: https://remoon.is-a.dev/ */
 function T(h,rows,rh){var s='<table class="ex">';if(h)s+='<tr>'+h.map(function(x){return'<th>'+x+'</th>'}).join('')+'</tr>';rows.forEach(function(r){s+='<tr>'+r.map(function(x,i){return(rh&&i==0?'<td class="rh">':'<td>')+x+'</td>'}).join('')+'</tr>'});return s+'</table>'}
 function TASK(t,sol){return '<div class="box task"><b>🎯 تمرين:</b> '+t+'<details><summary>اعرض الحل</summary>'+sol+'</details></div>'}
 function TIP(t){return '<div class="box tip">💡 '+t+'</div>'}

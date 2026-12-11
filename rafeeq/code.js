@@ -1,4 +1,4 @@
-/* © 2026 Remoon Esam. All rights reserved. */
+/* REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam — Egypt. All rights reserved. · Original work: https://remoon.is-a.dev/ */
 /* مساعد الكود: ملعب كود، تمارين بتصحح نفسها، شرح للأخطاء، وملخصات برمجة. كله على جهازك. */
 (() => {
 const R = window.RAF; if (!R) return;

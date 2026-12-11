@@ -1,4 +1,4 @@
-/* © 2026 Remoon Esam. All rights reserved. */
+/* REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam — Egypt. All rights reserved. · Original work: https://remoon.is-a.dev/ */
 (function(){
 // أسئلة مقالية: يكتب إجابته، يتقيّم تلقائيا (مطابقة نقاط أساسية، تقدير تقريبي)، ثم يظهر النموذج
 var css = document.createElement('style');

@@ -1,3 +1,4 @@
+<!-- REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam — Egypt. All rights reserved. · Original work: https://remoon.is-a.dev/ · Unauthorized copying, reuse or redistribution is prohibited. -->
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -28,7 +29,7 @@ tr:last-child td{border-bottom:0}
 .gate input{flex:1;min-width:200px;background:#0a0a0c;border:1px solid #2a2a31;border-radius:8px;color:var(--txt);padding:12px;font-size:16px;font-family:inherit;direction:ltr}
 .gate button{background:var(--gold);color:#17130a;border:0;border-radius:8px;padding:12px 20px;font-weight:600;font-size:15px;cursor:pointer;min-height:44px;font-family:inherit}
 .gate .er{color:#e07a6a;font-size:13px;margin-top:10px;min-height:1em}
-</style></head><body><div class="wrap">
+</style><meta name="author" content="Remoon Esam"><meta name="copyright" content="© 2026 Remoon Esam — Egypt. All rights reserved."><meta name="owner-fingerprint" content="REM-OWN-2026-7Q4N2"></head><body><div class="wrap">
 <h1>أرقام الزيارات</h1>
 <p class="sub">عدّاد داخلي، مجمّع على السيرفر. مفيش كوكيز ومفيش IP ومفيش بيانات شخصية.</p>
 <div class="gate" id="gate"><p>محتاج مفتاح الدخول علشان تشوف الأرقام. الصق المفتاح هنا مرة واحدة وهيتحفظ في المتصفح ده بس.</p><form id="gf"><input id="gk" type="password" autocomplete="off" placeholder="مفتاح الدخول" aria-label="مفتاح الدخول"><button type="submit">فتح</button></form><div class="er" id="ge" role="status"></div></div>
@@ -69,4 +70,4 @@ async function load(){
 }
 document.getElementById('gf').addEventListener('submit',function(ev){ev.preventDefault();var v=document.getElementById('gk').value.trim();if(!v)return;try{localStorage.setItem('dk',v)}catch(e){}KEY=v;document.getElementById('gk').value='';load()});
 load(); setInterval(load,60000);
-</script></body></html>
+</script><footer style="padding:16px;text-align:center;font-size:12px;opacity:.75"><bdi>© 2026 Remoon Esam — Egypt. All rights reserved.</bdi></footer><span data-rem-own="REM-OWN-2026-7Q4N2" aria-hidden="true" hidden></span></body></html>

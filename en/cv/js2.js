@@ -1,3 +1,4 @@
+/* REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam — Egypt. All rights reserved. · Original work: https://remoon.is-a.dev/ */
 
 /* Visits: a live number from the wish tree's own counter; if the network is down it stays at 30,000+ */
 (function(){try{

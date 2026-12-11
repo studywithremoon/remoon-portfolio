@@ -1,4 +1,4 @@
-/* © 2026 Remoon Esam. All rights reserved. */
+/* REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam — Egypt. All rights reserved. · Original work: https://remoon.is-a.dev/ */
 /* "Last update" strip. Add one entry at the top of UPDATES with each daily change:
    the page reads the newest date and shows it, so nothing has to be edited by hand. */
 (function () {

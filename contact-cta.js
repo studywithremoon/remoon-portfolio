@@ -1,4 +1,4 @@
-/* © 2026 Remoon Esam. All rights reserved. */
+/* REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam — Egypt. All rights reserved. · Original work: https://remoon.is-a.dev/ */
 /* Remoon Esam - WhatsApp edit button (one component for every site).
    Usage: <script src="https://remoon.is-a.dev/contact-cta.js" data-site="اسم الموقع" defer></script>
    Change the number or the wording in the CONFIG line below, once, and every site follows. */
