@@ -89,6 +89,7 @@ addEventListener('pageshow',function(){cs.forEach(function(o){o.classList.remove
 <div data-reviews></div>
 <script src="/reviews.js?v=3" data-site="term1" defer></script>
 <footer>للمراجعة والتدريب<div class="rc-copy" dir="rtl" style="font-size:0.8125rem;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate">© 2026 <a href="https://remoon.is-a.dev/remoon/" style="color:inherit;text-decoration:underline">Remoon Esam</a> · <a href="https://remoon.is-a.dev/remoon/" style="color:inherit;text-decoration:underline">صفحتي الشخصية</a>. All rights reserved.</div><span class="legal-links"><a href="/privacy/">الخصوصية</a> · <a href="/terms/">الشروط</a> · <a href="/licenses/">التراخيص</a></span>
+  <p class="visits" hidden style="margin:8px 0 0;font-size:13px;opacity:.72">زيارات الموقع لحد دلوقتي: <b style="font-weight:600;color:inherit;font-size:inherit"><bdi id="pvnum" style="font:inherit;color:inherit"></bdi></b></p>
 </footer></main></div><script>const K='fr2-progress';function load(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(x){return{}}}function save(o){try{localStorage.setItem(K,JSON.stringify(o))}catch(x){}}
 const $=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.textContent=h;return e};const T=121;const p=load();let n=0,ok=0;Object.keys(p).forEach(k=>{const a=p[k];Object.keys(a).forEach(i=>{n++;if(a[i].ok)ok++})});
 document.getElementById('sn').textContent=n?n+'/'+T:'—';document.getElementById('sp').textContent=n?Math.round(ok/n*100)+'%':'—';document.getElementById('pb').style.width=(n/T*100)+'%';
@@ -164,4 +165,5 @@ a.logo{min-height:44px;display:inline-flex;align-items:center}
 }
 </style>
 <script src="/ig.js" defer></script>
-<span data-rem-own="REM-OWN-2026-7Q4N2" aria-hidden="true" hidden></span></body></html>
+<span data-rem-own="REM-OWN-2026-7Q4N2" aria-hidden="true" hidden></span><script src="/visits.js?v=1" defer></script>
+</body></html>
