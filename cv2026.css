@@ -101,9 +101,9 @@ html[lang="ar"] .spec .t{letter-spacing:0;font-size:12px}
 .head .role b{color:var(--acc);font-weight:600}
 
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-@media(max-width:560px){ .chip{padding:0 12px;font-size:13.5px}
-  .chips{display:grid;grid-template-columns:1fr 1fr}
-  .chips>:nth-child(n+3){grid-column:1/-1;justify-content:space-between}
+@media(max-width:560px){ .chip{padding:0 12px;font-size:13.5px;white-space:nowrap}
+  .chips{display:grid;grid-template-columns:1fr}
+  .chips>*{grid-column:1/-1;justify-content:space-between}
 }
 .chip{
   display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;
