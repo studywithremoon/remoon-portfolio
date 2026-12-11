@@ -50,15 +50,9 @@ function route(){var p=location.hash.replace(/^#\/?/,'').split('/');overall();wi
 window.addEventListener('hashchange',route);route();
 })();
 
-/* real visitor counter (first-party) */
-(function(){
-var API='https://remoon-counter.pages.dev';
-function ar2(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
-fetch(API+'/stats?s='+encodeURIComponent(location.hostname),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
-  if(!j||!(j.total>=2000))return;var el=document.getElementById('vcn');if(!el)return;
-  el.textContent=ar2(j.total.toLocaleString('en-US'));var v=document.getElementById('vc');if(v)v.hidden=false;
-}).catch(function(){});
-})();
+/* Visit chip hidden on this demo sample: a live visit count is not something a
+   client should see while the design is being shown. The anonymous hit count
+   itself still runs through counter.js in the page. */
 
 /* learner features: flip cards, course quiz, notes, search, streak, certificate, videos */
 (function(){

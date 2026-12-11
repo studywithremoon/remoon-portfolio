@@ -63,10 +63,9 @@
     });
   }
   function visitsText(v) {
-    if (!v || v.total == null || !(v.total >= 2000)) return '';
-    var t = 'زيارات الموقع: ' + ar(v.total);
-    if (v.today != null) t += ' · النهاردة ' + ar(v.today);
-    return t;
+    /* Hidden on this demo sample: a live visit count is not something a client
+       should see while the design is being shown. */
+    return '';
   }
   function paintVisits() {
     getVisits().then(function (v) {
