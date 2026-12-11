@@ -1,0 +1,8 @@
+
+/* Visits: a live number from the wish tree's own counter; if the network is down it stays at 30,000+ */
+(function(){try{
+  fetch('https://giftree.pages.dev/api/stats',{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'})
+   .then(function(r){return r.json()})
+   .then(function(o){var v=+o.views;if(!(v>=30000))return;var e=document.getElementById('cvvisits');if(e)e.textContent=v.toLocaleString('en-US')})
+   .catch(function(){});
+}catch(e){}})();
