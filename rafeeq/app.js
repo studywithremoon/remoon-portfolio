@@ -2333,6 +2333,55 @@
   function askMaleVoice() { return askArVoices().find(v => ASK_MALE.test(v.name)) || null; }
   function askVoicePref() { try { return localStorage.getItem('rafeeq.voice') || ''; } catch (e) { return ''; } }
   function askSetVoice(v) { try { localStorage.setItem('rafeeq.voice', v); } catch (e) {} }
+  /* كلام منطوق للمعادلات: أرقام بالحروف ورموز بالكلام */
+  const AR_ONES = ['صفر','واحد','اثنين','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة'];
+  const AR_TEENS = ['عشرة','أحد عشر','اثنا عشر','ثلاثة عشر','أربعة عشر','خمسة عشر','ستة عشر','سبعة عشر','ثمانية عشر','تسعة عشر'];
+  const AR_TENS = ['','عشرة','عشرين','ثلاثين','أربعين','خمسين','ستين','سبعين','ثمانين','تسعين'];
+  const AR_HUND = ['','مئة','مئتان','ثلاثمئة','أربعمئة','خمسمئة','ستمئة','سبعمئة','ثمانمئة','تسعمئة'];
+  function arHundreds(n) {
+    const out = [];
+    const h = Math.floor(n / 100), r = n % 100;
+    if (h) out.push(AR_HUND[h]);
+    if (r) {
+      if (r < 10) out.push(AR_ONES[r]);
+      else if (r < 20) out.push(AR_TEENS[r - 10]);
+      else { const t = Math.floor(r / 10), o = r % 10; out.push(AR_TENS[t]); if (o) out.push(AR_ONES[o]); }
+    }
+    return out.join(' و');
+  }
+  function arNumWords(raw) {
+    let s = String(raw).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,٬\s]/g, '');
+    if (!s || !/^\d+(\.\d+)?$/.test(s)) return raw;
+    const dot = s.indexOf('.');
+    if (dot > -1) {
+      return arNumWords(s.slice(0, dot)) + ' فاصلة ' + s.slice(dot + 1).split('').map(d => AR_ONES[+d]).join(' ');
+    }
+    let n = parseInt(s, 10);
+    if (!isFinite(n)) return raw;
+    if (n === 0) return 'صفر';
+    if (n > 999999999) return raw;
+    const parts = [];
+    const mil = Math.floor(n / 1000000);
+    const th = Math.floor((n % 1000000) / 1000);
+    const rest = n % 1000;
+    if (mil) parts.push(mil === 1 ? 'مليون' : mil === 2 ? 'مليونان' : mil <= 10 ? arHundreds(mil) + ' ملايين' : arHundreds(mil) + ' مليون');
+    if (th) parts.push(th === 1 ? 'ألف' : th === 2 ? 'ألفان' : th <= 10 ? arHundreds(th) + ' آلاف' : arHundreds(th) + ' ألف');
+    if (rest) parts.push(arHundreds(rest));
+    return parts.join(' و');
+  }
+  function sayMath(t) {
+    let s = String(t || '');
+    s = s.replace(/(^|[\s(])ح\s*\/\s*/g, '$1حساب ');
+    s = s.replace(/(\d+(?:[.,]\d+)?)\s*%/g, (m, a) => ' ' + arNumWords(a) + ' في المية ');
+    s = s.replace(/[()\[\]]/g, ' ');
+    s = s.replace(/\s*[−–]\s*/g, ' ناقص ').replace(/\s+-\s+/g, ' ناقص ');
+    s = s.replace(/\s+\/\s+/g, ' على ').replace(/(\d)\s*\/\s*(\d)/g, '$1 على $2').replace(/\s*÷\s*/g, ' على ');
+    s = s.replace(/\s*=\s*/g, ' يساوي ');
+    s = s.replace(/\s*[×*]\s*/g, ' في ');
+    s = s.replace(/\s*\+\s*/g, ' زائد ');
+    s = s.replace(/(^|[\s،.:؛(])(\d+(?:[.,]\d+)?)/g, (m, pre, num) => pre + arNumWords(num));
+    return s.replace(/\s+/g, ' ').trim();
+  }
   /* نص الصوت: سطر الإجابة + الخطوات + الفكرة بس، من غير ترقيم ولا رموز ولا مصادر */
   function askSpeechText(a) {
     const lines = String(a || '').replace(/\r/g, '').split('\n').map(l => l.trim()).filter(Boolean)
@@ -2346,7 +2395,7 @@
       if (!/[.!؟?]$/.test(l)) l += '.';
       out.push(l);
     }
-    return out.join(' ').replace(/\s+/g, ' ').trim();
+    return sayMath(out.join(' ')).replace(/\s+/g, ' ').trim();
   }
   let askAudio = null;
   function askStopAudio() {
