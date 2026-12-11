@@ -260,7 +260,7 @@
     var a = d.createElement('a');
     a.id = 'lgpill';
     var toEN = cur() === 'ar';
-    a.textContent = toEN ? 'English' : 'AR';
+    a.textContent = toEN ? 'English' : 'العربية';
     if (!sameUrl) {
       a.href = t;
       a.setAttribute('hreflang', other());
@@ -297,7 +297,7 @@
       if (sameUrl) {
         e.preventDefault();
         applySwap(target);
-        a.textContent = target === 'ar' ? 'English' : 'AR';
+        a.textContent = target === 'ar' ? 'English' : 'العربية';
         a.setAttribute('aria-label', target === 'ar' ? 'Read this page in English' : 'Switch to Arabic');
       }
     });
