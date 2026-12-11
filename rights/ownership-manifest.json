@@ -7,12 +7,12 @@
  "marker": "REM-OWN-2026-7Q4N2",
  "marker_where": "First line of every HTML and JavaScript file, the owner-fingerprint meta tag, and a hidden element at the end of every page body.",
  "algorithm": "SHA-256",
- "generated_at": "2026-12-11T15:35:22+02:00",
- "source_commit": "f7d815dece57b6dd6255b86e9a31375fceb30d31",
- "source_commit_date": "2026-12-11T15:35:15+02:00",
+ "generated_at": "2026-12-11T15:38:08+02:00",
+ "source_commit": "7c8a05374663135a5869a6db5634d0772e7bc66b",
+ "source_commit_date": "2026-12-11T15:35:26+02:00",
  "scope_note": "Every tracked file except the giftree mirror under tree/ (that mirror is rewritten from the live tree app automatically) and this manifest itself.",
  "file_count": 1876,
- "total_bytes": 126264793,
+ "total_bytes": 126264771,
  "how_to_verify_ar": "نزّل الملفات من المستودع عند نسخة الالتزام (source_commit)، واحسب SHA-256 لكل ملف، وقارنها بالقيم هنا. أي ملف مطابق معناه إنه نفس النسخة اللي كانت عند صاحب الموقع في التاريخ المكتوب.",
  "how_to_verify_en": "Fetch the repository at source_commit, compute SHA-256 for each file and compare with the values below. A match means the file is the same copy the site owner had at the recorded date.",
  "files": {
@@ -701,8 +701,8 @@
    "bytes": 885
   },
   "codewithremoon/index.html": {
-   "sha256": "93c678c9ad0da4c7fbd357d22060d3c743fecfd14f6ffc0bf78e6a06fcc0463e",
-   "bytes": 81894
+   "sha256": "2db59f7374dfec3d04f46c6e2fc0d395e262eaccda8c58ec512f47443157899d",
+   "bytes": 81872
   },
   "codewithremoon/jetbrains.woff2": {
    "sha256": "2c32b9b3ee358c119e210f6f5195f9bd34894d78a785ff2e95d60e718e400af4",
