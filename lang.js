@@ -307,15 +307,25 @@
       var bar = d.createElement('div');
       bar.id = 'lgbar';
       var pos = 'position:relative;';
+      var fixedHdr = false;
       if (hdr) {
         var hh = Math.round(hdr.getBoundingClientRect().height) || 56;
-        if (getComputedStyle(hdr).position === 'fixed') pos = 'position:fixed;left:0;right:0;top:' + hh + 'px;z-index:99;';
+        if (getComputedStyle(hdr).position === 'fixed') { pos = 'position:fixed;left:0;right:0;z-index:99;'; fixedHdr = true; }
       }
       bar.style.cssText = pos + 'display:flex;align-items:center;justify-content:center;padding:6px 0;pointer-events:none;';
       a.style.cssText = 'pointer-events:auto;font:700 12.5px/1 system-ui,Tahoma,sans-serif;color:#0A1830;background:rgba(255,255,255,.94);text-decoration:none;padding:8px 16px;border-radius:999px;box-shadow:0 2px 10px rgba(10,24,48,.18);white-space:nowrap';
       bar.appendChild(a);
       if (hdr && hdr.parentNode) hdr.parentNode.insertBefore(bar, hdr.nextSibling);
       else if (d.body) d.body.insertBefore(bar, d.body.firstChild);
+      if (fixedHdr) {
+        // a fixed header can sit below a notice strip, so anchor the bar to its real bottom
+        var placeBar = function () {
+          try { bar.style.top = Math.round(hdr.getBoundingClientRect().bottom) + 'px'; } catch (e) {}
+        };
+        placeBar();
+        var n = 0, iv = setInterval(function () { placeBar(); if (++n > 20) clearInterval(iv); }, 400);
+        W.addEventListener('load', placeBar); W.addEventListener('resize', placeBar);
+      }
       return;
     }
     if (!host) { d.body.appendChild(a); return; }
