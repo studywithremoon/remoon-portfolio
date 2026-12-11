@@ -312,7 +312,14 @@
         var hh = Math.round(hdr.getBoundingClientRect().height) || 56;
         if (getComputedStyle(hdr).position === 'fixed') { pos = 'position:fixed;left:0;right:0;z-index:99;'; fixedHdr = true; }
       }
-      bar.style.cssText = pos + 'display:flex;align-items:center;justify-content:center;padding:6px 0;pointer-events:none;';
+      var bgc = 'rgba(10,9,12,.94)';
+      try {
+        var hb = hdr ? getComputedStyle(hdr).backgroundColor : '';
+        var bb = getComputedStyle(d.body).backgroundColor;
+        if (hb && hb !== 'rgba(0, 0, 0, 0)' && hb !== 'transparent') bgc = hb;
+        else if (bb && bb !== 'rgba(0, 0, 0, 0)' && bb !== 'transparent') bgc = bb;
+      } catch (e) {}
+      bar.style.cssText = pos + 'display:flex;align-items:center;justify-content:center;padding:6px 0;pointer-events:none;background:' + bgc + ';-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);';
       a.style.cssText = 'pointer-events:auto;font:700 12.5px/1 system-ui,Tahoma,sans-serif;color:#0A1830;background:rgba(255,255,255,.94);text-decoration:none;padding:8px 16px;border-radius:999px;box-shadow:0 2px 10px rgba(10,24,48,.18);white-space:nowrap';
       bar.appendChild(a);
       if (hdr && hdr.parentNode) hdr.parentNode.insertBefore(bar, hdr.nextSibling);
