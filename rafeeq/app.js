@@ -2303,6 +2303,21 @@
     const vs = askVoices();
     return vs.find(v => /^ar/i.test(v.lang)) || vs.find(v => /arabic|العربية/i.test(v.name)) || null;
   }
+  /* نص الصوت: سطر الإجابة + الخطوات + الفكرة بس، من غير ترقيم ولا رموز ولا مصادر */
+  function askSpeechText(a) {
+    const lines = String(a || '').replace(/\r/g, '').split('\n').map(l => l.trim()).filter(Boolean)
+      .filter(l => !/^(الكلام ده فين|المصادر|من المادة|صفحة\s)/.test(l));
+    const out = [];
+    for (let l of lines) {
+      l = l.replace(/^#+\s*/, '').replace(/^(\d{1,2})[.)\-]\s*/, '').replace(/^[-*•–]\s*/, '');
+      l = l.replace(/\*\*|__|`/g, '').replace(/[«»]/g, '').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, '');
+      l = l.replace(/\s+/g, ' ').trim();
+      if (!l) continue;
+      if (!/[.!؟?]$/.test(l)) l += '.';
+      out.push(l);
+    }
+    return out.join(' ').replace(/\s+/g, ' ').trim();
+  }
   let askAudio = null;
   function askStopAudio() {
     try { if (askAudio) { askAudio.pause(); askAudio.currentTime = 0; } } catch (e) {}
@@ -2312,7 +2327,7 @@
   async function askSay(txt) {
     if (askAudio) { askStopAudio(); toast(L.pick('اتوقف', 'Stopped')); return; }
     try { if (window.speechSynthesis && speechSynthesis.speaking) { speechSynthesis.cancel(); toast(L.pick('اتوقف', 'Stopped')); return; } } catch (e) {}
-    const clean = String(txt || '').replace(/\*\*/g, '').replace(/^\s*[-•–]\s*/gm, '').replace(/^\s*\d{1,2}[.)]\s*/gm, '').replace(/\s+/g, ' ').trim().slice(0, 1200);
+    const clean = askSpeechText(txt).slice(0, 1200);
     if (!clean) return toast(L.pick('مفيش كلام يتقرا', 'Nothing to read'));
     if (askState) { askState.playing = true; askState.sayErr = ''; route(); }
     try {
