@@ -2491,6 +2491,7 @@
       });
       const d = await r.json().catch(() => null);
       if (d && d.a) { askState.a = d.a; askMemSet(ck, d.a); askUse(); }
+      else if (r.status === 429 || (d && d.e === 'rate')) askState.err = 'rate';
       else if (d && d.e === 'limit') askState.err = 'cap';
       else askState.err = 'busy';
     } catch (e) { askState.err = 'net'; }
@@ -2543,8 +2544,10 @@
         <p class="muted">${T('جرّب كلمات من المادة نفسها، أو اسأل عن جزء موجود بالفعل.', 'Try words from the material itself, or ask about a part that is already there.')}</p></div>`;
     } else if (st && st.err) {
       const msg = st.err === 'cap'
-        ? T('وصلنا لحد الأسئلة المجاني النهاردة. بيتصفّر لوحده بعد نص الليل، وكل باقي رفيق شغال عادي.', 'The free questions for today are used up. They reset after midnight, and the rest of Rafeeq keeps working.')
-        : T('السيرفر مشغول دلوقتي. جرّب تاني بعد لحظة.', 'The server is busy right now. Try again in a moment.');
+        ? T('وصلت لحد الأسئلة النهاردة (٤٠ سؤال من الجهاز ده، أو حد الموقع كله). بيتصفّر لوحده بعد نص الليل، وكل باقي رفيق شغال عادي.', 'You reached today\'s question limit. It resets after midnight, and the rest of Rafeeq keeps working.')
+        : st.err === 'rate'
+          ? T('استنى دقيقة وجرّب تاني — في حد للأسئلة في الدقيقة عشان الخدمة تفضل شغالة للكل.', 'Wait a minute and try again - there is a per-minute limit so the service stays up for everyone.')
+          : T('السيرفر مشغول دلوقتي. جرّب تاني بعد لحظة.', 'The server is busy right now. Try again in a moment.');
       answer = `<div class="card askans" id="askans"><div class="askhead"><span class="askdot warn"></span>${T('مقدرناش نجهّز الجواب', 'Could not prepare the answer')}</div>
         <p class="muted">${esc(msg)}</p>
         ${st.err !== 'cap' ? `<button class="btn alt block" data-a="askRetry">${T('جرّب تاني', 'Try again')}</button>` : ''}
