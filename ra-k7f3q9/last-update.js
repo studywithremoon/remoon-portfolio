@@ -1,0 +1,35 @@
+/* © 2026 Remoon Esam. All rights reserved. */
+/* "Last update" strip. Add one entry at the top of UPDATES with each daily change:
+   the page reads the newest date and shows it, so nothing has to be edited by hand. */
+(function () {
+  var UPDATES = [
+    { d: '2026-12-10', ar: 'كورس SQL متقدم للتحليل، ٨ دروس إنجليزي', en: 'Advanced SQL for Analysis, a new 8-lesson English course', u: '/ra-k7f3q9/en/sqlpro/' },
+    { d: '2026-12-10', ar: 'أداة فحص التباين للألوان', en: 'Contrast Checker tool', u: '/ra-k7f3q9/en/contrast/' },
+    { d: '2026-12-09', ar: 'مسار التصميم الجرافيكي كامل', en: 'Full graphic design track', u: '/ra-k7f3q9/en/design/' }
+  ];
+  var AR_M = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  var EN_M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function arNum(s) {
+    return String(s).replace(/[0-9]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'[+c]; });
+  }
+  function fmt(d, lang) {
+    var p = String(d).split('-'), y = +p[0], m = +p[1], day = +p[2];
+    if (lang === 'ar') return arNum(day + ' ' + AR_M[m - 1] + ' ' + y);
+    return day + ' ' + EN_M[m - 1] + ' ' + y;
+  }
+  var lang = (document.documentElement.lang || 'ar').toLowerCase().slice(0, 2);
+  if (lang !== 'ar') lang = 'en';
+  var latest = null;
+  for (var i = 0; i < UPDATES.length; i++) {
+    if (!latest || UPDATES[i].d > latest.d) latest = UPDATES[i];
+  }
+  if (!latest) return;
+  var nodes = document.querySelectorAll('[data-last-update]');
+  for (var j = 0; j < nodes.length; j++) {
+    var a = document.createElement('a');
+    a.href = latest.u;
+    a.textContent = (lang === 'ar' ? 'آخر تحديث: ' + fmt(latest.d, 'ar') + ' — ' + latest.ar
+                                   : 'Last update: ' + fmt(latest.d, 'en') + ' — ' + latest.en);
+    nodes[j].appendChild(a);
+  }
+})();
