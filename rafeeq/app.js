@@ -1458,7 +1458,7 @@
   }
 
   /* ---------- المادة ---------- */
-  const MTABS = [['summary', 'الملخص'], ['terms', 'المصطلحات'], ['cards', 'الكروت'], ['quiz', 'اختبار'], ['ask', 'اسأل المادة'], ['exam', 'امتحان'], ['map', 'خريطة ذهنية'], ['sheet', 'ورقة مراجعة'], ['text', 'النص']];
+  const MTABS = [['summary', 'الملخص'], ['ask', 'اسأل المادة'], ['terms', 'المصطلحات'], ['cards', 'الكروت'], ['quiz', 'اختبار'], ['exam', 'امتحان'], ['map', 'خريطة ذهنية'], ['sheet', 'ورقة مراجعة'], ['text', 'النص']];
   let quiz = null, fc = null;
 
   const SUM_LEN = { short: 'قصير', med: 'متوسط', long: 'مفصل' };
@@ -1496,7 +1496,7 @@
     return `📘 ${m.title}\n\n` + d.points.map(p => '• ' + p).join('\n') + `\n\n— من تطبيق رفيق: https://remoon.is-a.dev/rafeeq/`;
   }
 
-  const tabsHtml = (id, tab) => `<div class="tabs" role="tablist">${MTABS.map(([k, t]) => `<button role="tab" aria-selected="${tab === k}" class="${tab === k ? 'on' : ''}" data-go="#/m/${id}/${k}">${t}</button>`).join('')}</div>`;
+  const tabsHtml = (id, tab) => `<div class="tabs" role="tablist">${MTABS.map(([k, t]) => `<button role="tab" aria-selected="${tab === k}" class="${tab === k ? 'on' : ''}${k === 'ask' ? ' asktab' : ''}" data-go="#/m/${id}/${k}">${k === 'ask' ? ic('spark', 14) + ' ' : ''}${t}</button>`).join('')}</div>`;
   function viewMat(id, tab) {
     const m = mat(id); if (!m) return go('#/lib');
     tab = tab || 'summary';
@@ -2303,11 +2303,40 @@
     const vs = askVoices();
     return vs.find(v => /^ar/i.test(v.lang)) || vs.find(v => /arabic|العربية/i.test(v.name)) || null;
   }
-  function askSay(txt) {
-    if (!('speechSynthesis' in window)) { toast(L.pick('المتصفح مش بيدعم القراءة الصوتية — الجواب مكتوب قدامك', 'This browser has no speech support — the answer is written above')); return; }
-    if (speechSynthesis.speaking) { speechSynthesis.cancel(); toast(L.pick('اتوقف', 'Stopped')); return; }
-    const clean = String(txt || '').replace(/\*\*/g, '').replace(/^\s*[-•–]\s*/gm, '').replace(/^\s*\d{1,2}[.)]\s*/gm, '').trim();
+  let askAudio = null;
+  function askStopAudio() {
+    try { if (askAudio) { askAudio.pause(); askAudio.currentTime = 0; } } catch (e) {}
+    askAudio = null;
+    if (askState && askState.playing) { askState.playing = false; route(); }
+  }
+  async function askSay(txt) {
+    if (askAudio) { askStopAudio(); toast(L.pick('اتوقف', 'Stopped')); return; }
+    try { if (window.speechSynthesis && speechSynthesis.speaking) { speechSynthesis.cancel(); toast(L.pick('اتوقف', 'Stopped')); return; } } catch (e) {}
+    const clean = String(txt || '').replace(/\*\*/g, '').replace(/^\s*[-•–]\s*/gm, '').replace(/^\s*\d{1,2}[.)]\s*/gm, '').replace(/\s+/g, ' ').trim().slice(0, 1200);
     if (!clean) return toast(L.pick('مفيش كلام يتقرا', 'Nothing to read'));
+    if (askState) { askState.playing = true; askState.sayErr = ''; route(); }
+    try {
+      const r = await fetch(ASK_API + 'say', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ t: clean, l: L.lang === 'en' ? 'en' : 'ar' })
+      });
+      if (!r.ok) throw new Error('tts');
+      const blob = await r.blob();
+      if (!blob.size) throw new Error('empty');
+      const a = new Audio(URL.createObjectURL(blob));
+      askAudio = a;
+      a.onended = () => { askAudio = null; if (askState) { askState.playing = false; route(); } };
+      a.onerror = () => { askAudio = null; if (askState) { askState.playing = false; askState.sayErr = 'audio'; route(); } };
+      await a.play();
+      return;
+    } catch (e) {
+      if (askState) { askState.playing = false; askState.sayErr = 'device'; route(); }
+      askSayDevice(clean);
+    }
+  }
+  function askSayDevice(clean) {
+    if (!('speechSynthesis' in window)) { toast(L.pick('الصوت مش شغال على الجهاز ده — الجواب مكتوب قدامك', 'No audio on this device — the answer is written above')); return; }
     const go = (v) => {
       try {
         const u = new SpeechSynthesisUtterance(clean.slice(0, 4000));
@@ -2387,8 +2416,9 @@
         <div class="askbody" dir="auto">${askFmt(st.a)}</div>
         ${src.length ? `<details class="asksrc"><summary>${T('الكلام ده فين في المادة', 'Where this is in the material')}</summary><ol>${src.map(s => `<li><span class="askloc">${s.sec ? esc(s.sec) : T('من المادة', 'From the material')}${s.page ? ' · ' + T('صفحة ', 'page ') + ar(s.page) : ''}</span><span class="askqt" dir="auto">${esc(s.s)}</span></li>`).join('')}</ol></details>` : ''}
         <div class="asklisten">
-          <button class="btn alt asklistenbtn" data-a="askSay">${ic('vol', 18)} ${T('اسمع الشرح', 'Listen')}</button>
-          ${st.noVoice ? `<span class="muted small">${T('صوت عربي مش متاح على الجهاز ده، فبنقرا بصوت الجهاز الافتراضي — تقدر تقرا الجواب مكتوب فوق.', 'No Arabic voice on this device, so it reads with the default voice — the answer is written above.')}</span>` : ''}
+          <button class="btn alt asklistenbtn${st.playing ? ' on' : ''}" data-a="askSay">${ic('vol', 18)} ${st.playing ? T('وقف الشرح', 'Stop') : T('اسمع الشرح', 'Listen')}</button>
+          ${st.playing ? `<span class="muted small">${T('بيشغّل الصوت…', 'Playing…')}</span>` : ''}
+          ${st.sayErr === 'device' ? `<span class="muted small">${T('الصوت مش راضي يشتغل على الجهاز ده. الجواب مكتوب فوق، وتقدر تسمعه من أي جهاز تاني.', 'Audio would not start on this device. The answer is written above, and you can listen from another device.')}</span>` : ''}
         </div>
         <div class="chips askmore">
           <button class="chip" data-a="askFollow" data-k="simpler">${T('بسّط أكتر', 'Simpler')}</button>
