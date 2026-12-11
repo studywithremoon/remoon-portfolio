@@ -119,7 +119,7 @@ function run(list,secs){set.innerHTML='';box.innerHTML='';var i=0,ans=[],left=se
   var bk=el('button','bt go','امتحان جديد');bk.type='button';bk.style.marginTop='10px';bk.onclick=home;r.appendChild(bk);box.appendChild(r)}
  show()}
 fetch('mcq.json').then(function(r){return r.json()}).then(function(d){DATA=d;home()}).catch(function(){box.textContent='تعذر تحميل الأسئلة'});
-})()</script><p class="foot">للمراجعة والتدريب</p></main></div><script src="/counter.js?v=2" defer></script><script>(function(){
+})()</script><p class="foot">للمراجعة والتدريب</p></main></div><script src="/counter.js" defer></script><script>(function(){
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 var box=document.getElementById('box'),set=document.getElementById('set');if(!box||!set)return;
