@@ -62,7 +62,7 @@ const SNIPS = {
        ['لوب', `for (let i = 1; i <= 5; i++) {\n  console.log("رقم", i, "تربيعه", i * i);\n}`],
        ['مصفوفة', `const nums = [4, 8, 15, 16, 23, 42];\nconst even = nums.filter(n => n % 2 === 0);\nconsole.log(even);\nconsole.log(nums.map(n => n * 2));\nconsole.log(nums.reduce((a, b) => a + b, 0));`]],
   html: [['صفحة بسيطة', `<h1 style="color:#6d28d9">أهلاً بيك</h1>\n<p>ده أول موقع ليك.</p>\n<button onclick="this.textContent='اتضغطت!'">اضغط</button>`],
-         ['كروت', `<style>\n .box{display:flex;gap:10px}\n .c{flex:1;padding:14px;border-radius:14px;background:#ede9fe;text-align:center}\n</style>\n<div class="box"><div class="c">١</div><div class="c">٢</div><div class="c">٣</div></div>`]]
+         ['كروت', `<style>\n .box{display:flex;gap:10px}\n .c{flex:1;padding:14px;border-radius:14px;background:#ede9fe;text-align:center}\n</style>\n<div class="box"><div class="c">1</div><div class="c">2</div><div class="c">3</div></div>`]]
 };
 let pg = { lang: lget('lang', 'js'), out: null, busy: false };
 function viewPlay() {

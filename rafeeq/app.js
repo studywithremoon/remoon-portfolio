@@ -891,7 +891,7 @@
       if ((cp >= 0xE000 && cp <= 0xF8FF) || cp >= 0xF0000) { pua++; bad++; continue; }
       if (cp < 0x20) { bad++; continue; }
       if (/[\p{L}\p{N}]/u.test(ch)) { letters++; continue; }
-      if (/[.,;:!?%()\[\]\-–—\/'"«»،؛؟…+=*&*@#_~^<>|٠-٩0-9]/.test(ch) || /[\u3000-\u303F\uFF00-\uFF65\u30FC\u2018\u2019\u201C\u201D]/.test(ch)) { punct++; continue; }
+      if (/[.,;:!?%()\[\]\-–—\/'"«»،؛؟…+=*&*@#_~^<>|0-9]/.test(ch) || /[\u3000-\u303F\uFF00-\uFF65\u30FC\u2018\u2019\u201C\u201D]/.test(ch)) { punct++; continue; }
       bad++;
     }
     const n = chars.length;
@@ -1341,7 +1341,7 @@
       </div>
       <div class="vchip" data-rv-visits hidden></div>
       <div class="qleft${qLeft() === 0 ? ' out' : ''}">${qLeft() > 0 ? QLINE() : QCAP()}</div>
-      ${due ? `<div class="card due"><div class="duetx"><b>${ar(due)} كارت مستني مراجعتك النهاردة</b><small>خد ٥ دقايق وراجعهم</small></div><button class="btn sm" data-go="#/review">راجع</button></div>` : ''}
+      ${due ? `<div class="card due"><div class="duetx"><b>${ar(due)} كارت مستني مراجعتك النهاردة</b><small>خد 5 دقايق وراجعهم</small></div><button class="btn sm" data-go="#/review">راجع</button></div>` : ''}
       <h2 class="sec">أدواتك</h2>
       <div class="grid">${TOOLS.map(([k, icn, t, d, c]) => `<a class="tile ${c}" href="#/tool/${k}"><span class="ic">${ic(icn, 22)}</span><span class="tt"><b>${t}</b><small>${d}</small></span></a>`).join('')}</div>
       <a class="tile t3" href="#/rec" style="margin-top:12px"><span class="ic">${ic('mic', 22)}</span><span class="tt"><b>مسجّل المحاضرات</b><small>سجّل أو حوّل ملف صوت وحمّله</small></span></a>
@@ -1601,7 +1601,7 @@
     return `<div class="card stat-card"><div class="score">${ar(m.cards.length)}</div><div class="muted">كارت · ${ar(due.length)} مستني المراجعة</div>
       <button class="btn block" style="margin-top:14px" data-a="studyCards" data-id="${m.id}" ${m.cards.length ? '' : 'disabled'}>ابدأ المراجعة</button>
       <button class="btn alt block sm" style="margin-top:10px" data-a="dlCards" data-id="${m.id}" ${m.cards.length ? '' : 'disabled'}>${ic('download', 16)} ${L.pick('نزّل الكروت CSV (Anki / Quizlet)', 'Export cards CSV (Anki / Quizlet)')}</button></div>
-      <div class="card"><h3>كل الكروت</h3><p class="muted small">كل كارت ليه مستوى من ١ لـ٥. اللي بتغلط فيه بيرجع أسرع، واللي عارفه بيتباعد.</p>${m.cards.map(c => `<div class="term" dir="auto"><b>${esc(String(c.front).slice(0, 60))}</b><span>${esc(c.back)}</span><i class="lvl">${ar((c.box || 0) + 1)}</i></div>`).join('') || '<p class="muted">مفيش كروت لسه.</p>'}</div>`;
+      <div class="card"><h3>كل الكروت</h3><p class="muted small">كل كارت ليه مستوى من 1 لـ5. اللي بتغلط فيه بيرجع أسرع، واللي عارفه بيتباعد.</p>${m.cards.map(c => `<div class="term" dir="auto"><b>${esc(String(c.front).slice(0, 60))}</b><span>${esc(c.back)}</span><i class="lvl">${ar((c.box || 0) + 1)}</i></div>`).join('') || '<p class="muted">مفيش كروت لسه.</p>'}</div>`;
   }
 
   function viewStudy(id) {
@@ -1624,7 +1624,7 @@
   }
 
   function viewQuiz(m) {
-    if (!quiz || quiz.id !== m.id) return `<div class="card center"><div class="big">${ic('quiz', 44)}</div><h3>اختبر نفسك</h3><p class="muted">أسئلة بتتعمل من مادتك، وكل مرة مختلفة.</p><button class="btn block" data-a="startQuiz" data-id="${m.id}">ابدأ اختبار ١٠ أسئلة</button></div>` + mistakesCard(m) + essayBlock(m);
+    if (!quiz || quiz.id !== m.id) return `<div class="card center"><div class="big">${ic('quiz', 44)}</div><h3>اختبر نفسك</h3><p class="muted">أسئلة بتتعمل من مادتك، وكل مرة مختلفة.</p><button class="btn block" data-a="startQuiz" data-id="${m.id}">ابدأ اختبار 10 أسئلة</button></div>` + mistakesCard(m) + essayBlock(m);
     if (!quiz.qs.length) return `<div class="card center"><p>المادة قصيرة أو مش كفاية لأسئلة. ضيف نص أطول.</p></div>`;
     if (quiz.i >= quiz.qs.length) {
       const pct = quiz.ok / quiz.qs.length;
@@ -1713,7 +1713,7 @@
     page(hero('ألعاب الذاكرة', 'العب وثبّت معلوماتك', true),
       `<div class="card"><h3>لاقي الزوج</h3><p class="muted">وصّل المصطلح بمعناه، الكروت بتتعمل من مادتك.</p>
       ${db.materials.filter(m => m.cards.some(c => c.kind === 'def')).map(m => `<button class="item" style="width:100%;font:inherit" data-a="startMemo" data-id="${m.id}"><span class="ic">${ic('cards', 20)}</span><span class="tx"><b>${esc(m.title)}</b></span><span class="chev">${ic('chev', 18)}</span></button>`).join('') || '<p class="muted">محتاج مادة فيها تعريفات (جمل زي «X هو ...» أو «X: ...»).</p>'}</div>
-      <div class="card center"><h3>تايمر التركيز</h3><div class="timer" id="tmv">25:00</div><div class="row2"><button class="btn" data-a="tStart">ابدأ ٢٥ دقيقة</button><button class="btn alt" data-a="tStop">وقّف</button></div><p class="muted">٢٥ دقيقة تركيز وبعدها ٥ راحة.</p></div>`, 'games');
+      <div class="card center"><h3>تايمر التركيز</h3><div class="timer" id="tmv">25:00</div><div class="row2"><button class="btn" data-a="tStart">ابدأ 25 دقيقة</button><button class="btn alt" data-a="tStop">وقّف</button></div><p class="muted">25 دقيقة تركيز وبعدها 5 راحة.</p></div>`, 'games');
     tick();
   }
   function tick() {
@@ -1721,7 +1721,7 @@
     const s = tm ? Math.max(0, Math.round((tm - Date.now()) / 1000)) : 1500;
     el.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
     if (tm && s === 0) {
-      tm = null; mark(); toast('خلص الوقت! خد راحة ٥ دقايق');
+      tm = null; mark(); toast('خلص الوقت! خد راحة 5 دقايق');
       try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {}
     } else if (tm) setTimeout(tick, 500);
   }
@@ -1934,7 +1934,7 @@
     }
     else if (a === 'startMemo') {
       const m = mat(id); const defs = NLP.shuffle(m.cards.filter(c => c.kind === 'def')).slice(0, 6);
-      if (defs.length < 3) return toast('محتاج ٣ تعريفات على الأقل');
+      if (defs.length < 3) return toast('محتاج 3 تعريفات على الأقل');
       const short = s => s.length > 42 ? s.slice(0, 40) + '…' : s;
       memo = { id, tries: 0, sel: [], cards: NLP.shuffle(defs.flatMap((c, k) => [{ k, t: c.front }, { k, t: short(c.back) }])).map(x => ({ ...x, up: false, done: false })) };
       go('#/memo'); route();
@@ -2065,9 +2065,9 @@
         <p class="muted small">الحجم: ${fmtSize(REC.blob.size)}${REC.buf ? ' · المدة: <bdi>' + fmtT(REC.buf.duration) + '</bdi>' : ''}</p>
         <div class="actions"><button class="btn alt sm" data-a="recDl" data-v="orig">${ic('download', 16)} نزّل زي ما هو</button>
         <button class="btn alt sm" data-a="recDl" data-v="wav" ${REC.buf ? '' : 'disabled'}>${ic('download', 16)} حوّل لـ WAV</button>
-        <button class="btn alt sm" data-a="recDl" data-v="wav16" ${REC.buf ? '' : 'disabled'}>${ic('download', 16)} WAV صغير (مونو ١٦ ك.هرتز)</button>
-        <button class="btn alt sm" data-a="recDl" data-v="c24" ${REC.buf && recMime() ? '' : 'disabled'}>${ic('download', 16)} ضغط (٢٤ كيلوبت)</button>
-        <button class="btn alt sm" data-a="recDl" data-v="c12" ${REC.buf && recMime() ? '' : 'disabled'}>${ic('download', 16)} ضغط أعلى (١٢ كيلوبت)</button>
+        <button class="btn alt sm" data-a="recDl" data-v="wav16" ${REC.buf ? '' : 'disabled'}>${ic('download', 16)} WAV صغير (مونو 16 ك.هرتز)</button>
+        <button class="btn alt sm" data-a="recDl" data-v="c24" ${REC.buf && recMime() ? '' : 'disabled'}>${ic('download', 16)} ضغط (24 كيلوبت)</button>
+        <button class="btn alt sm" data-a="recDl" data-v="c12" ${REC.buf && recMime() ? '' : 'disabled'}>${ic('download', 16)} ضغط أعلى (12 كيلوبت)</button>
         <button class="btn alt sm" data-a="recClear">${ic('trash', 16)} امسح</button></div>
         <p class="muted small">الضغط بيسجّل الصوت تاني بجودة أقل، فبياخد نفس مدة التسجيل. الحجم النهائي بيظهر قبل التنزيل. صيغة الضغط بتتحدد حسب متصفحك (${esc((recMime().split(';')[0] || '').replace('audio/', '') || 'غير متاح')}). مفيش MP3 هنا.</p>
         ${REC.out ? `<div class="card" style="margin-top:10px"><b>الناتج: ${esc(REC.out.name)}</b> · ${fmtSize(REC.out.blob.size)}<div class="actions" style="margin-top:8px"><button class="btn sm" data-a="recSaveOut">نزّل الناتج</button></div></div>` : ''}</div>`;
@@ -2544,7 +2544,7 @@
         <p class="muted">${T('جرّب كلمات من المادة نفسها، أو اسأل عن جزء موجود بالفعل.', 'Try words from the material itself, or ask about a part that is already there.')}</p></div>`;
     } else if (st && st.err) {
       const msg = st.err === 'cap'
-        ? T('وصلت لحد الأسئلة النهاردة (٤٠ سؤال من الجهاز ده، أو حد الموقع كله). بيتصفّر لوحده بعد نص الليل، وكل باقي رفيق شغال عادي.', 'You reached today\'s question limit. It resets after midnight, and the rest of Rafeeq keeps working.')
+        ? T('وصلت لحد الأسئلة النهاردة (40 سؤال من الجهاز ده، أو حد الموقع كله). بيتصفّر لوحده بعد نص الليل، وكل باقي رفيق شغال عادي.', 'You reached today\'s question limit. It resets after midnight, and the rest of Rafeeq keeps working.')
         : st.err === 'rate'
           ? T('استنى دقيقة وجرّب تاني — في حد للأسئلة في الدقيقة عشان الخدمة تفضل شغالة للكل.', 'Wait a minute and try again - there is a per-minute limit so the service stays up for everyone.')
           : T('السيرفر مشغول دلوقتي. جرّب تاني بعد لحظة.', 'The server is busy right now. Try again in a moment.');

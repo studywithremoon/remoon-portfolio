@@ -20,8 +20,8 @@
     manual: false,
     t: function (ar, en) { return this.lang === 'en' ? (en == null ? ar : en) : ar; },
     pick: function (ar, en) { return this.lang === 'en' ? en : ar; },
-    num: function (n) { return Number(n || 0).toLocaleString(this.lang === 'en' ? 'en-US' : 'ar-EG'); },
-    locale: function () { return this.lang === 'en' ? 'en-US' : 'ar-EG'; },
+    num: function (n) { return Number(n || 0).toLocaleString('en-US'); },
+    locale: function () { return this.lang === 'en' ? 'en-US' : 'ar-EG-u-nu-latn'; },
     dir: function () { return this.lang === 'en' ? 'ltr' : 'rtl'; },
     isArabic: function (s) { return (String(s || '').match(/[\u0600-\u06FF]/g) || []).length > (String(s || '').match(/[A-Za-z]/g) || []).length; }
   };
