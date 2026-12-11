@@ -8,8 +8,15 @@
 /tree            https://giftree.pages.dev/            302
 /tree/*          https://giftree.pages.dev/:splat     302
 /t/*             https://giftree.pages.dev/t/:splat   302
-/all-work-3d/*   /all-work/                            301
-/all-work-fx/*   /all-work/                            301
-/fx-preview/*    /all-work/                            301
+/all-work-3d/*   /work/                                301
+/all-work-fx/*   /work/                                301
+/fx-preview/*    /work/                                301
 /demo-cafe-v2/*  /demo-cafe/                           301
 /gallery/en.html /en/                                  301
+
+/all-work        /work/          301
+/all-work/*      /work/:splat    301
+/en/all-work     /en/work/       301
+/en/all-work/*   /en/work/:splat 301
+/w               /work/          301
+/w/*             /work/:splat    301
