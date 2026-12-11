@@ -2233,7 +2233,7 @@
     if (!hits.length) return { passages: [], src: [] };
     const srcTop = hits.slice(0, 3).map(h => ({ s: idx.sents[h.i], sec: idx.secs[h.i] || '', page: askPageOf(m, idx.sents[h.i]) }));
     // مادة قصيرة: نبعتها كلها عشان الجواب يبقى كامل مش مقتطفات
-    if (m.text.length <= 7000) return { passages: [m.text], src: srcTop };
+    if (m.text.length <= 12000) return { passages: [m.text], src: srcTop };
     const take = new Set();
     hits.forEach(h => { for (let k = h.i - 1; k <= h.i + 1; k++) if (k >= 0 && k < idx.sents.length) take.add(k); });
     const order = [...take].sort((a, b) => a - b);
