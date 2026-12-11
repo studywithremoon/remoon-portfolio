@@ -685,13 +685,18 @@
     if (!workers[key]) {
       workers[key] = (async () => {
         await loadScript(BASE + 'tess.min.js');
-        return window.Tesseract.createWorker(key.split('+'), 1, {
+        const w = await window.Tesseract.createWorker(key.split('+'), 1, {
           workerPath: BASE + 'tess-worker.min.js',
           corePath: BASE + 'tess-core.wasm.js',
           langPath: BASE,
           gzip: true,
           logger: m => { if (m.status === 'recognizing text' && ocrProgress) ocrProgress(m.progress); }
         });
+        /* إعدادات بتفرق كتير في العربي: نحافظ على مسافات الكلمات ونستخدم تحليل صفحة كامل */
+        try {
+          await w.setParameters({ preserve_interword_spaces: '1', tessedit_pageseg_mode: '3', textord_heavy_nr: '1' });
+        } catch (e) {}
+        return w;
       })();
     }
     return workers[key];
@@ -913,6 +918,14 @@
       .replace(/\u00ad/g, '')
       .replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '')
       .normalize('NFKC')
+      /* حروف عربية بتيجي من ملفات PDF بصيغة تانية (فارسي/أردو) فبنرجّعها للعربي */
+      .replace(/[\u06CC\u06D2\u0649]/g, 'ي')
+      .replace(/[\u06A9]/g, 'ك')
+      .replace(/[\u06BE\u06C1\u06D5\u06C0]/g, 'ه')
+      .replace(/[\u06C3]/g, 'ة')
+      .replace(/\u0640/g, '')
+      .replace(/([\u0621-\u064A])([0-9\u0660-\u0669])/g, '$1 $2')
+      .replace(/([0-9\u0660-\u0669])([\u0621-\u064A])/g, '$1 $2')
       .replace(/\u00a0/g, ' ')
       .replace(/[ \t]+/g, ' ')
       .replace(/ ?\n ?/g, '\n')
@@ -1034,7 +1047,7 @@
         // مفيش طبقة نص مقروءة (سكانر أو خط من غير خريطة حروف) → نقراها بالصورة
         try {
           onProgress(`صفحة ${p} من ${total}: بنقراها بالصورة`, (p - 0.5) / total);
-          const canvas = await renderPage(page, 2);
+          const canvas = await renderPage(page, 3);
           if (isBlankCanvas(canvas)) { pages.push(''); continue; }
           const prog = pr => onProgress(`صفحة ${p} من ${total}: بنقرا بالصورة ${Math.round((pr || 0) * 100)}%`, (p - 0.5 + (pr || 0) * 0.5) / total);
           let ocr;
@@ -1741,6 +1754,14 @@
       `<div class="stats"><div class="stat"><b>${ar(streak())}</b><small>يوم متتالي</small></div><div class="stat"><b>${ar(cards)}</b><small>كارت</small></div><div class="stat"><b>${ar(total)}</b><small>مادة</small></div></div>
       <div class="card"><h3>إحصائياتك</h3><div class="stats"><div class="stat"><b>${ar(db.materials.length)}</b><small>مادة</small></div><div class="stat"><b>${ar(cards)}</b><small>كارت</small></div><div class="stat"><b>${ar(acc)}%</b><small>دقة الاختبارات</small></div><div class="stat"><b>${ar(streak())}</b><small>يوم متتالي</small></div></div><p class="muted small">عدد الأسئلة اللي جاوبتها: ${ar(st.q)} · صح ${ar(st.c)}</p></div>
       <div class="card"><div class="cardhead"><h3>الشكل</h3><button class="chipbtn" data-a="theme">${dark ? 'نهاري' : 'ليلي'}</button></div><p class="muted small">بيفضل زي ما اخترته في كل مرة تفتح التطبيق.</p></div>
+      <div class="card"><h3>صوت الشرح</h3><p class="muted small">صوت «اسمع الشرح» في اسأل المادة. بنختار أول صوت عربي راجل على جهازك، ولو مفيش بنشغّل صوت جاهز من السيرفر.</p>
+        <select class="langsel" id="voicesel" aria-label="صوت الشرح">
+          <option value=""${!askVoicePref() ? ' selected' : ''}>تلقائي (أفضل صوت على الجهاز)</option>
+          <option value="server"${askVoicePref() === 'server' ? ' selected' : ''}>صوت السيرفر (بيشتغل على أي جهاز)</option>
+          ${askArVoices().map(v => `<option value="${esc(v.name)}"${askVoicePref() === v.name ? ' selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}
+        </select>
+        ${askArVoices().length ? '' : '<p class="muted small">مفيش أصوات عربية على الجهاز ده دلوقتي، فالصوت هيتولّد من السيرفر.</p>'}
+      </div>
       <div class="card"><h3>النسخة الاحتياطية</h3><p class="muted">كل حاجة متخزنة على موبايلك. لو هتغير الموبايل أو تمسح المتصفح، خد نسخة الأول.</p><div class="row2"><button class="btn alt" data-a="export">حفظ نسخة</button><button class="btn alt" data-a="import">استرجاع نسخة</button></div><input type="file" id="imp" accept="application/json" hidden></div>
       <div class="card"><h3>عن رفيق</h3><p>تطبيق مذاكرة مجاني للكل. بيلخص ويعمل كروت وأسئلة وخطة، وكله شغال على جهازك من غير حساب. موادك مش بتتبعت لأي مكان، ما عدا حاجة واحدة: لما تسأل في «اسأل المادة» سؤالك ومقتطفات من مادتك بيتبعتوا للسيرفر عشان يجهّز الجواب، ومش بيتحفظوا ولا بيتسجلوا.</p><p class="muted small">التلخيص والأسئلة بتتعمل بطرق تحليل نص على الجهاز، فالنتيجة بتبقى أحسن مع النصوص الواضحة والمرتبة.</p></div>
       ${supportCard()}
@@ -1776,6 +1797,7 @@
   function go(h) { if (location.hash === h) route(); else location.hash = h; }
 
   document.addEventListener('change', e => {
+    if (e.target && e.target.id === 'voicesel') { askSetVoice(e.target.value); toast('اتحفظ'); return; }
     const el = e.target.closest('[data-a="matLang"]');
     if (!el) return;
     const m = mat(el.dataset.id); if (!m) return;
@@ -2303,6 +2325,14 @@
     const vs = askVoices();
     return vs.find(v => /^ar/i.test(v.lang)) || vs.find(v => /arabic|العربية/i.test(v.name)) || null;
   }
+  /* أصوات عربية على الجهاز، والراجل منها بالأول */
+  const ASK_MALE = /(maged|naayf|hamed|tarek|tarik|kareem|karim|majed|abdullah|omar|ali|male|رجل|مذكر)/i;
+  function askArVoices() {
+    return askVoices().filter(v => /^ar/i.test(v.lang) || /arabic|العربية/i.test(v.name));
+  }
+  function askMaleVoice() { return askArVoices().find(v => ASK_MALE.test(v.name)) || null; }
+  function askVoicePref() { try { return localStorage.getItem('rafeeq.voice') || ''; } catch (e) { return ''; } }
+  function askSetVoice(v) { try { localStorage.setItem('rafeeq.voice', v); } catch (e) {} }
   /* نص الصوت: سطر الإجابة + الخطوات + الفكرة بس، من غير ترقيم ولا رموز ولا مصادر */
   function askSpeechText(a) {
     const lines = String(a || '').replace(/\r/g, '').split('\n').map(l => l.trim()).filter(Boolean)
@@ -2329,6 +2359,11 @@
     try { if (window.speechSynthesis && speechSynthesis.speaking) { speechSynthesis.cancel(); toast(L.pick('اتوقف', 'Stopped')); return; } } catch (e) {}
     const clean = askSpeechText(txt).slice(0, 1200);
     if (!clean) return toast(L.pick('مفيش كلام يتقرا', 'Nothing to read'));
+    const pref = askVoicePref();
+    const chosen = pref && pref !== 'server' ? (askVoices().find(v => v.name === pref) || null) : null;
+    const autoMale = !pref ? askMaleVoice() : null;
+    const device = chosen || autoMale;
+    if (device) { askSayDevice(clean, device); return; }
     if (askState) { askState.playing = true; askState.sayErr = ''; route(); }
     try {
       const r = await fetch(ASK_API + 'say', {
@@ -2350,7 +2385,7 @@
       askSayDevice(clean);
     }
   }
-  function askSayDevice(clean) {
+  function askSayDevice(clean, forced) {
     if (!('speechSynthesis' in window)) { toast(L.pick('الصوت مش شغال على الجهاز ده — الجواب مكتوب قدامك', 'No audio on this device — the answer is written above')); return; }
     const go = (v) => {
       try {
@@ -2366,7 +2401,7 @@
         route();
       }
     };
-    let v = askArVoice();
+    let v = forced || askArVoice();
     if (!v && !askVoices().length && 'onvoiceschanged' in speechSynthesis) {
       let done = false;
       const fin = () => { if (done) return; done = true; go(askArVoice()); };
