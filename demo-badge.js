@@ -23,17 +23,35 @@
   strip.setAttribute('role','note');
   strip.innerHTML='<b>'+(en?'Demo sample':'نموذج تجريبي')+'</b> · '+(en?'this page shows a design. The business, the address and the phone number are placeholders, not a real business.':'الصفحة دي لعرض التصميم. اسم النشاط والعنوان ورقم التليفون للعرض بس، مش نشاط حقيقي.')
     +' <a href="https://wa.me/201223352462" target="_blank" rel="noopener" style="color:#ffd479;text-decoration:underline;white-space:nowrap">'+(en?'Want a site like this? Message us':'عايز موقع زيك؟ كلّمنا')+'</a>';
+  function shiftTop(){
+    var sh=strip.getBoundingClientRect().height||34;
+    var els=document.querySelectorAll('body *');
+    for(var i=0;i<els.length;i++){var e=els[i];
+      if(e===strip||strip.contains(e))continue;
+      var cs=getComputedStyle(e);if(cs.position!=='fixed'&&cs.position!=='sticky')continue;
+      if(cs.display==='none'||cs.visibility==='hidden')continue;
+      var r=e.getBoundingClientRect();
+      if(r.height<10||r.height>window.innerHeight*0.5)continue;
+      if(!e.hasAttribute('data-dmb-top'))e.setAttribute('data-dmb-top',cs.top);
+      var ot=parseFloat(e.getAttribute('data-dmb-top'));
+      if(isNaN(ot)||ot>200)continue;
+      var want=(ot+sh)+'px';
+      if(e.style.top!==want)e.style.top=want;
+    }
+  }
   function place(){
     if(!strip.parentNode) document.body.insertBefore(strip,document.body.firstChild);
     var h=strip.getBoundingClientRect().height||34;
     if(document.body.style.paddingTop!==h+'px') document.body.style.paddingTop=h+'px';
+    shiftTop();
   }
   place();
+  setTimeout(place,400);setTimeout(place,1500);setTimeout(place,3000);
 
   var a=document.createElement('a');a.className='dmb';a.href=base+'all-work/';a.setAttribute('aria-label',T.s);a.innerHTML='<i></i>'+T.b+'<span>· '+T.p+'</span>';
   document.body.appendChild(a);
   function lift(){a.style.bottom='12px';var r=a.getBoundingClientRect(),need=0,els=document.querySelectorAll('body *');for(var i=0;i<els.length;i++){var e=els[i];if(e===a||a.contains(e)||e===strip)continue;var cs=getComputedStyle(e);if(cs.position!=='fixed'&&cs.position!=='sticky')continue;if(cs.visibility==='hidden'||cs.display==='none')continue;var q=e.getBoundingClientRect();if(q.width<40||q.height<18)continue;if(q.bottom>window.innerHeight-8||q.left<window.innerWidth/2&&q.bottom>window.innerHeight-70){need=Math.max(need,window.innerHeight-q.top+8)}}if(need>0)a.style.bottom=need+'px'}
-  lift();setTimeout(lift,300);setTimeout(lift,1200);setTimeout(lift,2500);setTimeout(lift,4000);window.addEventListener('resize',lift);window.addEventListener('load',place);
+  lift();setTimeout(lift,300);setTimeout(lift,1200);setTimeout(lift,2500);setTimeout(lift,4000);window.addEventListener('resize',lift);window.addEventListener('resize',place);window.addEventListener('load',place);
   var __dmbScroll=0,tm;window.addEventListener('scroll',function(){a.classList.add('hid');clearTimeout(tm);tm=setTimeout(function(){a.classList.remove('hid')},700)},{passive:true});
   var f=document.createElement('div');f.className='dmf';f.dir=en?'ltr':'rtl';
   f.innerHTML=T.s+'<br>'+T.f+' <b>Remoon Esam</b><br><a href="'+base+'all-work/">'+T.p+'</a><a href="'+base+'cv/">'+T.c+'</a><a href="https://wa.me/201223352462" rel="noopener">'+T.h+'</a>';
