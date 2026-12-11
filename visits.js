@@ -1,8 +1,9 @@
 /* © 2026 Remoon Esam. All rights reserved. */
 /* Fills the small "visits to this site so far" line from the site counter.
-   The number is read once per browser session; the last number seen is kept in
-   localStorage so it paints instantly on the next visit. If the counter cannot
-   be reached the line still shows, with a dash when no number is known yet. */
+   The number is read once per browser session, and the last number seen is kept
+   in localStorage so it paints instantly on later visits. The line only ever
+   appears with a real number: if the counter does not answer within two seconds
+   and nothing is known yet, the line stays hidden. */
 (function () {
   var p = document.querySelector('p.visits');
   var n = document.getElementById('pvnum');
@@ -16,28 +17,32 @@
     p.removeAttribute('hidden');
     return true;
   }
-  function dash() {
-    if (!n.textContent) n.textContent = '—';
-    p.removeAttribute('hidden');
-  }
   var sess = 0, last = 0;
   try { sess = +(sessionStorage.getItem(SKEY) || 0); } catch (e) {}
   try { last = +(localStorage.getItem(LKEY) || 0); } catch (e) {}
   if (sess >= 2000 && show(sess)) return;
-  if (last >= 2000) show(last);
-  function got(t) {
-    if (!(t >= 2000)) return false;
-    try { sessionStorage.setItem(SKEY, String(t)); } catch (e) {}
-    try { localStorage.setItem(LKEY, String(t)); } catch (e) {}
-    return show(t);
-  }
-  function go(tries) {
-    try {
-      fetch(URL, { credentials: 'omit' })
-        .then(function (r) { return r.json(); })
-        .then(function (o) { if (!got(+o.total)) { if (tries > 0) setTimeout(function () { go(tries - 1); }, 2500); else dash(); } })
-        .catch(function () { if (tries > 0) setTimeout(function () { go(tries - 1); }, 2500); else dash(); });
-    } catch (e) { dash(); }
-  }
-  go(1);
+  show(last);
+  var ctrl = null, timer = null;
+  try {
+    if (typeof AbortController !== 'undefined') {
+      ctrl = new AbortController();
+      timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 2000);
+    }
+  } catch (e) {}
+  var opts = { credentials: 'omit' };
+  if (ctrl) opts.signal = ctrl.signal;
+  function done() { if (timer) { clearTimeout(timer); timer = null; } }
+  try {
+    fetch(URL, opts)
+      .then(function (r) { return r.json(); })
+      .then(function (o) {
+        var t = +o.total;
+        if (!(t >= 2000)) return;
+        try { sessionStorage.setItem(SKEY, String(t)); } catch (e) {}
+        try { localStorage.setItem(LKEY, String(t)); } catch (e) {}
+        show(t);
+      })
+      .catch(function () {})
+      .then(done);
+  } catch (e) { done(); }
 })();
