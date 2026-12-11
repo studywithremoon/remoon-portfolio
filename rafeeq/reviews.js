@@ -358,30 +358,8 @@
   function loginScreen(host, msg) {
     host.innerHTML =
       '<div class="card rv-adm"><h3>لوحة الآراء</h3>' +
-      '<p class="muted">اكتب إيميل المالك، هنبعتلك لينك دخول عليه. مفيش كلمة سر.</p>' +
-      '<input id="adc" class="rv-in" type="email" placeholder="name@example.com" autocomplete="email" dir="ltr">' +
-      '<button class="btn block" id="adcGo" type="button">ابعتلي لينك الدخول</button>' +
+      '<p class="muted">لوحة الآراء بتتفتح من لوحة Supabase مباشرة.</p>' +
       '<p class="rv-msg' + (msg ? ' bad' : '') + '" id="adcMsg" role="status">' + (msg ? esc(msg) : '') + '</p></div>';
-    host.querySelector('#adcGo').addEventListener('click', function () {
-      var em = host.querySelector('#adc').value.trim();
-      var m = host.querySelector('#adcMsg');
-      if (!em) { m.textContent = 'اكتب الإيميل الأول.'; m.className = 'rv-msg bad'; return; }
-      m.className = 'rv-msg'; m.textContent = 'بنراجع الإيميل...';
-      rpc('lm_can_request', { p_email: em }).then(function (ok) {
-        if (ok !== true) { m.textContent = 'الإيميل ده مش إيميل المالك.'; m.className = 'rv-msg bad'; return; }
-        try { localStorage.setItem('auth_next', location.pathname); } catch (e) {}
-        m.textContent = 'بنبعت...';
-        return fetch(authBase() + '/auth/v1/otp', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', apikey: KEY },
-          body: JSON.stringify({ email: em, create_user: false, gotrue_meta_security: {}, redirect_to: location.origin + location.pathname })
-        }).then(function (r) {
-          if (!r.ok) throw new Error('send');
-          m.className = 'rv-msg';
-          m.textContent = 'اتبعت اللينك على الإيميل. افتحه من نفس الجهاز وهتدخل تلقائي.';
-        });
-      }).catch(function () { m.textContent = 'مش قادر أبعت اللينك، جرّب تاني.'; m.className = 'rv-msg bad'; });
-    });
   }
 
   function panel(host, tab) {

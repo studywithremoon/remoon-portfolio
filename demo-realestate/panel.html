@@ -87,10 +87,9 @@ footer b{color:var(--gold)}
   <div class="login" id="loginBox">
     <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
     <h1>دخول المالك</h1>
-    <p>اكتب إيميلك، هنبعتلك لينك دخول عليه. بعد الدخول تقدر تضيف وتعدل وتمسح العقارات، والتعديل يظهر على الموقع في نفس اللحظة.</p>
+    <p>لوحة العقارات والآراء بتتفتح من لوحة Supabase مباشرة.</p>
     <div class="err" id="loginErr">الإيميل ده مش إيميل المالك.</div>
-    <input type="email" id="email" placeholder="name@example.com" aria-label="الإيميل" style="letter-spacing:0;font-size:15px;text-align:left;direction:ltr">
-    <button class="btn w" id="loginBtn">ابعتلي لينك الدخول</button>
+    <p style="font-size:13.5px;line-height:1.9;opacity:.85;margin:6px 0 0">لوحة الآراء بتتفتح من لوحة Supabase مباشرة.</p>
     <div id="sentBox" style="display:none;margin-top:14px;color:#0f766e;font-weight:700;font-size:13.5px;line-height:1.8">اتبعت اللينك على إيميلك. افتحه من نفس الجهاز وهتدخل تلقائي.</div>
   </div>
   <div id="panel" style="display:none">
@@ -210,16 +209,16 @@ async function sendLink(){
   const em=$('email').value.trim();
   if(!em){showErr('اكتب الإيميل الأول');return}
   $('loginErr').style.display='none';$('sentBox').style.display='none';
-  $('loginBtn').disabled=true;$('loginBtn').textContent='بنبعت…';
+  var __lb=$('loginBtn');if(__lb){__lb.disabled=true;__lb.textContent='بنبعت…'}
   try{
     try{localStorage.setItem('auth_next',location.pathname)}catch(e){}
     const ok=await fetch(SB+'/rest/v1/rpc/lm_can_request',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_email:em})}).then(r=>r.json());
     if(ok!==true){showErr('الإيميل ده مش إيميل المالك.');return}
-    const r=await fetch(SB+'/auth/v1/otp',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({email:em,create_user:true,gotrue_meta_security:{},redirect_to:location.origin+location.pathname})});
+    showErr('الدخول من الموقع متوقف. لوحة الآراء بتتفتح من Supabase.');return;
     if(!r.ok){showErr('مش قادر أبعت اللينك، جرّب تاني');return}
     $('sentBox').style.display='block';
   }catch(e){showErr('مشكلة اتصال، جرّب تاني')}
-  finally{$('loginBtn').disabled=false;$('loginBtn').textContent='ابعتلي لينك الدخول'}
+  finally{if(__lb){__lb.disabled=false;__lb.textContent='ابعتلي لينك الدخول'}}
 }
 async function boot(){
   storeFromHash();
@@ -233,8 +232,8 @@ async function boot(){
     showLogin();showErr('مشكلة في التحقق، جرّب تحدّث الصفحة.');
   }
 }
-$('loginBtn').onclick=sendLink;
-$('email').addEventListener('keydown',e=>{if(e.key==='Enter')sendLink()});
+var __lb2=$('loginBtn');if(__lb2)__lb2.onclick=sendLink;
+var __em=$('email');if(__em)__em.addEventListener('keydown',e=>{if(e.key==='Enter')sendLink()});
 $('outBtn').onclick=()=>{setS(null);location.reload()};
 $('addBtn').onclick=()=>openForm(null);
 $('cancelBtn').onclick=()=>{$('form').classList.remove('open');EDIT_ID=null};

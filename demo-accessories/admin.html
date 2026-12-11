@@ -1,7 +1,7 @@
 <!doctype html><!-- © 2026 ريمون عصام — مصر. جميع الحقوق محفوظة. -->
 <html lang="ar" dir="rtl"><head>
 <script src="/gh-noindex.js?v=1"></script><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://remoon-counter.pages.dev https://remoon-counter.pages.dev 'sha256-Rb+24FKqYifmmGmE5TBAH9N4f3D99xz1jci8qL6AXws='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://giftree.pages.dev https://*.supabase.co https://remoon-counter.pages.dev; media-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://remoon-counter.pages.dev https://remoon-counter.pages.dev 'sha256-txSaQ+Gaj1iDAXGOjTmZ78n4cGNcKW/Bl7EUgWXQqP0='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://giftree.pages.dev https://*.supabase.co https://remoon-counter.pages.dev; media-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>إدارة المتجر</title><link rel="icon" href="/icon.svg" type="image/svg+xml"><meta name="description" content="لوحة إدارة المتجر: إضافة المنتجات ومراجعة الطلبات.">
 <style>
 *{box-sizing:border-box;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
@@ -27,11 +27,7 @@ label{font-size:12.5px;font-weight:700;color:#6b6257;display:block;margin-top:6p
 </head><body>
 <h1>إدارة المتجر</h1>
 
-<div id="login" class="box hide">
-  <div style="font-size:13.5px;line-height:1.8;margin-bottom:10px">اكتب إيميلك، هنبعتلك رابط دخول على الإيميل. من غير باسورد.</div>
-  <label>الإيميل</label><input id="em" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
-  <button data-act="sendLink">ابعتلي رابط الدخول</button>
-  <div class="msg" id="lm"></div>
+<div id="login" class="box hide"><div style="font-size:13.5px;line-height:1.8">لوحة المتجر بتتفتح من Supabase مباشرة.</div><div class="msg" id="lm"></div></div>
 </div>
 
 <div id="sent" class="box hide">
@@ -106,7 +102,7 @@ async function sendLink(){
     if(ok!==true){$('#lm').textContent='الإيميل ده مش مربوط بإدارة المتجر.';return}
     $('#lm').textContent='بنبعت...';
     const RED=location.origin+location.pathname;
-    const r=await fetch(SB+'/auth/v1/otp',{method:'POST',headers:{apikey:SK,'Content-Type':'application/json'},body:JSON.stringify({email:em,create_user:true,gotrue_meta_security:{},redirect_to:RED})});
+    $('#lm').textContent='الدخول من الموقع متوقف.';return;
     if(!r.ok){const t=await r.text();$('#lm').textContent='مش قادر أبعت الرابط: '+t.slice(0,120);return}
     $('#login').classList.add('hide');$('#sent').classList.remove('hide');
   }catch(e){$('#lm').textContent='مشكلة اتصال، جرب تاني'}
