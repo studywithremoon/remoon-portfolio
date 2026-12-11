@@ -63,13 +63,10 @@
     h.setAttribute('dir', I.dir());
     h.setAttribute('data-lang', I.lang);
     if (I.lang === 'en') {
-      document.title = 'Rafeeq — your study companion';
       var d = document.querySelector('meta[name="description"]');
       if (d) d.setAttribute('content', 'Free study app: add your material or upload a PDF and Rafeeq builds a summary, review cards, quizzes and a study plan on your phone.');
       var t = document.querySelector('meta[name="theme-color"]');
       if (t) t.setAttribute('content', '#4c1d95');
-    } else {
-      document.title = 'رفيق — رفيق المذاكرة';
     }
   }
 
