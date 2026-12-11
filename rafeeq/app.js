@@ -1060,9 +1060,13 @@
     }
 
     const joined = pages.filter(Boolean).join('\n\n');
+    const pageAt = [];
+    let off = 0;
+    pages.forEach((t, i) => { if (t) { pageAt.push([i + 1, off]); off += t.length + 2; } });
     return {
       text: joined,
       meta: {
+        pageAt,
         pages: doc.numPages,
         readPages: total,
         truncated: doc.numPages > total,
@@ -1280,6 +1284,7 @@
     check: '<path d="M20 6L9 17l-5-5"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     download: '<path d="M12 4v11M8 11l4 4 4-4"/><path d="M5 20h14"/>',
+    vol: '<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9a4 4 0 0 1 0 6M20 6a8 8 0 0 1 0 12"/>',
     chev: '<path d="M15 5l-7 7 7 7"/>'
   };
   const ic = (n, sz = 24) => `<svg class="svg" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n] || ''}</svg>`;
@@ -1737,7 +1742,7 @@
       <div class="card"><h3>إحصائياتك</h3><div class="stats"><div class="stat"><b>${ar(db.materials.length)}</b><small>مادة</small></div><div class="stat"><b>${ar(cards)}</b><small>كارت</small></div><div class="stat"><b>${ar(acc)}%</b><small>دقة الاختبارات</small></div><div class="stat"><b>${ar(streak())}</b><small>يوم متتالي</small></div></div><p class="muted small">عدد الأسئلة اللي جاوبتها: ${ar(st.q)} · صح ${ar(st.c)}</p></div>
       <div class="card"><div class="cardhead"><h3>الشكل</h3><button class="chipbtn" data-a="theme">${dark ? 'نهاري' : 'ليلي'}</button></div><p class="muted small">بيفضل زي ما اخترته في كل مرة تفتح التطبيق.</p></div>
       <div class="card"><h3>النسخة الاحتياطية</h3><p class="muted">كل حاجة متخزنة على موبايلك. لو هتغير الموبايل أو تمسح المتصفح، خد نسخة الأول.</p><div class="row2"><button class="btn alt" data-a="export">حفظ نسخة</button><button class="btn alt" data-a="import">استرجاع نسخة</button></div><input type="file" id="imp" accept="application/json" hidden></div>
-      <div class="card"><h3>عن رفيق</h3><p>تطبيق مذاكرة مجاني للكل. بيلخص ويعمل كروت وأسئلة وخطة، وكله شغال على جهازك من غير حساب ومن غير ما موادك تتبعت لأي مكان.</p><p class="muted small">التلخيص والأسئلة بتتعمل بطرق تحليل نص على الجهاز، فمفيش حاجة بتتبعت لأي مكان، فالنتيجة بتبقى أحسن مع النصوص الواضحة والمرتبة.</p></div>
+      <div class="card"><h3>عن رفيق</h3><p>تطبيق مذاكرة مجاني للكل. بيلخص ويعمل كروت وأسئلة وخطة، وكله شغال على جهازك من غير حساب. موادك مش بتتبعت لأي مكان، ما عدا حاجة واحدة: لما تسأل في «اسأل المادة» سؤالك ومقتطفات من مادتك بيتبعتوا للسيرفر عشان يجهّز الجواب، ومش بيتحفظوا ولا بيتسجلوا.</p><p class="muted small">التلخيص والأسئلة بتتعمل بطرق تحليل نص على الجهاز، فالنتيجة بتبقى أحسن مع النصوص الواضحة والمرتبة.</p></div>
       ${supportCard()}
       <button class="btn danger block" data-a="wipe">امسح كل البيانات</button>`, 'me');
     const imp = document.getElementById('imp');
@@ -1827,7 +1832,18 @@
     else if (a === 'studyCards') { fc = null; go('#/study/' + id); }
     else if (a === 'flip') { fc.flip = !fc.flip; route(); }
     else if (a === 'rate0' || a === 'rate1') { const c = fc.list[fc.i]; rate(c, a === 'rate1'); if (a === 'rate1') fc.ok++; fc.i++; fc.flip = false; mark(); save(); route(); }
-    else if (a === 'askGo') { const box = document.getElementById('askq'); askState = { id: h[1], q: box ? box.value : '' }; mark(); route(); }
+    else if (a === 'askGo') { const m = mat(h[1]); const box = document.getElementById('askq'); if (m) askRun(m, box ? box.value : ''); }
+    else if (a === 'askPick') { const m = mat(h[1]); if (m) askRun(m, el.dataset.q || ''); }
+    else if (a === 'askRetry') { const m = mat(h[1]); if (m && askState) askRun(m, askState.lastQ || askState.q, askState.prev, askState.prevQ); }
+    else if (a === 'askSay') { if (askState && askState.a) askSay(askState.a); }
+    else if (a === 'askFollow') {
+      const m = mat(h[1]); if (!m || !askState) return;
+      const k = el.dataset.k;
+      const ask = L.lang === 'en'
+        ? ({ simpler: 'Explain it more simply, in plain words, using the same material.', example: 'Give a concrete example from the same material.', why: 'Explain why in more detail: the cause and the effect.' }[k] || '')
+        : ({ simpler: 'بسّط الشرح أكتر، بالعامية، وبمثال بسيط من نفس المادة.', example: 'اديني مثال عملي من نفس المادة يوضح الفكرة.', why: 'اشرح «ليه» بالتفصيل: إيه السبب وإيه النتيجة.' }[k] || '');
+      if (ask) askRun(m, ask, askState.a, askState.q);
+    }
     else if (a === 'speak') { const m = mat(h[1]); speak(el.dataset.kind === 'card' ? (fc && fc.list && fc.list[fc.i] ? (fc.flip ? fc.list[fc.i].back : fc.list[fc.i].front) : '') : (m ? summaryText(m) : '')); }
     else if (a === 'speakStop') { try { speechSynthesis.cancel(); } catch (e) {} toast('اتوقف'); }
     else if (a === 'docSum') { const m = mat(h[1]); if (m) exportWord(m); }
@@ -2107,8 +2123,13 @@
     else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme', 'dark');
   } catch (e) {}
 
-  /* ---------- اسأل المادة (بحث محلي) ---------- */
-  let askState = null;
+  /* ---------- اسأل المادة: جواب وشرح من نص المادة ---------- */
+  const ASK_API = 'https://rafeeq-ask.khedma-app.workers.dev/';
+  const ASK_LIMIT = 40;                 // أقصى أسئلة في اليوم من الجهاز
+  const ASK_DKEY = 'rafeeq.askday';
+  const ASK_MKEY = 'rafeeq.askmem';
+  let askState = null;                  // {id, q, a, err, busy, src, prev, prevQ}
+
   const ASK_STOP = new Set(['من','في','على','عن','الى','إلى','هو','هي','ما','اي','أي','كيف','ليه','لماذا','امتى','متى','ايه','إيه','و','او','أو','ان','أن','كان','كانت','ده','دي','اللي','التي','الذي','هل','the','of','and','is','are','what','how','why','when','with']);
   function normAr(v) {
     return String(v || '').toLowerCase()
@@ -2127,40 +2148,272 @@
     }
     return sents.map(sn => { const at = text.indexOf(sn); let cur = ''; for (const h of heads) { if (h.pos <= at) cur = h.title; else break; } return cur; });
   }
-  function askMaterial(m, q) {
-    const terms = normAr(q).split(' ').filter(w => w.length > 1 && !ASK_STOP.has(w));
-    const sents = NLP.splitSentences(m.text).filter(x => x.trim().length > 15);
-    if (!terms.length || !sents.length) return [];
+
+  /* فهرس المادة مرة واحدة، وبيتبني تاني لو النص اتغير */
+  function askIndex(m) {
+    const key = m.id + ':' + m.text.length;
+    if (askIndex.c && askIndex.c.key === key) return askIndex.c.v;
+    const sents = NLP.splitSentences(m.text).map(x => x.trim()).filter(x => x.length > 15);
     const secs = sectionIndex(m.text, sents);
-    const N = sents.length, df = new Map();
+    const df = new Map();
     const docs = sents.map(x => {
       const ws = normAr(x).split(' ').filter(w => w.length > 1 && !ASK_STOP.has(w));
       const tf = new Map(); ws.forEach(w => tf.set(w, (tf.get(w) || 0) + 1));
       [...new Set(ws)].forEach(w => df.set(w, (df.get(w) || 0) + 1));
       return { x, tf, len: ws.length, n: normAr(x) };
     });
-    const avg = docs.reduce((a, d) => a + d.len, 0) / N || 1;
+    const avg = docs.reduce((a, d) => a + d.len, 0) / (docs.length || 1) || 1;
+    const v = { sents, secs, docs, df, avg, N: docs.length };
+    askIndex.c = { key, v };
+    return v;
+  }
+
+  /* اختيار أقرب جمل لسؤال الطالب (BM25) */
+  function askHits(idx, q, top) {
+    const terms = normAr(q).split(' ').filter(w => w.length > 1 && !ASK_STOP.has(w));
+    if (!terms.length || !idx.N) return [];
     const k1 = 1.4, b = 0.75;
-    return docs.map((d, i) => {
+    return idx.docs.map((d, i) => {
       let score = 0;
       for (const t of terms) {
         const f = d.tf.get(t) || 0;
         if (!f) continue;
-        const idf = Math.log(1 + (N - (df.get(t) || 0) + 0.5) / ((df.get(t) || 0) + 0.5));
-        score += idf * (f * (k1 + 1)) / (f + k1 * (1 - b + b * d.len / avg));
+        const dfv = idx.df.get(t) || 0;
+        const idf = Math.log(1 + (idx.N - dfv + 0.5) / (dfv + 0.5));
+        score += idf * (f * (k1 + 1)) / (f + k1 * (1 - b + b * d.len / idx.avg));
       }
       if (!score) for (const t of terms) if (t.length > 3 && d.n.includes(t)) score += 0.35;
-      return { i, score, s: d.x, sec: secs[i] || '' };
-    }).filter(r => r.score > 0).sort((a, b2) => b2.score - a.score).slice(0, 3);
+      return { i, score };
+    }).filter(r => r.score > 0).sort((a, b2) => b2.score - a.score).slice(0, top || 6);
   }
+
+  /* رقم الصفحة التقريبي في الـPDF (لو الملف اتقرا من PDF) */
+  function askPageOf(m, s) {
+    const pa = m.meta && m.meta.pageAt;
+    if (!pa || !pa.length) return 0;
+    const at = m.text.indexOf(s);
+    if (at < 0) return 0;
+    let page = 0;
+    for (let i = 0; i < pa.length; i++) { if (pa[i][1] <= at) page = pa[i][0]; else break; }
+    return page;
+  }
+
+  /* المقتطفات اللي بتتبعت + المصادر اللي بتتعرض */
+  function askContext(m, q) {
+    const idx = askIndex(m);
+    const hits = askHits(idx, q, 8);
+    if (!hits.length) return { passages: [], src: [] };
+    const srcTop = hits.slice(0, 3).map(h => ({ s: idx.sents[h.i], sec: idx.secs[h.i] || '', page: askPageOf(m, idx.sents[h.i]) }));
+    // مادة قصيرة: نبعتها كلها عشان الجواب يبقى كامل مش مقتطفات
+    if (m.text.length <= 7000) return { passages: [m.text], src: srcTop };
+    const take = new Set();
+    hits.forEach(h => { for (let k = h.i - 1; k <= h.i + 1; k++) if (k >= 0 && k < idx.sents.length) take.add(k); });
+    const order = [...take].sort((a, b) => a - b);
+    const runs = []; let cur = [];
+    order.forEach(k => {
+      if (cur.length && k === cur[cur.length - 1] + 1) cur.push(k);
+      else { if (cur.length) runs.push(cur); cur = [k]; }
+    });
+    if (cur.length) runs.push(cur);
+    const passages = [];
+    let total = 0;
+    for (const run of runs) {
+      let txt = run.map(k => idx.sents[k]).join(' ');
+      const sec = idx.secs[run[0]] || '';
+      if (sec) txt = '«' + sec + '»: ' + txt;
+      if (total + txt.length > 7000) break;
+      total += txt.length;
+      passages.push(txt);
+      if (passages.length >= 6) break;
+    }
+    return { passages, src: srcTop };
+  }
+
+  /* عدّاد أسئلة اليوم على الجهاز */
+  function askDay() {
+    const today = new Date().toISOString().slice(0, 10);
+    let d = null;
+    try { d = JSON.parse(localStorage.getItem(ASK_DKEY) || 'null'); } catch (e) {}
+    if (!d || d.d !== today || typeof d.n !== 'number') { d = { d: today, n: 0 }; try { localStorage.setItem(ASK_DKEY, JSON.stringify(d)); } catch (e) {} }
+    return d;
+  }
+  const askLeft = () => Math.max(0, ASK_LIMIT - askDay().n);
+  function askUse() { const d = askDay(); d.n++; try { localStorage.setItem(ASK_DKEY, JSON.stringify(d)); } catch (e) {} }
+
+  /* أجوبة اتسألت قبل كده على نفس الجهاز */
+  function askMem() { try { return JSON.parse(localStorage.getItem(ASK_MKEY) || '{}'); } catch (e) { return {}; } }
+  function askMemGet(k) { const o = askMem(); return typeof o[k] === 'string' ? o[k] : ''; }
+  function askMemSet(k, v) {
+    const o = askMem(); const ks = Object.keys(o);
+    if (ks.length > 80) delete o[ks[0]];
+    o[k] = v;
+    try { localStorage.setItem(ASK_MKEY, JSON.stringify(o)); } catch (e) {}
+  }
+  const askKey = (m, q, prev) => m.id + '|' + (prev ? '1|' : '0|') + normAr(q).slice(0, 140);
+
+  /* أمثلة أسئلة من المادة نفسها */
+  function askExamples(m) {
+    const out = [];
+    if (L.lang === 'ar') {
+      out.push('لخّصلي أهم حاجة في المادة');
+      const k = (NLP.keywords(m.text, 6) || []).map(x => x.word).filter(w => w && w.length > 3 && !ASK_STOP.has(w));
+      if (k[0]) out.push('إيه المقصود بـ«' + k[0] + '»؟');
+      if (k[1] && k[2]) out.push('إيه الفرق بين «' + k[1] + '» و«' + k[2] + '»؟');
+      out.push('إيه أهم نقطة لازم أحفظها؟');
+    } else {
+      out.push('Summarise the most important idea here');
+      const k = (NLP.keywords(m.text, 6) || []).map(x => x.word).filter(w => w && w.length > 3);
+      if (k[0]) out.push('What does "' + k[0] + '" mean here?');
+      out.push('What is the key point I should remember?');
+    }
+    return out.slice(0, 3);
+  }
+
+  /* تنسيق الجواب: نقط وتخين بس، وكله متأمّن */
+  function askInline(s) {
+    return esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>');
+  }
+  function askFmt(t) {
+    const lines = String(t || '').replace(/\r/g, '').split('\n');
+    let html = '', kind = '';
+    const close = () => { if (kind) { html += kind === 'ol' ? '</ol>' : '</ul>'; kind = ''; } };
+    for (const raw of lines) {
+      const line = raw.trim();
+      if (!line) { close(); continue; }
+      const num = line.match(/^(\d{1,2})[.)\-]\s+(.*)$/);
+      const bul = line.match(/^[-*•–]\s+(.*)$/);
+      if (num) {
+        if (kind !== 'ol') { close(); html += '<ol class="askol">'; kind = 'ol'; }
+        html += '<li>' + askInline(num[2]) + '</li>';
+      } else if (bul) {
+        if (kind !== 'ul') { close(); html += '<ul class="askul">'; kind = 'ul'; }
+        html += '<li>' + askInline(bul[1]) + '</li>';
+      } else {
+        close();
+        html += '<p>' + askInline(line.replace(/^#+\s*/, '')) + '</p>';
+      }
+    }
+    close();
+    return html;
+  }
+
+  /* صوت عربي من الجهاز نفسه (مجاني، جوه المتصفح) */
+  function askVoices() { try { return speechSynthesis.getVoices() || []; } catch (e) { return []; } }
+  function askArVoice() {
+    const vs = askVoices();
+    return vs.find(v => /^ar/i.test(v.lang)) || vs.find(v => /arabic|العربية/i.test(v.name)) || null;
+  }
+  function askSay(txt) {
+    if (!('speechSynthesis' in window)) { toast(L.pick('المتصفح مش بيدعم القراءة الصوتية — الجواب مكتوب قدامك', 'This browser has no speech support — the answer is written above')); return; }
+    if (speechSynthesis.speaking) { speechSynthesis.cancel(); toast(L.pick('اتوقف', 'Stopped')); return; }
+    const clean = String(txt || '').replace(/\*\*/g, '').replace(/^\s*[-•–]\s*/gm, '').replace(/^\s*\d{1,2}[.)]\s*/gm, '').trim();
+    if (!clean) return toast(L.pick('مفيش كلام يتقرا', 'Nothing to read'));
+    const go = (v) => {
+      try {
+        const u = new SpeechSynthesisUtterance(clean.slice(0, 4000));
+        if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = L.lang === 'en' ? 'en-US' : 'ar-EG'; }
+        u.rate = L.lang === 'en' ? 1 : 0.95;
+        speechSynthesis.speak(u);
+      } catch (e) { toast(L.pick('مش قادرين نشغل الصوت', 'Could not start the voice')); return; }
+      if (v) toast(L.pick('بيقرا الجواب… اضغط تاني عشان توقف', 'Reading… tap again to stop'));
+      else {
+        if (askState) askState.noVoice = true;
+        toast(L.pick('صوت عربي مش متاح على الجهاز — بنقرا بصوت الجهاز', 'No Arabic voice on this device — reading with the default voice'));
+        route();
+      }
+    };
+    let v = askArVoice();
+    if (!v && !askVoices().length && 'onvoiceschanged' in speechSynthesis) {
+      let done = false;
+      const fin = () => { if (done) return; done = true; go(askArVoice()); };
+      speechSynthesis.addEventListener('voiceschanged', fin, { once: true });
+      setTimeout(fin, 600);
+    } else go(v);
+  }
+
+  async function askRun(m, q, prev, prevQ) {
+    q = String(q || '').trim();
+    if (q.length < 2) return;
+    const display = String(prevQ || q).trim();
+    const ctx = askContext(m, prevQ || q);
+    askState = { id: m.id, q: display, lastQ: q, prev: prev || '', prevQ: prevQ || '', a: '', err: '', busy: true, src: ctx.src };
+    mark(); route();
+    if (!ctx.passages.length) { askState.busy = false; askState.err = 'none'; return route(); }
+    const ck = askKey(m, q, prev);
+    const cached = askMemGet(ck);
+    if (cached) { askState.busy = false; askState.a = cached; return route(); }
+    if (askLeft() <= 0) { askState.busy = false; askState.err = 'cap'; return route(); }
+    try {
+      const r = await fetch(ASK_API, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ q: q.slice(0, 400), l: L.lang === 'en' ? 'en' : 'ar', p: ctx.passages, prev: (prev || '').slice(0, 900) })
+      });
+      const d = await r.json().catch(() => null);
+      if (d && d.a) { askState.a = d.a; askMemSet(ck, d.a); askUse(); }
+      else if (d && d.e === 'limit') askState.err = 'cap';
+      else askState.err = 'busy';
+    } catch (e) { askState.err = 'net'; }
+    askState.busy = false;
+    route();
+    const box = document.getElementById('askans');
+    if (box) setTimeout(() => { try { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 60);
+  }
+
   function askPage(m, id) {
-    const q = askState && askState.id === m.id ? askState.q : '';
-    const res = q ? askMaterial(m, q) : [];
-    const body = `<div class="card"><h3>اسأل المادة</h3><p class="muted small">اكتب سؤالك وهنطلعلك أقرب ٣ جمل من مادتك. البحث على جهازك بس، مفيش أي إرسال.</p>
-      <input id="askq" type="search" class="askinput" value="${esc(q)}" placeholder="مثال: إيه هي فصائل الدم؟" aria-label="سؤالك">
-      <button class="btn block" data-a="askGo" style="margin-top:10px">دوّر في المادة</button></div>
-      ${q ? (res.length ? res.map((r, k) => `<div class="card"><div class="muted small">جملة ${ar(k + 1)}${r.sec ? ' · من: ' + esc(r.sec) : ''}</div><p class="pt" dir="auto">${esc(r.s)}</p></div>`).join('') : '<div class="note bad">مالقيناش حاجة قريبة من سؤالك. جرّب كلمات من المادة نفسها.</div>') : ''}`;
-    page(hero(m.title, 'اسأل المادة', true), tabsHtml(id, 'ask') + body, 'lib');
+    const st = askState && askState.id === m.id ? askState : null;
+    const q = st ? st.q : '';
+    const T = (a, e) => L.pick(a, e);
+    const ex = askExamples(m);
+    const box = `<div class="card askbox">
+      <h3>${T('اسأل المادة', 'Ask the material')}</h3>
+      <p class="muted small">${T('اكتب سؤالك في أي حاجة في المادة، ورفيق يجاوبك ويشرحلك من نص المادة نفسه ويقولك الكلام ده فين.', 'Ask anything about the material. Rafeeq answers and explains from the text itself, and shows you where it is.')}</p>
+      <div class="askrow">
+        <input id="askq" type="search" class="askinput" value="${esc(q)}" placeholder="${T('مثال: إيه الفرق بين … و …؟', 'e.g. What is the difference between … and …?')}" aria-label="${T('سؤالك', 'Your question')}" enterkeyhint="search" autocomplete="off">
+        <button class="btn askgo" data-a="askGo">${T('اسأل', 'Ask')}</button>
+      </div>
+      ${q ? '' : `<div class="chips askex">${ex.map(e => `<button class="chip" data-a="askPick" data-q="${esc(e)}">${esc(e)}</button>`).join('')}</div>`}
+      <p class="asknote">${T('سؤالك والمقتطفات اللي من مادتك بيتبعتوا للسيرفر عشان يتجهّز الجواب، ومش بنحفظهم ولا بنسجّلهم.', 'Your question and the excerpts from your material are sent to the server to prepare the answer. They are not stored or logged.')}</p>
+    </div>`;
+
+    let answer = '';
+    if (st && st.busy) {
+      answer = `<div class="card askans" id="askans"><div class="askhead"><span class="askdot"></span>${T('بيدوّر في مادتك ويكتب الجواب…', 'Reading your material…')}</div>
+        <div class="askskel"><i></i><i></i><i></i></div></div>`;
+    } else if (st && st.a) {
+      const src = st.src || [];
+      answer = `<div class="card askans" id="askans">
+        <div class="askhead"><span class="askdot"></span>${T('جواب من مادتك', 'Answer from your material')}</div>
+        <div class="askbody" dir="auto">${askFmt(st.a)}</div>
+        ${src.length ? `<details class="asksrc"><summary>${T('الكلام ده فين في المادة', 'Where this is in the material')}</summary><ol>${src.map(s => `<li><span class="askloc">${s.sec ? esc(s.sec) : T('من المادة', 'From the material')}${s.page ? ' · ' + T('صفحة ', 'page ') + ar(s.page) : ''}</span><span class="askqt" dir="auto">${esc(s.s)}</span></li>`).join('')}</ol></details>` : ''}
+        <div class="asklisten">
+          <button class="btn alt asklistenbtn" data-a="askSay">${ic('vol', 18)} ${T('اسمع الشرح', 'Listen')}</button>
+          ${st.noVoice ? `<span class="muted small">${T('صوت عربي مش متاح على الجهاز ده، فبنقرا بصوت الجهاز الافتراضي — تقدر تقرا الجواب مكتوب فوق.', 'No Arabic voice on this device, so it reads with the default voice — the answer is written above.')}</span>` : ''}
+        </div>
+        <div class="chips askmore">
+          <button class="chip" data-a="askFollow" data-k="simpler">${T('بسّط أكتر', 'Simpler')}</button>
+          <button class="chip" data-a="askFollow" data-k="example">${T('مثال من المادة', 'Example from the text')}</button>
+          <button class="chip" data-a="askFollow" data-k="why">${T('ليه؟', 'Why?')}</button>
+        </div>
+      </div>`;
+    } else if (st && st.err === 'none') {
+      answer = `<div class="card askans" id="askans"><div class="askhead"><span class="askdot warn"></span>${T('مفيش حاجة قريبة من كده في المادة', 'Nothing close to that in the material')}</div>
+        <p class="muted">${T('جرّب كلمات من المادة نفسها، أو اسأل عن جزء موجود بالفعل.', 'Try words from the material itself, or ask about a part that is already there.')}</p></div>`;
+    } else if (st && st.err) {
+      const msg = st.err === 'cap'
+        ? T('وصلنا لحد الأسئلة المجاني النهاردة. بيتصفّر لوحده بعد نص الليل، وكل باقي رفيق شغال عادي.', 'The free questions for today are used up. They reset after midnight, and the rest of Rafeeq keeps working.')
+        : T('السيرفر مشغول دلوقتي. جرّب تاني بعد لحظة.', 'The server is busy right now. Try again in a moment.');
+      answer = `<div class="card askans" id="askans"><div class="askhead"><span class="askdot warn"></span>${T('مقدرناش نجهّز الجواب', 'Could not prepare the answer')}</div>
+        <p class="muted">${esc(msg)}</p>
+        ${st.err !== 'cap' ? `<button class="btn alt block" data-a="askRetry">${T('جرّب تاني', 'Try again')}</button>` : ''}
+        ${(st.src || []).length ? `<div class="askfallback"><b>${T('أقرب حاجة في مادتك:', 'Closest part of your material:')}</b>${(st.src || []).slice(0, 2).map(s => `<div class="pt" dir="auto">${esc(s.s)}</div>`).join('')}</div>` : ''}</div>`;
+    }
+
+    page(hero(m.title, T('اسأل المادة', 'Ask the material'), true), tabsHtml(id, 'ask') + box + answer, 'lib');
+    const input = document.getElementById('askq');
+    if (input) input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); const b = document.querySelector('[data-a="askGo"]'); if (b) b.click(); }
+    });
   }
 
   /* ---------- امتحان محاكاة ---------- */
