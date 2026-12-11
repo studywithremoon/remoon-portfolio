@@ -1758,9 +1758,14 @@
         <select class="langsel" id="voicesel" aria-label="صوت الشرح">
           <option value=""${!askVoicePref() ? ' selected' : ''}>تلقائي (أفضل صوت على الجهاز)</option>
           <option value="server"${askVoicePref() === 'server' ? ' selected' : ''}>صوت السيرفر (بيشتغل على أي جهاز)</option>
-          ${askArVoices().map(v => `<option value="${esc(v.name)}"${askVoicePref() === v.name ? ' selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}
+          ${askArVoices().map(v => `<option value="${esc(v.name)}"${askVoicePref() === v.name ? ' selected' : ''}>${esc(v.name)} (${esc(v.lang)})${ASK_MALE.test(v.name) ? ' — راجل' : ''}</option>`).join('')}
         </select>
-        ${askArVoices().length ? '' : '<p class="muted small">مفيش أصوات عربية على الجهاز ده دلوقتي، فالصوت هيتولّد من السيرفر.</p>'}
+        <div class="askrow" style="margin-top:12px; align-items:center">
+          <label class="muted small" for="spd" style="flex:0 0 auto">سرعة القراءة</label>
+          <input id="spd" type="range" min="0.8" max="1.6" step="0.05" value="${askSpeed()}" style="flex:1 1 auto">
+          <b id="spdv" style="flex:0 0 auto; font-size:13px">${askSpeed().toFixed(2)}x</b>
+        </div>
+        ${askArVoices().length ? (askMaleVoice() ? '' : '<p class="muted small">مفيش صوت عربي راجل على الجهاز ده، فهنشغّل صوت السيرفر تلقائي. تقدر تختار أي صوت عربي من القايمة فوق.</p>') : '<p class="muted small">مفيش أي صوت عربي على الجهاز ده، فالصوت هيتولّد من السيرفر تلقائي.</p>'}
       </div>
       <div class="card"><h3>النسخة الاحتياطية</h3><p class="muted">كل حاجة متخزنة على موبايلك. لو هتغير الموبايل أو تمسح المتصفح، خد نسخة الأول.</p><div class="row2"><button class="btn alt" data-a="export">حفظ نسخة</button><button class="btn alt" data-a="import">استرجاع نسخة</button></div><input type="file" id="imp" accept="application/json" hidden></div>
       <div class="card"><h3>عن رفيق</h3><p>تطبيق مذاكرة مجاني للكل. بيلخص ويعمل كروت وأسئلة وخطة، وكله شغال على جهازك من غير حساب. موادك مش بتتبعت لأي مكان، ما عدا حاجة واحدة: لما تسأل في «اسأل المادة» سؤالك ومقتطفات من مادتك بيتبعتوا للسيرفر عشان يجهّز الجواب، ومش بيتحفظوا ولا بيتسجلوا.</p><p class="muted small">التلخيص والأسئلة بتتعمل بطرق تحليل نص على الجهاز، فالنتيجة بتبقى أحسن مع النصوص الواضحة والمرتبة.</p></div>
@@ -1798,6 +1803,7 @@
 
   document.addEventListener('change', e => {
     if (e.target && e.target.id === 'voicesel') { askSetVoice(e.target.value); toast('اتحفظ'); return; }
+    if (e.target && e.target.id === 'spd') { askSetSpeed(e.target.value); const l = document.getElementById('spdv'); if (l) l.textContent = (+e.target.value).toFixed(2) + 'x'; return; }
     const el = e.target.closest('[data-a="matLang"]');
     if (!el) return;
     const m = mat(el.dataset.id); if (!m) return;
@@ -2332,6 +2338,8 @@
   }
   function askMaleVoice() { return askArVoices().find(v => ASK_MALE.test(v.name)) || null; }
   function askVoicePref() { try { return localStorage.getItem('rafeeq.voice') || ''; } catch (e) { return ''; } }
+  function askSpeed() { const v = parseFloat(localStorage.getItem('rafeeq.speed') || ''); return isFinite(v) && v >= 0.8 && v <= 1.6 ? v : 1.2; }
+  function askSetSpeed(v) { try { localStorage.setItem('rafeeq.speed', String(v)); } catch (e) {} }
   function askSetVoice(v) { try { localStorage.setItem('rafeeq.voice', v); } catch (e) {} }
   /* كلام منطوق للمعادلات: أرقام بالحروف ورموز بالكلام */
   const AR_ONES = ['صفر','واحد','اثنين','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة'];
@@ -2424,6 +2432,7 @@
       const blob = await r.blob();
       if (!blob.size) throw new Error('empty');
       const a = new Audio(URL.createObjectURL(blob));
+      try { a.playbackRate = askSpeed(); } catch (e) {}
       askAudio = a;
       a.onended = () => { askAudio = null; if (askState) { askState.playing = false; route(); } };
       a.onerror = () => { askAudio = null; if (askState) { askState.playing = false; askState.sayErr = 'audio'; route(); } };
@@ -2440,7 +2449,7 @@
       try {
         const u = new SpeechSynthesisUtterance(clean.slice(0, 4000));
         if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = L.lang === 'en' ? 'en-US' : 'ar-EG'; }
-        u.rate = L.lang === 'en' ? 1 : 0.95;
+        u.rate = askSpeed();
         speechSynthesis.speak(u);
       } catch (e) { toast(L.pick('مش قادرين نشغل الصوت', 'Could not start the voice')); return; }
       if (v) toast(L.pick('بيقرا الجواب… اضغط تاني عشان توقف', 'Reading… tap again to stop'));
