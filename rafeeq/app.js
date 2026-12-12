@@ -2307,7 +2307,7 @@
     const close = () => { if (kind) { html += kind === 'ol' ? '</ol>' : '</ul>'; kind = ''; } };
     for (const raw of lines) {
       const line = raw.trim();
-      if (!line) { close(); continue; }
+      if (!line) { continue; }
       const num = line.match(/^(\d{1,2})[.)\-]\s+(.*)$/);
       const bul = line.match(/^[-*•–]\s+(.*)$/);
       if (num) {
