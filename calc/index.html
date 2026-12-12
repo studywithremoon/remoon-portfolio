@@ -1,0 +1,110 @@
+<!-- REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam — Egypt. All rights reserved. · Original work: https://remoon.is-a.dev/ · Unauthorized copying, reuse or redistribution is prohibited. -->
+<!doctype html>
+<!-- © 2026 Remoon Esam — Egypt. All rights reserved. -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0a090c">
+<meta name="color-scheme" content="dark">
+<title>آلة حاسبة علمية · Remoon Esam</title>
+<meta name="description" content="آلة حاسبة علمية مجانية على الموبايل: جمع وطرح وضرب وقسمة، نسبة مئوية، جذر، أس، أقواس، sin وcos وtan وlog وπ، وسجل للعمليات. بتتحسب على جهازك ومفيش أي بيانات بتتبعت.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://remoon.is-a.dev/calc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="آلة حاسبة علمية">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="آلة حاسبة علمية">
+<meta property="og:description" content="آلة حاسبة علمية مجانية على الموبايل: نسبة مئوية، جذر، أس، أقواس، sin وcos وtan وlog وπ، وسجل للعمليات. مفيش أي بيانات بتتبعت.">
+<meta property="og:url" content="https://remoon.is-a.dev/calc/">
+<meta property="og:image" content="https://remoon.is-a.dev/og-portfolio.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="آلة حاسبة علمية">
+<meta name="twitter:description" content="آلة حاسبة علمية مجانية على الموبايل: نسبة مئوية، جذر، أس، أقواس، sin وcos وtan وlog وπ، وسجل للعمليات.">
+<meta name="twitter:image" content="https://remoon.is-a.dev/og-portfolio.jpg">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/calc/manifest.webmanifest">
+<link rel="stylesheet" href="/ed.css?v=20261213">
+<link rel="stylesheet" href="/calc/style.css?v=1">
+<meta name="author" content="Remoon Esam">
+<meta name="copyright" content="© 2026 Remoon Esam — Egypt. All rights reserved.">
+<meta name="owner-fingerprint" content="REM-OWN-2026-7Q4N2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"آلة حاسبة علمية","url":"https://remoon.is-a.dev/calc/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"author":{"@type":"Person","name":"Remoon Esam","url":"https://remoon.is-a.dev/"},"copyrightHolder":{"@type":"Person","name":"Remoon Esam","url":"https://remoon.is-a.dev/"},"copyrightYear":2026,"copyrightNotice":"© 2026 Remoon Esam — Egypt. All rights reserved."}</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<div class="w">
+<div class="top"><a href="/">← الرئيسية</a><div class="r"><a href="/rafeeq/">رفيق</a> · <a href="/sitemap/">خريطة الموقع</a></div></div>
+<main id="main">
+<div class="kicker">Calculator</div>
+<h1 class="ar">آلة حاسبة علمية</h1>
+
+<section class="calc" aria-label="الآلة الحاسبة">
+  <div class="disp">
+    <div class="expr" id="expr" dir="ltr">0</div>
+    <div class="res" id="res" dir="ltr" aria-live="polite" aria-atomic="true">0</div>
+  </div>
+
+  <div class="modebar">
+    <button type="button" class="mode on" id="degBtn" aria-pressed="true">DEG</button>
+    <button type="button" class="mode" id="radBtn" aria-pressed="false">RAD</button>
+    <button type="button" class="mode" id="histBtn" aria-expanded="false" aria-controls="histPanel">السجل</button>
+  </div>
+
+  <div class="pad sci" role="group" aria-label="الدوال">
+    <button type="button" class="k fn" data-ins="sin(" aria-label="sin">sin</button>
+    <button type="button" class="k fn" data-ins="cos(" aria-label="cos">cos</button>
+    <button type="button" class="k fn" data-ins="tan(" aria-label="tan">tan</button>
+    <button type="button" class="k fn" data-ins="log(" aria-label="لوغاريتم أساس 10">log</button>
+    <button type="button" class="k fn" data-ins="√" aria-label="جذر">√</button>
+    <button type="button" class="k fn" data-ins="π" aria-label="باي">π</button>
+    <button type="button" class="k fn" data-ins="^" aria-label="أس">x^y</button>
+    <button type="button" class="k fn" data-ins="(" aria-label="قوس فتح">(</button>
+    <button type="button" class="k fn" data-ins=")" aria-label="قوس قفل">)</button>
+  </div>
+
+  <div class="pad main" role="group" aria-label="الأرقام">
+    <button type="button" class="k clr" data-act="clear">C</button>
+    <button type="button" class="k" data-act="back" aria-label="امسح آخر رقم"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5H9.5L3 12l6.5 7H21a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="M17.5 9.5l-5 5M12.5 9.5l5 5"/></svg></button>
+    <button type="button" class="k op" data-ins="%">%</button>
+    <button type="button" class="k op" data-ins="÷" aria-label="قسمة">÷</button>
+
+    <button type="button" class="k" data-ins="7">7</button>
+    <button type="button" class="k" data-ins="8">8</button>
+    <button type="button" class="k" data-ins="9">9</button>
+    <button type="button" class="k op" data-ins="×" aria-label="ضرب">×</button>
+
+    <button type="button" class="k" data-ins="4">4</button>
+    <button type="button" class="k" data-ins="5">5</button>
+    <button type="button" class="k" data-ins="6">6</button>
+    <button type="button" class="k op" data-ins="−" aria-label="طرح">−</button>
+
+    <button type="button" class="k" data-ins="1">1</button>
+    <button type="button" class="k" data-ins="2">2</button>
+    <button type="button" class="k" data-ins="3">3</button>
+    <button type="button" class="k op" data-ins="+" aria-label="جمع">+</button>
+
+    <button type="button" class="k zero" data-ins="0">0</button>
+    <button type="button" class="k" data-ins=".">.</button>
+    <button type="button" class="k eq" data-act="eq" aria-label="يساوي">=</button>
+  </div>
+
+</section>
+<p class="lead small">كل حاجة بتتحسب على جهازك في نفس اللحظة، ومفيش أي بيانات بتتبعت لأي مكان. الصفحة شغّالة من غير نت بعد ما تفتحها مرة.</p>
+<p class="tip">النسبة المئوية هنا معناها القسمة على 100: يعني 50% = 0.5. عايز تزوّد 10% على 200؟ اكتب 200 × 1.1.</p>
+
+<section class="hist" id="histPanel" hidden aria-label="سجل العمليات">
+  <div class="hh"><b>آخر العمليات</b><button type="button" id="clearHist">مسح السجل</button></div>
+  <ul id="histList"></ul>
+  <p class="empty" id="histEmpty">لسه مفيش عمليات.</p>
+</section>
+</main>
+<footer class="foot">© 2026 Remoon Esam — Egypt. All rights reserved.</footer>
+</div>
+<script src="/calc/app.js?v=1"></script>
+</body>
+</html>
