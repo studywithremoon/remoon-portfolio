@@ -10,7 +10,7 @@
   var n = document.getElementById('pvnum');
   if (!p || !n) return;
   var SKEY = 'rcv', LKEY = 'rcv-last', TTL = 60000;
-  var URL = 'https://remoon-counter.pages.dev/stats?s=remoon.is-a.dev';
+  var URL = 'https://remoon-hits-api.khedma-app.workers.dev/stats?s=remoon.is-a.dev';
   function fmt(t) { try { return Number(t).toLocaleString('en-US'); } catch (e) { return String(t); } }
   function show(t) {
     if (!(t >= 2000)) return false;

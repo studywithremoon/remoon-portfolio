@@ -10,7 +10,7 @@
   if (!of || !window.sessionStorage) return;
   window.fetch = function (input, init) {
     var url = typeof input === 'string' ? input : (input && input.url) || '';
-    if (url.indexOf('remoon-counter.pages.dev/stats') === -1) {
+    if (url.indexOf('remoon-hits-api.khedma-app.workers.dev/stats') === -1) {
       return of.apply(this, arguments);
     }
     var k = KEY + url;
