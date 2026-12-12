@@ -234,7 +234,7 @@ h1 em{font-style:normal;color:var(--acc)}
 }
 .sec .row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .sec h3{margin:0;font-size:15.5px;font-weight:600}
-.sec .score{margin-inline-start:auto;font:600 15px/1 ui-monospace,monospace;direction:ltr;font-variant-numeric:tabular-nums}
+.sec .score{margin-inline-start:auto;font:600 15px/1 'Plex',system-ui;direction:rtl;unicode-bidi:isolate;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pbar{height:6px;border-radius:99px;background:rgba(255,255,255,.08);margin:11px 0 9px;overflow:hidden}
 .pbar i{display:block;height:100%;border-radius:99px;transition:width .6s cubic-bezier(.2,.7,.2,1)}
 .pbar i.ready{background:linear-gradient(90deg,#34d399,#4ade80)}
