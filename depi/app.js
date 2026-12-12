@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   var B = window.PSYCH_BANK;
+  var SUM = window.PSYCH_SUMMARY || {};
   var META = B.meta || {};
   var MINUTES = META.minutes || 45;
   var SECS = B.sections.slice();
@@ -10,13 +11,13 @@
   var Q = B.questions.slice().filter(function (q) { return ORDER[q.sec] != null; })
     .sort(function (a, b) { return ORDER[a.sec] - ORDER[b.sec]; });
   var TOTAL = Q.length;
-  var KEY = 'psych_try_1';
+  var KEY = 'psych_try_2';
 
-  function countOf(secId) { var n = 0; Q.forEach(function (q) { if (q.sec === secId) n++; }); return n; }
+  function countOf(id) { var n = 0; Q.forEach(function (q) { if (q.sec === id) n++; }); return n; }
   function readyAt(n) { return Math.max(1, Math.ceil(n * 0.75)); }
   function midAt(n) { return Math.max(1, Math.ceil(n * 0.5)); }
-  function verdictOf(secId, c) {
-    var n = countOf(secId);
+  function verdictOf(id, c) {
+    var n = countOf(id);
     if (!n) return 'mid';
     if (c >= readyAt(n)) return 'ready';
     if (c >= midAt(n)) return 'mid';
@@ -30,18 +31,14 @@
   };
 
   var S = { idx: 0, answers: {}, flags: {}, endsAt: 0, started: false, done: false };
-  var timerId = null, finishArmed = false;
+  var timerId = null, finishArmed = false, summaryFrom = 'start';
 
   function save() {
-    try {
-      localStorage.setItem(KEY, JSON.stringify({ answers: S.answers, flags: S.flags, endsAt: S.endsAt, idx: S.idx, started: S.started }));
-    } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify({ answers: S.answers, flags: S.flags, endsAt: S.endsAt, idx: S.idx, started: S.started })); } catch (e) {}
   }
   function loadSaved() {
     try {
-      var raw = localStorage.getItem(KEY);
-      if (!raw) return null;
-      var o = JSON.parse(raw);
+      var o = JSON.parse(localStorage.getItem(KEY) || 'null');
       if (!o || !o.started || !o.endsAt) return null;
       return o;
     } catch (e) { return null; }
@@ -59,28 +56,25 @@
   var toastTimer = null;
   function toast(msg) {
     var n = $('toast');
-    n.textContent = msg;
-    n.classList.add('on');
+    n.textContent = msg; n.classList.add('on');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { n.classList.remove('on'); }, 3200);
   }
-  function scrollTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
-  function fmtCount(n) { return String(n); }
+  function scrollTop(smooth) { window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' }); }
 
   /* ---------------- start ---------------- */
   function renderStart() {
     $('lede').textContent = META.lede || '';
-    $('fCount').textContent = fmtCount(TOTAL);
-    $('fMin').textContent = fmtCount(MINUTES);
-    $('fSecs').textContent = fmtCount(SECS.length);
-    $('draftNote').hidden = !META.draft;
+    $('fCount').textContent = String(TOTAL);
+    $('fCountL').textContent = (TOTAL >= 3 && TOTAL <= 10) ? 'أسئلة' : 'سؤال';
+    $('fMin').textContent = String(MINUTES);
+    $('fSecs').textContent = String(SECS.length);
 
     var cards = $('secCards');
     cards.innerHTML = '';
     SECS.forEach(function (s) {
-      var n = countOf(s.id);
       var c = el('div', 'card');
-      c.appendChild(el('div', 'num', String(n)));
+      c.appendChild(el('div', 'num', String(countOf(s.id))));
       var body = el('div', 'body');
       body.appendChild(el('h3', null, s.name));
       body.appendChild(el('p', null, s.desc || ''));
@@ -90,18 +84,15 @@
 
     var how = $('howList');
     how.innerHTML = '';
-    var items = [
+    [
       '<b>' + TOTAL + ' سؤال على مؤقت واحد.</b> الموضوعات كلها جوه ' + MINUTES + ' دقيقة، وإنت اللي تقرر تاخد وقت قد إيه في كل موضوع.',
-      '<b>تتنقل براحتك.</b> ارجع لأي سؤال، وعلّم اللي عايز تراجعه قبل ما تسلّم.',
+      '<b>تتنقل براحتك.</b> ارجع لأي سؤال، وعلّم اللي عايز تراجعه، وشوف حالة كل سؤال من الشريط اللي فوق.',
       '<b>بيتصحح لوحده.</b> أول ما الوقت يخلص، الاختبار بيتسلّم ويتصحح تلقائيًا.',
-      '<b>وبعدها خطة.</b> درجة لكل موضوع، تقييم، والموضوعات اللي محتاجة مذاكرة بالاسم.'
-    ];
-    items.forEach(function (html, i) {
+      '<b>وبعدها خطة.</b> درجة لكل موضوع، و«ذاكر إيه بالظبط» لكل موضوع، ومراجعة كل غلطة بالشرح.'
+    ].forEach(function (html, i) {
       var li = el('li');
       li.appendChild(el('span', 'dot', String(i + 1)));
-      var body = el('span');
-      body.innerHTML = html;
-      li.appendChild(body);
+      var b = el('span'); b.innerHTML = html; li.appendChild(b);
       how.appendChild(li);
     });
 
@@ -110,11 +101,63 @@
     else { $('resume').hidden = true; if (saved) clearSaved(); }
   }
 
+  /* ---------------- summary ---------------- */
+  function renderSummary() {
+    var box = $('summaryList');
+    box.innerHTML = '';
+    SECS.forEach(function (s, i) {
+      var d = document.createElement('details');
+      d.className = 'sumcard';
+      if (i === 0) d.open = true;
+      var sm = document.createElement('summary');
+      sm.appendChild(el('span', 'sumname', s.name));
+      sm.appendChild(el('span', 'sumn', countOf(s.id) + ' سؤال'));
+      d.appendChild(sm);
+
+      var data = SUM[s.id];
+      var body = el('div', 'sumbody');
+      if (data) {
+        var key = el('div', 'sumkey');
+        key.appendChild(el('span', 'sumkey-l', 'أهم نقطة'));
+        key.appendChild(el('p', null, data.key));
+        body.appendChild(key);
+
+        body.appendChild(el('h4', 'sumh4', 'أهم 5 حاجات بتتسأل'));
+        var ol = document.createElement('ol');
+        ol.className = 'sumpoints';
+        data.points.forEach(function (p) { ol.appendChild(el('li', null, p)); });
+        body.appendChild(ol);
+
+        body.appendChild(el('h4', 'sumh4', 'المصطلحات والأسماء'));
+        var tags = el('div', 'sumterms');
+        data.terms.forEach(function (t) { tags.appendChild(el('span', 'term', t)); });
+        body.appendChild(tags);
+      } else {
+        body.appendChild(el('p', 'hint', s.desc || ''));
+      }
+      d.appendChild(body);
+      box.appendChild(d);
+    });
+  }
+  function showSummary(from) {
+    summaryFrom = from || 'start';
+    renderSummary();
+    show('screen-summary');
+    $('summaryBtn').hidden = true;
+    $('timer').hidden = true;
+    $('dotsBtn').hidden = true;
+    scrollTop(false);
+  }
+  function leaveSummary() {
+    if (summaryFrom === 'result') { show('screen-result'); $('summaryBtn').hidden = false; }
+    else { show('screen-start'); $('summaryBtn').hidden = false; renderStart(); }
+    scrollTop(false);
+  }
+
   /* ---------------- exam ---------------- */
   function renderExam() {
     var q = Q[S.idx];
-    var sec = SECS[ORDER[q.sec]];
-    $('secChip').textContent = sec.name;
+    $('secChip').textContent = SECS[ORDER[q.sec]].name;
     $('qCount').textContent = 'سؤال ' + (S.idx + 1) + ' من ' + TOTAL;
     $('qText').textContent = q.q;
 
@@ -139,16 +182,34 @@
     finishArmed = false;
     $('finishBtn').textContent = 'خلاص، صحّح الاختبار';
 
-    $('progBar').style.width = (Object.keys(S.answers).length / TOTAL * 100) + '%';
+    var answered = Object.keys(S.answers).length;
+    $('progBar').style.width = (answered / TOTAL * 100) + '%';
+    renderStatus();
     renderDots();
+  }
+
+  function renderStatus() {
+    var strip = $('strip');
+    strip.innerHTML = '';
+    var done = 0, flag = 0;
+    Q.forEach(function (q, i) {
+      var c = el('i', S.answers[q.id] != null ? 'done' : 'blank');
+      if (S.flags[q.id]) c.classList.add('flag');
+      if (i === S.idx) c.classList.add('now');
+      strip.appendChild(c);
+      if (S.answers[q.id] != null) done++;
+      if (S.flags[q.id]) flag++;
+    });
+    $('nDone').textContent = done;
+    $('nFlag').textContent = flag;
+    $('nBlank').textContent = TOTAL - done;
   }
 
   function renderDots() {
     var g = $('dotgrid');
     g.innerHTML = '';
     SECS.forEach(function (sec) {
-      var n = countOf(sec.id);
-      if (!n) return;
+      if (!countOf(sec.id)) return;
       var box = el('div', 'dotsec');
       box.appendChild(el('h5', null, sec.name));
       var grid = el('div', 'dotgrid');
@@ -160,7 +221,7 @@
         if (S.flags[q.id]) b.classList.add('flag');
         if (i === S.idx) b.classList.add('now');
         b.setAttribute('aria-label', 'سؤال ' + (i + 1));
-        b.addEventListener('click', function () { S.idx = i; save(); renderExam(); scrollTop(); });
+        b.addEventListener('click', function () { S.idx = i; save(); renderExam(); scrollTop(true); });
         grid.appendChild(b);
       });
       box.appendChild(grid);
@@ -185,11 +246,8 @@
   function score() {
     var per = {}, wrong = [];
     SECS.forEach(function (s) { per[s.id] = 0; });
-    Q.forEach(function (q) {
-      if (S.answers[q.id] === q.a) per[q.sec]++; else wrong.push(q);
-    });
-    var total = 0;
-    Object.keys(per).forEach(function (k) { total += per[k]; });
+    Q.forEach(function (q) { if (S.answers[q.id] === q.a) per[q.sec]++; else wrong.push(q); });
+    var total = 0; Object.keys(per).forEach(function (k) { total += per[k]; });
     return { per: per, wrong: wrong, total: total };
   }
 
@@ -199,14 +257,13 @@
     if (timerId) { clearInterval(timerId); timerId = null; }
     var r = score();
     clearSaved();
-    $('screen-exam').hidden = true;
-    $('screen-start').hidden = true;
-    $('screen-result').hidden = false;
+    show('screen-result');
     $('timer').hidden = true;
     $('dotsBtn').hidden = true;
     $('dots').hidden = true;
+    $('summaryBtn').hidden = false;
     renderResult(r);
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    scrollTop(false);
     if (auto) toast('خلص الوقت، واتصحح الاختبار تلقائيًا.');
   }
 
@@ -224,11 +281,7 @@
     var tag = $('overallTag');
     tag.className = 'vtag ' + v;
     tag.textContent = pct + '%';
-    var titles = {
-      ready: 'جاهز للاختبار',
-      mid: 'محتاج تحضير',
-      weak: 'محتاج شغل قبل الاختبار'
-    };
+    var titles = { ready: 'جاهز للاختبار', mid: 'محتاج تحضير', weak: 'محتاج شغل قبل الاختبار' };
     var texts = {
       ready: 'الموضوعات كلها في المستوى المطلوب. حافظ عليه بمراجعة سريعة قبل الاختبار.',
       mid: 'الأساس موجود، بس فيه موضوعات ناقصة مراجعة. الأيام اللي فاضلة كفاية لو ركزت على اللي تحت.',
@@ -257,13 +310,15 @@
       fill.style.width = (c / n * 100) + '%';
       bar.appendChild(fill);
       box.appendChild(bar);
-      box.appendChild(el('p', 'hint', HINT[vv]));
+      var study = el('p', 'study');
+      study.innerHTML = '<b>ذاكر إيه بالظبط:</b> ' + esc(s.tip || '');
+      box.appendChild(study);
       secs.appendChild(box);
     });
 
     var adv = $('adviceList');
     adv.innerHTML = '';
-    var bad = SECS.filter(function (s) { return r.per[s.id] < countOf(s.id) && countOf(s.id) > 0; })
+    var bad = SECS.filter(function (s) { return countOf(s.id) && r.per[s.id] < countOf(s.id); })
       .map(function (s) { return { s: s, wrong: countOf(s.id) - r.per[s.id] }; })
       .sort(function (a, b) { return (b.wrong / countOf(b.s.id)) - (a.wrong / countOf(a.s.id)); });
     if (!bad.length) {
@@ -283,11 +338,7 @@
     if (!r.wrong.length) {
       rv.appendChild(el('p', null, 'مفيش ولا غلطة. تمام.'));
     } else {
-      var head = el('p', null, r.wrong.length + ' غلط و' + (TOTAL - r.wrong.length) + ' صح. اضغط على أي سؤال تشوف التصحيح.');
-      head.style.color = 'var(--mut)';
-      head.style.fontSize = '14px';
-      head.style.margin = '0 0 4px';
-      rv.appendChild(head);
+      rv.appendChild(el('p', 'revhead', r.wrong.length + ' غلط و' + (TOTAL - r.wrong.length) + ' صح. اضغط على أي سؤال تشوف التصحيح.'));
       r.wrong.forEach(function (q) {
         var d = el('details');
         var sm = el('summary');
@@ -300,7 +351,7 @@
         p1.innerHTML = '<b>إجابتك:</b> <span class="mine">' + (mine == null ? 'سيبته فاضي' : esc(q.opts[mine])) + '</span>';
         var p2 = el('p');
         p2.innerHTML = '<b>الصح:</b> <span class="good">' + esc(q.opts[q.a]) + '</span>';
-        var p3 = el('p', 'why', 'ليه: ' + (q.exp || ''));
+        var p3 = el('p', 'why', q.exp || '');
         body.appendChild(p1); body.appendChild(p2); body.appendChild(p3);
         d.appendChild(body);
         rv.appendChild(d);
@@ -310,7 +361,7 @@
 
   /* ---------------- flow ---------------- */
   function show(screen) {
-    ['screen-start', 'screen-exam', 'screen-result'].forEach(function (id) { $(id).hidden = (id !== screen); });
+    ['screen-start', 'screen-summary', 'screen-exam', 'screen-result'].forEach(function (id) { $(id).hidden = (id !== screen); });
   }
   function beginExam(resume) {
     if (!resume) {
@@ -319,12 +370,13 @@
     }
     $('timer').hidden = false;
     $('dotsBtn').hidden = false;
+    $('summaryBtn').hidden = true;
     show('screen-exam');
     renderExam();
     if (timerId) clearInterval(timerId);
     tick();
     timerId = setInterval(tick, 500);
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    scrollTop(false);
   }
 
   function init() {
@@ -334,7 +386,19 @@
       return;
     }
     renderStart();
+
     $('startBtn').addEventListener('click', function () { beginExam(false); });
+    $('startSummaryBtn').addEventListener('click', function () { showSummary('start'); });
+    $('summaryBtn').addEventListener('click', function () {
+      if (!$('screen-result').hidden) showSummary('result'); else showSummary('start');
+    });
+    $('summaryBack').addEventListener('click', leaveSummary);
+    $('summaryStart').addEventListener('click', function () { beginExam(false); });
+    $('resultSummaryBtn').addEventListener('click', function () { showSummary('result'); });
+    $('resultReviewBtn').addEventListener('click', function () {
+      var y = $('reviewHead').getBoundingClientRect().top + window.pageYOffset - 70;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    });
     $('resumeBtn').addEventListener('click', function () {
       var o = loadSaved();
       if (!o || o.endsAt <= Date.now()) { beginExam(false); return; }
@@ -343,8 +407,8 @@
       beginExam(true);
     });
     $('discardBtn').addEventListener('click', function () { clearSaved(); $('resume').hidden = true; beginExam(false); });
-    $('prevBtn').addEventListener('click', function () { if (S.idx > 0) { S.idx--; save(); renderExam(); scrollTop(); } });
-    $('nextBtn').addEventListener('click', function () { if (S.idx < TOTAL - 1) { S.idx++; save(); renderExam(); scrollTop(); } });
+    $('prevBtn').addEventListener('click', function () { if (S.idx > 0) { S.idx--; save(); renderExam(); scrollTop(true); } });
+    $('nextBtn').addEventListener('click', function () { if (S.idx < TOTAL - 1) { S.idx++; save(); renderExam(); scrollTop(true); } });
     $('flagBtn').addEventListener('click', function () {
       var id = Q[S.idx].id;
       if (S.flags[id]) delete S.flags[id]; else S.flags[id] = 1;
@@ -369,8 +433,8 @@
       S = { idx: 0, answers: {}, flags: {}, endsAt: 0, started: false, done: false };
       clearSaved();
       $('timer').hidden = true; $('dotsBtn').hidden = true; $('dots').hidden = true;
-      show('screen-start'); renderStart();
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      $('summaryBtn').hidden = false;
+      show('screen-start'); renderStart(); scrollTop(false);
     });
     document.addEventListener('keydown', function (e) {
       if ($('screen-exam').hidden) return;
@@ -378,8 +442,8 @@
       var k = e.key.toLowerCase();
       if (k >= '1' && k <= '4') { choose(parseInt(k, 10) - 1); e.preventDefault(); return; }
       if (k === 'a' || k === 'b' || k === 'c' || k === 'd') { choose('abcd'.indexOf(k)); e.preventDefault(); return; }
-      if (e.key === 'ArrowRight') { if (S.idx > 0) { S.idx--; save(); renderExam(); scrollTop(); } e.preventDefault(); return; }
-      if (e.key === 'ArrowLeft') { if (S.idx < TOTAL - 1) { S.idx++; save(); renderExam(); scrollTop(); } e.preventDefault(); return; }
+      if (e.key === 'ArrowRight') { if (S.idx > 0) { S.idx--; save(); renderExam(); scrollTop(true); } e.preventDefault(); return; }
+      if (e.key === 'ArrowLeft') { if (S.idx < TOTAL - 1) { S.idx++; save(); renderExam(); scrollTop(true); } e.preventDefault(); return; }
       if (k === 'f') { $('flagBtn').click(); e.preventDefault(); }
     });
   }
