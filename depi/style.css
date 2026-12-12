@@ -304,3 +304,9 @@ footer a:hover{border-color:var(--line-2);color:var(--mut)}
   .dotgrid{grid-template-columns:repeat(10,1fr);gap:5px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Arabic brand and kicker (psychology build) */
+.brand b{letter-spacing:.01em;direction:rtl;font-size:14.5px;color:var(--acc)}
+.kicker{letter-spacing:.12em;direction:rtl;font-weight:600;font-size:12px}
+h1{font-weight:600}
+h1 em{color:var(--acc);font-style:normal}

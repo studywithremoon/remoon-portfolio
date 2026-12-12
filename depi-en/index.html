@@ -1,0 +1,162 @@
+<!-- REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam — Egypt. All rights reserved. · Original work: https://remoon.is-a.dev/ · Unauthorized copying, reuse or redistribution is prohibited. -->
+<!doctype html>
+<!-- © 2026 Remoon Esam — Egypt. All rights reserved. -->
+<html lang="ar" dir="rtl">
+<head>
+<script src="/gh-noindex.js?v=1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#08070d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex,nofollow">
+<title>امتحان تجريبي على شكل امتحان DEPI — ٦٠ سؤال في ٤٥ دقيقة</title>
+<meta name="description" content="امتحان تدريبي مجاني بنفس شكل ووقت اختبار القبول في مبادرة رواد مصر الرقمية: إنجليزي، تفكير منطقي، وأساسيات تقنية وبيانات. ٦٠ سؤال في ٤٥ دقيقة، ونتيجة بتقييم لكل قسم.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/depi-en/style.css?v=1">
+<meta name="author" content="Remoon Esam">
+<meta name="copyright" content="© 2026 Remoon Esam — Egypt. All rights reserved.">
+<meta name="owner-fingerprint" content="REM-OWN-2026-7Q4N2">
+</head>
+<body>
+<div class="app">
+
+<header class="bar">
+  <div class="brand"><b>DEPI</b><span data-i18n="brandSub">امتحان تجريبي</span></div>
+  <div class="sp"></div>
+  <div class="timer" id="timer" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    <span id="timerText">45:00</span>
+  </div>
+  <button class="ghost" id="dotsBtn" hidden aria-expanded="false" aria-controls="dots" data-i18n="questionsBtn">الأسئلة</button>
+  <button class="ghost" id="langBtn" aria-label="Switch language">EN</button>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <!-- ================= start ================= -->
+    <section class="screen" id="screen-start">
+      <div class="kicker">DEPI · Practice</div>
+      <h1 data-i18n="h1">امتحان تجريبي بنفس شكل <em>امتحان DEPI</em></h1>
+      <p class="lede" data-i18n="lede">٦٠ سؤال في ٤٥ دقيقة على نفس تقسيم اختبار القبول: إنجليزي، تفكير منطقي، وأساسيات تقنية وبيانات. في الآخر درجة لكل قسم وتقييم يقولك إنت فين وإيه اللي تذاكره.</p>
+
+      <div class="facts">
+        <div class="fact"><b>60</b> <span data-i18n="f1">سؤال</span></div>
+        <div class="fact"><b>45</b> <span data-i18n="f2">دقيقة</span></div>
+        <div class="fact"><b>3</b> <span data-i18n="f3">أقسام</span></div>
+        <div class="fact"><span data-i18n="f4">بدون تسجيل</span></div>
+      </div>
+
+      <div class="resume" id="resume" hidden>
+        <span data-i18n="resumeText">عندك محاولة لسه ما خلصتش، وفاضل منها وقت.</span>
+        <span class="sp"></span>
+        <button class="p" id="resumeBtn" data-i18n="resumeGo">كمّل</button>
+        <button id="discardBtn" data-i18n="resumeDrop">ابدأ من جديد</button>
+      </div>
+
+      <div class="cards" id="secCards"></div>
+
+      <ul class="how" id="howList"></ul>
+
+      <div class="note">
+        <p><b data-i18n="noteTitle">قبل ما تبدأ:</b> <span data-i18n="noteBody">الأسئلة اللي هنا مكتوبة للتدريب، ومش منقولة من امتحان DEPI. مفيش نماذج رسمية للامتحان منشورة من الوزارة، واللي متداول كلام متقدمين عن شكله. الشكل والتوقيت هنا مبنيين على الكلام ده، والأسئلة بتدربك على نفس المهارات.</span></p>
+        <p data-i18n="noteBody2">التصحيح فوري على جهازك، ومفيش أي بيانات بتتبعت لأي مكان.</p>
+      </div>
+
+      <button class="cta" id="startBtn">
+        <span data-i18n="start">ابدأ الامتحان</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </button>
+      <p class="sub" data-i18n="startSub">الوقت بيبدأ أول ما تدوس، ومش بيتوقف.</p>
+
+      <details class="rev" style="margin-top:30px">
+        <summary style="cursor:pointer;color:var(--mut);font-size:14px" data-i18n="realTitle">اللي معروف عن الامتحان الحقيقي</summary>
+        <div class="body">
+          <p data-i18n="real1">• اختبار الإنجليزي إلزامي للجميع، والحد الأدنى للقبول في الدورات السابقة كان مستوى A2.3 (المستوى الرابع في سلّم الاختبار).</p>
+          <p data-i18n="real2">• في الدورة الخامسة كان جزء الإنجليزي ٢٦ سؤال في ٣٠ دقيقة، وبعده اختبار تقني حسب المسار اللي اخترته.</p>
+          <p data-i18n="real3">• المدة الكلية حوالي ٤٥ دقيقة، الامتحان مراقب بكاميرا ومتصفح آمن، ومفيش فرصة تانية في نفس الدورة.</p>
+          <p data-i18n="real4">• أسئلة المنطق وIQ بتظهر في كلام المتقدمين عن الامتحان، مش في إعلان رسمي.</p>
+          <p style="margin-top:10px"><span data-i18n="sourcesLabel">المصادر:</span>
+            <a href="https://depi.gov.eg/" target="_blank" rel="noopener">depi.gov.eg</a> ·
+            <a href="https://www.career209.com/2026/06/depi-exams.html" target="_blank" rel="noopener">career209</a> ·
+            <a href="https://www.berlitz.com/english-level-test" target="_blank" rel="noopener">Berlitz</a>
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ================= exam ================= -->
+    <section class="screen" id="screen-exam" hidden>
+      <div class="prog"><i id="progBar"></i></div>
+      <div class="qhead">
+        <span class="chip on" id="secChip">إنجليزي</span>
+        <span class="chip" id="qTag">—</span>
+        <span class="qcount" id="qCount">1 / 60</span>
+      </div>
+      <div class="qcard">
+        <div class="passage" id="passage" hidden></div>
+        <p class="qtext" id="qText"></p>
+        <div class="opts" id="opts" role="group" aria-labelledby="qText"></div>
+      </div>
+      <div class="qnav">
+        <button class="btn sm" id="prevBtn" data-i18n="prev">السابق</button>
+        <button class="btn sm flag" id="flagBtn" data-i18n="flag">علّم للمراجعة</button>
+        <span class="sp"></span>
+        <button class="btn pri" id="nextBtn" data-i18n="next">التالي</button>
+      </div>
+      <button class="finish" id="finishBtn" data-i18n="finish">خلاص، صحّح الامتحان</button>
+
+      <div class="dots" id="dots" hidden>
+        <h4 data-i18n="dotsTitle">روح لأي سؤال</h4>
+        <div id="dotgrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= result ================= -->
+    <section class="screen" id="screen-result" hidden>
+      <div class="verdict">
+        <div class="ring">
+          <svg width="128" height="128" viewBox="0 0 128 128" aria-hidden="true">
+            <circle cx="64" cy="64" r="56" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="9"/>
+            <circle id="ringFill" cx="64" cy="64" r="56" fill="none" stroke="url(#g1)" stroke-width="9" stroke-linecap="round" stroke-dasharray="351.9" stroke-dashoffset="351.9"/>
+            <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b7a7ff"/><stop offset="1" stop-color="#7c69ee"/></linearGradient></defs>
+          </svg>
+          <div class="val"><span id="scoreVal">0</span><small id="scoreOf">/ 60</small></div>
+        </div>
+        <div>
+          <span class="vtag mid" id="overallTag">—</span>
+          <h2 id="overallTitle">—</h2>
+          <p id="overallText">—</p>
+        </div>
+      </div>
+
+      <div class="secs" id="secResults"></div>
+
+      <h2 class="blk" data-i18n="adviceTitle">إيه اللي تذاكره الأيام الجاية</h2>
+      <ul class="advice" id="adviceList"></ul>
+
+      <h2 class="blk" data-i18n="reviewTitle">راجع إجاباتك</h2>
+      <div class="rev" id="reviewList"></div>
+
+      <button class="cta" id="retryBtn"><span data-i18n="retry">أعد المحاولة</span></button>
+      <p class="sub"><a href="/" style="color:var(--dim);text-decoration:underline" data-i18n="home">رجوع للموقع</a></p>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <span>© 2026 Remoon Esam — Egypt. All rights reserved.</span>
+  <span>·</span>
+  <a href="/" data-i18n="home2">الرئيسية</a>
+</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/depi-en/questions.js?v=1"></script>
+<script src="/depi-en/app.js?v=1"></script>
+</body>
+</html>
