@@ -2473,7 +2473,7 @@
     } else go(v);
   }
 
-  const ASK_NUM = /(احسب|احسبلي|المطلوب|قيد|نسبة|إهلاك|اهلاك|مخصص|قسط|فايدة|فائدة|ضريبة|رصيد|معدل|احسبلي|كم|قد إيه|كام)/;
+  const ASK_NUM = /(احسب|احسبلي|المطلوب|قيد|رصيد|نسبة|قسط|فايدة|فائدة|ضريبة|معدل|كم|قد إيه|كام)/;
   function askIsNumeric(q) { return /[0-9\u0660-\u0669]/.test(String(q)) || ASK_NUM.test(String(q)); }
 
   async function askRun(m, q, prev, prevQ) {
