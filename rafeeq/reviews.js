@@ -55,10 +55,16 @@
       .then(function (r) { return r.ok ? r.json() : null; })
       .catch(function () { return null; });
   }
+  var VKEY = 'rcv-rv', VTTL = 1800000;
   function getVisits() {
     if (visitsCache) return Promise.resolve(visitsCache);
+    try {
+      var c = JSON.parse(sessionStorage.getItem(VKEY) || 'null');
+      if (c && c.v && (Date.now() - c.ts) < VTTL) { visitsCache = c.v; return Promise.resolve(visitsCache); }
+    } catch (e) {}
     return apiStats().then(function (j) {
       visitsCache = j ? { total: j.total, today: j.today } : null;
+      try { sessionStorage.setItem(VKEY, JSON.stringify({ v: visitsCache, ts: Date.now() })); } catch (e) {}
       return visitsCache;
     });
   }
