@@ -621,5 +621,5 @@ html[dir="ltr"] .nav a span{letter-spacing:.1px}
 
 /* الآلة الحاسبة جوه رفيق */
 .calcframe{display:block;width:100%;border:0;border-radius:18px;background:var(--card);
-  height:calc(100dvh - 176px);min-height:560px;box-shadow:0 14px 34px -26px #000}
+  height:auto;min-height:560px;box-shadow:0 14px 34px -26px #000}
 @media (max-width:359px){.calcframe{min-height:530px}}

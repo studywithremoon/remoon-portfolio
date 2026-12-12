@@ -1648,6 +1648,17 @@
       `<iframe class="calcframe" src="/calc/?embed=1" title="${esc(t)}" loading="lazy" referrerpolicy="no-referrer"></iframe>`, '');
   }
 
+  /* طول الحاسبة جوه رفيق: بناخده من الصفحة نفسها عشان ميبقاش سكرول جوه سكرول */
+  window.addEventListener('message', function (e) {
+    if (!e || e.origin !== location.origin) return;
+    const d = e.data;
+    if (!d || d.t !== 'rafeeq-calc') return;
+    const f = document.querySelector('.calcframe');
+    if (!f || (e.source && e.source !== f.contentWindow)) return;
+    const h = Math.max(420, Math.min(1700, Number(d.h) || 0));
+    if (h) f.style.height = h + 'px';
+  });
+
   function viewTool(name) {
     if (name === 'plan') return go('#/plan');
     if (name === 'games') return go('#/games');
