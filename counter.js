@@ -36,7 +36,8 @@
       } catch (e) {}
       function done() { if (timer) { clearTimeout(timer); timer = null; } }
       fetch(url, opts)
-        .then(function (r) { if (r && r.ok) mark(); done(); })
+        /* أي رد من السيرفر (حتى لو خطأ أو الحد خلص) بيسجّل الوقت، عشان ما نضربش السيرفر مع كل صفحة */
+        .then(function (r) { mark(); done(); })
         .catch(function () { done(); });
     } catch (e) {}
   } catch (e) {}
