@@ -9,8 +9,7 @@
 <meta name="theme-color" content="#0a090c">
 <title>ابحث في الموقع · Remoon Esam</title>
 <meta name="description" content="ابحث في كل صفحات الموقع والمشاريع والأدوات: اكتب كلمة وتظهرلك الصفحة اللي فيها فورًا.">
-<meta name="robots" content="index,follow">
-<link rel="canonical" href="https://remoon.is-a.dev/search/">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -24,13 +23,19 @@
 <div class="w">
 <div class="top"><a href="/">← الرئيسية</a><div class="r"><a href="/sitemap/">خريطة الموقع</a></div></div>
 <main id="main">
-<div class="kicker">Search</div>
+<div class="kicker">Private</div>
 <h1 class="ar">ابحث في الموقع</h1>
 <div class="sbox">
   <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="اكتب كلمة… مثال: حاسبة، رفيق، عيادة، CV" aria-label="ابحث في الموقع" autofocus>
   <button id="clr" type="button" aria-label="امسح البحث" hidden>×</button>
 </div>
-<p class="hint" id="hint">بتظهر النتايج وأنت بتكتب. الموقع كله ١٤١ صفحة.</p>
+<div class="filterbar">
+  <label class="fl" for="site">الموقع</label>
+  <select id="site" aria-label="اختار الموقع">
+    <option value="">كل المواقع</option>
+  </select>
+</div>
+<p class="hint" id="hint">بتظهر النتايج وأنت بتكتب.</p>
 <ul id="list" class="list" aria-live="polite"></ul>
 <p id="empty" class="empty" hidden>مفيش صفحة فيها الكلمة دي. جرّب كلمة أقصر.</p>
 </main>
