@@ -55,7 +55,7 @@
       .then(function (r) { return r.ok ? r.json() : null; })
       .catch(function () { return null; });
   }
-  var VKEY = 'rcv-rv', VTTL = 600000;
+  var VKEY = 'rcv-rv', VTTL = 60000;
   function getVisits() {
     if (visitsCache) return Promise.resolve(visitsCache);
     try {
