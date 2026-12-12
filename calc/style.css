@@ -65,3 +65,8 @@
   .pad{gap:5px}
 }
 @media (prefers-reduced-motion:reduce){.k{transition:none}}
+
+/* وضع التضمين جوه رفيق */
+html.embed .top,html.embed .kicker,html.embed h1,html.embed .lead,html.embed .tip,html.embed .foot,html.embed .skip{display:none!important}
+html.embed .w{padding-top:0!important;padding-bottom:0!important}
+html.embed .calc{margin-top:0}
