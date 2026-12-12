@@ -100,12 +100,30 @@ jobs:
         set -e
         git config user.name "Remoon Esam"
         git config user.email "remoon@users.noreply.github.com"
+        # tree/ is generated, so the freshly fetched copy always wins. Keep it aside,
+        # move main under us first, then put the new copy back — no rebase conflicts
+        # when another commit touched tree/ while we were copying.
+        rm -rf /tmp/tree-new && cp -a tree /tmp/tree-new
+        git fetch origin main
+        git reset --hard origin/main
+        rm -rf tree && cp -a /tmp/tree-new tree
         git add -A tree
         if git diff --cached --quiet; then echo "tree already in sync"; exit 0; fi
         git commit -m "tree: sync from giftree.pages.dev [skip ci]"
-        git pull --rebase origin main
-        git push
-        echo "pushed=1" >> "$GITHUB_ENV"
+        for i in 1 2 3; do
+          if git push; then echo "pushed=1" >> "$GITHUB_ENV"; exit 0; fi
+          echo "push race, retrying on the latest main ($i)"
+          sleep 5
+          rm -rf /tmp/tree-new2 && cp -a tree /tmp/tree-new2
+          git fetch origin main
+          git reset --hard origin/main
+          rm -rf tree && cp -a /tmp/tree-new2 tree
+          git add -A tree
+          if git diff --cached --quiet; then echo "tree already in sync"; exit 0; fi
+          git commit -m "tree: sync from giftree.pages.dev [skip ci]"
+        done
+        echo "::warning::could not push the tree sync this round; the next run picks it up"
+        exit 0
     - name: confirm the live mirror serves it (best effort, never red)
       if: env.pushed == '1'
       run: |
