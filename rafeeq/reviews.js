@@ -10,7 +10,7 @@
   var API = (CFG.url || '').replace(/\/+$/, '');
   var KEY = CFG.key || '';
   var SITE = CFG.site || 'rafeeq';
-  var COUNTER = (CFG.counter || 'https://remoon-counter.pages.dev').replace(/\/+$/, '');
+  var COUNTER = (CFG.counter || 'https://remoon-hits-api.khedma-app.workers.dev').replace(/\/+$/, '');
 
   function ar(n) { var L = window.RAFEEQ_I18N; var loc = (L && L.locale) ? L.locale() : 'ar-EG'; try { return Number(n || 0).toLocaleString(loc); } catch (e) { return String(n || 0); } }
   function esc(s) {

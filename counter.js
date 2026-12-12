@@ -15,7 +15,7 @@
     var path = location.pathname || '/';
     var k = 'rc:' + path;
     try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (e) {}
-    var url = 'https://remoon-counter.pages.dev/hit?s=' + encodeURIComponent(host) + '&p=' + encodeURIComponent(path);
+    var url = 'https://remoon-hits-api.khedma-app.workers.dev/hit?s=' + encodeURIComponent(host) + '&p=' + encodeURIComponent(path);
     try {
       var opts = { mode: 'cors', referrerPolicy: 'no-referrer', keepalive: true, credentials: 'omit' };
       var ctrl = null, timer = null;
