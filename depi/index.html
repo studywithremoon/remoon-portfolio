@@ -11,12 +11,12 @@
 <meta name="theme-color" content="#08070d">
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex,nofollow">
-<title>اختبار علم النفس — أسئلة بمؤقت وتصحيح فوري</title>
-<meta name="description" content="اختبار علم النفس: أسئلة على ستة موضوعات (المدخل والمناهج، الشخصية والنظريات، الدوافع، الانفعالات، الانتباه والإدراك، التعلم والتذكر) بمؤقت، ودرجة لكل موضوع وتوصية بالمذاكرة.">
+<title>اختبار علم النفس — ملخص وستة موضوعات ومؤقت وتصحيح فوري</title>
+<meta name="description" content="اختبار علم النفس: ملخص للمحاور الستة (مدخل ومناهج، الشخصية والنظريات، الدوافع، الانفعالات، الانتباه والإدراك، التعلم والتذكر) و٦٠ سؤال بمؤقت، ودرجة لكل موضوع وتوصية بالمذاكرة.">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/depi/style.css?v=2">
+<link rel="stylesheet" href="/depi/style.css?v=3">
 <meta name="author" content="Remoon Esam">
 <meta name="copyright" content="© 2026 Remoon Esam — Egypt. All rights reserved.">
 <meta name="owner-fingerprint" content="REM-OWN-2026-7Q4N2">
@@ -31,48 +31,62 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
     <span id="timerText">45:00</span>
   </div>
-  <button class="ghost" id="dotsBtn" hidden aria-expanded="false" aria-controls="dots" data-i18n="questionsBtn">الأسئلة</button>
+  <button class="ghost" id="summaryBtn" aria-label="الملخص">الملخص</button>
+  <button class="ghost" id="dotsBtn" hidden aria-expanded="false" aria-controls="dots">الأسئلة</button>
 </header>
 
 <main>
   <div class="wrap">
 
     <section class="screen" id="screen-start">
-      <div class="kicker" data-i18n="kicker">اختبار تدريبي</div>
-      <h1><span data-i18n="h1a">اختبار</span> <em data-i18n="h1b">علم النفس</em></h1>
+      <div class="kicker">اختبار تدريبي</div>
+      <h1>اختبار <em>علم النفس</em></h1>
       <p class="lede" id="lede">—</p>
 
       <div class="facts">
-        <div class="fact"><b id="fCount">60</b> <span data-i18n="f1">سؤال</span></div>
-        <div class="fact"><b id="fMin">45</b> <span data-i18n="f2">دقيقة</span></div>
-        <div class="fact"><b id="fSecs">6</b> <span data-i18n="f3">موضوعات</span></div>
-        <div class="fact"><span data-i18n="f4">بدون تسجيل</span></div>
+        <div class="fact"><b id="fCount">60</b> <span id="fCountL">سؤال</span></div>
+        <div class="fact"><b id="fMin">45</b> <span>دقيقة</span></div>
+        <div class="fact"><b id="fSecs">6</b> <span>موضوعات</span></div>
+        <div class="fact"><span>بدون تسجيل</span></div>
       </div>
 
       <div class="resume" id="resume" hidden>
-        <span data-i18n="resumeText">عندك محاولة لسه ما خلصتش، وفاضل منها وقت.</span>
+        <span>عندك محاولة لسه ما خلصتش، وفاضل منها وقت.</span>
         <span class="sp"></span>
-        <button class="p" id="resumeBtn" data-i18n="resumeGo">كمّل</button>
-        <button id="discardBtn" data-i18n="resumeDrop">ابدأ من جديد</button>
+        <button class="p" id="resumeBtn">كمّل</button>
+        <button id="discardBtn">ابدأ من جديد</button>
       </div>
+
+      <button class="sumcta" id="startSummaryBtn">
+        <span class="sumcta-i">الملخص</span>
+        <span class="sumcta-t">الست محاور في صفحة واحدة: أهم نقطة، أهم ٥ حاجات بتتسأل، والمصطلحات والأسماء.</span>
+      </button>
 
       <div class="cards" id="secCards"></div>
 
       <ul class="how" id="howList"></ul>
 
-      <div class="note" id="draftNote" hidden>
-        <p><b data-i18n="draftTitle">نسخة تجريبية:</b> <span data-i18n="draftBody">الأسئلة اللي على الصفحة دلوقتي نماذج قليلة لاختبار شكل الصفحة والتصحيح. البنك الكامل بيتحدّث على نفس الرابط، ومش هتحتاج تعمل أي حاجة.</span></p>
-      </div>
-
       <div class="note">
-        <p><b data-i18n="noteTitle">قبل ما تبدأ:</b> <span data-i18n="noteBody">الأسئلة كلها على ستة موضوعات في علم النفس، والوقت واحد للكل. التصحيح فوري على جهازك، ومفيش أي بيانات بتتبعت لأي مكان.</span></p>
+        <p><b>قبل ما تبدأ:</b> الأسئلة كلها على ستة موضوعات في علم النفس، والوقت واحد للكل. التصحيح فوري على جهازك، ومفيش أي بيانات بتتبعت لأي مكان.</p>
       </div>
 
       <button class="cta" id="startBtn">
-        <span data-i18n="start">ابدأ الاختبار</span>
+        <span>ابدأ الاختبار</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
       </button>
-      <p class="sub" data-i18n="startSub">الوقت بيبدأ أول ما تدوس، ومش بيتوقف.</p>
+      <p class="sub">الوقت بيبدأ أول ما تدوس، ومش بيتوقف.</p>
+    </section>
+
+    <section class="screen" id="screen-summary" hidden>
+      <div class="sumhead">
+        <button class="ghost back" id="summaryBack">رجوع</button>
+        <div>
+          <h1 class="sumh1">الملخص</h1>
+          <p class="lede">الست محاور في صفحة واحدة: أهم نقطة في كل محور، أهم ٥ حاجات بتتسأل فيها، والمصطلحات والأسماء اللي لازم تفضل في دماغك.</p>
+        </div>
+      </div>
+      <div id="summaryList"></div>
+      <button class="cta" id="summaryStart">ابدأ الاختبار</button>
     </section>
 
     <section class="screen" id="screen-exam" hidden>
@@ -81,20 +95,28 @@
         <span class="chip on" id="secChip">—</span>
         <span class="qcount" id="qCount">1 / 60</span>
       </div>
+      <div class="status" id="status">
+        <div class="strip" id="strip" aria-hidden="true"></div>
+        <div class="legend">
+          <span><i class="lg done"></i><b id="nDone">0</b> متجاوب</span>
+          <span><i class="lg flag"></i><b id="nFlag">0</b> معلّم</span>
+          <span><i class="lg blank"></i><b id="nBlank">0</b> فاضي</span>
+        </div>
+      </div>
       <div class="qcard">
         <p class="qtext" id="qText"></p>
         <div class="opts" id="opts" role="group" aria-labelledby="qText"></div>
       </div>
       <div class="qnav">
-        <button class="btn sm" id="prevBtn" data-i18n="prev">السابق</button>
-        <button class="btn sm flag" id="flagBtn" data-i18n="flag">علّم للمراجعة</button>
+        <button class="btn sm" id="prevBtn">السابق</button>
+        <button class="btn sm flag" id="flagBtn">علّم للمراجعة</button>
         <span class="sp"></span>
-        <button class="btn pri" id="nextBtn" data-i18n="next">التالي</button>
+        <button class="btn pri" id="nextBtn">التالي</button>
       </div>
-      <button class="finish" id="finishBtn" data-i18n="finish">خلاص، صحّح الاختبار</button>
+      <button class="finish" id="finishBtn">خلاص، صحّح الاختبار</button>
 
       <div class="dots" id="dots" hidden>
-        <h4 data-i18n="dotsTitle">روح لأي سؤال</h4>
+        <h4>روح لأي سؤال</h4>
         <div id="dotgrid"></div>
       </div>
     </section>
@@ -116,16 +138,21 @@
         </div>
       </div>
 
+      <div class="res-actions">
+        <button class="btn sm" id="resultSummaryBtn">راجع الملخص</button>
+        <button class="btn sm" id="resultReviewBtn">راجع إجاباتك</button>
+      </div>
+
       <div class="secs" id="secResults"></div>
 
-      <h2 class="blk" data-i18n="adviceTitle">إيه اللي تذاكره الأيام الجاية</h2>
+      <h2 class="blk" id="adviceHead">إيه اللي تذاكره الأيام الجاية</h2>
       <ul class="advice" id="adviceList"></ul>
 
-      <h2 class="blk" data-i18n="reviewTitle">راجع إجاباتك</h2>
+      <h2 class="blk" id="reviewHead">راجع إجاباتك</h2>
       <div class="rev" id="reviewList"></div>
 
-      <button class="cta" id="retryBtn"><span data-i18n="retry">أعد المحاولة</span></button>
-      <p class="sub"><a href="/" style="color:var(--dim);text-decoration:underline" data-i18n="home">رجوع للموقع</a></p>
+      <button class="cta" id="retryBtn">أعد المحاولة</button>
+      <p class="sub"><a href="/" style="color:var(--dim);text-decoration:underline">رجوع للموقع</a></p>
     </section>
 
   </div>
@@ -134,11 +161,12 @@
 <footer>
   <span>© 2026 Remoon Esam — Egypt. All rights reserved.</span>
   <span>·</span>
-  <a href="/" data-i18n="home2">الرئيسية</a>
+  <a href="/">الرئيسية</a>
 </footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="/depi/questions.js?v=2"></script>
-<script src="/depi/app.js?v=2"></script>
+<script src="/depi/questions.js?v=3"></script>
+<script src="/depi/summary.js?v=1"></script>
+<script src="/depi/app.js?v=3"></script>
 </body>
 </html>
