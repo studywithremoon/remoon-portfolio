@@ -1,14 +1,33 @@
 /* REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam — Egypt. All rights reserved. · Original work: https://remoon.is-a.dev/ */
-/* Remoon Esam - visitor counter loader.
-   The counter itself lives on our own server: https://remoon-counter.pages.dev/counter.js
+/* Visitor counter — counts at most one visit per visitor every 10 minutes,
+   whatever page they open. The number the visitor sees comes from visits.js,
+   so nothing here reads the counter database: this only sends one small hit.
    Nothing personal is collected: no cookies, no IP, no user agent. Page path + site name only. */
 (function () {
   try {
     if (window.__rcLoaded) return;
     window.__rcLoaded = 1;
-    var s = document.createElement('script');
-    s.src = 'https://remoon-counter.pages.dev/counter.js';
-    s.defer = true;
-    (document.head || document.documentElement).appendChild(s);
+    try {
+      if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+    } catch (e) {}
+    var WIN = 600000; /* 10 دقايق */
+    var K = 'rc-hit-at';
+    var last = 0;
+    try { last = +(localStorage.getItem(K) || 0); } catch (e) {}
+    if (!last) { try { last = +(sessionStorage.getItem(K) || 0); } catch (e) {} }
+    if (last && (Date.now() - last) < WIN) return;
+    var host = (location.hostname || '').toLowerCase();
+    if (!host) return;
+    var path = location.pathname || '/';
+    var url = 'https://remoon-counter.pages.dev/hit?s=' + encodeURIComponent(host) + '&p=' + encodeURIComponent(path);
+    function mark() {
+      try { localStorage.setItem(K, String(Date.now())); } catch (e) {}
+      try { sessionStorage.setItem(K, String(Date.now())); } catch (e) {}
+    }
+    try {
+      fetch(url, { mode: 'cors', referrerPolicy: 'no-referrer', keepalive: true, credentials: 'omit' })
+        .then(function (r) { if (r && r.ok) mark(); })
+        .catch(function () {});
+    } catch (e) {}
   } catch (e) {}
 })();
