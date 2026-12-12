@@ -623,3 +623,7 @@ html[dir="ltr"] .nav a span{letter-spacing:.1px}
 .calcframe{display:block;width:100%;border:0;border-radius:18px;background:var(--card);
   height:auto;min-height:560px;box-shadow:0 14px 34px -26px #000}
 @media (max-width:359px){.calcframe{min-height:530px}}
+
+/* عنوان الهيدر: ما يتقصش على الشاشات الضيقة */
+.hero h1{overflow-wrap:anywhere}
+@media (max-width:359px){.hero h1{font-size:22px}}
