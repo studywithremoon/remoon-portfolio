@@ -39,8 +39,10 @@ h1.ar{font:700 clamp(34px,9vw,58px)/1.2 'Noto Naskh Arabic',Tahoma,sans-serif;di
 .items li:first-child{padding-top:0}
 .items li:last-child{border-bottom:0}
 .items .n{font:400 14px/2.2 Georgia,serif;color:var(--gold);direction:ltr;text-align:start}
-.items h3{font:700 21px/1.5 'Noto Naskh Arabic',Georgia,serif;color:var(--ink)}
+.items h3{font:700 21px/1.5 'PlexA',Georgia,serif;color:var(--ink)}
 .items p{color:var(--mut);font-size:16px;margin-top:2px;text-align:start}
+/* premium.css underlines every link in a list item; on card links it draws a line through Arabic text */
+.items li a.row,.items li a.row h3,.items li a.row p,.items li a.row .go{text-decoration:none}
 .items .go{display:inline-block;margin-top:6px;font:600 13.5px/1.6 system-ui,Tahoma,sans-serif;color:var(--gold2);border-bottom:1px solid transparent}
 .items a.row:hover h3{color:var(--gold2)}
 .items .go:hover{border-color:var(--gold2)}
