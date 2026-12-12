@@ -8,17 +8,18 @@ var FILES = [
   '/calc/manifest.webmanifest',
   '/ed.css?v=20261213',
   '/icon-192.png',
-  '/fonts/ibmplexsans-400-ar.normal.woff2',
-  '/fonts/ibmplexsans-400-la.normal.woff2',
-  '/fonts/ibmplexsans-600-ar.normal.woff2',
-  '/fonts/ibmplexsans-600-la.normal.woff2'
+  '/fonts/ibmplexsansa-400-ar.normal.woff2',
+  '/fonts/ibmplexsansa-400-la.normal.woff2',
+  '/fonts/ibmplexsansa-600-ar.normal.woff2',
+  '/fonts/ibmplexsansa-600-la.normal.woff2'
 ];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
-    caches.open(CACHE)
-      .then(function (c) { return c.addAll(FILES); })
-      .then(function () { return self.skipWaiting(); })
+    caches.open(CACHE).then(function (c) {
+      /* كل ملف لوحده، عشان ملف ناقص ما يوقفش التثبيت */
+      return Promise.all(FILES.map(function (u) { return c.add(u).catch(function () {}); }));
+    }).then(function () { return self.skipWaiting(); })
   );
 });
 
