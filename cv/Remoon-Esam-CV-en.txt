@@ -1,0 +1,36 @@
+Remoon Esam
+Web designer and developer · Student at Lotus University
+Egypt · +20 122 335 2462 · remooesam8@gmail.com
+LinkedIn: https://www.linkedin.com/in/remoon-esam
+Website: https://remoon.is-a.dev
+
+Summary
+Second-year student, self-taught web designer and developer. I build fast Arabic (RTL) websites for mobile with HTML, CSS and JavaScript: small-business sites that take orders through WhatsApp, and learning sites. Available for new projects and freelance work.
+
+Skills
+- HTML5
+- CSS3
+- JavaScript
+- Arabic RTL websites
+- Mobile-first design
+- WhatsApp ordering
+- Web performance
+
+Education
+Lotus University — Faculty of Management, Economics and Political Science, second year (current)
+
+Languages
+- Arabic: native
+- English: upper intermediate (B2)
+
+Selected projects
+1. Today Skill — a learning platform: 13 free data courses and 113 short lessons in Egyptian Arabic, with exercises and an exam at the end of every course. (HTML · CSS · JS)
+2. Rafeeq — a study app that summarises the material and turns it into revision cards and questions; files are processed on the device. (HTML · CSS · JS · Supabase)
+3. CodeWithRemoon — a full Arabic programming course: 16 units, 50 lessons, 177 concept cards, an exam per unit and a certificate with a verification number. (HTML · CSS · JS · Supabase)
+4. Wishing Tree — a gift-tree site where friends leave notes and hang decorations on one shared tree. (HTML · CSS · JS · Cloudflare)
+5. Fast Delivery — a live delivery site: the service explained, an order page, and ordering through WhatsApp. (HTML · CSS · JS)
+
+Numbers
+6 apps · 24 business sites · 11 design templates · 41 projects
+
+© 2026 Remoon Esam — Egypt. All rights reserved.
