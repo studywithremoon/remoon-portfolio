@@ -16,13 +16,13 @@
   --bg:#080B10;
   --panel:#0D131A;
   --panel-2:#111923;
-  --txt:#E8EEF6;
+  --txt:#FFFFFF;
   --txt-2:#B7C3D0;
   --mut:#8394A6;
   --rule:rgba(255,255,255,.10);
   --rule-2:rgba(255,255,255,.055);
   --acc:#34D8A6;
-  --acc-2:#0F6F58;
+  --acc-2:#19997A;
   --sans:'PlexA',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
   --serif:'AmiriD',Georgia,'Times New Roman',serif;
   --lat-serif:'Corm',Georgia,serif;
@@ -231,7 +231,7 @@ a.chip:hover{border-color:rgba(52,216,166,.5);color:var(--txt)}
 .foot .links{display:flex;flex-wrap:wrap;gap:4px 18px}
 .foot a{font:400 13.5px/1 var(--sans);color:var(--mut);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .foot a:hover{color:var(--acc)}
-.foot .cpy{font:400 12.5px/1.6 var(--sans);color:#5D6B7A}
+.foot .cpy{font:400 12.5px/1.6 var(--sans);color:var(--mut)}
 
 @media(prefers-reduced-motion:no-preference){
   .head .kicker,.head h1,.head .role,.chips,.acts,.nums{animation:in .5s ease both}
