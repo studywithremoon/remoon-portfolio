@@ -1642,8 +1642,8 @@
 
   /* ---------- الآلة الحاسبة العلمية جوه رفيق ---------- */
   function viewCalc() {
-    const t = L.pick('آلة حاسبة علمية', 'Scientific calculator');
-    const sub = L.pick('sin وcos وlog وπ وأقواس وسجل — بتتحسب على جهازك', 'sin, cos, log, pi, brackets and history, all on your device');
+    const t = L.pick('آلة حاسبة علمية', 'Calculator');
+    const sub = L.pick('sin وcos وlog وπ وأقواس وسجل — بتتحسب على جهازك', 'sin, cos, log, π, brackets and history');
     page(hero(t, sub, true),
       `<iframe class="calcframe" src="/calc/?embed=1" title="${esc(t)}" loading="lazy" referrerpolicy="no-referrer"></iframe>`, '');
   }
