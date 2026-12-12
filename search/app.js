@@ -6,6 +6,8 @@
   var empty = document.getElementById('empty');
   var hint = document.getElementById('hint');
   var clr = document.getElementById('clr');
+  var sel = document.getElementById('site');
+  var curSite = '';
   var DATA = [];
   var MAX = 30;
 
@@ -39,6 +41,9 @@
     });
     return out;
   }
+  function siteLabel(s) {
+    return s === 'remoon.is-a.dev' ? 'الموقع' : s;
+  }
   function render(words) {
     var raw = q.value.trim();
     while (list.firstChild) list.removeChild(list.firstChild);
@@ -50,6 +55,7 @@
     hint.hidden = true;
     var res = [];
     DATA.forEach(function (it) {
+      if (curSite && it.s !== curSite) return;
       var hay = it._h;
       var score = 0;
       for (var i = 0; i < words.length; i++) {
@@ -69,6 +75,12 @@
       a.href = r.it.u;
       var b = document.createElement('b');
       b.innerHTML = hi(r.it.t || label(r.it.u), words);
+      if (!curSite && r.it.s !== 'remoon.is-a.dev') {
+        var tag = document.createElement('i');
+        tag.className = 'site-tag';
+        tag.textContent = r.it.s;
+        b.appendChild(tag);
+      }
       a.appendChild(b);
       var sp = document.createElement('span');
       sp.innerHTML = hi(r.it.d || label(r.it.u), words);
@@ -97,8 +109,18 @@
         var t = norm(r.t), d = norm(r.d), l = norm(label(r.u));
         return { u: r.u, t: r.t, d: r.d, _t: t, _h: t + ' ' + d + ' ' + l };
       });
+      var sites = [];
+      DATA.forEach(function (r) { if (sites.indexOf(r.s) < 0) sites.push(r.s); });
+      if (sel) {
+        sites.sort().forEach(function (s) {
+          var o = document.createElement('option');
+          o.value = s; o.textContent = siteLabel(s);
+          sel.appendChild(o);
+        });
+        sel.addEventListener('change', function () { curSite = sel.value; run(); });
+      }
       var h = document.getElementById('hint');
-      if (h) h.textContent = 'بتظهر النتايج وأنت بتكتب. الموقع كله ' + DATA.length + ' صفحة.';
+      if (h) h.textContent = 'بتظهر النتايج وأنت بتكتب. الفهرس فيه ' + DATA.length + ' صفحة من ' + sites.length + ' مواقع.';
       if (q.value.trim()) run();
     })
     .catch(function () {
