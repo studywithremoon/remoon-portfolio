@@ -1,6 +1,12 @@
-
-# python bytecode from repo scripts
-__pycache__/
-*.pyc
-
-.wrangler/
+# work in progress and source assets never go in the public repo
+_drafts/
+*.psd
+*.ai
+*.sketch
+*.fig
+.DS_Store
+Thumbs.db
+node_modules/
+*.log
+.env
+.env.*
