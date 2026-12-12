@@ -1,10 +1,10 @@
 /* REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam — Egypt. All rights reserved. · Original work: https://remoon.is-a.dev/ */
-/* Keeps the visit counter's /stats read to once per session per 30 minutes.
+/* Keeps the visit counter's /stats read to once per session per 10 minutes.
    The number shown stays correct; only repeated reads of the same value
    inside the same minute are served from memory. Visit counting itself
    lives in counter.js and is not touched here. */
 (function () {
-  var TTL = 1800000;
+  var TTL = 600000;
   var KEY = 'rcstats:';
   var of = window.fetch;
   if (!of || !window.sessionStorage) return;
