@@ -3,7 +3,7 @@ var CACHE = 'calc-v3';
 var FILES = [
   '/calc/',
   '/calc/index.html',
-  '/calc/style.css?v=2',
+  '/calc/style.css?v=3',
   '/calc/app.js?v=3',
   '/calc/manifest.webmanifest',
   '/ed.css?v=20261213',
