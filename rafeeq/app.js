@@ -2303,7 +2303,7 @@
   }
   function askFmt(t) {
     const lines = String(t || '').replace(/\r/g, '').split('\n');
-    let html = '', kind = '';
+    let html = '', kind = '', step = 0;
     const close = () => { if (kind) { html += kind === 'ol' ? '</ol>' : '</ul>'; kind = ''; } };
     for (const raw of lines) {
       const line = raw.trim();
@@ -2311,8 +2311,9 @@
       const num = line.match(/^(\d{1,2})[.)\-]\s+(.*)$/);
       const bul = line.match(/^[-*•–]\s+(.*)$/);
       if (num) {
-        if (kind !== 'ol') { close(); html += '<ol class="askol">'; kind = 'ol'; }
-        html += '<li>' + askInline(num[2]) + '</li>';
+        close();
+        step++;
+        html += '<div class="askstep"><span class="askn">' + step + '.</span><div>' + askInline(num[2]) + '</div></div>';
       } else if (bul) {
         if (kind !== 'ul') { close(); html += '<ul class="askul">'; kind = 'ul'; }
         html += '<li>' + askInline(bul[1]) + '</li>';
