@@ -2420,8 +2420,12 @@
     const pref = askVoicePref();
     const chosen = pref && pref !== 'server' ? (askVoices().find(v => v.name === pref) || null) : null;
     const autoMale = !pref ? askMaleVoice() : null;
-    const device = chosen || autoMale;
+    const device = chosen || autoMale || askArVoice();
     if (device) { askSayDevice(clean, device); return; }
+    /* صوت السيرفر متوقف دلوقتي: مفيش أي نص بيتشبع لمزود تاني */
+    toast(L.pick('مفيش صوت عربي على الجهاز ده — الجواب مكتوب قدامك وتقدر تسمعه من جهاز فيه صوت عربي', 'No Arabic voice on this device - the answer is written above'));
+    if (askState) { askState.sayErr = 'device'; route(); }
+    return;
     if (askState) { askState.playing = true; askState.sayErr = ''; route(); }
     try {
       const r = await fetch(ASK_API + 'say', {
