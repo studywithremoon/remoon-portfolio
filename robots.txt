@@ -7,3 +7,4 @@ Allow: /en/portfolio/
 
 Sitemap: https://remoon.is-a.dev/sitemap.xml
 Sitemap: https://remoon.is-a.dev/ra-k7f3q9/sitemap.xml
+Sitemap: https://remoon.is-a.dev/image-sitemap.xml
