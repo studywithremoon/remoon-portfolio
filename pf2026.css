@@ -327,3 +327,56 @@ body{background:linear-gradient(160deg,#5A6C8C 0%,#666A90 30%,#557A7C 62%,#736A9
 .plate-row .open{color:#EAF1FB;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:4px}
 .plate-row .open:hover{color:#fff;text-decoration-color:#fff}
 .plate-row .num{color:#C6D8F2}
+
+/* ---------- 2026-12-12b: deeper palette (owner: the four-stop gradient read washed out,
+   the white text was not really white, and secondary text sat under AA). Same hue family
+   (slate blue -> indigo -> teal -> violet), deepened and slightly more saturated.
+   Every text colour below is >= 8:1 on all four stops (AA needs 4.5:1). ---------- */
+:root{--paper:#0F1B36;--paper-rgb:15,27,54}
+html{background:#0F1B36!important}
+body{
+  background:linear-gradient(160deg,#0F1B36 0%,#1C2050 30%,#10323F 62%,#2A1F4D 100%)!important;
+  background-attachment:fixed!important;color:#FFFFFF!important;
+}
+.mast{background:transparent!important;border-bottom-color:rgba(255,255,255,.22)!important}
+.mast .mark{background:#0A1428!important;color:#FFFFFF!important;border:1px solid rgba(255,255,255,.18)!important}
+.nav a{color:#FFFFFF!important}
+.nav a:hover{background:rgba(255,255,255,.16)!important;color:#fff!important}
+.eyebrow{color:#EBC67F!important}
+.hero .ar,.hero h1{color:#FFFFFF!important}
+.hero h1 em{color:#EBC67F!important}
+.hero .role{color:#D9E4F5!important}
+.hero .lead{color:#E3EBF8!important}
+.hero .kicker{color:#D9E4F5!important}
+.hero .kicker .rule{background:rgba(255,255,255,.42)!important}
+.band-stats{border-color:rgba(255,255,255,.22)!important}
+.band-stats b,.band-stats strong,.band-stats span,.band-stats div{color:#FFFFFF!important}
+.band-stats .lbl,.band-stats small{color:#C9D8EE!important}
+.sec-head h2{color:#FFFFFF!important}
+.sec-head p{color:#D9E4F5!important}
+.sec-head .more{color:#B9D0FF!important}
+.plate-row p{color:#D9E4F5!important}
+.plate-row h3{color:#FFFFFF!important}
+.note span{color:#D9E4F5!important}
+.reviews .lbl{color:#C9D8EE!important}
+.foot a,.foot .cpy,.foot .visits{color:#C9D8EE!important}
+.foot{border-top-color:rgba(255,255,255,.22)!important}
+.btn-w{color:#FFFFFF!important;border-color:rgba(255,255,255,.55)!important}
+.btn-w:hover{background:rgba(255,255,255,.16)!important;border-color:#fff!important}
+.btn-p{background:#0A1428!important;color:#FFFFFF!important;border-color:rgba(255,255,255,.24)!important}
+.btn-p:hover{background:#122040!important;border-color:rgba(255,255,255,.4)!important}
+.cta{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.22)!important}
+.plate-row .spec>div{border-top-color:rgba(255,255,255,.22)}
+.plate-row .spec>div:last-child{border-bottom-color:rgba(255,255,255,.22)}
+.plate-row .spec dt{color:#C9D8EE}
+.plate-row .spec dd{color:#D9E4F5}
+.pindex a{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#FFFFFF}
+.pindex a i{color:#EBC67F}
+.pindex a:hover{background:rgba(255,255,255,.2);border-color:#fff;color:#fff}
+.plate-row .open{color:#B9D0FF;text-decoration-color:rgba(185,208,255,.6)}
+.plate-row .open:hover{color:#fff;text-decoration-color:#fff}
+.plate-row .num{color:#EBC67F}
+.plate-row .meta i{color:#E3EBF8;border-color:rgba(255,255,255,.26);background:rgba(255,255,255,.08)}
+.mast .mark .t span{color:#C9D8EE!important}
+.mast .mark .t b{color:#FFFFFF!important}
+.mast .mark .mk{background:#1B2A4A!important;color:#EBC67F!important}
