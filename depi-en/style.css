@@ -1,7 +1,7 @@
 /* REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam — Egypt. All rights reserved. · Original work: https://remoon.is-a.dev/ */
 @font-face{font-family:'Plex';font-weight:400;font-display:swap;src:url(/fonts/ibmplexsans-400-ar.normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200E}
 @font-face{font-family:'Plex';font-weight:400;font-display:swap;src:url(/fonts/ibmplexsansa-400-la.normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
-@font-face{font-family:'Plex';font-weight:600;font-display:swap;src:url(/fonts/ibmplexsans-600-ar.normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200E}
+@font-face{font-family:'Plex';font-weight:600;font-display:swap;src:url(/fonts/ibmplexsansa-600-ar.normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200E}
 @font-face{font-family:'Plex';font-weight:600;font-display:swap;src:url(/fonts/ibmplexsansa-600-la.normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
 
 :root{
