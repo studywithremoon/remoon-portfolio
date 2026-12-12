@@ -13,8 +13,9 @@
 
   var K_HIST = 'calc.hist.v1';
   var K_DEG = 'calc.deg.v1';
+  var K_MEM = 'calc.mem.v1';
   var OPS = '+−×÷^';
-  var state = { expr: '', deg: true, hist: [], done: false, last: '' };
+  var state = { expr: '', deg: true, hist: [], done: false, last: '', mem: 0 };
 
   /* ---------- تخزين محلي بس (مفيش أي إرسال) ---------- */
   function load() {
@@ -25,6 +26,7 @@
       }
     } catch (e) {}
     try { if (localStorage.getItem(K_DEG) === '0') state.deg = false; } catch (e) {}
+    try { var m = parseFloat(localStorage.getItem(K_MEM) || '0'); if (isFinite(m)) state.mem = m; } catch (e) {}
   }
   function saveHist() { try { localStorage.setItem(K_HIST, JSON.stringify(state.hist)); } catch (e) {} }
 
@@ -141,6 +143,54 @@
       resEl.className = 'res';
     } catch (e) { /* سيب آخر نتيجة معروضة */ }
   }
+  function memFlag() {
+    var f = document.getElementById('mflag');
+    if (f) f.hidden = !state.mem;
+  }
+  function setMem(v) {
+    state.mem = v;
+    try { localStorage.setItem(K_MEM, String(v)); } catch (e) {}
+    memFlag();
+  }
+  function currentValue() {
+    if (state.expr) {
+      try { return evaluate(state.expr, state.deg); } catch (e) {}
+    }
+    return state.last ? parseFloat(state.last) : 0;
+  }
+  function copyResult() {
+    var txt = resEl.textContent.replace(/,/g, '');
+    if (!txt || txt === '0' || resEl.className.indexOf('err') >= 0) txt = state.last || '0';
+    var btn = document.getElementById('copyBtn');
+    var done = function () {
+      if (!btn) return;
+      var old = btn.textContent;
+      btn.textContent = 'اتنسخ';
+      btn.className = 'copybtn done';
+      setTimeout(function () { btn.textContent = old; btn.className = 'copybtn'; }, 1400);
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done, function () { fallback(txt, done); });
+        return;
+      }
+    } catch (e) {}
+    fallback(txt, done);
+  }
+  function fallback(txt, done) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      done();
+    } catch (e) {}
+  }
   function render() { renderExpr(); preview(); }
 
   function renderHist() {
@@ -255,8 +305,13 @@
     if (act === 'clear') clearAll();
     else if (act === 'back') back();
     else if (act === 'eq') equals();
+    else if (act === 'mplus') { setMem(state.mem + currentValue()); equals(); }
+    else if (act === 'mminus') { setMem(state.mem - currentValue()); equals(); }
+    else if (act === 'mr') { insert(fmt(state.mem)); }
+    else if (act === 'ans') { insert(state.last || '0'); }
   });
 
+  document.getElementById('copyBtn').addEventListener('click', copyResult);
   degBtn.addEventListener('click', function () { setDeg(true); });
   radBtn.addEventListener('click', function () { setDeg(false); });
   histBtn.addEventListener('click', function () {
@@ -296,6 +351,7 @@
 
   load();
   setDeg(state.deg);
+  memFlag();
   render();
   renderHist();
 })();

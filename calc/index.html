@@ -29,7 +29,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/calc/manifest.webmanifest">
 <link rel="stylesheet" href="/ed.css?v=20261213">
-<link rel="stylesheet" href="/calc/style.css?v=1">
+<link rel="stylesheet" href="/calc/style.css?v=2">
 <meta name="author" content="Remoon Esam">
 <meta name="copyright" content="© 2026 Remoon Esam — Egypt. All rights reserved.">
 <meta name="owner-fingerprint" content="REM-OWN-2026-7Q4N2">
@@ -45,6 +45,10 @@
 
 <section class="calc" aria-label="الآلة الحاسبة">
   <div class="disp">
+    <div class="disptop">
+      <span class="mflag" id="mflag" hidden aria-label="في رقم في الذاكرة">M</span>
+      <button type="button" class="copybtn" id="copyBtn" aria-label="انسخ الناتج">نسخ</button>
+    </div>
     <div class="expr" id="expr" dir="ltr">0</div>
     <div class="res" id="res" dir="ltr" aria-live="polite" aria-atomic="true">0</div>
   </div>
@@ -65,6 +69,10 @@
     <button type="button" class="k fn" data-ins="^" aria-label="أس">x^y</button>
     <button type="button" class="k fn" data-ins="(" aria-label="قوس فتح">(</button>
     <button type="button" class="k fn" data-ins=")" aria-label="قوس قفل">)</button>
+    <button type="button" class="k fn mem" data-act="mplus" aria-label="ضيف للذاكرة">M+</button>
+    <button type="button" class="k fn mem" data-act="mminus" aria-label="اطرح من الذاكرة">M−</button>
+    <button type="button" class="k fn mem" data-act="mr" aria-label="هات اللي في الذاكرة">MR</button>
+    <button type="button" class="k fn mem" data-act="ans" aria-label="آخر ناتج">Ans</button>
   </div>
 
   <div class="pad main" role="group" aria-label="الأرقام">
@@ -105,6 +113,6 @@
 </main>
 <footer class="foot">© 2026 Remoon Esam — Egypt. All rights reserved.</footer>
 </div>
-<script src="/calc/app.js?v=1"></script>
+<script src="/calc/app.js?v=2"></script>
 </body>
 </html>
