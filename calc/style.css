@@ -58,10 +58,10 @@
 .foot{max-width:440px;margin:26px auto 0;padding-top:16px;border-top:1px solid var(--line);
   color:var(--mut);font:400 12.5px/1.7 system-ui,Tahoma,sans-serif;text-align:center;direction:ltr}
 @media (max-width:400px){
-  .k{min-height:52px;font-size:20px}
-  .k.fn{min-height:41px;font-size:14px}
-  .res{font-size:31px}
-  .disp{min-height:92px}
-  .pad{gap:6px}
+  .k{min-height:49px;font-size:20px}
+  .k.fn{min-height:37px;font-size:13.5px}
+  .res{font-size:30px}
+  .disp{min-height:84px}
+  .pad{gap:5px}
 }
 @media (prefers-reduced-motion:reduce){.k{transition:none}}
