@@ -36,6 +36,28 @@ self.addEventListener('fetch', function (e) {
   var url;
   try { url = new URL(req.url); } catch (err) { return; }
   if (url.origin !== self.location.origin) return;
+
+  var isPage = req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') >= 0;
+
+  /* الصفحة نفسها: الشبكة الأول (عشان أي تحديث يبان)، والكاش لو مفيش نت */
+  if (isPage) {
+    e.respondWith(
+      fetch(req).then(function (res) {
+        if (res && res.ok) {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (c) { c.put('/calc/index.html', copy); }).catch(function () {});
+        }
+        return res;
+      }).catch(function () {
+        return caches.match('/calc/index.html', { ignoreSearch: true }).then(function (hit) {
+          return hit || caches.match('/calc/', { ignoreSearch: true });
+        });
+      })
+    );
+    return;
+  }
+
+  /* الملفات: الكاش الأول */
   e.respondWith(
     caches.match(req, { ignoreSearch: true }).then(function (hit) {
       if (hit) return hit;
@@ -45,8 +67,6 @@ self.addEventListener('fetch', function (e) {
           caches.open(CACHE).then(function (c) { c.put(req, copy); }).catch(function () {});
         }
         return res;
-      }).catch(function () {
-        return caches.match('/calc/index.html', { ignoreSearch: true });
       });
     })
   );
