@@ -107,7 +107,7 @@
     .then(function (rows) {
       DATA = rows.map(function (r) {
         var t = norm(r.t), d = norm(r.d), l = norm(label(r.u));
-        return { u: r.u, t: r.t, d: r.d, _t: t, _h: t + ' ' + d + ' ' + l };
+        return { u: r.u, t: r.t, d: r.d, s: r.s || 'remoon.is-a.dev', _t: t, _h: t + ' ' + d + ' ' + l };
       });
       var sites = [];
       DATA.forEach(function (r) { if (sites.indexOf(r.s) < 0) sites.push(r.s); });
