@@ -12,6 +12,7 @@
     .sort(function (a, b) { return ORDER[a.sec] - ORDER[b.sec]; });
   var TOTAL = Q.length;
   var KEY = 'psych_try_2';
+  var LKEY = 'psych_last_1';
 
   function countOf(id) { var n = 0; Q.forEach(function (q) { if (q.sec === id) n++; }); return n; }
   function readyAt(n) { return Math.max(1, Math.ceil(n * 0.75)); }
@@ -44,6 +45,23 @@
     } catch (e) { return null; }
   }
   function clearSaved() { try { localStorage.removeItem(KEY); } catch (e) {} }
+
+  function loadLast() {
+    try {
+      var o = JSON.parse(localStorage.getItem(LKEY) || 'null');
+      if (!o || !o.answers || !o.ts) return null;
+      return o;
+    } catch (e) { return null; }
+  }
+  function saveLast() {
+    try { localStorage.setItem(LKEY, JSON.stringify({ ts: Date.now(), answers: S.answers, flags: S.flags })); } catch (e) {}
+  }
+  function clearLast() { try { localStorage.removeItem(LKEY); } catch (e) {} }
+  var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  function fmtDate(ts) {
+    var d = new Date(ts);
+    return d.getDate() + ' ' + MONTHS[d.getMonth()];
+  }
 
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, cls, txt) {
@@ -99,6 +117,18 @@
     var saved = loadSaved();
     if (saved && saved.endsAt > Date.now()) $('resume').hidden = false;
     else { $('resume').hidden = true; if (saved) clearSaved(); }
+
+    renderLastCard();
+  }
+
+  function renderLastCard() {
+    var l = loadLast();
+    var box = $('lastCard');
+    if (!l) { box.hidden = true; return; }
+    var r = scoreOf(l.answers);
+    $('lastScore').textContent = r.total + ' من ' + TOTAL + ' · ' + Math.round(r.total / TOTAL * 100) + '%';
+    $('lastWhen').textContent = fmtDate(l.ts);
+    box.hidden = false;
   }
 
   /* ---------------- summary ---------------- */
@@ -243,13 +273,17 @@
   }
 
   /* ---------------- scoring ---------------- */
-  function score() {
+  function scoreOf(answers) {
     var per = {}, wrong = [];
     SECS.forEach(function (s) { per[s.id] = 0; });
-    Q.forEach(function (q) { if (S.answers[q.id] === q.a) per[q.sec]++; else wrong.push(q); });
+    Q.forEach(function (q) {
+      if (answers[q.id] === q.a) per[q.sec]++;
+      else wrong.push(q);
+    });
     var total = 0; Object.keys(per).forEach(function (k) { total += per[k]; });
     return { per: per, wrong: wrong, total: total };
   }
+  function score() { return scoreOf(S.answers); }
 
   function submit(auto) {
     if (S.done) return;
@@ -257,17 +291,19 @@
     if (timerId) { clearInterval(timerId); timerId = null; }
     var r = score();
     clearSaved();
+    saveLast();
     show('screen-result');
     $('timer').hidden = true;
     $('dotsBtn').hidden = true;
     $('dots').hidden = true;
     $('summaryBtn').hidden = false;
-    renderResult(r);
+    renderResult(r, false);
     scrollTop(false);
     if (auto) toast('خلص الوقت، واتصحح الاختبار تلقائيًا.');
   }
 
-  function renderResult(r) {
+  function renderResult(r, past) {
+    $('lastNote').hidden = !past;
     var pct = TOTAL ? Math.round(r.total / TOTAL * 100) : 0;
     $('scoreVal').textContent = String(r.total);
     $('scoreOf').textContent = '/ ' + TOTAL;
@@ -359,6 +395,114 @@
     }
   }
 
+  /* ---------------- share / pdf / past result ---------------- */
+  var PAGE_URL = 'https://remoon.is-a.dev/depi/';
+
+  function shareParts() {
+    var r = score();
+    var pct = Math.round(r.total / TOTAL * 100);
+    var weak = null;
+    SECS.forEach(function (s) {
+      var n = countOf(s.id);
+      if (!n || r.per[s.id] >= n) return;
+      if (!weak || (r.per[s.id] / n) < (r.per[weak.id] / countOf(weak.id))) weak = s;
+    });
+    var t = 'جبت ' + r.total + ' من ' + TOTAL + ' (' + pct + '%) في اختبار علم النفس.';
+    if (weak) t += ' وأضعف محور عندي ' + weak.name + ' (' + r.per[weak.id] + ' من ' + countOf(weak.id) + ').';
+    return { text: t, url: PAGE_URL, full: t + '\nجرّبه: ' + PAGE_URL };
+  }
+
+  function copyText(parts) {
+    var text = parts.full;
+    function ok() { toast('اتنسخ النص واللينك — الصقه في أي مكان.'); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var done = false;
+      try { done = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (done) ok(); else openShareBox(parts);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, fallback);
+    } else fallback();
+  }
+
+  function selectShareText() {
+    var el = $('shareTa');
+    var range = document.createRange();
+    range.selectNodeContents(el);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+  function openShareBox(parts) {
+    var el = $('shareTa');
+    el.textContent = '';
+    el.appendChild(document.createTextNode(parts.text));
+    el.appendChild(document.createElement('br'));
+    el.appendChild(document.createTextNode('جرّبه: '));
+    var b = document.createElement('bdi');
+    b.dir = 'ltr';
+    b.textContent = parts.url;
+    el.appendChild(b);
+    $('shareBox').hidden = false;
+    selectShareText();
+  }
+  function closeShareBox() { $('shareBox').hidden = true; }
+
+  function share() {
+    var parts = shareParts();
+    if (navigator.share) {
+      navigator.share({ title: 'اختبار علم النفس', text: parts.full }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        copyText(parts);
+      });
+      return;
+    }
+    copyText(parts);
+  }
+
+  function downloadPDF(btn) {
+    if (!window.PSYCH_PDF) { toast('تحميل PDF مش متاح على المتصفح ده.'); return; }
+    if (btn) { btn.disabled = true; }
+    toast('بيتجهّز ملف الملخص…');
+    var counts = {};
+    SECS.forEach(function (s) { counts[s.id] = countOf(s.id); });
+    window.PSYCH_PDF.build({ meta: META, secs: SECS, counts: counts, summary: SUM }).then(function (blob) {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'ملخص علم النفس.pdf';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+      toast('الملخص اتحمّل PDF.');
+    }).catch(function () {
+      toast('حصلت مشكلة في تجهيز الملف. جرّب تاني.');
+    }).then(function () { if (btn) btn.disabled = false; });
+  }
+
+  function openLast() {
+    var l = loadLast();
+    if (!l) return;
+    S.answers = l.answers || {};
+    S.flags = l.flags || {};
+    S.started = false; S.done = true; S.idx = 0;
+    show('screen-result');
+    $('timer').hidden = true;
+    $('dotsBtn').hidden = true;
+    $('dots').hidden = true;
+    $('summaryBtn').hidden = false;
+    renderResult(score(), true);
+    scrollTop(false);
+  }
+
   /* ---------------- flow ---------------- */
   function show(screen) {
     ['screen-start', 'screen-summary', 'screen-exam', 'screen-result'].forEach(function (id) { $(id).hidden = (id !== screen); });
@@ -395,6 +539,27 @@
     $('summaryBack').addEventListener('click', leaveSummary);
     $('summaryStart').addEventListener('click', function () { beginExam(false); });
     $('resultSummaryBtn').addEventListener('click', function () { showSummary('result'); });
+    $('shareBtn').addEventListener('click', share);
+    $('shareClose').addEventListener('click', closeShareBox);
+    $('shareBox').addEventListener('click', function (e) { if (e.target === $('shareBox')) closeShareBox(); });
+    $('shareTry').addEventListener('click', function () {
+      selectShareText();
+      var done = false;
+      try { done = document.execCommand('copy'); } catch (e) {}
+      if (done) { closeShareBox(); toast('اتنسخ النص واللينك — الصقه في أي مكان.'); }
+      else toast('علّم على النص وانسخه من هنا.');
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !$('shareBox').hidden) closeShareBox();
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.js-pdf'), function (b) {
+      b.addEventListener('click', function () { downloadPDF(b); });
+    });
+    $('againBtn').addEventListener('click', function () { beginExam(false); });
+    $('lastOpen').addEventListener('click', openLast);
+    $('lastClear').addEventListener('click', function () {
+      clearLast(); $('lastCard').hidden = true; toast('اتمسحت آخر نتيجة من جهازك.');
+    });
     $('resultReviewBtn').addEventListener('click', function () {
       var y = $('reviewHead').getBoundingClientRect().top + window.pageYOffset - 70;
       window.scrollTo({ top: y, behavior: 'smooth' });
