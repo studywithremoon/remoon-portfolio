@@ -1,6 +1,6 @@
 /* © 2026 Remoon Esam. All rights reserved. */
 /* Design tokens v2: Remoon system (original). Flat, calm, 8px grid, one accent. */
-:root{--bg:#fbf7f1;--bg2:#f3ebdf;--ink:#2a1d12;--mut:#7d6a58;--car:#b4691f;--car2:#b4691f;--car3:#e9c690;--deep:#2a1d12;
+:root{--bg:#fbf7f1;--bg2:#f3ebdf;--ink:#2a1d12;--mut:#7d6a58;--car:#A7611D;--car2:#A7611D;--car3:#e9c690;--deep:#2a1d12;
 --r:16px;--s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--line:rgba(42,29,18,.12)}
 body{line-height:1.7;letter-spacing:0}
 section{padding:var(--s5) var(--s2)}

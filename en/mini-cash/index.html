@@ -26,7 +26,7 @@
 <style>/* Mini Cash Furniture — demo stylesheet (Arabic RTL + English LTR) */
 :root{
   --bg:#faf6ef; --card:#fffdf9; --ink:#1a1410; --ink2:#5f5147; --line:#e8dece;
-  --accent:#b07a3e; --accent-d:#8a5b28; --accent-l:#f3e7d5;
+  --accent:#996A36; --accent-d:#8a5b28; --accent-l:#f3e7d5;
   --dark:#171210; --dark2:#231b15; --on-dark:#f6efe4;
   --r:14px; --r2:22px; --w:1160px;
   --font:"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Kufi Arabic",system-ui,-apple-system,Arial,sans-serif;
@@ -108,7 +108,7 @@ h2{font-size:clamp(23px,4.6vw,34px);letter-spacing:-.01em}
 /* categories bento */
 .bento{display:grid;gap:12px;margin-top:26px;grid-template-columns:1fr 1fr}
 @media(min-width:820px){.bento{grid-template-columns:repeat(6,1fr);gap:14px}}
-.cat{position:relative;display:block;border-radius:var(--r);overflow:hidden;background:#e9dfd0;isolation:isolate}
+.cat{position:relative;display:block;border-radius:var(--r);overflow:hidden;background:#8C7B63;isolation:isolate}
 .cat img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5;transition:transform .5s ease}
 .cat:hover img{transform:scale(1.04)}
 .cat:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(16,11,8,.86) 6%,rgba(16,11,8,.35) 42%,rgba(16,11,8,.05) 74%)}
@@ -185,7 +185,7 @@ h2{font-size:clamp(23px,4.6vw,34px);letter-spacing:-.01em}
 @media(min-width:820px){.why{grid-template-columns:1fr 1fr;column-gap:38px}.why .w:nth-last-child(-n+2){border-bottom:0}}
 /* gallery */
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
-.gal figure{position:relative;border-radius:var(--r);overflow:hidden;background:#e9dfd0}
+.gal figure{position:relative;border-radius:var(--r);overflow:hidden;background:#8C7B63}
 .gal img{width:100%;height:100%;object-fit:cover;aspect-ratio:1/1;transition:transform .6s}
 .gal figure:hover img{transform:scale(1.05)}
 .gal figcaption{position:absolute;inset-inline:0;bottom:0;padding:24px 12px 10px;font-size:11.8px;font-weight:600;color:#fff;background:linear-gradient(to top,rgba(14,10,7,.8),transparent)}

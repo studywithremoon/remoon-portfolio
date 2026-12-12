@@ -126,7 +126,7 @@ html[dir=ltr] .sec-h .k{letter-spacing:.28em;text-transform:uppercase}
 .frame{border-radius:13px;overflow:hidden;border:1px solid var(--line);background:#0c0c12;box-shadow:0 30px 60px -34px rgba(0,0,0,.95)}
 .frame .bar{display:flex;align-items:center;gap:5px;padding:8px 10px;background:#0e0e16;border-bottom:1px solid var(--line-2)}
 .frame .bar i{width:7px;height:7px;border-radius:50%;background:#26262f}
-.frame .bar span{margin-inline-start:7px;font:500 10px/1 var(--sans);color:#7b7365;direction:ltr;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frame .bar span{margin-inline-start:7px;font:500 10px/1 var(--sans);color:#867D6E;direction:ltr;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .frame img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
 
 /* featured project */

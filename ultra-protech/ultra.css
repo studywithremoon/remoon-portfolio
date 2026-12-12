@@ -2,7 +2,7 @@
 :root{
   --bg:#08090B; --bg2:#0C0E11; --panel:#111418; --panel2:#15181D;
   --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
-  --ink:#F4F5F7; --mut:#9BA1A8; --dim:#6E747C;
+  --ink:#F4F5F7; --mut:#9BA1A8; --dim:#787E87;
   --red:#0EA5E9; --red2:#4CC9F8; --redsoft:rgba(56,189,248,.14);
   --r:18px; --r2:12px;
   --shadow:0 24px 60px -30px rgba(0,0,0,.9);

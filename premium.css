@@ -12,3 +12,6 @@ a.btn:hover,.btn:hover,.btn-primary:hover,.btn-solid:hover,.btn-ghost:hover,.cta
 }
 /* footer legal links were flush against the screen edge on phones */
 footer .legal-links{display:inline-block;padding-inline:16px 16px;padding-block:6px 10px;font-size:13px}
+
+/* readable links in body copy and legal lines: never the browser default blue */
+main p a,main li a,.rc-copy a,.legal-links a,.fine a,footer p a{color:inherit;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}

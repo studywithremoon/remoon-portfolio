@@ -28,9 +28,9 @@
   --bg:#080d16; --bg-soft:#0b1220; --surface:#101a2b; --surface-2:#152238;
   --line:rgba(148,180,220,.14); --line-strong:rgba(148,180,220,.26);
   --text:#e9f0fa; --muted:#93a7c2; --muted-2:#6f85a3;
-  --brand:#2dd4bf; --brand-2:#38bdf8; --brand-3:#818cf8; --amber:#fbbf24;
+  --brand:#19786C; --brand-2:#0671A1; --brand-3:#818cf8; --amber:#fbbf24;
   --ok:#34d399; --bad:#fb7185; --ok-bg:rgba(52,211,153,.12); --bad-bg:rgba(251,113,133,.12);
-  --grad:linear-gradient(135deg,#2dd4bf 0%,#38bdf8 55%,#818cf8 100%);
+  --grad:linear-gradient(135deg,#19786C 0%,#0671A1 55%,#818cf8 100%);
   --radius:18px; --radius-sm:12px; --shadow:0 18px 50px -22px rgba(0,0,0,.85);
   --font:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -39,7 +39,7 @@
 html[data-theme="light"]{
   --bg:#f6f8fc; --bg-soft:#eef3fa; --surface:#ffffff; --surface-2:#f1f5fb;
   --line:rgba(15,40,75,.12); --line-strong:rgba(15,40,75,.22);
-  --text:#0d1a2b; --muted:#54677f; --muted-2:#6b7f99;
+  --text:#0d1a2b; --muted:#54677f; --muted-2:#5C6D85;
   --ok-bg:rgba(16,185,129,.12); --bad-bg:rgba(225,29,72,.1);
   --shadow:0 18px 40px -24px rgba(15,40,75,.35);
 }
@@ -192,7 +192,7 @@ html[data-theme="light"] .code{background:#0b1424}
 .callout-title{font-weight:800;font-size:.92rem;display:flex;align-items:center;gap:.4rem}
 .callout-body{font-size:.96rem;color:var(--muted)}
 .callout-body p:last-child,.callout-body ul:last-child{margin-bottom:0}
-.callout.note{border-inline-start-color:#38bdf8}.callout.note .callout-title{color:#7dd3fc}
+.callout.note{border-inline-start-color:#0671A1}.callout.note .callout-title{color:#7dd3fc}
 .callout.tip{border-inline-start-color:var(--ok)}.callout.tip .callout-title{color:var(--ok)}
 .callout.warn{border-inline-start-color:var(--amber)}.callout.warn .callout-title{color:var(--amber)}
 .callout.task{border-inline-start-color:var(--brand-3)}.callout.task .callout-title{color:#c4b5fd}
@@ -367,7 +367,7 @@ html[data-theme="light"] .q-fb.no{color:#9f1239}
 .side .side-foot{display:flex;gap:.6rem;flex-wrap:wrap}
 .code pre,.code pre code,code{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
 
-.foot-credit>div+div{margin-top:.35rem}.wa-link{color:var(--accent,#2dd4bf);font-weight:700;direction:ltr;unicode-bidi:isolate}.wa-link:hover{text-decoration:underline}
+.foot-credit>div+div{margin-top:.35rem}.wa-link{color:var(--accent,#19786C);font-weight:700;direction:ltr;unicode-bidi:isolate}.wa-link:hover{text-decoration:underline}
 /* watermark */
 body::after{content:"Remoon Esam";position:fixed;bottom:10px;left:14px;z-index:2;font:600 .72rem/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.04em;direction:ltr;opacity:.22;color:var(--muted,#7d8aa0);pointer-events:none;user-select:none}
 @media print{body::after{opacity:.35}}
@@ -380,7 +380,7 @@ body::after{content:"Remoon Esam";position:fixed;bottom:10px;left:14px;z-index:2
 <link rel="canonical" href="https://remoon.is-a.dev/codewithremoon/"><link rel="alternate" hreflang="ar" href="https://remoon.is-a.dev/codewithremoon/">
 <link rel="alternate" hreflang="en" href="https://remoon.is-a.dev/en/codewithremoon/">
 <link rel="alternate" hreflang="x-default" href="https://remoon.is-a.dev/en/codewithremoon/">
-<link rel="preconnect" href="https://remoon-counter.pages.dev" crossorigin><link rel="preconnect" href="https://jwxgewsmiltfhysbtpvn.supabase.co" crossorigin><meta property="og:type" content="website"><meta property="og:site_name" content="CodeWithRemoon"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="CodeWithRemoon: كورس برمجة مجاني بالعربي"><meta property="og:description" content="كورس برمجة كامل مجاني بالعربي: C++ من الصفر، OOP، الخوارزميات، قواعد البيانات وSTL."><meta property="og:url" content="https://remoon.is-a.dev/codewithremoon/"><meta property="og:image" content="https://remoon.is-a.dev/codewithremoon/og-cover.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CodeWithRemoon: كورس برمجة مجاني بالعربي"><meta name="twitter:description" content="كورس برمجة كامل مجاني بالعربي: C++ من الصفر، OOP، الخوارزميات، قواعد البيانات وSTL."><meta name="twitter:image" content="https://remoon.is-a.dev/codewithremoon/og-cover.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://remoon.is-a.dev/#person", "@type": "Person", "name": "Remoon Esam", "alternateName": ["ريمون عصام", "Remon Esam"], "url": "https://remoon.is-a.dev/", "jobTitle": "Web designer and developer", "address": {"@type": "PostalAddress", "addressCountry": "EG"}, "sameAs": ["https://www.linkedin.com/in/remoon-esam", "https://www.instagram.com/remoon_esam/"]}, {"@type": "WebPage", "@id": "https://remoon.is-a.dev/codewithremoon/#webpage", "url": "https://remoon.is-a.dev/codewithremoon/", "name": "CodeWithRemoon: كورس برمجة مجاني بالعربي", "description": "كورس برمجة كامل مجاني بالعربي: C++ من الصفر، OOP، الخوارزميات، قواعد البيانات وSTL.", "inLanguage": "ar", "isPartOf": {"@type": "WebSite", "@id": "https://remoon.is-a.dev/codewithremoon/#website", "url": "https://remoon.is-a.dev/codewithremoon/", "name": "CodeWithRemoon", "publisher": {"@type": "Person", "name": "Remoon Esam", "alternateName": ["ريمون عصام", "Remon Esam"], "url": "https://remoon.is-a.dev/"}}, "author": {"@type": "Person", "name": "Remoon Esam", "alternateName": ["ريمون عصام", "Remon Esam"], "url": "https://remoon.is-a.dev/"}, "copyrightHolder": {"@type": "Person", "name": "Remoon Esam", "url": "https://remoon.is-a.dev/"}, "copyrightYear": 2026}]}</script><link rel="stylesheet" href="/premium.css?v=20261206">
+<link rel="preconnect" href="https://remoon-counter.pages.dev" crossorigin><link rel="preconnect" href="https://jwxgewsmiltfhysbtpvn.supabase.co" crossorigin><meta property="og:type" content="website"><meta property="og:site_name" content="CodeWithRemoon"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="CodeWithRemoon: كورس برمجة مجاني بالعربي"><meta property="og:description" content="كورس برمجة كامل مجاني بالعربي: C++ من الصفر، OOP، الخوارزميات، قواعد البيانات وSTL."><meta property="og:url" content="https://remoon.is-a.dev/codewithremoon/"><meta property="og:image" content="https://remoon.is-a.dev/codewithremoon/og-cover.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CodeWithRemoon: كورس برمجة مجاني بالعربي"><meta name="twitter:description" content="كورس برمجة كامل مجاني بالعربي: C++ من الصفر، OOP، الخوارزميات، قواعد البيانات وSTL."><meta name="twitter:image" content="https://remoon.is-a.dev/codewithremoon/og-cover.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://remoon.is-a.dev/#person", "@type": "Person", "name": "Remoon Esam", "alternateName": ["ريمون عصام", "Remon Esam"], "url": "https://remoon.is-a.dev/", "jobTitle": "Web designer and developer", "address": {"@type": "PostalAddress", "addressCountry": "EG"}, "sameAs": ["https://www.linkedin.com/in/remoon-esam", "https://www.instagram.com/remoon_esam/"]}, {"@type": "WebPage", "@id": "https://remoon.is-a.dev/codewithremoon/#webpage", "url": "https://remoon.is-a.dev/codewithremoon/", "name": "CodeWithRemoon: كورس برمجة مجاني بالعربي", "description": "كورس برمجة كامل مجاني بالعربي: C++ من الصفر، OOP، الخوارزميات، قواعد البيانات وSTL.", "inLanguage": "ar", "isPartOf": {"@type": "WebSite", "@id": "https://remoon.is-a.dev/codewithremoon/#website", "url": "https://remoon.is-a.dev/codewithremoon/", "name": "CodeWithRemoon", "publisher": {"@type": "Person", "name": "Remoon Esam", "alternateName": ["ريمون عصام", "Remon Esam"], "url": "https://remoon.is-a.dev/"}}, "author": {"@type": "Person", "name": "Remoon Esam", "alternateName": ["ريمون عصام", "Remon Esam"], "url": "https://remoon.is-a.dev/"}, "copyrightHolder": {"@type": "Person", "name": "Remoon Esam", "url": "https://remoon.is-a.dev/"}, "copyrightYear": 2026}]}</script><link rel="stylesheet" href="/premium.css?v=20261212">
 <style>a.legal-links,.legal-links a{color:inherit!important;opacity:.8;text-decoration:none;border-bottom:1px solid currentColor}</style>
 <meta name="author" content="Remoon Esam"><script src="/lang.js?v=22"></script><meta name="owner-fingerprint" content="REM-OWN-2026-7Q4N2"></head>
 <body>
