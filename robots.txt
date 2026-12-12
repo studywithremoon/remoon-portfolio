@@ -1,6 +1,9 @@
 User-agent: *
 Allow: /
 
+# أدوات داخلية خاصة — ممنوع الفهرسة
+Disallow: /search/
+
 # flagship portfolio
 Allow: /portfolio/
 Allow: /en/portfolio/
