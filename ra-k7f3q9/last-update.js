@@ -3,6 +3,7 @@
    the page reads the newest date and shows it, so nothing has to be edited by hand. */
 (function () {
   var UPDATES = [
+    { d: '2026-12-12', ar: 'بنك تمارين SQL: ١٢ سؤال بإجاباتهم', en: 'An SQL practice set: 12 exercises with answers', u: '/ra-k7f3q9/sql-practice/' },
     { d: '2026-12-11', ar: 'قاموس مصطلحات لأكتر من ٧٠ مصطلح في كل الكورسات', en: 'A glossary of 70+ terms across every course', u: '/ra-k7f3q9/glossary/' },
     { d: '2026-12-10', ar: 'كورس SQL متقدم للتحليل، ٨ دروس إنجليزي', en: 'Advanced SQL for Analysis, a new 8-lesson English course', u: '/ra-k7f3q9/en/sqlpro/' },
     { d: '2026-12-10', ar: 'أداة فحص التباين للألوان', en: 'Contrast Checker tool', u: '/ra-k7f3q9/en/contrast/' },
