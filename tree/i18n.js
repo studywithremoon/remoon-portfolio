@@ -2,6 +2,11 @@
 /* لغة الموقع: عربي (فصحى بسيطة) لمصر والدول العربية، إنجليزي لباقي الدول. الكشف من /api/country (cf-ipcountry) + تبديل يدوي محفوظ */
 (function(){
 var D={
+"فعّل الإشعارات": "Enable notifications",
+"الإشعارات اتفعّلت": "Notifications are on",
+"بنجهّز…": "Enabling…",
+"تمام": "Done",
+"وصلتك هدية جديدة": "New gift on your tree",
 "ثبّت الشجرة على موبايلك": "Install the tree on your phone",
 "ثبّت": "Install",
 "لسه مفيش رسالة — كلمة صغيرة بتفرق": "No message yet — a few words make a difference",
