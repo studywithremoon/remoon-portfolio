@@ -25,9 +25,19 @@
       try { sessionStorage.setItem(K, String(Date.now())); } catch (e) {}
     }
     try {
-      fetch(url, { mode: 'cors', referrerPolicy: 'no-referrer', keepalive: true, credentials: 'omit' })
-        .then(function (r) { if (r && r.ok) mark(); })
-        .catch(function () {});
+      var opts = { mode: 'cors', referrerPolicy: 'no-referrer', keepalive: true, credentials: 'omit' };
+      var ctrl = null, timer = null;
+      try {
+        if (typeof AbortController !== 'undefined') {
+          ctrl = new AbortController();
+          opts.signal = ctrl.signal;
+          timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 4000);
+        }
+      } catch (e) {}
+      function done() { if (timer) { clearTimeout(timer); timer = null; } }
+      fetch(url, opts)
+        .then(function (r) { if (r && r.ok) mark(); done(); })
+        .catch(function () { done(); });
     } catch (e) {}
   } catch (e) {}
 })();
