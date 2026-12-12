@@ -11,12 +11,12 @@
 <meta name="theme-color" content="#08070d">
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex,nofollow">
-<title>امتحان تجريبي على شكل امتحان DEPI — ٦٠ سؤال في ٤٥ دقيقة</title>
-<meta name="description" content="امتحان تدريبي مجاني بنفس شكل ووقت اختبار القبول في مبادرة رواد مصر الرقمية: إنجليزي، تفكير منطقي، وأساسيات تقنية وبيانات. ٦٠ سؤال في ٤٥ دقيقة، ونتيجة بتقييم لكل قسم.">
+<title>اختبار علم النفس — أسئلة بمؤقت وتصحيح فوري</title>
+<meta name="description" content="اختبار علم النفس: أسئلة على ستة موضوعات (المدخل والمناهج، الشخصية والنظريات، الدوافع، الانفعالات، الانتباه والإدراك، التعلم والتذكر) بمؤقت، ودرجة لكل موضوع وتوصية بالمذاكرة.">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/depi/style.css?v=1">
+<link rel="stylesheet" href="/depi/style.css?v=2">
 <meta name="author" content="Remoon Esam">
 <meta name="copyright" content="© 2026 Remoon Esam — Egypt. All rights reserved.">
 <meta name="owner-fingerprint" content="REM-OWN-2026-7Q4N2">
@@ -25,29 +25,27 @@
 <div class="app">
 
 <header class="bar">
-  <div class="brand"><b>DEPI</b><span data-i18n="brandSub">امتحان تجريبي</span></div>
+  <div class="brand"><b>علم النفس</b><span data-i18n="brandSub">اختبار تدريبي</span></div>
   <div class="sp"></div>
   <div class="timer" id="timer" hidden>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
     <span id="timerText">45:00</span>
   </div>
   <button class="ghost" id="dotsBtn" hidden aria-expanded="false" aria-controls="dots" data-i18n="questionsBtn">الأسئلة</button>
-  <button class="ghost" id="langBtn" aria-label="Switch language">EN</button>
 </header>
 
 <main>
   <div class="wrap">
 
-    <!-- ================= start ================= -->
     <section class="screen" id="screen-start">
-      <div class="kicker">DEPI · Practice</div>
-      <h1 data-i18n="h1">امتحان تجريبي بنفس شكل <em>امتحان DEPI</em></h1>
-      <p class="lede" data-i18n="lede">٦٠ سؤال في ٤٥ دقيقة على نفس تقسيم اختبار القبول: إنجليزي، تفكير منطقي، وأساسيات تقنية وبيانات. في الآخر درجة لكل قسم وتقييم يقولك إنت فين وإيه اللي تذاكره.</p>
+      <div class="kicker" data-i18n="kicker">اختبار تدريبي</div>
+      <h1><span data-i18n="h1a">اختبار</span> <em data-i18n="h1b">علم النفس</em></h1>
+      <p class="lede" id="lede">—</p>
 
       <div class="facts">
-        <div class="fact"><b>60</b> <span data-i18n="f1">سؤال</span></div>
-        <div class="fact"><b>45</b> <span data-i18n="f2">دقيقة</span></div>
-        <div class="fact"><b>3</b> <span data-i18n="f3">أقسام</span></div>
+        <div class="fact"><b id="fCount">60</b> <span data-i18n="f1">سؤال</span></div>
+        <div class="fact"><b id="fMin">45</b> <span data-i18n="f2">دقيقة</span></div>
+        <div class="fact"><b id="fSecs">6</b> <span data-i18n="f3">موضوعات</span></div>
         <div class="fact"><span data-i18n="f4">بدون تسجيل</span></div>
       </div>
 
@@ -62,43 +60,28 @@
 
       <ul class="how" id="howList"></ul>
 
+      <div class="note" id="draftNote" hidden>
+        <p><b data-i18n="draftTitle">نسخة تجريبية:</b> <span data-i18n="draftBody">الأسئلة اللي على الصفحة دلوقتي نماذج قليلة لاختبار شكل الصفحة والتصحيح. البنك الكامل بيتحدّث على نفس الرابط، ومش هتحتاج تعمل أي حاجة.</span></p>
+      </div>
+
       <div class="note">
-        <p><b data-i18n="noteTitle">قبل ما تبدأ:</b> <span data-i18n="noteBody">الأسئلة اللي هنا مكتوبة للتدريب، ومش منقولة من امتحان DEPI. مفيش نماذج رسمية للامتحان منشورة من الوزارة، واللي متداول كلام متقدمين عن شكله. الشكل والتوقيت هنا مبنيين على الكلام ده، والأسئلة بتدربك على نفس المهارات.</span></p>
-        <p data-i18n="noteBody2">التصحيح فوري على جهازك، ومفيش أي بيانات بتتبعت لأي مكان.</p>
+        <p><b data-i18n="noteTitle">قبل ما تبدأ:</b> <span data-i18n="noteBody">الأسئلة كلها على ستة موضوعات في علم النفس، والوقت واحد للكل. التصحيح فوري على جهازك، ومفيش أي بيانات بتتبعت لأي مكان.</span></p>
       </div>
 
       <button class="cta" id="startBtn">
-        <span data-i18n="start">ابدأ الامتحان</span>
+        <span data-i18n="start">ابدأ الاختبار</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
       </button>
       <p class="sub" data-i18n="startSub">الوقت بيبدأ أول ما تدوس، ومش بيتوقف.</p>
-
-      <details class="rev" style="margin-top:30px">
-        <summary style="cursor:pointer;color:var(--mut);font-size:14px" data-i18n="realTitle">اللي معروف عن الامتحان الحقيقي</summary>
-        <div class="body">
-          <p data-i18n="real1">• اختبار الإنجليزي إلزامي للجميع، والحد الأدنى للقبول في الدورات السابقة كان مستوى A2.3 (المستوى الرابع في سلّم الاختبار).</p>
-          <p data-i18n="real2">• في الدورة الخامسة كان جزء الإنجليزي ٢٦ سؤال في ٣٠ دقيقة، وبعده اختبار تقني حسب المسار اللي اخترته.</p>
-          <p data-i18n="real3">• المدة الكلية حوالي ٤٥ دقيقة، الامتحان مراقب بكاميرا ومتصفح آمن، ومفيش فرصة تانية في نفس الدورة.</p>
-          <p data-i18n="real4">• أسئلة المنطق وIQ بتظهر في كلام المتقدمين عن الامتحان، مش في إعلان رسمي.</p>
-          <p style="margin-top:10px"><span data-i18n="sourcesLabel">المصادر:</span>
-            <a href="https://depi.gov.eg/" target="_blank" rel="noopener">depi.gov.eg</a> ·
-            <a href="https://www.career209.com/2026/06/depi-exams.html" target="_blank" rel="noopener">career209</a> ·
-            <a href="https://www.berlitz.com/english-level-test" target="_blank" rel="noopener">Berlitz</a>
-          </p>
-        </div>
-      </details>
     </section>
 
-    <!-- ================= exam ================= -->
     <section class="screen" id="screen-exam" hidden>
       <div class="prog"><i id="progBar"></i></div>
       <div class="qhead">
-        <span class="chip on" id="secChip">إنجليزي</span>
-        <span class="chip" id="qTag">—</span>
+        <span class="chip on" id="secChip">—</span>
         <span class="qcount" id="qCount">1 / 60</span>
       </div>
       <div class="qcard">
-        <div class="passage" id="passage" hidden></div>
         <p class="qtext" id="qText"></p>
         <div class="opts" id="opts" role="group" aria-labelledby="qText"></div>
       </div>
@@ -108,7 +91,7 @@
         <span class="sp"></span>
         <button class="btn pri" id="nextBtn" data-i18n="next">التالي</button>
       </div>
-      <button class="finish" id="finishBtn" data-i18n="finish">خلاص، صحّح الامتحان</button>
+      <button class="finish" id="finishBtn" data-i18n="finish">خلاص، صحّح الاختبار</button>
 
       <div class="dots" id="dots" hidden>
         <h4 data-i18n="dotsTitle">روح لأي سؤال</h4>
@@ -116,7 +99,6 @@
       </div>
     </section>
 
-    <!-- ================= result ================= -->
     <section class="screen" id="screen-result" hidden>
       <div class="verdict">
         <div class="ring">
@@ -156,7 +138,7 @@
 </footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="/depi/questions.js?v=1"></script>
-<script src="/depi/app.js?v=1"></script>
+<script src="/depi/questions.js?v=2"></script>
+<script src="/depi/app.js?v=2"></script>
 </body>
 </html>
