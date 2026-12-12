@@ -1,0 +1,197 @@
+<!doctype html>
+<!-- © 2026 Remoon Esam — Egypt. All rights reserved. -->
+<html lang="ar" dir="rtl">
+<head>
+<script src="/gh-noindex.js?v=1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بنك تمارين SQL — ١٢ سؤال ببيانات جاهزة | Today Skill</title>
+<meta name="description" content="١٢ تمرين SQL على بيانات جاهزة جوّه الصفحة: من العدّ البسيط للتجميع وJOIN ودوال النوافذ، وكل تمرين بإجابة وشرح. مجاني من غير تسجيل.">
+<link rel="canonical" href="https://remoon.is-a.dev/ra-k7f3q9/sql-practice/">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0f1f">
+<style>
+:root{--bg:#0a0f1f;--card:#101a2e;--ink:#e8eefc;--mut:#9aa8c4;--acc:#c9a961;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--acc)}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+header.top{border-bottom:1px solid var(--line);padding:14px 0}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px;color:var(--ink);text-decoration:none}
+.brand span{color:var(--acc)}
+header.top nav a{color:var(--mut);text-decoration:none;font-size:14px;margin-inline-start:14px}
+h1{font-size:29px;line-height:1.3;margin:28px 0 8px}
+.lede{font-size:17px;color:var(--mut);margin:0 0 18px}
+h2{font-size:21px;margin:30px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:20px 0 6px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:start}
+th{background:rgba(201,169,97,.10)}
+code{background:rgba(255,255,255,.07);padding:1px 5px;border-radius:5px;font-size:.92em;direction:ltr;unicode-bidi:isolate;display:inline-block}
+pre{background:#0d1729;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:13.5px;direction:ltr;text-align:left}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--acc);font-weight:600}
+.q{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:14px 0;background:var(--card)}
+.q b{display:block;margin-bottom:6px}
+.note{border:1px solid rgba(201,169,97,.35);background:rgba(201,169,97,.07);border-radius:12px;padding:12px 14px;margin:18px 0;font-size:15px;color:#9aa8c4}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 36px;color:var(--mut);font-size:13px}
+footer a{color:var(--mut)}
+@media(max-width:380px){h1{font-size:23px}.lede{font-size:15px}table{font-size:12.5px}th,td{padding:5px 6px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/ra-k7f3q9/">Today <span>Skill</span></a><nav><a href="/ra-k7f3q9/">الرئيسية</a><a href="/ra-k7f3q9/glossary/">القاموس</a></nav></div></header>
+<main class="wrap">
+<h1>بنك تمارين SQL</h1>
+<p class="lede">١٢ تمرين على بيانات جاهزة تحت في الصفحة. اكتب الاستعلام في أي أداة SQL، وبعدين افتح الإجابة وقارن. التمارين مرتّبة من الأسهل للأصعب، وكل واحدة بتحتاج حاجة واحدة جديدة.</p>
+<div class="note"><b>طريقة الشغل:</b> انسخ الجداول التلاتة اللي تحت في قاعدة بيانات فاضية (SQLite أو PostgreSQL)، وبعدين حل التمارين بالترتيب. متبصّش على الإجابة قبل ما تحاول مرتين على الأقل.</div>
+
+<h2>البيانات</h2>
+<p>تلات جداول صغيرة: عملاء، طلبات، وأصناف الطلبات. الأرقام وهمية للتمرين.</p>
+<h3>customers</h3>
+<table><tr><th>id</th><th>name</th><th>city</th><th>signup_date</th></tr>
+<tr><td>1</td><td>سارة</td><td>القاهرة</td><td>2026-01-04</td></tr>
+<tr><td>2</td><td>محمود</td><td>الإسكندرية</td><td>2026-01-19</td></tr>
+<tr><td>3</td><td>نور</td><td>القاهرة</td><td>2026-02-02</td></tr>
+<tr><td>4</td><td>كريم</td><td>الجيزة</td><td>2026-02-21</td></tr>
+<tr><td>5</td><td>هالة</td><td>الإسكندرية</td><td>2026-03-08</td></tr>
+<tr><td>6</td><td>أحمد</td><td>القاهرة</td><td>2026-03-15</td></tr></table>
+<h3>orders</h3>
+<table><tr><th>id</th><th>customer_id</th><th>created_at</th><th>status</th><th>total</th></tr>
+<tr><td>101</td><td>1</td><td>2026-03-02</td><td>paid</td><td>450</td></tr>
+<tr><td>102</td><td>1</td><td>2026-04-11</td><td>paid</td><td>220</td></tr>
+<tr><td>103</td><td>2</td><td>2026-03-09</td><td>refunded</td><td>300</td></tr>
+<tr><td>104</td><td>3</td><td>2026-03-27</td><td>paid</td><td>780</td></tr>
+<tr><td>105</td><td>4</td><td>2026-04-02</td><td>paid</td><td>150</td></tr>
+<tr><td>106</td><td>1</td><td>2026-04-28</td><td>paid</td><td>600</td></tr>
+<tr><td>107</td><td>5</td><td>2026-04-30</td><td>cancelled</td><td>90</td></tr></table>
+<h3>order_items</h3>
+<table><tr><th>order_id</th><th>product</th><th>qty</th><th>unit_price</th></tr>
+<tr><td>101</td><td>كرسي</td><td>1</td><td>450</td></tr>
+<tr><td>102</td><td>لمبة</td><td>2</td><td>110</td></tr>
+<tr><td>104</td><td>مكتب</td><td>1</td><td>600</td></tr>
+<tr><td>104</td><td>لمبة</td><td>1</td><td>180</td></tr>
+<tr><td>105</td><td>كرسي</td><td>1</td><td>150</td></tr>
+<tr><td>106</td><td>مكتب</td><td>1</td><td>600</td></tr></table>
+<h2>التمارين</h2>
+
+<div class="q"><b>١. كام عميل عندنا؟</b>
+<details><summary>الإجابة</summary>
+<pre>SELECT COUNT(*) AS customers FROM customers;</pre>
+<p>النتيجة: <b>٦</b>. لو السؤال كان «كام عميل عنده طلب؟» الإجابة تختلف، وده الفرق بين عدّ الجدول وعدّ علاقة.</p>
+</details></div>
+
+<div class="q"><b>٢. كام طلب مدفوع؟</b>
+<details><summary>الإجابة</summary>
+<pre>SELECT COUNT(*) AS paid_orders
+FROM orders
+WHERE status = 'paid';</pre>
+<p>النتيجة: <b>٥</b> (الطلبات ١٠١، ١٠٢، ١٠٤، ١٠٥، ١٠٦). لاحظ إنك لو نسيت الشرط هتعدّ ٧، والفرق هو الطلب المرتجع والملغي.</p>
+</details></div>
+
+<div class="q"><b>٣. إجمالي المبالغ المدفوعة؟</b>
+<details><summary>الإجابة</summary>
+<pre>SELECT SUM(total) AS revenue
+FROM orders
+WHERE status = 'paid';</pre>
+<p>النتيجة: <b>٢٢٠٠</b>. جرّب تحسبها بإيدك من الجدول قبل ما تشوف الرقم: ٤٥٠ + ٢٢٠ + ٧٨٠ + ١٥٠ + ٦٠٠. العادة دي هي اللي بتكشف الغلط بسرعة.</p>
+</details></div>
+
+<div class="q"><b>٤. عدد الطلبات لكل حالة، مع الحالة نفسها.</b>
+<details><summary>الإجابة</summary>
+<pre>SELECT status, COUNT(*) AS n
+FROM orders
+GROUP BY status
+ORDER BY n DESC;</pre>
+<p>النتيجة: paid = ٥، refunded = ١، cancelled = ١. أول تمرين تجميع حقيقي: صف واحد لكل حالة موجودة في البيانات.</p>
+</details></div>
+
+<div class="q"><b>٥. مين العملاء اللي معملوش ولا طلب؟</b>
+<details><summary>الإجابة</summary>
+<pre>SELECT c.id, c.name
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+WHERE o.id IS NULL;</pre>
+<p>النتيجة: <b>أحمد (٦)</b>. الـLEFT JOIN بيسيب كل العملاء، والشرط <code>o.id IS NULL</code> بيفضّل اللي مالهمش صف مقابل.</p>
+</details></div>
+
+<div class="q"><b>٦. متوسط قيمة الطلب المدفوع.</b>
+<details><summary>الإجابة</summary>
+<pre>SELECT ROUND(AVG(total), 2) AS avg_order
+FROM orders
+WHERE status = 'paid';</pre>
+<p>النتيجة: <b>٤٤٠</b> (٢٢٠٠ ÷ ٥). لو حسبت المتوسط على كل الطلبات هتطلع رقم أقل، وده غلط لأنك بتحسب أوامر مرتجعة وملغية.</p>
+</details></div>
+
+<div class="q"><b>٧. مين أعلى عميل في الإنفاق المدفوع، وبكام؟</b>
+<details><summary>الإجابة</summary>
+<pre>SELECT c.name, SUM(o.total) AS spent
+FROM customers c
+JOIN orders o ON o.customer_id = c.id
+WHERE o.status = 'paid'
+GROUP BY c.id, c.name
+ORDER BY spent DESC
+LIMIT 1;</pre>
+<p>النتيجة: <b>سارة — ١٢٧٠</b> (٤٥٠ + ٢٢٠ + ٦٠٠). لاحظ إنها مش أعلى عميل في عدد الطلبات، لكن في قيمتها.</p>
+</details></div>
+
+<div class="q"><b>٨. ليه <code>SUM(o.total)</code> بعد JOIN مع order_items بيطلع رقم أكبر؟</b>
+<details><summary>الإجابة</summary>
+<pre>-- الطريقة الغلط
+SELECT SUM(o.total) FROM orders o JOIN order_items i ON i.order_id = o.id;
+-- الطريقة الصح
+SELECT SUM(o.total) FROM orders o WHERE o.status = 'paid';</pre>
+<p>الغلط بيطلع <b>٢٩٨٠</b>، والصح <b>٢٢٠٠</b>. السبب إن الطلب ١٠٤ عنده صنفين، فاتكرر مرتين ومجموعه (٧٨٠) اتضاف مرتين. الحل: تجمّع الجدول اللي فيه الرقم قبل ما تعمل JOIN.</p>
+</details></div>
+
+<div class="q"><b>٩. هل مجموع أصناف كل طلب بيساوي إجمالي الطلب نفسه؟</b>
+<details><summary>الإجابة</summary>
+<pre>SELECT o.id, o.total,
+       SUM(i.qty * i.unit_price) AS items_total
+FROM orders o
+LEFT JOIN order_items i ON i.order_id = o.id
+GROUP BY o.id, o.total
+HAVING items_total IS NOT NULL AND items_total &lt;&gt; o.total;</pre>
+<p>النتيجة: <b>مفيش صفوف</b> — يعني كل طلب عنده أصناف مجموعها مطابق لإجماليه. الفحص ده بيتنفّذ في الشغل الحقيقي قبل أي تقرير مالي: لو ظهر صف هنا، يبقى فيه مشكلة بيانات تستاهل تبليغ.</p>
+</details></div>
+
+<div class="q"><b>١٠. إيراد كل مدينة (المدفوع بس)، والمدن اللي عندها صفر تظهر كمان.</b>
+<details><summary>الإجابة</summary>
+<pre>SELECT c.city,
+       COALESCE(SUM(CASE WHEN o.status = 'paid' THEN o.total END), 0) AS revenue
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+GROUP BY c.city
+ORDER BY revenue DESC;</pre>
+<p>النتيجة: <b>القاهرة ٢٠٥٠</b>، <b>الجيزة ١٥٠</b>، <b>الإسكندرية ٠</b>. الإسكندرية عندها طلبات لكن ولا واحد مدفوع، فلازم تظهر بصفر بدل ما تختفي.</p>
+</details></div>
+
+<div class="q"><b>١١. أنهي شهر فيه أعلى إيراد مدفوع؟</b>
+<details><summary>الإجابة</summary>
+<pre>SELECT substr(created_at, 1, 7) AS month, SUM(total) AS revenue
+FROM orders
+WHERE status = 'paid'
+GROUP BY month
+ORDER BY revenue DESC;</pre>
+<p>النتيجة: <b>مارس = ١٢٣٠</b> (٤٥٠ + ٧٨٠)، <b>أبريل = ٩٧٠</b> (٢٢٠ + ١٥٠ + ٦٠٠). في PostgreSQL استخدم <code>to_char(created_at, 'YYYY-MM')</code> بدل substr.</p>
+</details></div>
+
+<div class="q"><b>١٢. رتّب العملاء بالإنفاق المدفوع من الأعلى للأقل، وحط ترتيب كل واحد في عمود.</b>
+<details><summary>الإجابة</summary>
+<pre>SELECT c.name,
+       SUM(o.total) AS spent,
+       RANK() OVER (ORDER BY SUM(o.total) DESC) AS rnk
+FROM customers c
+JOIN orders o ON o.customer_id = c.id
+WHERE o.status = 'paid'
+GROUP BY c.id, c.name
+ORDER BY rnk;</pre>
+<p>النتيجة: سارة ١ (١٢٧٠)، نور ٢ (٧٨٠)، كريم ٣ (١٥٠). دالة النافذة بتحسب الترتيب من غير ما تدمج الصفوف، ولو فيه تعادل بياخدوا نفس الرقم.</p>
+</details></div>
+
+<div class="note"><b>بعد ما تخلص:</b> أعِد التمارين على بياناتك الحقيقية لو عندك ملف مبيعات، وابدأ بالسؤال الخامس والثامن — دول اللي بيكشفوا أغلب الأخطاء في التقارير. لو عايز شرح أعمق، الدروس موجودة في <a href="/ra-k7f3q9/#/course/sql">كورس SQL</a> و<a href="/ra-k7f3q9/#/course/sqlpro">مسار SQL للتحليل</a>.</div>
+</main>
+<footer><div class="wrap">محتوى وتصميم <b dir="ltr">Remoon Esam</b> · <a href="https://wa.me/201223352462" rel="noopener">واتساب</a> · <a href="/ra-k7f3q9/">المنصة</a> · <a href="/ra-k7f3q9/glossary/">القاموس</a></div></footer>
+</body>
+</html>
