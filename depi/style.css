@@ -401,3 +401,40 @@ h1{line-height:1.35}
   .sumbody{padding:0 14px 16px}
   .sumcard>summary{padding:14px;font-size:15px}
 }
+
+/* ================= psychology build: share, pdf, last result ================= */
+.lastcard{
+  margin:0 0 18px;padding:14px 16px;border-radius:16px;
+  border:1px solid rgba(169,155,255,.3);
+  background:linear-gradient(135deg,rgba(169,155,255,.13),rgba(124,105,238,.05));
+}
+.lastrow{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.lasttag{font:600 11.5px/1 'Plex';letter-spacing:.06em;color:var(--acc)}
+.lastrow b{font:600 17px/1.2 'Plex';font-variant-numeric:tabular-nums;direction:rtl;unicode-bidi:isolate}
+.lastwhen{margin-inline-start:auto;color:var(--dim);font-size:12.5px}
+.lastbtns{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+.lastbtns button{padding:8px 14px;border-radius:10px;border:1px solid var(--line-2);font-size:13.5px}
+.lastbtns button.p{background:var(--acc);color:#14101f;border-color:transparent;font-weight:600}
+.ghost.dl{display:inline-block;margin:0 0 22px;font-size:13px}
+.lastnote{margin:16px 0 0;color:var(--dim);font-size:12.5px;text-align:center}
+.lnk{color:var(--dim);text-decoration:underline;text-underline-offset:3px;font-size:13px;padding:0}
+.lnk:hover{color:var(--mut)}
+.res-actions .btn:disabled,.ghost:disabled{opacity:.5;cursor:progress}
+
+.shmodal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:18px;background:rgba(6,5,11,.72);backdrop-filter:blur(6px)}
+.shcard{width:100%;max-width:440px;border:1px solid var(--line-2);border-radius:18px;background:#15131f;padding:18px;box-shadow:0 30px 70px -30px #000}
+.shcard h4{margin:0 0 12px;font-size:15px;font-weight:600}
+.shtext{
+  padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);
+  color:var(--ink);font:14px/1.85 'Plex',Tahoma,sans-serif;
+  white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext;
+  max-height:200px;overflow:auto;
+}
+.shtext::selection{background:rgba(169,155,255,.45)}
+@media(max-width:560px){
+  .res-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .res-actions .btn{text-align:center;padding:11px 8px;font-size:13px}
+}
+.shbtns{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
+.shbtns button{padding:9px 15px;border-radius:11px;border:1px solid var(--line-2);font-size:13.5px}
+.shbtns button.p{background:var(--acc);color:#14101f;border-color:transparent;font-weight:600}
