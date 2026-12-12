@@ -2454,7 +2454,7 @@
     if (device) { askSayDevice(clean, device); return; }
     /* مفيش صوت عربي على الجهاز: بنعرض زرار موافقة قبل ما أي نص يتبعت للسيرفر */
     if (askState) { askState.sayErr = 'device'; askState.sayText = clean; route(); }
-    toast(L.pick('مفيش صوت عربي على الجهاز ده — من «حسابي» تقدر تعرف إزاي تضيف صوت عربي', 'No Arabic voice on this device - see «حسابي» for how to add one'));
+    toast(L.pick('مفيش صوت عربي على الجهاز ده — من «حسابي» تقدر تعرف إزاي تضيف صوت عربي', 'No Arabic voice on this device - see Profile for how to add one'));
   }
   function askSayDevice(clean, forced) {
     if (!('speechSynthesis' in window)) { toast(L.pick('الصوت مش شغال على الجهاز ده — الجواب مكتوب قدامك', 'No audio on this device — the answer is written above')); return; }
