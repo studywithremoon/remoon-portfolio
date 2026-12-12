@@ -1345,6 +1345,7 @@
       <h2 class="sec">أدواتك</h2>
       <div class="grid">${TOOLS.map(([k, icn, t, d, c]) => `<a class="tile ${c}" href="#/tool/${k}"><span class="ic">${ic(icn, 22)}</span><span class="tt"><b>${t}</b><small>${d}</small></span></a>`).join('')}</div>
       <a class="tile t3" href="#/rec" style="margin-top:12px"><span class="ic">${ic('mic', 22)}</span><span class="tt"><b>مسجّل المحاضرات</b><small>سجّل أو حوّل ملف صوت وحمّله</small></span></a>
+      <a class="tile t6" href="#/calc" style="margin-top:12px"><span class="ic">${ic('sum', 22)}</span><span class="tt"><b>${L.pick('آلة حاسبة علمية', 'Scientific calculator')}</b><small>${L.pick('sin وcos وlog وπ وأقواس وسجل', 'sin, cos, log, pi, brackets and history')}</small></span></a>
       <div class="sechead"><h2 class="sec">مواديك</h2>${n > 3 ? `<a class="link" href="#/lib">كل المواد</a>` : ''}</div>
       ${n ? db.materials.slice().reverse().slice(0, 3).map(itemM).join('') : empty('book', 'لسه مفيش مواد', 'ضيف أول مادة وابدأ تلخص وتذاكر', `<button class="btn" data-go="#/add">+ ضيف مادة</button>`)}
       <button class="btn block ghost" data-go="#/add">+ ضيف مادة جديدة</button>
@@ -1637,6 +1638,14 @@
       <div class="card"><b class="lbl">${q.type === 'tf' ? 'صح ولا غلط؟' : 'كمّل الجملة'}</b><p class="qtext" dir="auto">${esc(q.q)}</p>
       ${opts.map((o, k) => { let cls = ''; if (quiz.pick !== null) { if (o === q.a) cls = 'ok'; else if (k === quiz.pick) cls = 'bad'; } return `<button class="opt ${cls}" dir="auto" data-a="pick" data-k="${k}" ${quiz.pick !== null ? 'disabled' : ''}>${q.type === 'tf' ? (o ? 'صح' : 'غلط') : esc(o)}</button>`; }).join('')}
       ${quiz.pick !== null ? `<div class="pt" dir="auto">${q.type === 'tf' && !q.a ? 'الجملة الصح: ' : ''}${esc(q.why)}</div><button class="btn block" style="margin-top:10px" data-a="nextQ">${quiz.i + 1 >= quiz.qs.length ? 'شوف النتيجة' : 'السؤال اللي بعده'}</button>` : ''}</div>`;
+  }
+
+  /* ---------- الآلة الحاسبة العلمية جوه رفيق ---------- */
+  function viewCalc() {
+    const t = L.pick('آلة حاسبة علمية', 'Scientific calculator');
+    const sub = L.pick('sin وcos وlog وπ وأقواس وسجل — بتتحسب على جهازك', 'sin, cos, log, pi, brackets and history, all on your device');
+    page(hero(t, sub, true),
+      `<iframe class="calcframe" src="/calc/?embed=1" title="${esc(t)}" loading="lazy" referrerpolicy="no-referrer"></iframe>`, '');
   }
 
   function viewTool(name) {
@@ -2139,6 +2148,7 @@
       case 'tool': return viewTool(p[1]);
       case 'study': return viewStudy(p[1]);
       case 'review': return viewReview();
+      case 'calc': return viewCalc();
       case 'plan': return viewPlan();
       case 'games': return viewGames();
       case 'rec': return viewRec();

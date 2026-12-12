@@ -2,6 +2,9 @@
 (function () {
   'use strict';
 
+  /* وضع التضمين جوه رفيق: يخفي هيدر الموقع وفوتره */
+  if (/[?&]embed=1/.test(location.search)) document.documentElement.classList.add('embed');
+
   var exprEl = document.getElementById('expr');
   var resEl = document.getElementById('res');
   var histList = document.getElementById('histList');
