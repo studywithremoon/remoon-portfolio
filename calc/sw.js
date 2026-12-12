@@ -1,10 +1,10 @@
 /* آلة حاسبة — © 2026 Remoon Esam — Egypt. All rights reserved. */
-var CACHE = 'calc-v2';
+var CACHE = 'calc-v3';
 var FILES = [
   '/calc/',
   '/calc/index.html',
   '/calc/style.css?v=2',
-  '/calc/app.js?v=2',
+  '/calc/app.js?v=3',
   '/calc/manifest.webmanifest',
   '/ed.css?v=20261213',
   '/icon-192.png',
