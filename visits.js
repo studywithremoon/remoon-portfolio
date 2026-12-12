@@ -1,7 +1,7 @@
 /* © 2026 Remoon Esam. All rights reserved. */
 /* Fills the small "visits to this site so far" line from the site counter.
-   The number is reused across pages for up to ten minutes, so every page in a visit
-   shows the same figure and the counter is asked at most once every 10 minutes
+   The number is reused across pages for up to a minute, so every page in a visit
+   shows the same figure and the counter is asked at most once a minute
    (that keeps the counter's database reads low). The last
    number seen is kept in localStorage so the line paints instantly, and the line
    only ever appears with a real number. */
@@ -9,7 +9,7 @@
   var p = document.querySelector('p.visits');
   var n = document.getElementById('pvnum');
   if (!p || !n) return;
-  var SKEY = 'rcv', LKEY = 'rcv-last', TTL = 600000;
+  var SKEY = 'rcv', LKEY = 'rcv-last', TTL = 60000;
   var URL = 'https://remoon-counter.pages.dev/stats?s=remoon.is-a.dev';
   function fmt(t) { try { return Number(t).toLocaleString('en-US'); } catch (e) { return String(t); } }
   function show(t) {
