@@ -311,3 +311,19 @@ body{background:linear-gradient(160deg,#5A6C8C 0%,#666A90 30%,#557A7C 62%,#736A9
 .plate,.demo .shot,.plate-row .shot{background:#fff!important}
 .plate .cap{background:rgba(255,255,255,.95)!important;color:#0A1830!important}
 .plate .cap span{color:#3F4F68!important}
+
+/* ---------- 2026-12-12: project spec rows + jump index on the portfolio ---------- */
+.plate-row{scroll-margin-top:84px}
+.plate-row .spec{display:grid;margin:2px 0 0;max-width:60ch}
+.plate-row .spec>div{display:grid;grid-template-columns:5.8em 1fr;gap:14px;padding:8px 0;border-top:1px solid rgba(255,255,255,.16)}
+.plate-row .spec>div:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
+.plate-row .spec dt{margin:0;font:600 12px/1.9 var(--sans);color:#C6D8F2;letter-spacing:.01em}
+.plate-row .spec dd{margin:0;color:#E4ECF7;font-size:15px;line-height:1.85}
+.pindex{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.pindex a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:9px 14px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.09);font:600 13px/1 var(--sans);color:#EAF1FB;text-decoration:none}
+.pindex a i{font:600 10.5px/1 var(--lat);font-style:normal;color:#C6D8F2;letter-spacing:.06em}
+.pindex a:hover{background:rgba(255,255,255,.18);border-color:#fff;color:#fff}
+@media(max-width:619px){.plate-row .spec>div{grid-template-columns:1fr;gap:0;padding:9px 0}.plate-row .spec dd{font-size:14.5px}.pindex a{font-size:12.5px;padding:8px 12px;min-height:38px}}
+.plate-row .open{color:#EAF1FB;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:4px}
+.plate-row .open:hover{color:#fff;text-decoration-color:#fff}
+.plate-row .num{color:#C6D8F2}
