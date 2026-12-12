@@ -261,7 +261,8 @@
     render();
   }
   function clearAll() {
-    state.expr = ''; state.last = ''; state.done = false;
+    /* C بيمسح اللي مكتوب بس — آخر ناتج بيفضل عشان زرار Ans */
+    state.expr = ''; state.done = false;
     render();
     resEl.className = 'res';
   }
