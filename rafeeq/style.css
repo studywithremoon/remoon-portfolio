@@ -626,4 +626,4 @@ html[dir="ltr"] .nav a span{letter-spacing:.1px}
 
 /* عنوان الهيدر: ما يتقصش على الشاشات الضيقة */
 .hero h1{overflow-wrap:anywhere}
-@media (max-width:359px){.hero h1{font-size:22px}}
+@media (max-width:359px){.hero h1{font-size:19px;word-break:break-word;letter-spacing:-.2px}}
