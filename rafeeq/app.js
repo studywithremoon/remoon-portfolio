@@ -1754,23 +1754,30 @@
       `<div class="stats"><div class="stat"><b>${ar(streak())}</b><small>يوم متتالي</small></div><div class="stat"><b>${ar(cards)}</b><small>كارت</small></div><div class="stat"><b>${ar(total)}</b><small>مادة</small></div></div>
       <div class="card"><h3>إحصائياتك</h3><div class="stats"><div class="stat"><b>${ar(db.materials.length)}</b><small>مادة</small></div><div class="stat"><b>${ar(cards)}</b><small>كارت</small></div><div class="stat"><b>${ar(acc)}%</b><small>دقة الاختبارات</small></div><div class="stat"><b>${ar(streak())}</b><small>يوم متتالي</small></div></div><p class="muted small">عدد الأسئلة اللي جاوبتها: ${ar(st.q)} · صح ${ar(st.c)}</p></div>
       <div class="card"><div class="cardhead"><h3>الشكل</h3><button class="chipbtn" data-a="theme">${dark ? 'نهاري' : 'ليلي'}</button></div><p class="muted small">بيفضل زي ما اخترته في كل مرة تفتح التطبيق.</p></div>
-      <div class="card"><h3>صوت الشرح</h3><p class="muted small">صوت «اسمع الشرح» في اسأل المادة. بنختار أول صوت عربي راجل على جهازك، ولو مفيش بنشغّل صوت جاهز من السيرفر.</p>
-        <select class="langsel" id="voicesel" aria-label="صوت الشرح">
-          <option value=""${!askVoicePref() ? ' selected' : ''}>تلقائي (أفضل صوت على الجهاز)</option>
-          <option value="server"${askVoicePref() === 'server' ? ' selected' : ''}>صوت السيرفر (بيشتغل على أي جهاز)</option>
-          ${askArVoices().map(v => `<option value="${esc(v.name)}"${askVoicePref() === v.name ? ' selected' : ''}>${esc(v.name)} (${esc(v.lang)})${ASK_MALE.test(v.name) ? ' — راجل' : ''}</option>`).join('')}
-        </select>
+      <div class="card"><h3>صوت الشرح</h3><p class="muted small">صوت «اسمع الشرح» في اسأل المادة. بنختار أول صوت عربي راجل على جهازك، وكل حاجة بتتقرا من الجهاز نفسه.</p>
+        <select class="langsel" id="voicesel" aria-label="صوت الشرح">${askVoiceOptions()}</select>
         <div class="askrow" style="margin-top:12px; align-items:center">
           <label class="muted small" for="spd" style="flex:0 0 auto">سرعة القراءة</label>
           <input id="spd" type="range" min="0.8" max="1.6" step="0.05" value="${askSpeed()}" style="flex:1 1 auto">
           <b id="spdv" style="flex:0 0 auto; font-size:13px">${askSpeed().toFixed(2)}x</b>
         </div>
-        ${askArVoices().length ? (askMaleVoice() ? '' : '<p class="muted small">مفيش صوت عربي راجل على الجهاز ده، فهنشغّل صوت السيرفر تلقائي. تقدر تختار أي صوت عربي من القايمة فوق.</p>') : '<p class="muted small">مفيش أي صوت عربي على الجهاز ده، فالصوت هيتولّد من السيرفر تلقائي.</p>'}
+        <p class="muted small" id="voicehint">${askVoiceHint()}</p>
       </div>
       <div class="card"><h3>النسخة الاحتياطية</h3><p class="muted">كل حاجة متخزنة على موبايلك. لو هتغير الموبايل أو تمسح المتصفح، خد نسخة الأول.</p><div class="row2"><button class="btn alt" data-a="export">حفظ نسخة</button><button class="btn alt" data-a="import">استرجاع نسخة</button></div><input type="file" id="imp" accept="application/json" hidden></div>
       <div class="card"><h3>عن رفيق</h3><p>تطبيق مذاكرة مجاني للكل. بيلخص ويعمل كروت وأسئلة وخطة، وكله شغال على جهازك من غير حساب. موادك مش بتتبعت لأي مكان، ما عدا حاجة واحدة: لما تسأل في «اسأل المادة» سؤالك ومقتطفات من مادتك بيتبعتوا للسيرفر عشان يجهّز الجواب، ومش بيتحفظوا ولا بيتسجلوا.</p><p class="muted small">التلخيص والأسئلة بتتعمل بطرق تحليل نص على الجهاز، فالنتيجة بتبقى أحسن مع النصوص الواضحة والمرتبة.</p></div>
       ${supportCard()}
       <button class="btn danger block" data-a="wipe">امسح كل البيانات</button>`, 'me');
+    if ('speechSynthesis' in window) {
+      const refreshVoices = () => {
+        const sel = document.getElementById('voicesel');
+        if (!sel) return;
+        sel.innerHTML = askVoiceOptions();
+        const hint = document.getElementById('voicehint');
+        if (hint) hint.textContent = askVoiceHint();
+      };
+      try { speechSynthesis.addEventListener('voiceschanged', refreshVoices, { once: true }); } catch (e) {}
+      askVoicesReady(1500).then(refreshVoices);
+    }
     const imp = document.getElementById('imp');
     imp && imp.addEventListener('change', () => {
       const f = imp.files[0]; if (!f) return;
@@ -2342,6 +2349,24 @@
   function askSpeed() { const v = parseFloat(localStorage.getItem('rafeeq.speed') || ''); return isFinite(v) && v >= 0.8 && v <= 1.6 ? v : 1.2; }
   function askSetSpeed(v) { try { localStorage.setItem('rafeeq.speed', String(v)); } catch (e) {} }
   function askSetVoice(v) { try { localStorage.setItem('rafeeq.voice', v); } catch (e) {} }
+  /* قايمة الأصوات بتيجي من المتصفح بعد الرندر، فبنسألها تستنى شوية قبل ما نحكم إن مفيش صوت عربي */
+  function askVoicesReady(ms) {
+    return new Promise(res => {
+      if (askVoices().length || !('speechSynthesis' in window)) return res();
+      let done = false;
+      const fin = () => { if (done) return; done = true; res(); };
+      try { speechSynthesis.addEventListener('voiceschanged', fin, { once: true }); } catch (e) {}
+      setTimeout(fin, ms || 1200);
+    });
+  }
+  function askVoiceOptions() {
+    return `<option value=""${!askVoicePref() ? ' selected' : ''}>تلقائي (أفضل صوت على الجهاز)</option>` +
+      askArVoices().map(v => `<option value="${esc(v.name)}"${askVoicePref() === v.name ? ' selected' : ''}>${esc(v.name)} (${esc(v.lang)})${ASK_MALE.test(v.name) ? ' — راجل' : ''}</option>`).join('');
+  }
+  function askVoiceHint() {
+    if (askArVoices().length) return askMaleVoice() ? '' : 'مفيش صوت عربي راجل على الجهاز ده، فبنختار أول صوت عربي متاح. تقدر تختار صوت تاني من القايمة فوق.';
+    return 'مفيش صوت عربي على الجهاز ده. تقدر تضيفه من إعدادات الجهاز: ويندوز: Settings ← Time & language ← Language & region ← أضف العربية ← Speech. أندرويد: Settings ← System ← Languages ← Text-to-speech ← ثبّت صوت عربي. آيفون: Settings ← Accessibility ← Spoken Content ← Voices ← Arabic.';
+  }
   /* كلام منطوق للمعادلات: أرقام بالحروف ورموز بالكلام */
   const AR_ONES = ['صفر','واحد','اثنين','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة'];
   const AR_TEENS = ['عشرة','أحد عشر','اثنا عشر','ثلاثة عشر','أربعة عشر','خمسة عشر','ستة عشر','سبعة عشر','ثمانية عشر','تسعة عشر'];
@@ -2417,36 +2442,19 @@
     try { if (window.speechSynthesis && speechSynthesis.speaking) { speechSynthesis.cancel(); toast(L.pick('اتوقف', 'Stopped')); return; } } catch (e) {}
     const clean = askSpeechText(txt).slice(0, 1200);
     if (!clean) return toast(L.pick('مفيش كلام يتقرا', 'Nothing to read'));
-    const pref = askVoicePref();
-    const chosen = pref && pref !== 'server' ? (askVoices().find(v => v.name === pref) || null) : null;
-    const autoMale = !pref ? askMaleVoice() : null;
-    const device = chosen || autoMale || askArVoice();
+    let pref = askVoicePref();
+    if (pref === 'server') { askSetVoice(''); pref = ''; }
+    const pick = () => {
+      const chosen = pref ? (askVoices().find(v => v.name === pref) || null) : null;
+      const autoMale = !pref ? askMaleVoice() : null;
+      return chosen || autoMale || askArVoice();
+    };
+    let device = pick();
+    if (!device) { await askVoicesReady(1200); device = pick(); }
     if (device) { askSayDevice(clean, device); return; }
-    /* صوت السيرفر متوقف دلوقتي: مفيش أي نص بيتشبع لمزود تاني */
-    toast(L.pick('مفيش صوت عربي على الجهاز ده — الجواب مكتوب قدامك وتقدر تسمعه من جهاز فيه صوت عربي', 'No Arabic voice on this device - the answer is written above'));
-    if (askState) { askState.sayErr = 'device'; route(); }
-    return;
-    if (askState) { askState.playing = true; askState.sayErr = ''; route(); }
-    try {
-      const r = await fetch(ASK_API + 'say', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ t: clean, l: L.lang === 'en' ? 'en' : 'ar' })
-      });
-      if (!r.ok) throw new Error('tts');
-      const blob = await r.blob();
-      if (!blob.size) throw new Error('empty');
-      const a = new Audio(URL.createObjectURL(blob));
-      try { a.playbackRate = askSpeed(); } catch (e) {}
-      askAudio = a;
-      a.onended = () => { askAudio = null; if (askState) { askState.playing = false; route(); } };
-      a.onerror = () => { askAudio = null; if (askState) { askState.playing = false; askState.sayErr = 'audio'; route(); } };
-      await a.play();
-      return;
-    } catch (e) {
-      if (askState) { askState.playing = false; askState.sayErr = 'device'; route(); }
-      askSayDevice(clean);
-    }
+    /* مفيش صوت عربي على الجهاز: بنعرض زرار موافقة قبل ما أي نص يتبعت للسيرفر */
+    if (askState) { askState.sayErr = 'device'; askState.sayText = clean; route(); }
+    toast(L.pick('مفيش صوت عربي على الجهاز ده — من «حسابي» تقدر تعرف إزاي تضيف صوت عربي', 'No Arabic voice on this device - see «حسابي» for how to add one'));
   }
   function askSayDevice(clean, forced) {
     if (!('speechSynthesis' in window)) { toast(L.pick('الصوت مش شغال على الجهاز ده — الجواب مكتوب قدامك', 'No audio on this device — the answer is written above')); return; }
@@ -2536,7 +2544,8 @@
         <div class="asklisten">
           <button class="btn alt asklistenbtn${st.playing ? ' on' : ''}" data-a="askSay">${ic('vol', 18)} ${st.playing ? T('وقف الشرح', 'Stop') : T('اسمع الشرح', 'Listen')}</button>
           ${st.playing ? `<span class="muted small">${T('بيشغّل الصوت…', 'Playing…')}</span>` : ''}
-          ${st.sayErr === 'device' ? `<span class="muted small">${T('الصوت مش راضي يشتغل على الجهاز ده. الجواب مكتوب فوق، وتقدر تسمعه من أي جهاز تاني.', 'Audio would not start on this device. The answer is written above, and you can listen from another device.')}</span>` : ''}
+          ${st.sayErr === 'device' ? `<span class="muted small">${T('جهازك مفيهوش صوت عربي، فالجواب مكتوب فوق. من «حسابي» فيه خطوات إضافة صوت عربي في ويندوز وأندرويد وآيفون.', 'Your device has no Arabic voice, so the answer is written above. «حسابي» has the steps to add one on Windows, Android and iPhone.')}</span>` : ''}
+          ${st.sayErr === 'audio' ? `<span class="muted small">${T('الصوت مش راضي يشتغل دلوقتي. الجواب مكتوب فوق.', 'Audio is not starting right now. The answer is written above.')}</span>` : ''}
         </div>
         <div class="chips askmore">
           <button class="chip" data-a="askFollow" data-k="simpler">${T('بسّط أكتر', 'Simpler')}</button>
