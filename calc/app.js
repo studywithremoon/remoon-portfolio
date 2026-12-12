@@ -5,6 +5,22 @@
   /* وضع التضمين جوه رفيق: يخفي هيدر الموقع وفوتره */
   if (/[?&]embed=1/.test(location.search)) document.documentElement.classList.add('embed');
 
+  /* في وضع التضمين: بنبلّغ رفيق بطول المحتوى عشان الصفحة تتظبط من غير سكرول جوه سكرول */
+  if (document.documentElement.classList.contains('embed')) {
+    var postH = function () {
+      try {
+        parent.postMessage({ t: 'rafeeq-calc', h: Math.ceil(document.documentElement.scrollHeight) }, location.origin);
+      } catch (e) {}
+    };
+    window.addEventListener('load', postH);
+    setTimeout(postH, 60);
+    setTimeout(postH, 500);
+    document.addEventListener('click', function () { setTimeout(postH, 90); }, true);
+    if (window.ResizeObserver) {
+      try { new ResizeObserver(postH).observe(document.body); } catch (e) {}
+    }
+  }
+
   var exprEl = document.getElementById('expr');
   var resEl = document.getElementById('res');
   var histList = document.getElementById('histList');
