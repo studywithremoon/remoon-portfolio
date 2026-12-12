@@ -1,0 +1,21 @@
+/* © 2026 Remoon Esam — Egypt. All rights reserved. */
+.w{max-width:720px}
+.sbox{position:relative;margin:18px 0 6px}
+#q{width:100%;box-sizing:border-box;padding:15px 46px 15px 16px;border-radius:14px;border:1px solid var(--line);
+  background:rgba(255,255,255,.045);color:var(--ink);font:400 17px/1.4 'PlexA',Tahoma,system-ui,sans-serif;outline:none}
+#q:focus{border-color:var(--gold);background:rgba(255,255,255,.07)}
+#q::placeholder{color:var(--mut)}
+#clr{position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;
+  border:0;background:rgba(255,255,255,.1);color:var(--ink);font:400 18px/1 system-ui;cursor:pointer}
+.hint{color:var(--mut);font-size:13.5px;margin:8px 2px 0}
+.list{list-style:none;margin:16px 0 0;padding:0}
+.list li{border-bottom:1px solid rgba(239,233,220,.08)}
+.list li:last-child{border-bottom:0}
+.res{display:block;padding:13px 2px;text-decoration:none;color:inherit}
+.res b{display:block;font:600 16px/1.5 'PlexA',Tahoma,sans-serif;color:var(--ink)}
+.res span{display:block;font:400 13.5px/1.7 'PlexA',Tahoma,sans-serif;color:var(--mut);margin-top:3px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.res u{text-decoration:none;background:rgba(201,166,74,.22);border-radius:4px;padding:0 2px;color:var(--ink)}
+.res:active b{color:var(--gold2)}
+.empty{color:var(--mut);font-size:14px;margin:18px 2px}
+.foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font:400 12.5px/1.7 system-ui,Tahoma,sans-serif;text-align:center;direction:ltr}
