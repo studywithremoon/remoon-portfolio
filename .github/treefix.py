@@ -27,7 +27,7 @@ def _get(path):
             raise
     raise RuntimeError('too many redirects: ' + path)
 def _refetch():
-    for f in ('index.html','app.js','i18n.js','sb.js','config.js','vc.js','2-hero.webp','favicon.png','ver.txt'):
+    for f in ('index.html','app.js','i18n.js','sb.js','config.js','vc.js','2-hero.webp','favicon.png','manifest.webmanifest','icon-192.png','icon-512.png','ver.txt'):
         (OUT / f).write_bytes(_get('/' + f))
     for f in ('b2ed8126498d.woff2','f8c8bb314ff3.woff2'):
         d = OUT / 'f'; d.mkdir(parents=True, exist_ok=True)
@@ -60,7 +60,7 @@ if _vf.exists():
     _fetched = _vf.read_text(encoding='utf-8').strip()
     if _fetched != ver:
         sys.exit('version mismatch: index.html says %s, ver.txt says %s - the files came from two different deploys, skipping this sync' % (ver, _fetched))
-idx = re.sub(r'(src|href)="/(app\.js|i18n\.js|sb\.js|config\.js|vc\.js|2-hero\.webp|favicon\.png|f/)',
+idx = re.sub(r'(src|href)="/(app\.js|i18n\.js|sb\.js|config\.js|vc\.js|2-hero\.webp|favicon\.png|manifest\.webmanifest|icon-192\.png|icon-512\.png|f/)',
              r'\1="/tree/\2', idx)
 idx = idx.replace('https://giftree.pages.dev/', 'https://remoon.is-a.dev/tree/')
 idx = re.sub(r'<meta property="og:image" content="[^"]*">', '', idx)
