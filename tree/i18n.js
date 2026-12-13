@@ -2,6 +2,9 @@
 /* لغة الموقع: عربي (فصحى بسيطة) لمصر والدول العربية، إنجليزي لباقي الدول. الكشف من /api/country (cf-ipcountry) + تبديل يدوي محفوظ */
 (function(){
 var D={
+"لسه مفيش هدايا — ابعت لينك شجرتك لأصحابك": "No gifts yet — send your tree link to your friends",
+"لسه مفيش هدايا — كن أول واحد يعلّق زينة": "No gifts yet — be the first to hang an ornament",
+"كل اللي بيحبوك يعلّقوا زينة ويكتبوا رسالة على شجرة واحدة": "Everyone who loves you hangs an ornament and leaves a message on one tree",
 "التحقق الأمني انتهى — جرّب تاني بعد لحظة": "The security check expired — try again in a moment",
 "سؤال التأكيد اتجدد — اكتب الإجابة الجديدة وجرّب تاني": "The check question was refreshed — enter the new answer and try again",
 "فعّل الإشعارات": "Enable notifications",
