@@ -163,16 +163,3 @@ if 'data-reviews' not in _h:
         print('WARN no </body> to inject the reviews widget')
 if _changed:
     _idx.write_text(_h, encoding='utf-8')
-
-# --- shared footer links on the mirror, same block the rest of the site has ---
-_h = _idx.read_text(encoding='utf-8')
-if 'data-xlinks' not in _h:
-    _block = ('<nav data-xlinks aria-label="المزيد على الموقع" style="max-width:900px;margin:34px auto 0;padding:14px 16px 26px;'
-              'border-top:1px solid rgba(180,160,90,.22);font:500 13.5px/2 system-ui,Tahoma,sans-serif;text-align:center;opacity:.9">'
-              '<span style="opacity:.65">المزيد على الموقع:</span> <a href="/calc/">آلة حاسبة علمية</a> · '
-              '<a href="/tree/">شجرة الأمنيات</a> · <a href="/youth-meeting/">اجتماع الشباب</a> · '
-              '<a href="/depi/">اختبار علم النفس</a> · <a href="/nativity/">نجمة الميلاد</a></nav>\n')
-    if '</body>' in _h:
-        _h = _h.replace('</body>', _block + '</body>', 1)
-        _idx.write_text(_h, encoding='utf-8')
-        print('xlinks footer injected')
