@@ -250,13 +250,13 @@ App.route('home', function () {
   var leftInPlan = Math.max(0, pp.total - pp.done);
   var daysLeftPlan = Math.max(0, App.diffDays(new Date(), App.parseKey(lastDate)) + 1);
   var statusChip = delta > 0
-    ? '<span class="chip ok">متقدم ' + delta + ' إصحاح</span>'
+    ? '<span class="chip ok">متقدم ' + App.arNum(delta) + ' إصحاح</span>'
     : delta === 0
       ? '<span class="chip gold">إنت في الخطة</span>'
-      : '<button class="chip gold" data-act="catchup">معاك ' + Math.abs(delta) + ' من اللي فاتوا · وزّعهم</button>';
+      : '<button class="chip gold" data-act="catchup">معاك ' + App.arNum(Math.abs(delta)) + ' من اللي فاتوا · وزّعهم</button>';
   var streakNow = App.streak();
   var starMeta = 'خلصت <b>' + App.arNum(doneDays) + '</b> يوم · فاضل <b>' + App.arNum(leftInPlan) + '</b> إصحاح' +
-    (daysLeftPlan > 0 && !allDone ? ' · ' + daysLeftPlan + ' يوم للصوم' : '') +
+    (daysLeftPlan > 0 && !allDone ? ' · ' + App.arNum(daysLeftPlan) + ' يوم للصوم' : '') +
     (streakNow > 1 ? ' · <b class="streak-inline">سلسلة ' + streakNow + ' يوم</b>' : '');
 
   var top = '<div class="brand">' +
@@ -286,7 +286,7 @@ App.route('home', function () {
     var fp = App.parseCh(firstUnread);
     html += '<div class="card glow portion">' +
       '<div class="portion-head"><span class="portion-title">قراية النهاردة</span>' +
-        (left ? '<span class="chip gold">فاضلك ' + left + '</span>' : '<span class="chip ok">خلصتها ✓</span>') + '</div>' +
+        (left ? '<span class="chip gold">فاضلك ' + App.arNum(left) + '</span>' : '<span class="chip ok">خلصتها ✓</span>') + '</div>' +
       '<div class="portion-range">' + esc(App.rangeLabel(portion)) + '</div>' +
       '<div class="chap-chips">' + chips + '</div>' +
       (left
