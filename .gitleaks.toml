@@ -23,3 +23,16 @@ regexTarget = "match"
 regexes = [
   '''1f60ad0629281c2e9dae94bd2baff71d''',
 ]
+
+# The Web Push VAPID *public* key is sent to the browser on purpose: the push service
+# needs it to verify the subscription, and it is not a secret. The private key never
+# leaves the worker. Allowed only in the file that has to carry it.
+[[allowlists]]
+description = "VAPID public key in the push client"
+regexTarget = "match"
+regexes = [
+  '''var VAPID = 'B[A-Za-z0-9_\-]{60,}''',
+]
+paths = [
+  '''(^|/)nativity/ui-push\.js$''',
+]
