@@ -139,3 +139,27 @@ if 'fetch("/ver.txt' in _a:
 
 # the sync overwrites tree/index.html, so put the site-wide hardening back on it
 _sp.run(["python3", ".github/treeharden.py"], check=False)
+
+# --- reviews widget on the mirror (giftree itself is untouched) ---
+_idx = OUT / 'index.html'
+_h = _idx.read_text(encoding='utf-8')
+_changed = False
+# 1) let the widget talk to the reviews backend
+if 'jwxgewsmiltfhysbtpvn.supabase.co' not in _h:
+    _h2 = _h.replace("connect-src 'self'", "connect-src 'self' https://jwxgewsmiltfhysbtpvn.supabase.co", 1)
+    if _h2 != _h:
+        _h = _h2; _changed = True; print('csp: reviews backend allowed')
+    else:
+        print('WARN connect-src not found for reviews')
+# 2) the widget itself, once
+if 'data-reviews' not in _h:
+    _block = ('<section class="sec" style="max-width:820px;margin:0 auto;padding:0 16px 40px">'
+              '<div data-reviews></div></section>\n'
+              '<script src="/reviews.js?v=20261211f" data-site="giftree.pages.dev" defer></script>\n')
+    if '</body>' in _h:
+        _h = _h.replace('</body>', _block + '</body>', 1); _changed = True
+        print('reviews widget injected')
+    else:
+        print('WARN no </body> to inject the reviews widget')
+if _changed:
+    _idx.write_text(_h, encoding='utf-8')
