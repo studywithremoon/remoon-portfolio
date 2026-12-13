@@ -1,0 +1,122 @@
+<!-- REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam. All rights reserved. · Original work: https://remoon.is-a.dev/ · Unauthorized copying, reuse or redistribution is prohibited. -->
+<!doctype html>
+<!-- © 2026 Remoon Esam. All rights reserved. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://remoon-counter.pages.dev 'sha256-WayttOwMhb7t3mOv64a7kEMEXglFUZFwEXZ5/wnnSDo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://remoon-hits-api.khedma-app.workers.dev 'self' https://remoon-counter.pages.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1020">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>How this site is built — Remoon Esam</title>
+<meta name="description" content="A plain-language technical page: what the site does, how it is built, and what I did to make it safe and fast. No internal details and no one\'s data.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://remoon.is-a.dev/en/docs/">
+<link rel="alternate" hreflang="ar" href="https://remoon.is-a.dev/docs/">
+<link rel="alternate" hreflang="en" href="https://remoon.is-a.dev/en/docs/">
+<link rel="alternate" hreflang="x-default" href="https://remoon.is-a.dev/en/docs/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Remoon Esam"><meta property="og:title" content="How this site is built — Remoon Esam"><meta property="og:description" content="A plain-language technical page: what the site does, how it is built, and what I did to make it safe and fast."><meta property="og:url" content="https://remoon.is-a.dev/en/docs/"><meta property="og:image" content="https://remoon.is-a.dev/og-portfolio.jpg">
+<style>
+:root{--bg:#0b1020;--fg:#e8eefc;--mut:#93a4c4;--acc:#c9a961;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.85 system-ui,"Segoe UI",Tahoma,sans-serif;text-align:start}
+.wrap{max-width:820px;margin:0 auto;padding:48px 18px 64px}
+h1{font-size:clamp(26px,6vw,42px);line-height:1.3;margin:0 0 12px;letter-spacing:-.5px}
+p.lead{color:var(--mut);font-size:17px;margin:0 0 24px;max-width:640px}
+h2{font-size:19px;margin:34px 0 10px;color:var(--acc)}
+h3{font-size:16px;margin:20px 0 6px}
+p,li{color:#cdd8ee}
+ul{padding-inline-start:22px;margin:8px 0}
+li{margin:0 0 7px}
+code{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:7px;padding:1px 6px;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;direction:ltr;display:inline-block}
+.box{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:rgba(255,255,255,.04);margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+th,td{text-align:start;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--acc);font-weight:700}
+td code{font-size:12px}
+a{color:var(--acc)}
+footer{margin-top:38px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;text-align:center;line-height:1.9}
+footer a{color:inherit;text-decoration:underline}
+.skip:not(:focus){position:absolute!important;left:0!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;padding:0!important;border:0!important;margin:0!important}
+.skip:focus{top:0}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+</style>
+<style>a.legal-links,.legal-links a{color:inherit!important;opacity:.8;text-decoration:none;border-bottom:1px solid currentColor}</style>
+<meta name="author" content="Remoon Esam"><meta name="copyright" content="© 2026 Remoon Esam. All rights reserved."><script src="/lang.js?v=22"></script><meta name="owner-fingerprint" content="REM-OWN-2026-7Q4N2"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://remoon.is-a.dev/en/docs/#webpage", "url": "https://remoon.is-a.dev/en/docs/", "name": "How this site is built — Remoon Esam", "author": {"@type": "Person", "name": "Remoon Esam", "alternateName": ["ريمون عصام", "Remon Esam"], "url": "https://remoon.is-a.dev/"}, "copyrightHolder": {"@type": "Person", "name": "Remoon Esam", "url": "https://remoon.is-a.dev/"}, "copyrightYear": 2026, "copyrightNotice": "© 2026 Remoon Esam. All rights reserved."}</script></head>
+<body>
+<script>if (window.top !== window.self) { try { window.top.location = window.self.location; } catch(e) { document.documentElement.style.display='none'; } }</script>
+<main id="main" class="wrap">
+<h1>How this site is built</h1>
+<p class="lead">A plain-language technical page: what the site does, how it is built, and what I did to make it safe and fast. No internal details and no one's data.</p>
+
+<h2>1. What the site does</h2>
+<p>It is a personal portfolio: an introduction page, a work gallery, and a set of complete websites I built for small businesses (restaurants, clinics, shops, academies). Each project is its own page with its own design and content, and all of them are live for a visitor to open and try.</p>
+<p>There are also content pages written from the work itself: <a href="/en/guides/">practical guides</a> for shop owners, and a <a href="/en/codewithremoon/">complete free programming course</a>.</p>
+
+<h2>2. How it is built</h2>
+<ul>
+<li>Static HTML, CSS and plain JavaScript pages, with no frameworks and no heavy bundles.</li>
+<li>No application server handles visitor requests: the files are served as they are from a global content delivery network, so the response comes from the point nearest the visitor.</li>
+<li>Images are WebP, and the fonts are hosted on the site itself instead of being loaded from an external service.</li>
+<li>Shared files (styles, translations, the counter) are one copy served to every page, so a change is counted once.</li>
+<li>Every page is independent in its design, so if one page changes the rest do not have to change with it.</li>
+</ul>
+
+<h2>3. Security</h2>
+<p>Every page tells the browser exactly what it may run, through a content security policy (CSP):</p>
+<ul>
+<li>Scripts: only scripts from this site, and any code written inside the page must match a hash known in advance. A script injected into the page will not run.</li>
+<li>Allowed external files are limited to one origin, the visits counter.</li>
+<li>No <code>unsafe-inline</code> for scripts, which is what blocks the most common kind of injection.</li>
+<li>No <code>eval</code> and no code built from text that comes from a user.</li>
+</ul>
+<p>On top of that, the host sends security headers with every response:</p>
+<table>
+<tr><th>Header</th><th>What it blocks</th></tr>
+<tr><td><code>Strict-Transport-Security</code></td><td>Any attempt to open the site over HTTP instead of HTTPS, for a full year.</td></tr>
+<tr><td><code>X-Frame-Options: DENY</code></td><td>Another site putting my pages inside a frame and tricking visitors (clickjacking).</td></tr>
+<tr><td><code>X-Content-Type-Options: nosniff</code></td><td>The browser interpreting a file as a different type than it is.</td></tr>
+<tr><td><code>Referrer-Policy</code></td><td>Leaking the URLs a visitor came from to other sites.</td></tr>
+<tr><td><code>Permissions-Policy</code></td><td>Camera, microphone, location and payments: off on every page.</td></tr>
+<tr><td><code>Cross-Origin-Opener-Policy</code></td><td>A page opening a window on my site and controlling it.</td></tr>
+</table>
+
+<h2>4. Privacy</h2>
+<p>No tracking cookies, no ads, no selling data. What exists is a simple visits counter that tells me how many times a page was opened:</p>
+<ul>
+<li>It sends the page path only, with no visitor identifier and no IP address stored with the visit.</li>
+<li>It respects the browser's Do Not Track and Global Privacy Control settings, and does not count at all when they are on.</li>
+<li>It ignores repeats of the same page in the same session, so the number is a visit, not a page refresh.</li>
+<li>Anything a visitor types on a demo page stays in their browser and is never uploaded anywhere.</li>
+</ul>
+
+<h2>5. Performance</h2>
+<ul>
+<li>WebP images with known dimensions, so the page does not jump while you read (no layout shift).</li>
+<li>Font preloading and <code>preconnect</code> for the only external origin, so the connection starts early.</li>
+<li>Small shared scripts load with <code>defer</code>, and the page appears before they finish.</li>
+<li>No off-the-shelf UI libraries and no fonts from external networks, so the whole weight is accounted for.</li>
+</ul>
+
+<h2>6. Check it yourself</h2>
+<div class="box">
+<p style="margin:0">Open any page, press <code>Ctrl+Shift+I</code> (or <code>Cmd+Option+I</code> on a Mac), and go to the <b>Network</b> tab and open the first request: you will see the headers above. In the <b>Console</b> tab you will find zero errors and zero policy violations.</p>
+</div>
+
+<h2>7. Useful pages</h2>
+<ul>
+<li><a href="/en/sites/">All sites</a> — the projects I built and their state.</li>
+<li><a href="/work/">Work gallery</a> — the work in order.</li>
+<li><a href="/en/status/">Site status</a> — a live check that every page is up.</li>
+<li><a href="/en/guides/">Practical guides</a> — articles for shop owners.</li>
+<li><a href="/en/codewithremoon/">The free course</a> — programming lessons from scratch.</li>
+<li><a href="/en/contact/">Contact</a> — if you want a site for your project.</li>
+</ul>
+
+<footer><a href="/en/sites/">All sites</a> · Designed by <b dir="ltr">Remoon Esam</b> <a href="https://www.instagram.com/remoon_esam" target="_blank" rel="noopener noreferrer" aria-label="Instagram @remoon_esam" style="color:inherit;text-decoration:none;border-bottom:1px dotted rgba(128,128,128,.55);direction:ltr;display:inline-block;margin-inline-start:7px;opacity:.85;font-size:.95em">@remoon_esam</a><div class="rc-copy" dir="ltr" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;margin:8px 0 0"><bdi data-en="© 2026 Remoon Esam. All rights reserved.">© 2026 Remoon Esam. All rights reserved.</bdi> · <a href="/en/rights/">Rights & Usage</a> · <a href="/en/privacy/">Privacy</a></div>
+  <p class="visits" hidden style="margin:8px 0 0;font-size:13px;opacity:.72">Visits to this site so far: <b style="font-weight:600;color:inherit;font-size:inherit"><bdi id="pvnum" style="font:inherit;color:inherit"></bdi></b></p>
+</footer>
+</main>
+<script src="/counter.js?v=5" defer></script>
+<span data-rem-own="REM-OWN-2026-7Q4N2" aria-hidden="true" hidden></span><script src="/visits.js?v=9" defer></script>
+</body>
+</html>
