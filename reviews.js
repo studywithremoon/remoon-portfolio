@@ -134,6 +134,9 @@
 
   function paint(d) {
       var items = (d && d.items) || [];
+      /* مفيش ولا رأي موافق عليه: الصفحة تفضل زي ما هي، بدون أي بلوك فاضي */
+      if (!items.length) { try { root.style.display = 'none'; } catch (e) {} return; }
+      try { root.style.display = ''; } catch (e) {}
       var total = (d && d.total) || items.length;
       var av = d && d.avg ? Number(d.avg) : 0;
       if (total > 0) {
@@ -145,7 +148,7 @@
       } else { avg.textContent = ''; }
       var box = document.createElement('div');
       var keep = list.innerHTML;
-      if (!items.length) { box.appendChild(el('div', 'rv-empty', t('لسه مفيش آراء منشورة على الموقع ده. كن أول واحد يكتب رأيه.','No reviews published yet. Be the first to write one.'))); }
+      if (!items.length) { /* مفيش آراء موافق عليها: مانعرضش أي بلوك فاضي */ }
       else {
       for (var i2 = 0; i2 < items.length; i2++) {
         var it = items[i2] || {};
@@ -179,9 +182,8 @@
       try { if (d && typeof d === 'object') { localStorage.setItem(ck, JSON.stringify(d)); } } catch (e) {}
       paint(d);
     }).catch(function () {
-      if (list.children.length) { return; }
-      list.innerHTML = '';
-      list.appendChild(el('div', 'rv-empty', t('تعذر تحميل الآراء الآن.','Could not load reviews right now.')));
+      /* فشل التحميل: مانعرضش بلوك فاضي ولا رسالة خطأ للزائر */
+      try { if (!list.children.length) root.style.display = 'none'; } catch (e) {}
     });
   }
 
