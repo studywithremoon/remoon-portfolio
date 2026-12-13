@@ -1,0 +1,15 @@
+name: copy-guard
+# Fails the build when a claim he cannot prove comes back into a meta description.
+# «سريع»/«سريعة» has been removed by hand three times; this makes a fourth time impossible.
+on:
+  push: {branches: [main]}
+  pull_request: {}
+  workflow_dispatch: {}
+permissions: {contents: read}
+jobs:
+  no-speed-claim:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fail if a speed claim is in any meta description
+        run: python3 .github/copy_guard.py
