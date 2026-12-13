@@ -129,11 +129,17 @@ App.route('read', function (args) {
     }).join('') + '</div>';
   }
 
-  var nav = '<div class="reader-nav">' +
+  var commentaryRow = '<div class="row" style="margin-top:12px" data-act="commentary">' +
+    '<div class="num">' + App.icon('book') + '</div>' +
+    '<div class="grow"><div class="t">تفسير الأصحاح</div><div class="s">على موقع الأنبا تكلا — موقع تاني، مش بتاعنا</div></div>' +
+    '<span class="chip">يفتح برّه</span></div>';
+
+  var nav = commentaryRow + '<div class="reader-nav">' +
     (nb.prev ? '<button class="btn btn-ghost btn-sm" data-act="go" data-href="/read/' + nb.prev[0] + '/' + nb.prev[1] + '">' + App.icon('chevron') + ' ' + App.book(nb.prev[0]).short + ' ' + nb.prev[1] + '</button>' : '<span></span>') +
     '<button class="btn ' + (isRead ? 'btn-soft' : 'btn-primary') + ' btn-sm" data-act="toggleChapterRead" data-b="' + b + '" data-c="' + c + '">' + App.icon('check') + (isRead ? ' مقروء' : ' علّم كمقروء') + '</button>' +
     (nb.next ? '<button class="btn btn-ghost btn-sm" data-act="go" data-href="/read/' + nb.next[0] + '/' + nb.next[1] + '">' + App.book(nb.next[0]).short + ' ' + nb.next[1] + ' ' + App.icon('chevronL') + '</button>' : '<span></span>') +
     '</div>';
+
 
   var noteList = notes.length ? '<div class="section"><div class="section-head"><h2>ملاحظاتي هنا</h2><button data-act="addNote" data-b="' + b + '" data-c="' + c + '">+ إضافة</button></div>' +
     notes.map(function (n) {
@@ -181,7 +187,6 @@ function verseSheet(b, c, v, p) {
   var html = '<h3>الآية ' + v + '</h3><div class="sheet-verse">' + esc(t) + '</div>' +
     '<div class="sheet-actions">' +
       '<button class="row" data-act="copyVerse" data-t="' + esc(t) + '"><div class="num">' + App.icon('note') + '</div><div class="grow"><div class="t">انسخ الآية</div></div></button>' +
-      '<button class="row" data-act="shareVerse" data-b="' + b + '" data-c="' + c + '" data-v="' + v + '"><div class="num">' + App.icon('share') + '</div><div class="grow"><div class="t">شاركها كصورة</div><div class="s">' + esc(ref) + '</div></div></button>' +
       '<button class="row" data-act="noteOnVerse" data-b="' + b + '" data-c="' + c + '" data-v="' + v + '"><div class="num">' + App.icon('note') + '</div><div class="grow"><div class="t">اكتب ملاحظة على الآية</div></div></button>' +
       '<button class="row" data-act="playFrom" data-v="' + v + '"><div class="num">' + App.icon('play') + '</div><div class="grow"><div class="t">اسمع من هنا</div></div></button>' +
     '</div>';
@@ -196,6 +201,10 @@ App.actions.playFrom = function (el) {
   App.closeSheet();
   App.actions.playAudio({ getAttribute: function () { return String(v - 1); } });
 };
+App.actions.commentary = function () {
+  window.open('https://st-takla.org/pub_Bible-Interpretations/', '_blank', 'noopener');
+};
+
 App.actions.toggleChapterRead = function (el) {
   var b = el.getAttribute('data-b'), c = +el.getAttribute('data-c');
   var on = !App.isRead(b, c);

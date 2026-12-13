@@ -254,8 +254,10 @@ App.route('home', function () {
     : delta === 0
       ? '<span class="chip gold">إنت في الخطة</span>'
       : '<button class="chip gold" data-act="catchup">معاك ' + Math.abs(delta) + ' من اللي فاتوا · وزّعهم</button>';
-  var starMeta = 'خلصت <b>' + doneDays + '</b> يوم · فاضل <b>' + leftInPlan + '</b> إصحاح' +
-    (daysLeftPlan > 0 && !allDone ? ' · ' + daysLeftPlan + ' يوم للصوم' : '');
+  var streakNow = App.streak();
+  var starMeta = 'خلصت <b>' + App.arNum(doneDays) + '</b> يوم · فاضل <b>' + App.arNum(leftInPlan) + '</b> إصحاح' +
+    (daysLeftPlan > 0 && !allDone ? ' · ' + daysLeftPlan + ' يوم للصوم' : '') +
+    (streakNow > 1 ? ' · <b class="streak-inline">سلسلة ' + streakNow + ' يوم</b>' : '');
 
   var top = '<div class="brand">' +
     '<span class="brand-mark">' + App.iconFill('star') + '</span>' +
@@ -285,7 +287,7 @@ App.route('home', function () {
     html += '<div class="card glow portion">' +
       '<div class="portion-head"><span class="portion-title">قراية النهاردة</span>' +
         (left ? '<span class="chip gold">فاضلك ' + left + '</span>' : '<span class="chip ok">خلصتها ✓</span>') + '</div>' +
-      '<div class="portion-range">' + esc(App.rangeLabel(portion)) + '<small>' + portion.length + ' إصحاح</small></div>' +
+      '<div class="portion-range">' + esc(App.rangeLabel(portion)) + '</div>' +
       '<div class="chap-chips">' + chips + '</div>' +
       (left
         ? '<div class="portion-actions"><button class="btn btn-primary" data-act="open" data-b="' + fp.b + '" data-c="' + fp.c + '">' +
@@ -293,8 +295,8 @@ App.route('home', function () {
             '<button class="btn btn-ghost" data-act="markToday">' + App.icon('check') + ' خلصت قراية اليوم</button></div>' +
           '<button class="btn btn-ghost btn-sm btn-block" style="margin-top:10px" data-act="summary">' + App.icon('note') + ' ملخص القراءة</button>'
         : '<div class="portion-actions" style="flex-direction:column;gap:8px">' +
-            '<button class="done-today" data-act="shareProgress">' + App.icon('check') + ' خلصت قراية النهاردة — شارك إنجازك</button>' +
-            (allDone ? '<button class="btn btn-ghost" data-act="shareStar">' + App.icon('star') + ' نجمة الصوم كاملة — شاركها</button>' : '') +
+            '<div class="done-today">' + App.icon('check') + ' خلصت قراية النهاردة</div>' +
+
           '</div>') +
     '</div>';
   } else if (finished) {
@@ -303,7 +305,7 @@ App.route('home', function () {
       '<div class="portion-range" style="margin-bottom:6px">خلصت الـ' + total + ' يوم</div>' +
       '<p class="hint">' + (allDone ? 'قرأت العهد الجديد كله. نجمة الصوم كاملة.' : 'الخطة خلصت — ' + pp.done + ' من ' + pp.total + ' إصحاح. تقدر تبدأ خطة جديدة من صفحة الخطة.') + '</p>' +
       '<div class="portion-actions" style="margin-top:14px">' +
-        (allDone ? '<button class="btn btn-primary" data-act="shareStar">' + App.icon('share') + ' شارك النجمة</button>' : '') +
+
         '<button class="btn btn-ghost" data-act="go" data-href="/plan">الخطة</button></div>' +
     '</div>';
   }
@@ -314,6 +316,16 @@ App.route('home', function () {
       '<div class="install-icon">' + App.icon('install') + '</div>' +
       '<div class="grow"><h3>ثبّت التطبيق</h3><p>يشتغل من غير إنترنت ويبعتلك تنبيه القراية.</p></div>' +
       '<button class="btn btn-primary btn-sm" data-act="install">تثبيت</button>' +
+      '</div>';
+  }
+
+  /* push prompt: only after he has marked something */
+  if (App.pushSupported && App.pushSupported() && !App.pushOn() && !s.settings.pushPromptDone && App.readCount() > 0) {
+    html += '<div class="card install-card" style="margin-top:14px">' +
+      '<div class="install-icon">' + App.icon('bell') + '</div>' +
+      '<div class="grow"><h3>خلّينا نفكّرك</h3><p>شعار اليوم وتنبيه القراية في الوقت اللي تختاره — بيوصلوك حتى والتطبيق مقفول.</p></div>' +
+      '<button class="btn btn-primary btn-sm" data-act="togglePush">فعّل</button>' +
+      '<button class="btn btn-ghost btn-sm" data-act="pushLater" aria-label="مش دلوقتي">بعدين</button>' +
       '</div>';
   }
 
@@ -328,12 +340,14 @@ App.route('home', function () {
     '<div class="verse-actions">' +
       '<button class="btn btn-primary" data-act="open" data-b="' + vod.b + '" data-c="' + vod.c + '" data-v="' + vod.v + '">' + App.icon('book') + ' اقرأ</button>' +
       '<button class="btn btn-ghost" data-act="shareVerse" data-b="' + vod.b + '" data-c="' + vod.c + '" data-v="' + vod.v + '">' + App.icon('share') + ' شارك</button>' +
+
     '</div></div>';
   }
 
   /* stats */
   html += '<div class="stat-grid" style="margin-top:14px">' +
     '<div class="stat"><b>' + st + '</b><span>يوم متواصل</span></div>' +
+    '<div class="stat"><b>' + (App.bestStreak ? App.bestStreak() : st) + '</b><span>أطول سلسلة</span></div>' +
     '<div class="stat"><b>' + App.readCount() + '</b><span>إصحاح مقروء</span></div>' +
     '<div class="stat"><b>' + App.booksDone() + '</b><span>سفر كامل</span></div>' +
     '</div>';
@@ -345,7 +359,7 @@ App.route('home', function () {
     '<div class="row" style="background:none;border:0;padding:0">' +
       '<div class="install-icon">' + App.icon('bell') + '</div>' +
       '<div class="grow"><div class="t">تنبيه القراية</div><div class="s">' +
-        (rem.reminderOn ? 'كل يوم ' + App.fmtTime(rem.reminderAt) + ' · ' + (left ? 'فاضلك ' + left + ' إصحاح' : 'هيفكرك لو لسه ما قرأتش') : 'شغّله عشان ما تنساش') +
+        (rem.reminderOn ? 'كل يوم ' + App.fmtTime(rem.reminderAt) + ' · ' + (left ? 'فاضلك ' + App.arNum(left) + ' إصحاح' : 'هيفكرك لو لسه ما قرأتش') : 'شغّله عشان ما تنساش') +
       '</div></div>' +
       '<button class="switch' + (rem.reminderOn ? ' on' : '') + '" data-act="toggleReminder" aria-label="تشغيل التنبيه" role="switch" aria-checked="' + (!!rem.reminderOn) + '"></button>' +
     '</div>' +
@@ -353,7 +367,7 @@ App.route('home', function () {
     '</div>';
 
   html += '<div class="credits">الكتاب المقدس — ترجمة فان دايك (ملك عام) · نسخة ' + App.VERSION + '<br>' +
-    '© 2026 ريمون عصام — مصر. جميع الحقوق محفوظة.<br><span style="opacity:.7">© 2026 Remoon Esam — Egypt. All rights reserved.</span></div>';
+    '© 2026 ريمون عصام — مصر. جميع الحقوق محفوظة.<br><span style="opacity:.7">© 2026 Remoon Esam — Egypt. All rights reserved.</span>' + '<p class="visits" style="margin-top:10px;font-size:12.5px;opacity:.72">زوار الموقع: <b id="pvnum">—</b></p>' + '</div>';
 
   return {
     html: html, top: top, tab: 'home',

@@ -1,5 +1,5 @@
 /* كلمة — service worker */
-var CACHE = 'kalima-v1.6.1';
+var CACHE = 'kalima-v1.7.8';
 var CORE = ['./', './index.html', './app.css', './app-core.js', './ui-home.js', './ui-reader.js', './ui-plan.js', './ui-search.js', './ui-stats.js', './app-boot.js',
   './books.json', './bible-nt.json', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
   './amiri-400.woff2', './amiri-700.woff2', './plex-400.woff2', './plex-500.woff2', './plex-600.woff2'];
@@ -69,6 +69,9 @@ function readSnap() {
     } catch (err) { resolve(null); }
   });
 }
+function arNum(n) {
+  return String(n).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+}
 function due(snap) {
   if (!snap || !snap.reminderOn) return false;
   var now = new Date();
@@ -81,7 +84,7 @@ function due(snap) {
 }
 function notify(snap) {
   var left = snap.left || 0;
-  var title = left > 0 ? 'فاضلك ' + left + (left === 1 ? ' إصحاح' : ' إصحاحات') + ' النهاردة' : 'لسه ما سجلتش قراية النهاردة';
+  var title = left > 0 ? 'فاضلك ' + arNum(left) + (left === 1 ? ' إصحاح' : ' إصحاحات') + ' النهاردة' : 'لسه ما سجلتش قراية النهاردة';
   var body = left > 0 ? 'خد ١٠ دقايق واقرأهم قبل ما اليوم يخلص' : 'افتح «نجمة الميلاد» وسجّل اللي قرأته';
   return self.registration.showNotification(title, {
     body: body, icon: './icon-192.png', badge: './icon-192.png',
@@ -96,10 +99,34 @@ self.addEventListener('sync', function (e) {
   if (e.tag !== 'kalima-daily') return;
   e.waitUntil(readSnap().then(function (s) { if (due(s)) return notify(s); }));
 });
+
+self.addEventListener('push', function (e) {
+  var d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (err) { d = {}; }
+  var title = d.title || 'نجمة الميلاد';
+  var opts = {
+    body: d.body || '',
+    icon: './icon-192.png',
+    badge: './icon-192.png',
+    dir: 'rtl',
+    lang: 'ar',
+    tag: d.tag || 'kalima',
+    renotify: !!d.renotify,
+    data: { url: d.url || './#/' }
+  };
+  e.waitUntil(self.registration.showNotification(title, opts));
+});
+
 self.addEventListener('notificationclick', function (e) {
   e.notification.close();
   e.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
-    for (var i = 0; i < list.length; i++) { if ('focus' in list[i]) return list[i].focus(); }
-    if (clients.openWindow) return clients.openWindow('./#/');
+    var target = (e.notification && e.notification.data && e.notification.data.url) || './#/';
+    for (var i = 0; i < list.length; i++) {
+      if ('focus' in list[i]) {
+        try { if (list[i].navigate) list[i].navigate(target); } catch (err) {}
+        return list[i].focus();
+      }
+    }
+    if (clients.openWindow) return clients.openWindow(target);
   }));
 });

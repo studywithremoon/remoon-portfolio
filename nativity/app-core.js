@@ -256,6 +256,9 @@ App.rebalance = function (silent) {
   if (changed) { App.save(); if (!silent) App.toast('ظبّطنا الجدول: اللي فاتك اتوزّع على الأيام الجاية'); }
   return changed;
 };
+App.arNum = function (n) {
+  return String(n).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+};
 App.rangeLabel = function (chapters) {
   if (!chapters || !chapters.length) return 'مفيش قراءة';
   var out = [], i = 0;
