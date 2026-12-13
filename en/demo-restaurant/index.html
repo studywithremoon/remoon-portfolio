@@ -290,7 +290,7 @@ a.logo{min-height:44px;display:inline-flex;align-items:center}
 </style>
 <script src="/counter.js?v=5" defer></script>
 <script src="/demo-order.js?v=2" defer></script>
-<script src="/ig.js" defer></script>
+<script src="/ig.js?v=20261213" defer></script>
 <script>// reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight){el.style.transition='none';el.classList.add('in')}else{io.observe(el)}});
