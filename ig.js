@@ -5,6 +5,7 @@
     if (location.hostname !== 'remoon.is-a.dev') return;
     if (/^\/tree(\/|$)/.test(location.pathname)) return;
     if (document.getElementById('igfoot')) return;
+    if (document.querySelector('a[href*="instagram.com/remoon_esam"]')) return;
 
     var IG = 'https://www.instagram.com/remoon_esam';
     var SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
