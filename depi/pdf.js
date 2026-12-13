@@ -1,4 +1,4 @@
-/* REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam — Egypt. All rights reserved. · Original work: https://remoon.is-a.dev/ */
+/* REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam. All rights reserved. · Original work: https://remoon.is-a.dev/ */
 /* Summary → PDF, built on a canvas (Arabic shaping comes from the browser) and wrapped in a minimal PDF. */
 (function () {
   'use strict';
