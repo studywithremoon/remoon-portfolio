@@ -95,7 +95,7 @@ App.route('search', function () {
       '<div style="margin-top:6px">جرّب كلمة أقصر أو شيل التشكيل.</div></div>';
   } else {
     var loadingOT = scope !== 'nt' && !App.data.ot;
-    html += '<div class="res-count">لقينا <b>' + res.length + '</b>' + (res.length >= 80 ? '+' : '') + ' نتيجة' + (loadingOT ? ' · بنحمّل العهد القديم…' : '') + '</div>';
+    html += '<div class="res-count">' + (res.length >= 80 ? 'أكتر من <b>٨٠</b> نتيجة' : 'لقينا <b>' + res.length + '</b> نتيجة') + (loadingOT ? ' · بنحمّل العهد القديم…' : '') + '</div>';
     html += '<div class="res">' + res.map(function (r) {
       var ref = (App.book(r.b) || { short: r.b }).short + ' ' + r.c + ':' + r.v;
       var txt = r.t.length > 230 ? r.t.slice(0, 230) + '…' : r.t;
