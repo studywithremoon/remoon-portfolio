@@ -1,7 +1,7 @@
 /* كلمة — service worker */
-var CACHE = 'kalima-v1.9.4';
+var CACHE = 'kalima-v1.10.0';
 var CORE = ['./', './index.html', './app.css', './app-core.js', './ui-home.js', './day-verses.js', './ui-reader.js', './ui-plan.js', './ui-search.js', './ui-stats.js', './app-boot.js',
-  './books.json', './bible-nt.json', './ui-push.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
+  './books.json', './bible-nt.json', './conc-nt.json', './ui-push.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './badge-96.png', './apple-touch-icon.png',
   './amiri-400.woff2', './amiri-700.woff2', './plex-400.woff2', './plex-500.woff2', './plex-600.woff2'];
 
 self.addEventListener('install', function (e) {
@@ -87,7 +87,7 @@ function notify(snap) {
   var title = left > 0 ? 'فاضلك ' + arNum(left) + (left === 1 ? ' إصحاح' : ' إصحاحات') + ' النهاردة' : 'لسه ما سجلتش قراية النهاردة';
   var body = left > 0 ? 'خد ١٠ دقايق واقرأهم قبل ما اليوم يخلص' : 'افتح «نجمة الميلاد» وسجّل اللي قرأته';
   return self.registration.showNotification(title, {
-    body: body, icon: './icon-192.png', badge: './icon-192.png',
+    body: body, icon: './icon-192.png', badge: './badge-96.png',
     tag: 'kalima-daily', renotify: true, dir: 'rtl', lang: 'ar', data: { url: './#/' }
   });
 }
@@ -107,7 +107,7 @@ self.addEventListener('push', function (e) {
   var opts = {
     body: d.body || '',
     icon: './icon-192.png',
-    badge: './icon-192.png',
+    badge: './badge-96.png',
     dir: 'rtl',
     lang: 'ar',
     tag: d.tag || 'kalima',
