@@ -428,7 +428,7 @@ App.iconFill = function (n, cls) {
 var toastT = null;
 App.toast = function (msg, kind) {
   var t = $('#toast'); if (!t) return;
-  t.textContent = msg;
+  t.textContent = String(msg).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
   t.className = 'toast show' + (kind ? ' ' + kind : '');
   clearTimeout(toastT);
   toastT = setTimeout(function () { t.className = 'toast'; }, 3200);
@@ -438,6 +438,7 @@ App.toast = function (msg, kind) {
 App.sheet = function (html) {
   var w = $('#sheet'), b = $('#sheet-body');
   b.innerHTML = '<div class="sheet-grip"></div>' + html;
+  App.localizeDigits(b);
   w.hidden = false;
   document.body.style.overflow = 'hidden';
   return b;
@@ -481,7 +482,20 @@ App.copy = function (text) {
 };
 
 /* ---- chrome ---- */
-App.setTop = function (html) { var t = $('#topbar'); if (t) t.innerHTML = html; };
+
+/* one choke point: no Latin digit ever reaches the screen */
+App.localizeDigits = function (root) {
+  if (!root) return;
+  var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
+  while ((n = w.nextNode())) {
+    if (n.nodeValue && /[0-9]/.test(n.nodeValue)) {
+      var p = n.parentNode;
+      if (p && (p.nodeName === 'SCRIPT' || p.nodeName === 'STYLE' || p.nodeName === 'INPUT' || p.nodeName === 'TEXTAREA')) continue;
+      n.nodeValue = n.nodeValue.replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+    }
+  }
+};
+App.setTop = function (html) { var t = $('#topbar'); if (t) { t.innerHTML = html; App.localizeDigits(t); } };
 App.setTab = function (route) {
   var tabs = [
     { r: 'home', href: '#/', label: 'الرئيسية', icon: 'star' },
@@ -521,6 +535,7 @@ function render() {
   try {
     var out = view(p.slice(1)) || {};
     main.innerHTML = out.html || '';
+    App.localizeDigits(main);
     main.classList.remove('view-enter');
     void main.offsetWidth;
     main.classList.add('view-enter');
