@@ -116,11 +116,8 @@
         var obj = JSON.parse(dec(payload));
         if (!obj || !obj.v) throw new Error('bad');
         var r = merge(obj);
-        history.replaceState(null, '', '#/progress');
-        setTimeout(function () {
-          var a2 = document.getElementById('app');
-          if (a2) banner(a2, r);
-        }, 700);
+        try { sessionStorage.setItem('ps-import', JSON.stringify(r)); } catch (e) {}
+        location.hash = '#/progress';
       } catch (e) {
         history.replaceState(null, '', '#/progress');
       }
@@ -129,7 +126,14 @@
     if (h === '#/progress') {
       setTimeout(function () {
         var a2 = document.getElementById('app');
-        if (!a2 || a2.querySelector('.ps')) return;
+        if (!a2) return;
+        var pend = null;
+        try { pend = sessionStorage.getItem('ps-import'); } catch (e) {}
+        if (pend && !a2.querySelector('.ps')) {
+          try { sessionStorage.removeItem('ps-import'); } catch (e) {}
+          try { banner(a2, JSON.parse(pend)); } catch (e) {}
+        }
+        if (a2.querySelector('.ps')) return;
         ui(a2);
       }, 450);
     }
