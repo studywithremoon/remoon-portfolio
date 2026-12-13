@@ -1,8 +1,6 @@
 /* كلمة — service worker */
-var CACHE = 'kalima-v1.10.2';
-var CORE = ['./', './index.html', './app.css', './app-core.js', './ui-home.js', './day-verses.js', './ui-reader.js', './ui-plan.js', './ui-search.js', './ui-stats.js', './app-boot.js',
-  './books.json', './bible-nt.json', './conc-nt.json', './ui-push.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './badge-96.png', './apple-touch-icon.png',
-  './amiri-400.woff2', './amiri-700.woff2', './plex-400.woff2', './plex-500.woff2', './plex-600.woff2'];
+var CACHE = 'kalima-v2.0.6';
+var CORE = ['./', './index.html', './app.js', './books.json', './bible-nt.json', './conc-nt.json', './manifest.webmanifest', './icon-192.png', './icon-512.png', './badge-96.png', './apple-touch-icon.png', './amiri-400.woff2', './amiri-700.woff2', './plex-400.woff2', './plex-500.woff2', './plex-600.woff2'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
