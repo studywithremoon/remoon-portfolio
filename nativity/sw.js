@@ -1,7 +1,7 @@
 /* كلمة — service worker */
-var CACHE = 'kalima-v1.7.8';
+var CACHE = 'kalima-v1.8.5';
 var CORE = ['./', './index.html', './app.css', './app-core.js', './ui-home.js', './ui-reader.js', './ui-plan.js', './ui-search.js', './ui-stats.js', './app-boot.js',
-  './books.json', './bible-nt.json', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
+  './books.json', './bible-nt.json', './conc-nt.json', './ui-push.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
   './amiri-400.woff2', './amiri-700.woff2', './plex-400.woff2', './plex-500.woff2', './plex-600.woff2'];
 
 self.addEventListener('install', function (e) {

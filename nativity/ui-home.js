@@ -367,7 +367,7 @@ App.route('home', function () {
     '</div>';
 
   html += '<div class="credits">الكتاب المقدس — ترجمة فان دايك (ملك عام) · نسخة ' + App.VERSION + '<br>' +
-    '© 2026 ريمون عصام — مصر. جميع الحقوق محفوظة.<br><span style="opacity:.7">© 2026 Remoon Esam — Egypt. All rights reserved.</span>' + '<p class="visits" style="margin-top:10px;font-size:12.5px;opacity:.72">زوار الموقع: <b id="pvnum">—</b></p>' + '</div>';
+    '© 2026 ريمون عصام — مصر. جميع الحقوق محفوظة.<br><span style="opacity:.7">© 2026 Remoon Esam — Egypt. All rights reserved.</span>' + '<p class="visits" hidden style="margin-top:10px;font-size:12.5px;opacity:.72">زوار الموقع: <b id="pvnum"></b></p>' + '</div>';
 
   return {
     html: html, top: top, tab: 'home',
