@@ -1,4 +1,4 @@
-/* © 2026 Remoon Esam. All rights reserved. Unauthorized copying, reuse or redistribution is prohibited. */
+/* © 2026 Remoon Esam — Egypt. All rights reserved. Unauthorized copying, reuse or redistribution is prohibited. */
 /* لغة الموقع: عربي (فصحى بسيطة) لمصر والدول العربية، إنجليزي لباقي الدول. الكشف من /api/country (cf-ipcountry) + تبديل يدوي محفوظ */
 (function(){
 var D={
