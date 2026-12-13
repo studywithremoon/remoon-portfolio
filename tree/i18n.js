@@ -2,6 +2,8 @@
 /* لغة الموقع: عربي (فصحى بسيطة) لمصر والدول العربية، إنجليزي لباقي الدول. الكشف من /api/country (cf-ipcountry) + تبديل يدوي محفوظ */
 (function(){
 var D={
+"التحقق الأمني انتهى — جرّب تاني بعد لحظة": "The security check expired — try again in a moment",
+"سؤال التأكيد اتجدد — اكتب الإجابة الجديدة وجرّب تاني": "The check question was refreshed — enter the new answer and try again",
 "فعّل الإشعارات": "Enable notifications",
 "الإشعارات اتفعّلت": "Notifications are on",
 "بنجهّز…": "Enabling…",
