@@ -67,6 +67,22 @@ def main() -> int:
             return tag
         return tag[:4] + ' width="340" height="453"' + tag[4:]
 
+    # the site-wide content protection layer (protect.js / protect.css and the
+    # footer credit) must survive every sync, since the sync overwrites the page.
+    if "/protect.css" not in html:
+        html = html.replace("</head>", '<link rel="stylesheet" href="/protect.css?v=1">\n</head>', 1)
+    if "/protect.js" not in html:
+        html = html.replace("</body>", '<script src="/protect.js?v=1" defer></script>\n</body>', 1)
+    if "rx-credit" not in html:
+        credit = ('<p class="rx-credit" dir="rtl">\u062a\u0635\u0645\u064a\u0645 \u0648\u062a\u0637\u0648\u064a\u0631: '
+                  '<a href="https://remoon.is-a.dev/" target="_blank" rel="noopener">\u0631\u064a\u0645\u0648\u0646 \u0639\u0635\u0627\u0645</a></p>')
+        i = html.rfind("</footer>")
+        if i > 0:
+            html = html[:i] + credit + "\n" + html[i:]
+        elif "</body>" in html:
+            i = html.rfind("</body>")
+            html = html[:i] + credit + "\n" + html[i:]
+
     html = re.sub(r"<img\b[^>]*>", _hero_size, html, flags=re.I)
 
     if html == original:
