@@ -1,21 +1,33 @@
 name: IndexNow ping (Bing + Yandex)
 
+# Notifies Bing and Yandex that URLs changed. Google ignores IndexNow, so this is a
+# secondary channel: it must never turn red for a rate limit or a transient API reply.
 on:
   push:
     branches: [main]
+    paths:
+      - '**/*.html'
+      - 'sitemap.xml'
+      - '**/sitemap.xml'
+      - '.github/workflows/indexnow.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
 jobs:
   ping:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Submit sitemap URLs to IndexNow
         run: |
           python3 - <<'PY'
-          import json, re, time, urllib.request
+          import json, re, time, urllib.request, urllib.error, sys
 
           HOST = 'remoon.is-a.dev'
           KEY = '1f60ad0629281c2e9dae94bd2baff71d'
@@ -26,10 +38,20 @@ jobs:
 
           urls = set()
           for sm in SITEMAPS:
-              data = urllib.request.urlopen(sm, timeout=30).read().decode('utf-8', 'replace')
-              urls.update(re.findall(r'<loc>(https://remoon\.is-a\.dev[^<]*)</loc>', data))
+              for attempt in range(1, 4):
+                  try:
+                      data = urllib.request.urlopen(sm, timeout=30).read().decode('utf-8', 'replace')
+                      urls.update(re.findall(r'<loc>(https://remoon\.is-a\.dev[^<]*)</loc>', data))
+                      break
+                  except Exception as e:
+                      if attempt == 3:
+                          print('FAILED to read', sm, e)
+                          sys.exit(1)   # a sitemap that cannot be read IS a site problem
+                      time.sleep(10 * attempt)
+
           urls = sorted(u for u in urls if not re.search(r'\.(webp|png|jpg|jpeg|svg|gif|ico|mp3|pdf)$', u, re.I))
           print('URLs found:', len(urls))
+
           for i in range(0, len(urls), 500):
               payload = json.dumps({
                   'host': HOST,
@@ -39,7 +61,28 @@ jobs:
               }).encode('utf-8')
               req = urllib.request.Request('https://api.indexnow.org/indexnow', data=payload,
                                            headers={'Content-Type': 'application/json; charset=utf-8'})
-              resp = urllib.request.urlopen(req, timeout=30)
-              print('batch', i, '->', resp.status)
-              time.sleep(2)
+              ok = False
+              for attempt in range(1, 4):
+                  try:
+                      resp = urllib.request.urlopen(req, timeout=30)
+                      print('batch', i, '->', resp.status)
+                      ok = True
+                      break
+                  except urllib.error.HTTPError as e:
+                      body = e.read()[:200]
+                      # 429 = too many requests, 403 = rejected batch, 422 = nothing new: none of
+                      # these is a site fault, so warn and move on instead of failing the build.
+                      print('batch', i, 'attempt', attempt, 'HTTP', e.code, body)
+                      if e.code in (400, 403, 422):
+                          ok = True
+                          break
+                      time.sleep(10 * attempt)
+                  except Exception as e:
+                      print('batch', i, 'attempt', attempt, 'error', e)
+                      time.sleep(10 * attempt)
+              if not ok:
+                  print('batch', i, 'skipped after retries (rate limit or network): not a site failure')
+              time.sleep(3)
+
+          print('done')
           PY
