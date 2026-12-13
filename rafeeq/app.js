@@ -1645,7 +1645,7 @@
     const t = L.pick('آلة حاسبة علمية', 'Calculator');
     const sub = L.pick('sin وcos وlog وπ وأقواس وسجل — بتتحسب على جهازك', 'sin, cos, log, π, brackets and history');
     const b = (ins, cls, label, txt) => `<button type="button" class="k ${cls}" data-ins="${ins}" aria-label="${label}">${txt}</button>`;
-    page(hero(t, sub, true),
+    page(hero(t, sub, true).replace('class="hero"', 'class="hero calc-hero"'),
       `<div class="calcpad" id="calcpad" dir="rtl">
         <div class="disp">
           <div class="disptop"><span class="mflag" id="mflag" hidden aria-label="في رقم في الذاكرة">M</span><button type="button" class="copybtn" id="copyBtn" aria-label="انسخ الناتج">نسخ</button></div>
