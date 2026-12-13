@@ -2,6 +2,16 @@
 /* لغة الموقع: عربي (فصحى بسيطة) لمصر والدول العربية، إنجليزي لباقي الدول. الكشف من /api/country (cf-ipcountry) + تبديل يدوي محفوظ */
 (function(){
 var D={
+"افتح شجرتك": "Open your tree",
+"عايز تحفظ شجرتك برقم؟ (اختياري)": "Save your tree with a phone number? (optional)",
+"مش عايز رقم دلوقتي": "No number for now",
+"ضيف رقمك عشان ترجع من أي جهاز": "Add your number to get back from any device",
+"شارك شجرتك على واتساب": "Share your tree on WhatsApp",
+"طرق مشاركة تانية": "Other ways to share",
+"ابعت اللينك لـ٣ أصحاب — أول هدية بتخلي الشجرة تبان حلوة": "Send the link to 3 friends — the first gift makes the tree look alive",
+"هديتك وصلت ❤": "Your gift arrived ❤",
+"عجبتك الفكرة؟ اعمل شجرتك في دقيقة وابعت اللينك لأصحابك.": "Like it? Make your own tree in a minute and send the link to your friends.",
+"اعمل شجرتك": "Make your tree",
 "لسه مفيش هدايا — ابعت لينك شجرتك لأصحابك": "No gifts yet — send your tree link to your friends",
 "لسه مفيش هدايا — كن أول واحد يعلّق زينة": "No gifts yet — be the first to hang an ornament",
 "كل اللي بيحبوك يعلّقوا زينة ويكتبوا رسالة على شجرة واحدة": "Everyone who loves you hangs an ornament and leaves a message on one tree",
