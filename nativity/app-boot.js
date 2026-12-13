@@ -99,8 +99,6 @@ App.loadMeta().then(function () {
     var h = location.hash;
     if (!h || h === '#/' || h.indexOf('#/read') === 0 || h.indexOf('#/search') === 0) App.render();
   });
-  var idle = window.requestIdleCallback || function (fn) { return setTimeout(fn, 4000); };
-  idle(function () { App.loadOT().then(function () { var h2 = location.hash; if (!h2 || h2 === '#/' || h2.indexOf('/bible') === 0 || h2.indexOf('/search') === 0 || h2.indexOf('/read') === 0) App.render(); }); });
 }).catch(function (err) {
   hideBoot();
   $('#view').innerHTML = '<div class="empty" style="margin-top:50px">' + App.icon('close') +
@@ -178,3 +176,9 @@ if (/(^|\.)remoon\.is-a\.dev$/.test(location.hostname)) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
   setTimeout(watch, 1500);
 })();
+
+/* pause every animation while the app is not visible (battery, heat) */
+document.addEventListener('visibilitychange', function () {
+  document.body.classList.toggle('app-hidden', document.hidden);
+});
+if (document.hidden) document.body.classList.add('app-hidden');

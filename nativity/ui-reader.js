@@ -181,7 +181,6 @@ App.route('read', function (args) {
   return {
     html: html + bar, top: top, tab: 'bible',
     after: function () {
-      if (!conc.nt && !concLoading.nt) setTimeout(prefetchConc, 1200);
       if (audio.on && (audio.book !== b || audio.ch !== c)) stopAudio();
       audio.book = b; audio.ch = c;
       var ps = App.$$('.reader-body p');
@@ -211,14 +210,6 @@ App.route('read', function (args) {
 
 /* ---------------- concordance: every occurrence of a tapped word ---------------- */
 var conc = {}, concLoading = {};
-function prefetchConc() {
-  try {
-    var c = navigator.connection || {};
-    if (c.saveData) return;
-    if (c.effectiveType && /2g|slow/i.test(c.effectiveType)) return;
-  } catch (e) {}
-  loadConc(true);
-}
 
 function loadConc(isNT) {
   var k = isNT ? 'nt' : 'ot';

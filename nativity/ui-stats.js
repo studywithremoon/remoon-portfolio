@@ -3,7 +3,7 @@
 'use strict';
 var App = window.App, esc = App.esc, $ = App.$, $$ = App.$$;
 
-App.VERSION = '1.6.2';
+App.VERSION = '1.9.1';
 App.standalone = function () {
   return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 };
@@ -309,7 +309,7 @@ App.route('about', function () {
     '<p class="about-text">مفيش حساب ومفيش سيرفر ومفيش تتبّع. كل حاجة — التقدم، الملاحظات، الإشارات — محفوظة في ذاكرة المتصفح على جهازك، وممكن تصدّرها في ملف في أي وقت.</p>' +
     '</div>' +
     '<div class="credits">نجمة الميلاد · نسخة ' + App.VERSION + '<br>الخطوط: Amiri وIBM Plex Sans Arabic (SIL Open Font License)<br>' +
-    '© 2026 ريمون عصام — مصر. جميع الحقوق محفوظة.<br><span style="opacity:.7">© 2026 Remoon Esam — Egypt. All rights reserved.</span></div>';
+    'إعداد Remoon Esam<br><span style="opacity:.7">© 2026 Remoon Esam. All rights reserved.</span></div>';
   return {
     html: html + '<div data-reviews></div>',
     top: top,

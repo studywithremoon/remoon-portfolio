@@ -241,16 +241,15 @@ html[data-theme="light"] .btn-primary{color:#fffdf6;background:linear-gradient(1
   background:radial-gradient(circle,rgba(232,189,122,.22),rgba(232,189,122,.05) 45%,transparent 68%);
   filter:blur(6px);pointer-events:none;transition:opacity .8s,transform .8s;
 }
-.star-rotor{transform-origin:200px 200px;animation:spin 300s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
+.star-rotor{transform-origin:200px 200px}
 .ray{transition:opacity .5s,fill .6s,filter .6s}
 .ray path{transition:opacity .6s,fill .6s}
 .ray.off path{fill:rgba(232,189,122,.055);stroke:rgba(232,189,122,.26);stroke-width:1}
-.ray.on path{fill:url(#rayGrad);stroke:rgba(249,226,182,.55);stroke-width:.7;filter:url(#rayGlow) brightness(var(--b,1))}
+.ray.on path{fill:url(#rayGrad);stroke:rgba(249,226,182,.55);stroke-width:.7}
 .ray.today path{fill:rgba(232,189,122,.16);stroke:var(--gold);stroke-width:1.1;stroke-dasharray:3 3}
 .ray.pop{animation:rayPop .9s cubic-bezier(.2,.8,.25,1) both}
 @keyframes rayPop{0%{opacity:0;transform:scale(.2)}55%{opacity:1;transform:scale(1.18)}100%{transform:scale(1)}}
-.star-core{fill:url(#coreGrad);filter:url(#coreGlow)}
+.star-core{fill:url(#coreGrad)}
 .star-core-ring{fill:none;stroke:rgba(232,189,122,.35);stroke-width:.9}
 .star-burst{position:absolute;inset:0;pointer-events:none;opacity:0}
 .star-burst.go{animation:burstFade 2.6s ease-out both}
@@ -554,3 +553,9 @@ input[type="search"]::-webkit-search-results-decoration{-webkit-appearance:none;
 .reflect .r-head svg{width:15px;height:15px}
 .reflect .r-body{font-family:Amiri,serif;font-size:16.5px;line-height:1.8;color:var(--ink-2)}
 .reflect .r-off{position:absolute;top:8px;left:10px;font-size:11px;color:var(--muted);background:none;border:0;padding:4px 6px}
+
+/* ---------- quiet when nobody is looking, and for reduced motion ---------- */
+body.app-hidden *{animation-play-state:paused!important}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
