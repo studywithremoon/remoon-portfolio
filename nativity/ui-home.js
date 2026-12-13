@@ -119,7 +119,7 @@ App.verseOfDay = function () {
   var pick = dayNo !== null ? DAY_VERSES[dayNo] : DAY_VERSES[(new Date().getDate() + new Date().getMonth() * 31) % DAY_VERSES.length];
   if (!pick) pick = DAY_VERSES[0];
   var verses = App.chapterText(pick[0], pick[1]) || [];
-  var text = verses[pick[2] - 1] || '';
+  var text = verses[pick[2] - 1] || (window.DAY_VERSE_TEXT || {})[pick[0] + ':' + pick[1] + ':' + pick[2]] || '';
   var dayLabel = dayNo !== null ? ('يوم ' + (dayNo + 1) + ' من الصوم') : '';
   return {
     b: pick[0], c: pick[1], v: pick[2], text: text, dayNo: dayNo, dayLabel: dayLabel,
@@ -367,7 +367,7 @@ App.route('home', function () {
     '</div>';
 
   html += '<div class="credits">الكتاب المقدس — ترجمة فان دايك (ملك عام) · نسخة ' + App.VERSION + '<br>' +
-    '© 2026 ريمون عصام — مصر. جميع الحقوق محفوظة.<br><span style="opacity:.7">© 2026 Remoon Esam — Egypt. All rights reserved.</span>' + '<p class="visits" hidden style="margin-top:10px;font-size:12.5px;opacity:.72">زوار الموقع: <b id="pvnum"></b></p>' + '</div>';
+    'إعداد Remoon Esam<br><span style="opacity:.7">© 2026 Remoon Esam. All rights reserved.</span>' + '<p class="visits" hidden style="margin-top:10px;font-size:12.5px;opacity:.72">زوار الموقع: <b id="pvnum"></b></p>' + '</div>';
 
   return {
     html: html, top: top, tab: 'home',
