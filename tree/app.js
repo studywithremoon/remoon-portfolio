@@ -1,7 +1,7 @@
 window.__SP=true;
 /* imgFallback: if a responsive ornament variant is missing (e.g. a mirror that lacks /o/m/ or /o/l/), drop srcset and use the base /o/ image. CSP blocks inline handlers, so this is a listener. */
 try{window.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.getAttribute('srcset')){t.removeAttribute('srcset');var b=t.getAttribute('src');if(b){t.src=b}}},true)}catch(e){}
-/* © 2026 Remoon Esam. All rights reserved. Unauthorized copying, reuse or redistribution is prohibited. */
+/* © 2026 Remoon Esam — Egypt. All rights reserved. Unauthorized copying, reuse or redistribution is prohibited. */
 /**
  * Minified by jsDelivr using Terser v5.37.0.
  * Original file: /npm/qrcode-generator@1.4.4/qrcode.js
