@@ -15,9 +15,10 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],.rx-a
 .rx-credit a:hover{opacity:1;border-bottom-color:currentColor}
 @media print{
   html{background:#fff!important}
-  body{display:none!important}
-  html::before{
-    content:"© 2026 Remoon Esam · All rights reserved · Printing this page is not permitted · https://remoon.is-a.dev/";
-    display:block;padding:56px 24px;text-align:center;
-    font:600 15px/1.8 system-ui,sans-serif;color:#111}
+  body{display:block!important}
+  .rx-credit{
+    display:block!important;opacity:1!important;color:#444!important;
+    font-size:9pt!important;line-height:1.6!important;text-align:center;
+    border-top:1px solid #bbb;margin:16px 0 0;padding:6px 0 0}
+  .rx-credit a{color:#444!important;text-decoration:none!important;border-bottom:0!important}
 }
