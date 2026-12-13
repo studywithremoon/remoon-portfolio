@@ -14,3 +14,12 @@ regexes = [
 paths = [
   '''(^|/)node_modules/''',
 ]
+
+# IndexNow keys are public by design: the key is served at https://<host>/<key>.txt
+# so any crawler can fetch it. The literal in .github/workflows/indexnow.yml is not a secret.
+[[allowlists]]
+description = "IndexNow key - public by design, published at /<key>.txt"
+regexTarget = "match"
+regexes = [
+  '''1f60ad0629281c2e9dae94bd2baff71d''',
+]
