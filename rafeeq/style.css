@@ -687,3 +687,21 @@ html[dir="ltr"] .nav a span{letter-spacing:.1px}
   .calc-hero .htx p{display:none}
   .calc-hero h1{font-size:20px;letter-spacing:-.3px}
 }
+
+/* صفحة الحاسبة: هيدر أقصر وكيباد مضغوط عشان الكيباد كله يبان فوق شريط التابات */
+.calc-hero{padding-bottom:30px}
+#calcpad{margin-bottom:92px}
+@media (max-width:400px){
+  .calcpad{padding:8px}
+  .calcpad .disp{min-height:74px;padding:10px 12px 12px}
+  .calcpad .res{font-size:27px}
+  .calcpad .modebar{margin:8px 0}
+  .calcpad .mode{padding:6px 12px}
+  .calcpad .pad{gap:4px}
+  .calcpad .pad.sci{margin-bottom:8px}
+  .calcpad .k{min-height:44px;font-size:19px}
+  .calcpad .k.fn{min-height:33px;font-size:13px}
+  .calcpad .k.mem{font-size:13px}
+  .calcpad .k.op{font-size:21px}
+  .calcpad .k.eq{font-size:21px}
+}
