@@ -118,14 +118,30 @@ App.route('read', function (args) {
     '<button class="icon-btn" data-act="fontSheet" aria-label="حجم الخط">' + App.icon('text') + '</button>' +
     '</div>';
 
+  var PROMPTS = [
+    'اقرأ ببطء. إيه اللي لفت نظرك في الأصحاح ده؟',
+    'مين اللي بيتكلم هنا، ولمين؟',
+    'فين نفسك في الأصحاح ده؟',
+    'إيه اللي ممكن تعمله النهاردة من الكلام ده؟',
+    'إيه اللي صعب عليك في الأصحاح ده؟',
+    'إيه اللي بيطمنك في الأصحاح ده؟'
+  ];
+  var reflect = '';
+  if (!App.state.settings.reflectOff) {
+    var pi = (b.length + c) % PROMPTS.length;
+    reflect = '<div class="reflect">' +
+      '<div class="r-head">' + App.icon('spark') + ' قبل ما تقرأ</div>' +
+      '<div class="r-body">' + esc(PROMPTS[pi]) + '</div>' +
+      '<button class="r-off" data-act="reflectOff">مش محتاجها</button></div>';
+  }
   var body = '';
   if (!verses) {
     body = '<div class="empty" style="margin-top:40px">' + App.icon('book') + '<div>بنجهّز النص…</div></div>';
   } else {
-    body = '<div class="reader-body">' + verses.map(function (t, i) {
+    body = '<div class="reader-body" data-b="' + b + '" data-c="' + c + '">' + verses.map(function (t, i) {
       var n = i + 1;
       return '<p data-v="' + n + '" data-text="' + esc(t) + '" class="' + (n === hitV ? 'verse-hit' : '') + '">' +
-        '<span class="vn">' + n + '</span>' + esc(t) + '</p>';
+        '<span class="vn">' + App.arNum(n) + '</span>' + wordSpans(t) + '</p>';
     }).join('') + '</div>';
   }
 
@@ -148,8 +164,8 @@ App.route('read', function (args) {
         '<button class="icon-btn" data-act="delNote" data-id="' + n.id + '" aria-label="حذف">' + App.icon('trash') + '</button></div>';
     }).join('') + '</div>' : '';
 
-  var html = body + nav + noteList +
-    '<div class="card" style="margin-top:18px"><div class="hint">اضغط على أي آية عشان تنسخها، تشاركها كصورة، أو تكتب ملاحظة عليها.</div>' +
+  var html = reflect + body + nav + noteList +
+    '<div class="card" style="margin-top:18px"><div class="hint">اضغط على أي كلمة تشوف كل مرة اتقالت فيها، أو على الآية عشان تنسخها أو تشاركها كصورة.</div>' +
     '<div style="display:flex;gap:10px;margin-top:12px">' +
       '<button class="btn btn-ghost btn-sm" style="flex:1" data-act="addNote" data-b="' + b + '" data-c="' + c + '">' + App.icon('note') + ' ملاحظة</button>' +
       '<button class="btn btn-ghost btn-sm" style="flex:1" data-act="playAudio" data-from="0">' + App.icon('play') + ' اسمع الإصحاح</button>' +
@@ -165,12 +181,24 @@ App.route('read', function (args) {
   return {
     html: html + bar, top: top, tab: 'bible',
     after: function () {
+      if (!conc.nt && !concLoading.nt) setTimeout(prefetchConc, 1200);
       if (audio.on && (audio.book !== b || audio.ch !== c)) stopAudio();
       audio.book = b; audio.ch = c;
       var ps = App.$$('.reader-body p');
       ps.forEach(function (p) {
         p.addEventListener('click', function () { verseSheet(b, c, +p.getAttribute('data-v'), p); });
       });
+      var rb = App.$('.reader-body');
+      if (rb && !rb.__wordBound) {
+        rb.__wordBound = 1;
+        rb.addEventListener('click', function (e) {
+          var w = e.target.closest ? e.target.closest('.w') : null;
+          if (!w) return;
+          e.stopPropagation();
+          e.preventDefault();
+          wordSheet(w.getAttribute('data-w'), w.textContent, App.isNT(rb.getAttribute('data-b')));
+        }, true);
+      }
       if (hitV && ps[hitV - 1]) {
         setTimeout(function () {
           var r = ps[hitV - 1].getBoundingClientRect();
@@ -181,6 +209,85 @@ App.route('read', function (args) {
   };
 });
 
+/* ---------------- concordance: every occurrence of a tapped word ---------------- */
+var conc = {}, concLoading = {};
+function prefetchConc() {
+  try {
+    var c = navigator.connection || {};
+    if (c.saveData) return;
+    if (c.effectiveType && /2g|slow/i.test(c.effectiveType)) return;
+  } catch (e) {}
+  loadConc(true);
+}
+
+function loadConc(isNT) {
+  var k = isNT ? 'nt' : 'ot';
+  if (conc[k]) return Promise.resolve(conc[k]);
+  if (concLoading[k]) return concLoading[k];
+  concLoading[k] = fetch('./conc-' + k + '.json').then(function (r) { return r.json(); }).then(function (d) {
+    conc[k] = d; return d;
+  }).catch(function () { concLoading[k] = null; return null; });
+  return concLoading[k];
+}
+function refAt(d, i) {
+  var acc = 0;
+  for (var bi = 0; bi < d.books.length; bi++) {
+    var bk = d.books[bi];
+    if (i < acc + bk.n) {
+      var off = i - acc, book = App.book(bk.id);
+      if (!book || !book.chapters) return null;
+      var ch = 1;
+      while (ch <= book.chapters.length && off >= book.chapters[ch - 1].length) { off -= book.chapters[ch - 1].length; ch++; }
+      if (ch > book.chapters.length) return null;
+      return { b: bk.id, c: ch, v: off + 1 };
+    }
+    acc += bk.n;
+  }
+  return null;
+}
+function wordSpans(t) {
+  return String(t).split(/(\s+)/).map(function (part) {
+    if (!part || /^\s+$/.test(part)) return part;
+    var k = App.normWord(part);
+    if (k.length < 2) return esc(part);
+    return '<span class="w" data-w="' + k + '">' + esc(part) + '</span>';
+  }).join('');
+}
+function snippet(text, key) {
+  var words = String(text).split(' ');
+  var at = -1;
+  for (var i = 0; i < words.length; i++) { if (App.normWord(words[i]) === key) { at = i; break; } }
+  var from = Math.max(0, at - 4), to = Math.min(words.length, from + 11);
+  var out = words.slice(from, to).join(' ');
+  return (from > 0 ? '…' : '') + out + (to < words.length ? ' …' : '');
+}
+function wordSheet(key, shown, isNT) {
+  App.sheet('<h3>' + esc(shown) + '</h3><div class="hint">بندوّر على الكلمة في ' + (isNT ? 'العهد الجديد' : 'العهد القديم') + '…</div>');
+  loadConc(isNT).then(function (d) {
+    if (!d) { App.sheet('<h3>' + esc(shown) + '</h3><div class="hint">مش قادر أحمّل فهرس الكلمات — اتأكد من النت وجرّب تاني.</div>'); return; }
+    var hits = d.t[key] || [];
+    var rows = '', shownN = 0;
+    for (var i = 0; i < hits.length && shownN < 40; i++) {
+      var rf = refAt(d, hits[i]);
+      if (!rf) continue;
+      var txt = (App.chapterText(rf.b, rf.c) || [])[rf.v - 1] || '';
+      shownN++;
+      rows += '<button class="row conc-row" data-act="goConc" data-b="' + rf.b + '" data-c="' + rf.c + '" data-v="' + rf.v + '">' +
+        '<div class="grow"><div class="t">' + esc(App.book(rf.b).short + ' ' + App.arNum(rf.c) + ':' + App.arNum(rf.v)) + '</div>' +
+        '<div class="s conc-txt">' + esc(snippet(txt, key)) + '</div></div></button>';
+    }
+    var html = '<h3>' + esc(shown) + '</h3>' +
+      '<div class="hint">' + (hits.length ? 'اتقالت في ' + App.arNum(hits.length) + ' آية' + (hits.length > shownN ? ' — بنعرض أول ' + App.arNum(shownN) : '') : 'مش لاقيها في النص') + '</div>' +
+      '<div class="conc-list">' + rows + '</div>' +
+      '<div class="hint" style="margin-top:12px">المعنى لسه مش مضاف — محتاجين معجم موثوق قبل ما نكتب أي تفسير.</div>';
+    App.sheet(html);
+  });
+}
+App.actions.goConc = function (el) {
+  var b = el.getAttribute('data-b'), c = el.getAttribute('data-c'), v = el.getAttribute('data-v');
+  App.closeSheet();
+  location.hash = '#/read/' + b + '/' + c + '?v=' + v;
+};
 function verseSheet(b, c, v, p) {
   var t = App.chapterText(b, c)[v - 1];
   var ref = App.book(b).short + ' ' + c + ':' + v;
@@ -200,6 +307,9 @@ App.actions.playFrom = function (el) {
   var v = +el.getAttribute('data-v');
   App.closeSheet();
   App.actions.playAudio({ getAttribute: function () { return String(v - 1); } });
+};
+App.actions.reflectOff = function () {
+  App.state.settings.reflectOff = true; App.save(); App.render();
 };
 App.actions.commentary = function () {
   window.open('https://st-takla.org/pub_Bible-Interpretations/', '_blank', 'noopener');

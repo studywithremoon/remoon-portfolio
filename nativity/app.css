@@ -464,9 +464,11 @@ html[data-theme="light"] .heat i{background:rgba(40,30,10,.07)}
 .sheet{
   position:relative;width:100%;max-width:520px;background:var(--bg-2);
   border:1px solid var(--line-soft);border-bottom:0;
-  border-radius:26px 26px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));
-  max-height:88vh;overflow-y:auto;animation:sheetUp .28s cubic-bezier(.2,.8,.3,1) both;
+  border-radius:26px 26px 0 0;padding:18px 18px calc(34px + env(safe-area-inset-bottom));
+  max-height:86vh;overflow-y:auto;overscroll-behavior:contain;
+  animation:sheetUp .28s cubic-bezier(.2,.8,.3,1) both;
 }
+.sheet > *:last-child{margin-bottom:0}
 html[data-theme="light"] .sheet{background:#fffdf8}
 @keyframes sheetUp{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
 .sheet-grip{width:38px;height:4px;border-radius:3px;background:var(--surface-3);margin:0 auto 14px}
@@ -537,3 +539,18 @@ input[type="search"]::-webkit-search-results-decoration{-webkit-appearance:none;
 
 .streak-inline{color:var(--gold,#e0b46a);font-weight:700}
 
+
+/* ---------- concordance ---------- */
+.reader-body .w{-webkit-tap-highlight-color:transparent;border-radius:4px}
+.reader-body .w:active{background:var(--gold-dim);box-shadow:0 0 0 4px var(--gold-dim)}
+.conc-list{max-height:40vh;overflow:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px 6px}
+.conc-row{width:100%;text-align:right;background:var(--surface-2);border:1px solid var(--line-soft);border-radius:12px;margin-bottom:8px;padding:10px 12px;align-items:flex-start}
+.conc-row .t{font-size:13px;font-weight:600;color:var(--gold)}
+.conc-txt{font-family:Amiri,serif;font-size:14.5px;line-height:1.75;color:var(--ink-2);margin-top:2px}
+
+/* ---------- pre-reading reflection ---------- */
+.reflect{position:relative;background:var(--surface-2);border:1px solid var(--line-soft);border-radius:16px;padding:13px 15px;margin:12px 0 16px}
+.reflect .r-head{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--gold);margin-bottom:5px}
+.reflect .r-head svg{width:15px;height:15px}
+.reflect .r-body{font-family:Amiri,serif;font-size:16.5px;line-height:1.8;color:var(--ink-2)}
+.reflect .r-off{position:absolute;top:8px;left:10px;font-size:11px;color:var(--muted);background:none;border:0;padding:4px 6px}

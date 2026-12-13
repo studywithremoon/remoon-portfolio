@@ -158,3 +158,23 @@ if (/(^|\.)remoon\.is-a\.dev$/.test(location.hostname)) {
   setTimeout(syncTabBar, 60);
   setTimeout(syncTabBar, 600);
 })();
+
+/* the visitor number appears only when a real figure arrives, whichever filler runs */
+(function () {
+  function watch() {
+    var n = document.getElementById('pvnum');
+    if (!n) return;
+    var p = n.closest('p.visits');
+    if (!p) return;
+    function sync() {
+      var t = (n.textContent || '').trim();
+      if (/\d/.test(t)) p.removeAttribute('hidden'); else p.setAttribute('hidden', '');
+    }
+    sync();
+    if (window.MutationObserver) new MutationObserver(sync).observe(n, { childList: true, characterData: true, subtree: true });
+    var tries = 0;
+    var t = setInterval(function () { sync(); if (/\d/.test(n.textContent || '') || ++tries > 20) clearInterval(t); }, 500);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
+  setTimeout(watch, 1500);
+})();

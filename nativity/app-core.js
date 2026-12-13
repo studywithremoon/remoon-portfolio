@@ -139,6 +139,12 @@ App.NT_IDS = ['MAT', 'MRK', 'LUK', 'JHN', 'ACT', 'ROM', '1CO', '2CO', 'GAL', 'EP
 App.isNT = function (id) { return App.NT_IDS.indexOf(id) >= 0; };
 App.ntBooks = function () { return App.data.books.filter(function (b) { return App.isNT(b.id); }); };
 App.otBooks = function () { return App.data.books.filter(function (b) { return !App.isNT(b.id); }); };
+App.normWord = function (w) {
+  if (!w) return '';
+  w = String(w).replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u0653-\u0655]/g, '');
+  w = w.replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627').replace(/\u0649/g, '\u064A').replace(/\u0624/g, '\u0648').replace(/\u0626/g, '\u064A');
+  return w.replace(/[^\u0621-\u064A]/g, '');
+};
 App.chKey = function (b, c) { return b + ':' + c; };
 App.parseCh = function (k) { var p = k.split(':'); return { b: p[0], c: +p[1] }; };
 App.chLabel = function (k) { var p = App.parseCh(k); return (App.book(p.b) || { short: p.b }).short + ' ' + p.c; };
@@ -497,6 +503,7 @@ App.route = function (name, fn) { ROUTES[name] = fn; };
 App.routes = ROUTES;
 function parseHash() {
   var h = (location.hash || '#/').replace(/^#/, '');
+  h = h.split('?')[0];
   var parts = h.split('/').filter(Boolean);
   return parts;
 }
