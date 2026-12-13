@@ -1644,20 +1644,46 @@
   function viewCalc() {
     const t = L.pick('آلة حاسبة علمية', 'Calculator');
     const sub = L.pick('sin وcos وlog وπ وأقواس وسجل — بتتحسب على جهازك', 'sin, cos, log, π, brackets and history');
+    const b = (ins, cls, label, txt) => `<button type="button" class="k ${cls}" data-ins="${ins}" aria-label="${label}">${txt}</button>`;
     page(hero(t, sub, true),
-      `<iframe class="calcframe" src="/calc/?embed=1" title="${esc(t)}" loading="lazy" referrerpolicy="no-referrer"></iframe>`, '');
+      `<div class="calcpad" id="calcpad" dir="rtl">
+        <div class="disp">
+          <div class="disptop"><span class="mflag" id="mflag" hidden aria-label="في رقم في الذاكرة">M</span><button type="button" class="copybtn" id="copyBtn" aria-label="انسخ الناتج">نسخ</button></div>
+          <div class="expr" id="expr" dir="ltr">0</div>
+          <div class="res" id="res" dir="ltr" aria-live="polite" aria-atomic="true">0</div>
+        </div>
+        <div class="modebar">
+          <button type="button" class="mode on" id="degBtn" aria-pressed="true">DEG</button>
+          <button type="button" class="mode" id="radBtn" aria-pressed="false">RAD</button>
+          <button type="button" class="mode" id="histBtn" aria-expanded="false" aria-controls="histPanel">السجل</button>
+        </div>
+        <div class="pad sci" role="group" aria-label="الدوال">
+          ${b('sin(', 'fn', 'sin', 'sin')}${b('cos(', 'fn', 'cos', 'cos')}${b('tan(', 'fn', 'tan', 'tan')}
+          ${b('log(', 'fn', 'لوغاريتم أساس 10', 'log')}${b('√', 'fn', 'جذر', '√')}${b('π', 'fn', 'باي', 'π')}
+          ${b('^', 'fn', 'أس', 'x^y')}${b('(', 'fn', 'قوس فتح', '(')}${b(')', 'fn', 'قوس قفل', ')')}
+          <button type="button" class="k fn mem" data-act="mplus" aria-label="ضيف للذاكرة">M+</button>
+          <button type="button" class="k fn mem" data-act="mminus" aria-label="اطرح من الذاكرة">M−</button>
+          <button type="button" class="k fn mem" data-act="mr" aria-label="هات اللي في الذاكرة">MR</button>
+          <button type="button" class="k fn mem" data-act="ans" aria-label="آخر ناتج">Ans</button>
+        </div>
+        <div class="pad main" role="group" aria-label="الأرقام">
+          <button type="button" class="k clr" data-act="clear">C</button>
+          <button type="button" class="k" data-act="back" aria-label="امسح آخر رقم">⌫</button>
+          ${b('%', 'op', 'نسبة', '%')}${b('÷', 'op', 'قسمة', '÷')}
+          ${b('7', '', '7', '7')}${b('8', '', '8', '8')}${b('9', '', '9', '9')}${b('×', 'op', 'ضرب', '×')}
+          ${b('4', '', '4', '4')}${b('5', '', '5', '5')}${b('6', '', '6', '6')}${b('−', 'op', 'طرح', '−')}
+          ${b('1', '', '1', '1')}${b('2', '', '2', '2')}${b('3', '', '3', '3')}${b('+', 'op', 'جمع', '+')}
+          ${b('0', '', '0', '0')}${b('.', '', 'نقطة عشرية', '.')}<button type="button" class="k eq" data-act="eq" aria-label="يساوي">=</button>
+        </div>
+        <p class="caltip">النسبة المئوية هنا معناها القسمة على 100: <bdi dir="ltr">50% = 0.5</bdi>. عايز تزوّد 10% على 200؟ اكتب <bdi dir="ltr">200 × 1.1</bdi>.</p>
+        <section class="hist" id="histPanel" hidden aria-label="سجل العمليات">
+          <div class="hh"><b>آخر العمليات</b><button type="button" id="clearHist">مسح السجل</button></div>
+          <ul id="histList"></ul>
+          <p class="empty" id="histEmpty">لسه مفيش عمليات.</p>
+        </section>
+      </div>`, '');
+    if (window.initCalcView) window.initCalcView();
   }
-
-  /* طول الحاسبة جوه رفيق: بناخده من الصفحة نفسها عشان ميبقاش سكرول جوه سكرول */
-  window.addEventListener('message', function (e) {
-    if (!e || e.origin !== location.origin) return;
-    const d = e.data;
-    if (!d || d.t !== 'rafeeq-calc') return;
-    const f = document.querySelector('.calcframe');
-    if (!f || (e.source && e.source !== f.contentWindow)) return;
-    const h = Math.max(420, Math.min(1700, Number(d.h) || 0));
-    if (h) f.style.height = h + 'px';
-  });
 
   function viewTool(name) {
     if (name === 'plan') return go('#/plan');
