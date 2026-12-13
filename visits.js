@@ -50,3 +50,20 @@
       .then(done);
   } catch (e) { done(); }
 })();
+
+/* CV pages: tree and gift counts come from the wish tree's own stats, on the same
+   call as the visits number. If a field is missing the printed number stays as it is.
+   Lives in this file because the CV page policy blocks inline scripts. */
+(function () {
+  try {
+    if (!document.getElementById('cvtrees') && !document.getElementById('cvgifts')) return;
+    fetch('https://giftree.pages.dev/api/stats', { mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (o) {
+        var t = +o.trees, g = +o.gifts;
+        if (t > 0) { var te = document.getElementById('cvtrees'); if (te) te.textContent = t.toLocaleString('en-US'); }
+        if (g > 0) { var ge = document.getElementById('cvgifts'); if (ge) ge.textContent = g.toLocaleString('en-US'); }
+      })
+      .catch(function () {});
+  } catch (e) {}
+})();
