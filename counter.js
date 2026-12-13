@@ -1,4 +1,4 @@
-/* REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam — Egypt. All rights reserved. · Original work: https://remoon.is-a.dev/ */
+/* REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam. All rights reserved. · Original work: https://remoon.is-a.dev/ */
 /* Visitor counter — every real page view is counted once per session, exactly like the
    original counter script, and nothing here reads the counter database.
    It fails quietly: if the counter is slow or down the page is not affected at all.

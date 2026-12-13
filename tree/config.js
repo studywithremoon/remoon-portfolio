@@ -1,4 +1,4 @@
-/* © 2026 Remoon Esam — Egypt. All rights reserved. Unauthorized copying, reuse or redistribution is prohibited. */
+/* © 2026 Remoon Esam. All rights reserved. Unauthorized copying, reuse or redistribution is prohibited. */
 /* ===== إعدادات الموقع: كل حاجة هنا ===== */
 window.TREE_CONFIG = {
   WHATSAPP_NUMBER: "201223352462",   // واتساب لاستلام سكرين التحويل (بدون + أو صفر)
