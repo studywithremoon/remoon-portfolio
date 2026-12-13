@@ -1,5 +1,5 @@
 /* كلمة — service worker */
-var CACHE = 'kalima-v2.0.6';
+var CACHE = 'kalima-v2.1.0';
 var CORE = ['./', './index.html', './app.js', './books.json', './bible-nt.json', './conc-nt.json', './manifest.webmanifest', './icon-192.png', './icon-512.png', './badge-96.png', './apple-touch-icon.png', './amiri-400.woff2', './amiri-700.woff2', './plex-400.woff2', './plex-500.woff2', './plex-600.woff2'];
 
 self.addEventListener('install', function (e) {
