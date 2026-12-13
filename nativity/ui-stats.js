@@ -3,7 +3,7 @@
 'use strict';
 var App = window.App, esc = App.esc, $ = App.$, $$ = App.$$;
 
-App.VERSION = '1.0.0';
+App.VERSION = '1.6.2';
 App.standalone = function () {
   return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 };
@@ -45,8 +45,8 @@ App.reminderText = function () {
   if (!left) return { title: 'خلصت قراية النهاردة ✓', body: 'سلسلتك ' + st + ' يوم. برافو عليك.' };
   var portion = App.todayPortion();
   return {
-    title: 'فاضلك ' + left + (left === 1 ? ' إصحاح' : ' إصحاحات') + ' النهاردة',
-    body: (portion.length ? App.rangeLabel(portion) + ' · ' : '') + (st ? 'سلسلتك ' + st + ' يوم — ما تكسرهاش' : 'ابدأ من أول إصحاح')
+    title: 'فاضلك ' + App.arNum(left) + (left === 1 ? ' إصحاح' : ' إصحاحات') + ' النهاردة',
+    body: (portion.length ? App.rangeLabel(portion) + ' · ' : '') + (st ? 'سلسلتك ' + App.arNum(st) + ' يوم — ما تكسرهاش' : 'ابدأ من أول إصحاح')
   };
 };
 App.fireReminder = function () {
@@ -171,7 +171,18 @@ App.route('settings', function () {
     '<button class="row" data-act="fontSheet"><div class="grow"><div class="t">حجم خط القراية</div><div class="s">' + Math.round(s.fs * 100) + '٪</div></div>' + App.icon('text', 'chev') + '</button>' +
     '</div>';
 
-  html += '<div class="set-group"><h3>تنبيه القراية</h3>' +
+  html += '<div class="set-group"><h3>الإشعارات</h3>' +
+    '<div class="row"><div class="grow"><div class="t">إشعارات على الموبايل</div><div class="s">' + (App.pushOn() ? 'شغالة — بتوصل حتى والتطبيق مقفول' : (App.pushSupported() ? 'مقفولة' : 'المتصفح ده مش بيدعمها')) + '</div></div>' +
+    (App.pushSupported() ? '<button class="switch' + (App.pushOn() ? ' on' : '') + '" data-act="togglePush" role="switch" aria-checked="' + App.pushOn() + '"></button>' : '') + '</div>' +
+    (App.pushOn() ? '<div class="row"><div class="grow"><div class="t">إشعار شعار اليوم</div><div class="s">آية اليوم في ' + App.fmtTime(s.verseAt || '09:00') + '</div></div>' +
+      '<button class="switch' + (s.verseOn !== false ? ' on' : '') + '" data-act="toggleVerseNotif" role="switch" aria-checked="' + (s.verseOn !== false) + '"></button></div>' +
+      '<div class="row"><div class="grow"><div class="t">وقت شعار اليوم</div><div class="s">' + App.fmtTime(s.verseAt || '09:00') + '</div></div>' +
+      '<input type="time" class="time-input" value="' + (s.verseAt || '09:00') + '" data-act="setVerseTime"></div>' +
+      '<button class="btn btn-ghost btn-sm" style="margin-top:10px" data-act="pushTest">' + App.icon('bell') + ' جرّب الإشعار دلوقتي</button>' : '') +
+    (!App.pushOn() && App.pushSupported() ? '<button class="btn btn-primary btn-sm" style="margin-top:10px" data-act="pushSetupTest">' + App.icon('bell') + ' شغّل الإشعارات وجرّبها</button>' : '') +
+    '<p class="hint" style="margin-top:10px">الإشعارات بتوصل من سيرفر مجاني، مش من التطبيق نفسه — يعني بتوصلك والتطبيق مقفول. لو قفلت الإشعارات من إعدادات المتصفح، ارجع شغّلها من هناك.</p>' +
+    '</div>' +
+    '<div class="set-group"><h3>تنبيه القراية</h3>' +
     '<div class="row"><div class="grow"><div class="t">تشغيل التنبيه اليومي</div><div class="s">' + (s.reminderOn ? 'شغال' : 'مقفول') + '</div></div>' +
     '<button class="switch' + (s.reminderOn ? ' on' : '') + '" data-act="toggleReminder2" role="switch" aria-checked="' + (!!s.reminderOn) + '"></button></div>' +
     '<div class="row"><div class="grow"><div class="t">ميعاد التنبيه</div><div class="s">' + App.fmtTime(s.reminderAt) + '</div></div>' +

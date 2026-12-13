@@ -18,7 +18,7 @@ window.addEventListener('beforeinstallprompt', function (e) {
   e.preventDefault(); deferred = e; App.canInstall = true;
 });
 window.addEventListener('appinstalled', function () {
-  App.state.settings.installDismissed = true; App.save(); App.render(); App.toast('اتثبّت — دوّر على أيقونة «كلمة»');
+  App.state.settings.installDismissed = true; App.save(); App.render(); App.toast('اتثبّت — دوّر على أيقونة «نجمة الميلاد»');
 });
 App.actions.install = function () {
   if (deferred) {
@@ -30,7 +30,7 @@ App.actions.install = function () {
     return;
   }
   var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  App.sheet('<h3>ثبّت «كلمة» على الشاشة</h3><p class="hint">' +
+  App.sheet('<h3>ثبّت «نجمة الميلاد» على الشاشة</h3><p class="hint">' +
     (isIOS
       ? 'من سفاري: دوس زرار المشاركة (المربع اللي فوقه سهم) → «إضافة إلى الشاشة الرئيسية» → إضافة.'
       : 'من كروم: دوس النقط التلاتة (⋮) فوق → «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».') +
@@ -43,7 +43,7 @@ function welcome() {
   var s = App.fastStart();
   var end = App.fastEnd(App.dkey(s));
   var daysLeft = App.diffDays(new Date(), end) + 1;
-  App.sheet('<h3>أهلاً بيك في «كلمة»</h3>' +
+  App.sheet('<h3>أهلاً بيك في «نجمة الميلاد»</h3>' +
     '<p class="hint">خطة صوم الميلاد: العهد الجديد كله، ٢٦٠ إصحاح. الصوم بدأ ' + App.fmtDate(App.dkey(s)) + ' وخلص ' + App.fmtDate(App.dkey(end)) + '. تحب تبدأ إزاي؟</p>' +
     '<div class="sheet-actions">' +
     '<button class="row" data-act="startNow"><div class="num">' + App.icon('play') + '</div><div class="grow"><div class="t">ابدأ من دلوقتي</div><div class="s">وامشي على وقتك — الخطة بتوزّع نفسها على الأيام الباقية</div></div></button>' +
@@ -132,4 +132,29 @@ if (/(^|\.)remoon\.is-a\.dev$/.test(location.hostname)) {
   rc.src = '/counter.js?v=5';
   rc.defer = true;
   document.head.appendChild(rc);
+  var vs = document.createElement('script');
+  vs.src = '/visits.js?v=9';
+  vs.defer = true;
+  document.head.appendChild(vs);
 }
+
+/* keep content clear of the real tab bar on a real device (dynamic chrome, system nav bar) */
+(function () {
+  var root = document.documentElement;
+  function syncTabBar() {
+    var t = document.getElementById('tabbar');
+    if (!t) return;
+    var h = Math.round(t.getBoundingClientRect().height);
+    if (h > 0) root.style.setProperty('--tab-total', h + 'px');
+  }
+  window.addEventListener('resize', syncTabBar);
+  window.addEventListener('orientationchange', function () { setTimeout(syncTabBar, 120); });
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', syncTabBar);
+  document.addEventListener('visibilitychange', syncTabBar);
+  if (window.ResizeObserver) {
+    var t = document.getElementById('tabbar');
+    if (t) new ResizeObserver(syncTabBar).observe(t);
+  }
+  setTimeout(syncTabBar, 60);
+  setTimeout(syncTabBar, 600);
+})();

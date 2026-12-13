@@ -22,7 +22,7 @@ App.route('plan', function () {
   var html = '<div class="card glow">' +
     '<div class="portion-head"><span class="portion-title">التقدم في الخطة</span>' +
       '<span class="chip ' + (delta > 0 ? 'ok' : 'gold') + '">' +
-      (delta > 0 ? 'متقدم ' + delta + ' إصحاح' : delta < 0 ? 'معاك ' + Math.abs(delta) + ' من اللي فاتوا' : 'إنت في الخطة') + '</span></div>' +
+      (delta > 0 ? 'متقدم ' + App.arNum(delta) + ' إصحاح' : delta < 0 ? 'معاك ' + App.arNum(Math.abs(delta)) + ' من اللي فاتوا' : 'إنت في الخطة') + '</span></div>' +
     '<div class="portion-range" style="margin-bottom:8px">' + Math.round(pp.pct * 100) + '٪</div>' +
     '<div class="hist-bar" style="height:8px"><i style="width:' + Math.max(2, Math.round(pp.pct * 100)) + '%"></i></div>' +
     '<div class="plan-summary">' +
@@ -53,7 +53,7 @@ App.route('plan', function () {
     var state = done ? 'خلصت' : isToday ? (d.chapters.length - d.chapters.filter(function (k) { return s.read[k]; }).length) + ' فاضل' : missed ? 'فات' : '';
     var cls = 'day' + (isToday ? ' today' : '') + (done ? ' done' : '') + (missed ? ' missed' : '');
     var first = d.chapters.filter(function (k) { return !s.read[k]; })[0] || d.chapters[0];
-    return '<button class="' + cls + '" data-act="openDay" data-i="' + i + '">' +
+    return '<button class="' + cls + '" data-act="openDayRead" data-i="' + i + '">' +
       '<span class="d-num">' + (i + 1) + '<span>يوم</span></span>' +
       '<span class="d-body"><span class="d-range">' + esc(App.rangeLabel(d.chapters)) + '</span>' +
         '<span class="d-date">' + App.fmtDate(d.date, true) + '</span></span>' +
@@ -64,6 +64,17 @@ App.route('plan', function () {
   html += '<div class="credits">الخطة: العهد الجديد كامل (٢٦٠ إصحاح) على ' + sched.length + ' يوم · تقدر تغيّر البداية في أي وقت</div>';
   return { html: html, top: top, tab: 'plan' };
 });
+
+
+App.actions.openDayRead = function (el) {
+  var i = +el.getAttribute('data-i');
+  var d = App.state.plan.sched[i];
+  if (!d || !d.chapters.length) return;
+  var read = App.state.read;
+  var first = d.chapters.filter(function (k) { return !read[k]; })[0] || d.chapters[0];
+  var p = App.parseCh(first);
+  if (p && p.b && p.c) App.go('/read/' + p.b + '/' + p.c);
+};
 
 App.actions.openDay = function (el) {
   var i = +el.getAttribute('data-i');
@@ -77,11 +88,11 @@ App.actions.openDay = function (el) {
   var p = App.parseCh(k);
   var isToday = d.date === App.todayKey();
   App.sheet('<h3>اليوم ' + (i + 1) + ' · ' + App.fmtDate(d.date, true) + '</h3>' +
-    '<p class="hint">' + esc(App.rangeLabel(d.chapters)) + ' · ' + d.chapters.length + ' إصحاح' +
+    '<p class="hint">' + esc(App.rangeLabel(d.chapters)) + ' · ' + App.arNum(d.chapters.length) + ' إصحاح' +
       (done ? ' · خلصته ✓' : ' · فاضل ' + left.length) + (isToday ? ' · النهاردة' : '') + '</p>' +
     '<div class="sheet-actions">' +
       '<button class="row" data-act="go" data-href="/read/' + p.b + '/' + p.c + '"><div class="num">' + App.icon('book') + '</div>' +
-        '<div class="grow"><div class="t">' + (done ? 'افتح القراية' : 'اقرأ ' + App.chLabel(k)) + '</div><div class="s">' + (done ? 'اليوم ده مكتمل' : 'فاضل ' + left.length + ' إصحاح') + '</div></div></button>' +
+        '<div class="grow"><div class="t">' + (done ? 'افتح القراية' : 'اقرأ ' + App.chLabel(k)) + '</div><div class="s">' + (done ? 'اليوم ده مكتمل' : 'فاضل ' + App.arNum(left.length) + ' إصحاح') + '</div></div></button>' +
       (done ? '' : '<button class="row" data-act="markDay" data-i="' + i + '"><div class="num">' + App.icon('check') + '</div>' +
         '<div class="grow"><div class="t">علّم اليوم ده كامل</div><div class="s">' + (d.chapters.length - left.length) + ' من ' + d.chapters.length + ' متسجلين</div></div></button>') +
       (done ? '<button class="row" data-act="unmarkDay" data-i="' + i + '"><div class="num">' + App.icon('refresh') + '</div>' +
@@ -157,8 +168,8 @@ App.route('bible', function (args) {
   var done = App.doneBooks || [];
 
   var top = '<div class="brand">' +
-    '<span class="brand-mark">' + App.iconFill('book') + '</span>' +
-    '<div><div class="page-title">الكتاب المقدس</div><div class="page-sub">٦٦ سفر · ترجمة فان دايك</div></div>' +
+    '<span class="brand-mark">' + App.icon('book') + '</span>' +
+    '<div><div class="page-title">الكتاب المقدس</div><div class="page-sub">ترجمة فان دايك</div></div>' +
     '<div class="grow"></div>' +
     '<button class="icon-btn" data-act="go" data-href="/search" aria-label="بحث">' + App.icon('search') + '</button>' +
     '</div>';
@@ -173,7 +184,7 @@ App.route('bible', function (args) {
     var readInBook = 0;
     for (var i = 1; i <= b.ch; i++) if (s.read[App.chKey(b.id, i)]) readInBook++;
     return '<button class="book-tile' + (isDone ? ' done' : '') + '" data-act="go" data-href="/bible/' + b.id + '">' +
-      '<b>' + esc(b.short) + '</b><span>' + b.ch + ' إصحاح' + (readInBook ? ' · ' + readInBook + ' مقروء' : '') + '</span></button>';
+      '<b>' + esc(b.short) + '</b><span>' + App.arNum(b.ch) + ' إصحاح' + (readInBook ? ' · ' + App.arNum(readInBook) + ' مقروء' : '') + '</span></button>';
   }).join('') + '</div>';
 
   if (bibleTab === 'ot' && !App.data.ot) {
@@ -199,9 +210,9 @@ function bookView(id) {
   var top = '<div class="reader-head">' +
     '<button class="icon-btn" data-act="back" aria-label="رجوع">' + App.icon('back') + '</button>' +
     '<div class="reader-title"><b>' + esc(b.short) + '</b><span>' + esc(b.name) + '</span></div>' +
-    '<span class="chip ' + (read === b.ch ? 'ok' : 'gold') + '">' + read + '/' + b.ch + '</span>' +
+    '<span class="chip ' + (read === b.ch ? 'ok' : 'gold') + '">' + App.arNum(read) + '/' + App.arNum(b.ch) + '</span>' +
     '</div>';
-  var html = '<div class="hint">' + b.ch + ' إصحاح' + (read ? ' · قرأت ' + read : '') + '</div>' +
+  var html = '<div class="hint">' + App.arNum(b.ch) + ' إصحاح' + (read ? ' · قرأت ' + App.arNum(read) : '') + '</div>' +
     '<div class="chap-grid">' + tiles + '</div>' +
     '<div class="credits">' + esc(b.name) + '</div>';
   return { html: html, top: top, tab: 'bible' };
