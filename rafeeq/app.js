@@ -1675,7 +1675,6 @@
           ${b('1', '', '1', '1')}${b('2', '', '2', '2')}${b('3', '', '3', '3')}${b('+', 'op', 'جمع', '+')}
           ${b('0', '', '0', '0')}${b('.', '', 'نقطة عشرية', '.')}<button type="button" class="k eq" data-act="eq" aria-label="يساوي">=</button>
         </div>
-        <p class="caltip">النسبة المئوية هنا معناها القسمة على 100: <bdi dir="ltr">50% = 0.5</bdi>. عايز تزوّد 10% على 200؟ اكتب <bdi dir="ltr">200 × 1.1</bdi>.</p>
         <section class="hist" id="histPanel" hidden aria-label="سجل العمليات">
           <div class="hh"><b>آخر العمليات</b><button type="button" id="clearHist">مسح السجل</button></div>
           <ul id="histList"></ul>
