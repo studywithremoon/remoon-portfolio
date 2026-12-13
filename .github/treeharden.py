@@ -75,7 +75,7 @@ def main() -> int:
         html = html.replace("</head>", '<style id="rxprint">@media print{html,body{height:auto!important;overflow:visible!important;background:#fff!important}.app{height:auto!important;min-height:0!important;overflow:visible!important}.ft{color:#333!important;opacity:1!important}.rx-credit{color:#333!important;opacity:1!important}}</style>' + "</head>", 1)
 
     if "/protect.css" not in html:
-        html = html.replace("</head>", '<link rel="stylesheet" href="/protect.css?v=1">\n</head>', 1)
+        html = html.replace("</head>", '<link rel="stylesheet" href="/protect.css?v=3">\n</head>', 1)
     if "/protect.js" not in html:
         html = html.replace("</body>", '<script src="/protect.js?v=1" defer></script>\n</body>', 1)
     if "rx-credit" not in html:
