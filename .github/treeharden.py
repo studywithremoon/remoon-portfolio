@@ -69,6 +69,11 @@ def main() -> int:
 
     # the site-wide content protection layer (protect.js / protect.css and the
     # footer credit) must survive every sync, since the sync overwrites the page.
+    # the tree page is a full-height app, so printing needs the layout released
+    # and the footer recoloured, otherwise the credit is clipped or white.
+    if 'id="rxprint"' not in html:
+        html = html.replace("</head>", '<style id="rxprint">@media print{html,body{height:auto!important;overflow:visible!important;background:#fff!important}.app{height:auto!important;min-height:0!important;overflow:visible!important}.ft{color:#333!important;opacity:1!important}.rx-credit{color:#333!important;opacity:1!important}}</style>' + "</head>", 1)
+
     if "/protect.css" not in html:
         html = html.replace("</head>", '<link rel="stylesheet" href="/protect.css?v=1">\n</head>', 1)
     if "/protect.js" not in html:
