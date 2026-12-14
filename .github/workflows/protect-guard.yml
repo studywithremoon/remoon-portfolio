@@ -1,0 +1,18 @@
+name: protect-guard
+
+# Refuses any push where a page lost the protection layer or _headers lost a header.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the protection layer and the six headers
+        run: python3 .github/protect_guard.py check .
