@@ -42,7 +42,9 @@
   function place(){
     if(!strip.parentNode) document.body.insertBefore(strip,document.body.firstChild);
     var h=strip.getBoundingClientRect().height||34;
-    if(document.body.style.paddingTop!==h+'px') document.body.style.paddingTop=h+'px';
+    var _cur=parseFloat(getComputedStyle(document.body).paddingTop)||0;
+    var _want=Math.max(h,_cur);
+    if(Math.abs(_cur-_want)>0.5) document.body.style.paddingTop=_want+'px';
     shiftTop();
   }
   place();
