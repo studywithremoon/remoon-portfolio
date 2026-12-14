@@ -2,8 +2,8 @@
 /* /cv/ — "Precision sheet". Dark technical system, used by this page only.
    Its own palette, its own type, its own shapes: deliberately unlike /portfolio/. */
 
-@font-face{font-family:'AmiriD';font-weight:700;font-display:swap;src:url(/fonts/amiri-700-ar.woff2) format('woff2')}
-@font-face{font-family:'AmiriD';font-weight:400;font-display:swap;src:url(/fonts/amiri-400-ar.woff2) format('woff2')}
+@font-face{font-family:'AmiriD';font-weight:700;font-display:swap;src:url(/fonts/amiri-700-cv.woff2) format('woff2')}
+@font-face{font-family:'AmiriD';font-weight:400;font-display:swap;src:url(/fonts/amiri-400-cv.woff2) format('woff2')}
 @font-face{font-family:'Corm';font-weight:300;font-display:swap;src:url(/fonts/cormorant-300-la.woff2) format('woff2')}
 @font-face{font-family:'Corm';font-weight:400;font-display:swap;src:url(/fonts/cormorant-400-la.woff2) format('woff2')}
 @font-face{font-family:'Inst';font-weight:400;font-style:italic;font-display:swap;src:url(/fonts/instrumentse-400-la.italic.woff2) format('woff2')}
