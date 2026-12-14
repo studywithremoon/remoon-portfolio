@@ -3,6 +3,7 @@
    the page reads the newest date and shows it, so nothing has to be edited by hand. */
 (function () {
   var UPDATES = [
+    { d: '2026-12-14', ar: 'مراجعة متباعدة للفلاش كاردز', en: 'Spaced review for the flashcards', u: '/ra-k7f3q9/#/review' },
     { d: '2026-12-13', ar: 'نقل تقدمك لجهاز تاني برابط واحد', en: 'Move your progress to another device with one link', u: '/ra-k7f3q9/#/progress' },
     { d: '2026-12-12', ar: 'بنك تمارين SQL: ١٢ سؤال بإجاباتهم', en: 'An SQL practice set: 12 exercises with answers', u: '/ra-k7f3q9/sql-practice/' },
     { d: '2026-12-11', ar: 'قاموس مصطلحات لأكتر من ٧٠ مصطلح في كل الكورسات', en: 'A glossary of 70+ terms across every course', u: '/ra-k7f3q9/glossary/' },
