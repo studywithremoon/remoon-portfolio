@@ -14,6 +14,8 @@
 /demo-cafe-v2/*  /demo-cafe/                           301
 /gallery/en.html /en/                                  301
 
+/ar/portfolio     /portfolio/     301
+/ar/portfolio/*   /portfolio/:splat 301
 /all-work        /work/          301
 /all-work/*      /work/:splat    301
 /en/all-work     /en/work/       301
