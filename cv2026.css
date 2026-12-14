@@ -259,7 +259,7 @@ a.chip:hover{border-color:rgba(52,216,166,.5);color:var(--txt)}
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
-  html body * {
+  html body *:not(#rx-print-none) {
     color: #f2f4f3 !important;
     text-shadow: none !important;
     box-shadow: none !important;
