@@ -63,6 +63,12 @@ if _vf.exists():
 idx = re.sub(r'(src|href)="/(app\.js|i18n\.js|sb\.js|config\.js|vc\.js|2-hero\.webp|favicon\.png|manifest\.webmanifest|icon-192\.png|icon-512\.png|f/)',
              r'\1="/tree/\2', idx)
 idx = idx.replace('https://giftree.pages.dev/', 'https://remoon.is-a.dev/tree/')
+# the mirror hosts the app only; the content pages live on giftree, so their links
+# must stay absolute instead of being rewritten to a /tree/ path that does not exist
+for _p in ('ideas', 'how', 'faq', 'link'):
+    idx = idx.replace('https://remoon.is-a.dev/tree/%s/' % _p, 'https://giftree.pages.dev/%s/' % _p)
+    idx = idx.replace('href="/%s/"' % _p, 'href="https://giftree.pages.dev/%s/"' % _p)
+idx = idx.replace('https://remoon.is-a.dev/tree/en/', 'https://giftree.pages.dev/en/')
 idx = re.sub(r'<meta property="og:image" content="[^"]*">', '', idx)
 idx = re.sub(r'<meta name="version" content="[^"]*">', '', idx)
 badge = '<meta name="version" content="%s">' % ver
