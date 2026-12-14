@@ -253,6 +253,7 @@ function init(T){
     dead3d=true; dead=true;
     try{ renderer.dispose(); }catch(e){}
     cv.style.display='none';
+        try{var _wu=document.querySelector('.wui');if(_wu)_wu.style.display='none';}catch(e){}
     document.body.classList.remove('has3d');
   }
   function draw(now){
