@@ -246,3 +246,35 @@ a.chip:hover{border-color:rgba(52,216,166,.5);color:var(--txt)}
 .nums.three div:first-child{border-inline-start:0;padding-inline-start:0}
 .nums.three b{font-size:22px}
 @media(min-width:780px){ .nums.three b{font-size:32px} .nums.three div{padding:20px 18px} }
+
+/* Print: the CV prints in the site's own dark palette — white text on black. */
+@media print {
+  @page { margin: 0; }
+  html { background: #080b10 !important; }
+  html body {
+    display: block !important;
+    background: #080b10 !important;
+    color: #f2f4f3 !important;
+    padding: 12mm 10mm !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html body * {
+    color: #f2f4f3 !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html body a { color: #34d8a6 !important; text-decoration: underline !important; }
+  html body .rx-credit {
+    display: block !important; opacity: 1 !important; color: #b9c2bd !important;
+    border-top: 1px solid #2a3038 !important;
+  }
+  html body .rv, html body .reveal, html body .fade { opacity: 1 !important; transform: none !important; visibility: visible !important; }
+  html body .bar, html body .noprint, html body .skip { display: none !important; }
+  html body::before { display: none !important; }
+  html body img, html body svg { max-width: 100% !important; }
+}
