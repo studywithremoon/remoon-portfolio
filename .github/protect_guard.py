@@ -100,11 +100,35 @@ def inject(root, assets):
     return []
 
 
+def live_check(url):
+    """Check the headers the server really sends, not the file we wrote."""
+    import urllib.request, urllib.error
+    try:
+        req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (compat; header-check)'})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            got = {k.lower(): v for k, v in r.headers.items()}
+    except Exception as e:
+        print('LIVE HEADER CHECK FAILED: %s' % e)
+        return 1
+    missing = [n for n in REQUIRED_HEADERS if n not in got]
+    meta = 'server header absent'
+    try:
+        body = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=20).read(200000).decode('utf-8', 'ignore')
+        meta = 'meta CSP present' if 'http-equiv="Content-Security-Policy"' in body else 'no meta CSP'
+    except Exception:
+        pass
+    print('live headers for %s: %d/%d present%s' % (url, len(REQUIRED_HEADERS) - len(missing), len(REQUIRED_HEADERS), '' if not missing else ' - missing ' + ', '.join(missing)))
+    print('fallback in page: %s' % meta)
+    return 0 if not missing else 2
+
+
 def main(argv):
     mode = argv[1] if len(argv) > 1 else 'check'
     root = pathlib.Path(argv[2] if len(argv) > 2 else '.')
     assets = pathlib.Path(argv[3]) if len(argv) > 3 else pathlib.Path(__file__).resolve().parent.parent
     problems = []
+    if mode == 'live':
+        return live_check(argv[2] if len(argv) > 2 else root.as_uri() if isinstance(root, pathlib.Path) else str(root))
     if mode == 'inject':
         problems += inject(root, assets)
     problems += headers_problems(root)
@@ -117,7 +141,7 @@ def main(argv):
         for p in problems[:20]:
             print('  -', p)
         return 1
-    print('protection ok: %d pages, headers complete' % len(pages_of(root)))
+    print('protection ok: %d pages, _headers file complete (FILE ONLY - a host that ignores _headers, such as GitHub Pages, still sends none of them; run "live <url>" to check what the server really sends)' % len(pages_of(root)))
     return 0
 
 
