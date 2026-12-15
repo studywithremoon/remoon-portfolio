@@ -2,15 +2,15 @@
 /* /cv/ — "Precision sheet". Dark technical system, used by this page only.
    Its own palette, its own type, its own shapes: deliberately unlike /portfolio/. */
 
-@font-face{font-family:'AmiriD';font-weight:700;font-display:swap;src:url(/fonts/amiri-700-cv.woff2) format('woff2')}
-@font-face{font-family:'AmiriD';font-weight:400;font-display:swap;src:url(/fonts/amiri-400-cv.woff2) format('woff2')}
-@font-face{font-family:'Corm';font-weight:300;font-display:swap;src:url(/fonts/cormorant-300-la.woff2) format('woff2')}
-@font-face{font-family:'Corm';font-weight:400;font-display:swap;src:url(/fonts/cormorant-400-la.woff2) format('woff2')}
-@font-face{font-family:'Inst';font-weight:400;font-style:italic;font-display:swap;src:url(/fonts/instrumentse-400-la.italic-cv.woff2) format('woff2')}
-@font-face{font-family:'PlexA';font-weight:400;font-display:swap;src:url(/fonts/ibmplexsansa-400-ar.normal-cv.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200E}
-@font-face{font-family:'PlexA';font-weight:400;font-display:swap;src:url(/fonts/ibmplexsansa-400-la.normal-cv.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
-@font-face{font-family:'PlexA';font-weight:600;font-display:swap;src:url(/fonts/ibmplexsansa-600-ar.normal-cv.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200E}
-@font-face{font-family:'PlexA';font-weight:600;font-display:swap;src:url(/fonts/ibmplexsansa-600-la.normal-cv.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'AmiriD';font-weight:700;font-display:swap;src:url(/fonts/amiri-700-cv.woff2?v=3) format('woff2')}
+@font-face{font-family:'AmiriD';font-weight:400;font-display:swap;src:url(/fonts/amiri-400-cv.woff2?v=3) format('woff2')}
+@font-face{font-family:'Corm';font-weight:300;font-display:swap;src:url(/fonts/cormorant-300-la.woff2?v=3) format('woff2')}
+@font-face{font-family:'Corm';font-weight:400;font-display:swap;src:url(/fonts/cormorant-400-la.woff2?v=3) format('woff2')}
+@font-face{font-family:'Inst';font-weight:400;font-style:italic;font-display:swap;src:url(/fonts/instrumentse-400-la.italic-cv.woff2?v=3) format('woff2')}
+@font-face{font-family:'PlexA';font-weight:400;font-display:swap;src:url(/fonts/ibmplexsansa-400-ar.normal-cv.woff2?v=3) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200E}
+@font-face{font-family:'PlexA';font-weight:400;font-display:swap;src:url(/fonts/ibmplexsansa-400-la.normal-cv.woff2?v=3) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'PlexA';font-weight:600;font-display:swap;src:url(/fonts/ibmplexsansa-600-ar.normal-cv.woff2?v=3) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200E}
+@font-face{font-family:'PlexA';font-weight:600;font-display:swap;src:url(/fonts/ibmplexsansa-600-la.normal-cv.woff2?v=3) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
 
 :root{
   --bg:#080B10;
