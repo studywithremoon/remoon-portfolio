@@ -26,6 +26,12 @@
   try { cached = JSON.parse(sessionStorage.getItem(SKEY) || 'null'); } catch (e) {}
   try { last = +(localStorage.getItem(LKEY) || 0); } catch (e) {}
   if (cached && cached.t >= 2000 && (Date.now() - cached.ts) < TTL && show(cached.t)) return;
+  /* the label must never sit there with an empty number: paint whatever the page
+     baked in (data-fb) or the last value we saw, before the request goes out. */
+  if (!String(n.textContent || '').trim()) {
+    var _fb = +(n.getAttribute('data-fb') || 0) || last;
+    if (_fb > 0) { n.textContent = fmt(_fb); p.removeAttribute('hidden'); }
+  }
   /* first visit on this device: paint the number baked into the page instead of
      leaving the line empty, then the live call below replaces it. */
   if (!show(last)) { try { show(+(n.getAttribute('data-fb') || 0)); } catch (e) {} }
