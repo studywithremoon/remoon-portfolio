@@ -382,5 +382,5 @@ body{
 .mast .mark .mk{background:#1B2A4A!important;color:#EBC67F!important}
 
 /* badge: single name, no frame (parent 2026-12-15) */
-.mark{border:0!important;background:transparent!important;padding:6px 4px}
-.mark .t span{display:none!important}
+.mast a.mark{border:0!important;background:transparent!important;padding:6px 2px}
+.mast a.mark .t span{display:none!important}
