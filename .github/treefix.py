@@ -68,6 +68,21 @@ idx = idx.replace('https://giftree.pages.dev/', 'https://remoon.is-a.dev/tree/')
 for _p in ('ideas', 'how', 'faq', 'link'):
     idx = idx.replace('https://remoon.is-a.dev/tree/%s/' % _p, 'https://giftree.pages.dev/%s/' % _p)
     idx = idx.replace('href="/%s/"' % _p, 'href="https://giftree.pages.dev/%s/"' % _p)
+
+# --- mirror fixes that must survive every sync ---------------------------------
+# 1) the app calls the giftree API (nc, newtree, send, tskey, ev) on the giftree
+#    origin, so that origin has to be allowed in connect-src. the rewrite above
+#    turns the original origin into a /tree/ path, which CSP does not accept.
+if 'connect-src' in idx and 'https://giftree.pages.dev' not in idx.split('connect-src', 1)[1].split(';')[0]:
+    idx = idx.replace('connect-src ', 'connect-src https://giftree.pages.dev ', 1)
+# 2) the version check must read the mirror's own copy, not the giftree origin
+_app = OUT / 'app.js'
+if _app.exists():
+    _a = _app.read_text(encoding='utf-8')
+    _b = _a.replace('https://giftree.pages.dev/ver.txt', '/tree/ver.txt')
+    if _b != _a:
+        _app.write_text(_b, encoding='utf-8')
+        print('mirror fix: ver.txt now reads from /tree/ver.txt')
 idx = idx.replace('https://remoon.is-a.dev/tree/en/', 'https://giftree.pages.dev/en/')
 idx = re.sub(r'<meta property="og:image" content="[^"]*">', '', idx)
 idx = re.sub(r'<meta name="version" content="[^"]*">', '', idx)
