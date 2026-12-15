@@ -7,7 +7,7 @@
 <meta charset="UTF-8"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://remoon.is-a.dev https://remoon-counter.pages.dev https://remoon-counter.pages.dev 'sha256-qQiW04kqV89CbljFa+xrPc63Xbi5j85oSmCildv9moM=' 'sha256-vYOtZ1+UQ9Ychj+q5wsTu6gm3m1VXmTOvGZPqVq3Ugk=' 'sha256-WayttOwMhb7t3mOv64a7kEMEXglFUZFwEXZ5/wnnSDo=' 'sha256-/F1P7hwqz6ZiAXi5sFeO+oCtFICmCBwJ53fpJGBxt8Q=' 'sha256-0jTytWbb8ccgXWx60dKjhzf9dqSNrR9hDW6W7pYz/4c='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://remoon.is-a.dev; connect-src https://remoon-hits-api.khedma-app.workers.dev 'self' https://giftree.pages.dev https://jwxgewsmiltfhysbtpvn.supabase.co https://remoon-counter.pages.dev https://remoon-geo.pages.dev; media-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://remoon.is-a.dev https://remoon-counter.pages.dev https://remoon-counter.pages.dev 'sha256-qQiW04kqV89CbljFa+xrPc63Xbi5j85oSmCildv9moM=' 'sha256-vYOtZ1+UQ9Ychj+q5wsTu6gm3m1VXmTOvGZPqVq3Ugk=' 'sha256-WayttOwMhb7t3mOv64a7kEMEXglFUZFwEXZ5/wnnSDo=' 'sha256-/e+NyzYFsNGUG4j9C6xM++g8LPp33lK8o59ElpYW7uY=' 'sha256-0jTytWbb8ccgXWx60dKjhzf9dqSNrR9hDW6W7pYz/4c='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://remoon.is-a.dev; connect-src https://remoon-hits-api.khedma-app.workers.dev 'self' https://giftree.pages.dev https://jwxgewsmiltfhysbtpvn.supabase.co https://remoon-counter.pages.dev https://remoon-geo.pages.dev; media-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
@@ -404,13 +404,15 @@ const cart=new Map();
 
 var __io=null;
 function armImgs(){
+  var hero=document.querySelector('img[fetchpriority="high"]');
+  if(hero&&!hero.complete&&!hero.__armed){hero.__armed=1;hero.addEventListener('load',function(){armImgs()},{once:true});hero.addEventListener('error',function(){armImgs()},{once:true});return}
   if(!('IntersectionObserver' in window)){document.querySelectorAll('.ph img[data-src]').forEach(function(im){im.src=im.dataset.src;if(im.dataset.srcset)im.srcset=im.dataset.srcset;delete im.dataset.src;delete im.dataset.srcset});return}
   if(!__io){__io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var im=e.target;if(im.dataset.src){im.src=im.dataset.src;if(im.dataset.srcset)im.srcset=im.dataset.srcset;delete im.dataset.src;delete im.dataset.srcset}__io.unobserve(im)})},{rootMargin:'0px'})}
   document.querySelectorAll('.ph img[data-src]').forEach(function(im){__io.observe(im)});
 }
 function cardHTML(it,cls){
   return `<div class="${cls}" data-id="${it.id}">
-    <div class="ph"><img data-src="${it.img}" data-srcset="${it.img.replace('.webp','-360.webp')} 360w, ${it.img} 640w" sizes="(max-width:700px) 45vw, 220px" alt="${it.name}" width="640" height="427" loading="lazy" decoding="async" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='427'/%3E">${it.best?'<span class="tag">الأكثر طلبًا</span>':''}</div>
+    <div class="ph"><img data-src="${it.img}" data-srcset="${it.img.replace('.webp','-360.webp')} 360w, ${it.img} 640w" sizes="(max-width:700px) 45vw, 220px" alt="${it.name}" width="640" height="427" loading="lazy" decoding="async" fetchpriority="low" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='427'/%3E">${it.best?'<span class="tag">الأكثر طلبًا</span>':''}</div>
     <div class="bd">
       <h3>${it.name}</h3>
       <p class="d">${it.d}</p>
