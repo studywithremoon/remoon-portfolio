@@ -26,7 +26,9 @@
   try { cached = JSON.parse(sessionStorage.getItem(SKEY) || 'null'); } catch (e) {}
   try { last = +(localStorage.getItem(LKEY) || 0); } catch (e) {}
   if (cached && cached.t >= 2000 && (Date.now() - cached.ts) < TTL && show(cached.t)) return;
-  show(last);
+  /* first visit on this device: paint the number baked into the page instead of
+     leaving the line empty, then the live call below replaces it. */
+  if (!show(last)) { try { show(+(n.getAttribute('data-fb') || 0)); } catch (e) {} }
   var ctrl = null, timer = null;
   try {
     if (typeof AbortController !== 'undefined') {
