@@ -380,3 +380,7 @@ body{
 .mast .mark .t span{color:#C9D8EE!important}
 .mast .mark .t b{color:#FFFFFF!important}
 .mast .mark .mk{background:#1B2A4A!important;color:#EBC67F!important}
+
+/* badge: single name, no frame (parent 2026-12-15) */
+.mark{border:0!important;background:transparent!important;padding:6px 4px}
+.mark .t span{display:none!important}
