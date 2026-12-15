@@ -92,9 +92,18 @@ def main() -> int:
 
     if html == original:
         print("tree/index.html already hardened")
-        return 0
-    PAGE.write_text(html, encoding="utf-8")
-    print("tree/index.html hardened")
+    else:
+        PAGE.write_text(html, encoding="utf-8")
+        print("tree/index.html hardened")
+    # the version check must read the mirror's own ver.txt: the app calls the
+    # giftree origin for it, and the mirror keeps a copy of the same file.
+    app = pathlib.Path("tree/app.js")
+    if app.exists():
+        a = app.read_text(encoding="utf-8")
+        b = a.replace("https://giftree.pages.dev/ver.txt", "/tree/ver.txt")
+        if b != a:
+            app.write_text(b, encoding="utf-8")
+            print("tree/app.js: version check reads /tree/ver.txt")
     return 0
 
 
