@@ -28,10 +28,10 @@ SKIP = {
 }
 
 CREDIT_AR = ('<p class="rx-credit" dir="rtl">\u062a\u0635\u0645\u064a\u0645 \u0648\u062a\u0637\u0648\u064a\u0631: '
-             '<a href="https://remoon.is-a.dev/" target="_blank" rel="noopener">'
+             '<a href="https://remoon.is-a.dev/remoon-esam/" target="_blank" rel="noopener">'
              '\u0631\u064a\u0645\u0648\u0646 \u0639\u0635\u0627\u0645</a></p>')
 CREDIT_EN = ('<p class="rx-credit" dir="ltr">Designed &amp; built by '
-             '<a href="https://remoon.is-a.dev/" target="_blank" rel="noopener">Remoon Esam</a></p>')
+             '<a href="https://remoon.is-a.dev/remoon-esam/" target="_blank" rel="noopener">Remoon Esam</a></p>')
 
 CSS_TAG = '<link rel="stylesheet" href="/protect.css?v=3">'
 JS_TAG = '<script src="/protect.js?v=1" defer></script>'

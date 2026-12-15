@@ -80,7 +80,7 @@ def main() -> int:
         html = html.replace("</body>", '<script src="/protect.js?v=1" defer></script>\n</body>', 1)
     if "rx-credit" not in html:
         credit = ('<p class="rx-credit" dir="rtl">\u062a\u0635\u0645\u064a\u0645 \u0648\u062a\u0637\u0648\u064a\u0631: '
-                  '<a href="https://remoon.is-a.dev/" target="_blank" rel="noopener">\u0631\u064a\u0645\u0648\u0646 \u0639\u0635\u0627\u0645</a></p>')
+                  '<a href="https://remoon.is-a.dev/remoon-esam/" target="_blank" rel="noopener">\u0631\u064a\u0645\u0648\u0646 \u0639\u0635\u0627\u0645</a></p>')
         i = html.rfind("</footer>")
         if i > 0:
             html = html[:i] + credit + "\n" + html[i:]
