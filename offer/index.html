@@ -220,7 +220,7 @@ document.querySelectorAll("[data-p]").forEach(function(e){var v=PRICES[e.getAttr
 (function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver'in window)){els.forEach(function(e){e.classList.add('in')});return}
 var o=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}})},{threshold:.12});els.forEach(function(e){if(e.getBoundingClientRect().top<window.innerHeight){e.style.transition='none';e.classList.add('in')}else{o.observe(e)}})})();
 </script>
-<script src="/counter.js?v=5" defer></script>
+<script src="/counter.js?v=6" defer></script>
 <script src="/ig.js?v=20261213" defer></script>
 <style id="visualfix">
 /* one button height on the whole page */
@@ -236,6 +236,6 @@ header{padding-top:6px!important;padding-bottom:6px!important}
 .ex img{height:auto!important;aspect-ratio:16/10!important;object-fit:cover!important;object-position:top center!important}
 @media(max-width:620px){header{padding-left:96px!important}}
 @media(max-width:420px){.btn{font-size:15px!important;padding-inline:14px!important}}
-</style><span data-rem-own="REM-OWN-2026-7Q4N2" aria-hidden="true" hidden></span><script src="/visits.js?v=11" defer></script>
+</style><span data-rem-own="REM-OWN-2026-7Q4N2" aria-hidden="true" hidden></span><script src="/visits.js?v=12" defer></script>
 <script src="/protect.js?v=1" defer></script></body>
 </html>

@@ -37,18 +37,24 @@
   var opts = { credentials: 'omit' };
   if (ctrl) opts.signal = ctrl.signal;
   function done() { if (timer) { clearTimeout(timer); timer = null; } }
-  try {
+  /* one number, up to three tries: a slow first call must not leave the line empty */
+  var tries = 0;
+  function attempt() {
+    tries++;
     fetch(URL, opts)
       .then(function (r) { return r.json(); })
       .then(function (o) {
         var t = +o.total;
-        if (!(t >= 2000)) return;
+        if (!(t >= 2000)) throw new Error('no number');
         remember(t);
         show(t);
       })
-      .catch(function () {})
+      .catch(function () {
+        if (tries < 3 && !(last >= 2000)) setTimeout(attempt, 3000);
+      })
       .then(done);
-  } catch (e) { done(); }
+  }
+  try { attempt(); } catch (e) { done(); }
 })();
 
 /* CV pages: tree and gift counts come from the wish tree's own stats, on the same
