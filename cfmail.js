@@ -17,9 +17,11 @@
           if (!d || !d.ok) return;
           var ok = document.getElementById('cf-ok');
           if (ok && !ok.querySelector('.mailsent')) {
+            var en = (document.documentElement.getAttribute('lang') || '').toLowerCase().indexOf('en') === 0;
             var p = document.createElement('p');
             p.className = 'mailsent';
-            p.textContent = 'ووصلتني نسخة على الإيميل كمان.';
+            p.setAttribute('dir', en ? 'ltr' : 'rtl');
+            p.textContent = en ? 'A copy of this message reached my email too.' : 'ووصلتني نسخة على الإيميل كمان.';
             ok.appendChild(p);
           }
         })
