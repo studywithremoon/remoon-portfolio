@@ -21,7 +21,7 @@ Lotus University — Faculty of Management, Economics and Political Science, sec
 
 Languages
 - Arabic: native
-- English: upper intermediate (B2)
+- English: upper intermediate
 
 Selected projects
 1. Today Skill — a learning platform: 13 free data courses and 113 short lessons in Egyptian Arabic, with exercises and an exam at the end of every course. (HTML · CSS · JS)
