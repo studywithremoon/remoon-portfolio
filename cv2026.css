@@ -247,6 +247,14 @@ a.chip:hover{border-color:rgba(52,216,166,.5);color:var(--txt)}
 .nums.three b{font-size:22px}
 @media(min-width:780px){ .nums.three b{font-size:32px} .nums.three div{padding:20px 18px} }
 
+/* RTL: each figure is centred in its column so the label sits under the exact centre
+   of its number. The outer figure also gets the inline padding the others have, and on
+   narrow phones the number drops a notch so it still fits its column. */
+[dir="rtl"] .nums.three div{text-align:center}
+[dir="rtl"] .nums.three div:first-child{padding-inline-start:10px}
+@media(min-width:780px){ [dir="rtl"] .nums.three div:first-child{padding-inline-start:18px} }
+@media(max-width:560px){ [dir="rtl"] .nums.three b{font-size:20px} }
+
 /* Print: the CV prints in the site's own dark palette — white text on black. */
 @media print {
   @page { margin: 0; }
