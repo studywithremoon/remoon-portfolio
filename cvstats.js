@@ -17,6 +17,12 @@
   function fmt(n) {
     try { return Number(n).toLocaleString('en-US'); } catch (e) { return String(n); }
   }
+  /* visits are shown rounded down to the nearest thousand with a plus, so the page
+     never claims a figure it cannot back exactly; trees and gifts stay exact. */
+  function fmtVisits(n) {
+    try { return (Math.floor(Number(n) / 1000) * 1000).toLocaleString('en-US') + '+'; }
+    catch (e) { return String(n) + '+'; }
+  }
   function isEn() {
     return ((document.documentElement.lang || '').toLowerCase().indexOf('en') === 0);
   }
@@ -41,7 +47,7 @@
   }
   function apply(j, ts) {
     if (!j) return false;
-    if (typeof j.views === 'number') v.textContent = fmt(j.views);
+    if (typeof j.views === 'number' && j.views > 0) v.textContent = fmtVisits(j.views);
     if (typeof j.trees === 'number') t.textContent = fmt(j.trees);
     if (typeof j.gifts === 'number') g.textContent = fmt(j.gifts);
     stamp(ts || Date.now());
