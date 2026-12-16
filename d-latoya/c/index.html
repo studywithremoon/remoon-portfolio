@@ -132,6 +132,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
 .rx-credit a{color:var(--gold);border-bottom:1px solid var(--line2)}
 .demo{flex:1 1 100%;font-size:11.5px;color:var(--mut);opacity:.9;line-height:1.9}
 
+/* phones: no sticky-bar blur (scroll jank on low-end devices) */
+@media(max-width:759px){.bar{backdrop-filter:none;background:#35131D}}
 @media(min-width:760px){
   .bar .wrap{height:76px}
   .hero-grid{grid-template-columns:1.08fr .92fr}
