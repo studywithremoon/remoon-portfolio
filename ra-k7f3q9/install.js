@@ -27,6 +27,7 @@
   function hide() {
     if (btn && btn.parentNode) btn.parentNode.removeChild(btn);
     btn = null;
+    try { document.documentElement.classList.remove('ts-pill'); } catch (e) {}
   }
 
   function show() {
@@ -43,6 +44,7 @@
         '.ts-install svg{width:16px;height:16px;flex:0 0 auto;color:#2dd4bf}' +
         '.ts-install .x{margin-inline-start:3px;opacity:.5;font-weight:400;font-size:15px;padding:0 2px;line-height:1}' +
         '.ts-install .x:hover{opacity:1}' +
+        'html.ts-pill{padding-bottom:66px}' +
         '@media print{.ts-install{display:none!important}}';
       document.head.appendChild(css);
 
@@ -75,6 +77,7 @@
       });
 
       document.body.appendChild(btn);
+      try { document.documentElement.classList.add('ts-pill'); } catch (e) {}
     } catch (e) { btn = null; }
   }
 
