@@ -9,6 +9,9 @@
   window.__rePwa = 1;
 
   var KEY = 're-install-dismissed';
+  /* English pages get an English button, Arabic pages the Arabic one. */
+  var EN = (function () { try { var l = (document.documentElement.lang || '').toLowerCase(); return l.indexOf('en') === 0 || (!l && location.pathname.indexOf('/en/') === 0); } catch (e) { return false; } })();
+  var LBL = EN ? { install: 'Install app', dismiss: 'Dismiss' } : { install: 'ثبّت التطبيق', dismiss: 'إخفاء' };
   /* Demo samples and internal tool pages are shown to clients as a preview of their own site;
      an "install this app" pill there is noise, so those paths never get it. */
   var SKIP_PATH = /^\/(demo-|d-|c-|term1|ra-k7f3q9|tree|pos-preview|kb0e9da15|x7ba5c0db|own-|pf-|mozakra)/;
@@ -55,6 +58,7 @@
   function show() {
     if (btn || dismissed() || isStandalone()) return;
     try { if (SKIP_PATH.test(location.pathname)) return; } catch (e) {}
+    try { if (document.querySelector('.dmt, .dmb')) return; } catch (e) {}
     try {
       var css = document.createElement('style');
       css.textContent =
@@ -75,11 +79,11 @@
       btn.className = 're-install';
       btn.setAttribute('role', 'button');
       btn.setAttribute('tabindex', '0');
-      btn.setAttribute('aria-label', 'ثبّت التطبيق');
+      btn.setAttribute('aria-label', LBL.install);
       btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
         'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/>' +
-        '<path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span>ثبّت التطبيق</span>' +
-        '<span class="x" role="button" tabindex="0" aria-label="إخفاء">×</span>';
+        '<path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span>' + LBL.install + '</span>' +
+        '<span class="x" role="button" tabindex="0" aria-label="' + LBL.dismiss + '">×</span>';
 
       function install(ev) {
         if (ev && ev.target && ev.target.className === 'x') {
