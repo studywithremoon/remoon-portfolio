@@ -32,7 +32,7 @@ async function rpc(name,body,opt){
   body=Object.assign({},body||{});
   if(SESS_FNS[name])body.p_sess=sess();
   let res;
-  try{res=await fetch(S.url+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:S.key,Authorization:'Bearer '+AT,'Content-Type':'application/json'},body:JSON.stringify(body)})}
+  try{res=await fetch(S.url+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:S.key,Authorization:'Bearer '+(AT||S.key),'Content-Type':'application/json'},body:JSON.stringify(body)})}
   catch(e){return mkErr('net')}
   let j=null;try{j=await res.json()}catch(e){j=null}
   if(!res.ok){
@@ -57,9 +57,25 @@ function busy(btn,on){if(!btn)return;if(on){btn.dataset.old=btn.textContent;btn.
 function showTab(n){document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===n)));['msgs','nums','orn','tree','req','acct'].forEach(k=>{q('tab-'+k).hidden=(k!==n)});if(n==='msgs'&&!ROWS.length)loadMsgs();if(n==='nums'&&!NUMS.length)loadNums();if(n==='acct')T('acctSess','الجلسة شغالة ١٢ ساعة من آخر دخول. لو خلصت هتطلب كلمة السر تاني.')}
 function openPanel(){q('gate').hidden=true;q('panel').hidden=false;q('stats').hidden=false;showTab('msgs');loadStats();startAuto()}
 
+async function tokenLogin(t){
+  q('gate').hidden=false;q('gInRow').hidden=true;q('pwRow').hidden=true;q('pSetRow').hidden=true;
+  T('gTitle','دخول اللوحة');say('بفتح اللوحة…');
+  let tok='',code='';
+  try{
+    const res=await fetch(S.url+'/rest/v1/rpc/xt_admin_token_login',{method:'POST',headers:{apikey:S.key,Authorization:'Bearer '+S.key,'Content-Type':'application/json'},body:JSON.stringify({p_token:t})});
+    const j=await res.json().catch(()=>null);
+    if(res.ok&&typeof j==='string'){ if(tokOk(j))tok=j; else code=j; }
+  }catch(e){}
+  if(tok){setSess(tok);openPanel();say('اتفتحت اللوحة',1);return}
+  T('gTitle','دخول اللوحة');q('gInRow').hidden=false;q('pwRow').hidden=false;
+  say(code==='locked'?MSG.throttled:'اللينك مش صالح أو اتلغى');
+}
+
 /* ---------- boot / gate ---------- */
 function boot(){
   const h=location.hash;
+  const mt=/#k=([0-9a-f]{64})/.exec(h||'');
+  if(mt){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}tokenLogin(mt[1]);return}
   if(/access_token=/.test(h)){const p=new URLSearchParams(h.slice(1));AT=p.get('access_token');try{sessionStorage.setItem('xt_adm',AT)}catch(e){}history.replaceState(null,'',location.pathname)}
   else{try{AT=sessionStorage.getItem('xt_adm')}catch(e){}}
   q('orn').innerHTML=ORN.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('');
