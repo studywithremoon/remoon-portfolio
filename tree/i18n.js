@@ -149,7 +149,7 @@ window.XT_LANG=lang;
 try{document.documentElement.lang=lang;document.documentElement.dir=lang==='en'?'ltr':'rtl'}catch(e){}
 /* كشف الدولة من السيرفر: بنستخدمها قبل أول رسم بدل ما نعمل reload */
 var ccP=null;
-try{window.XT_CC=fetch('https://remoon-geo.pages.dev/geo').then(function(r){return r.json()}).catch(function(){return null});
+try{window.XT_CC=window.XT_CC||fetch('https://remoon-geo.pages.dev/geo').then(function(r){return r.json()}).catch(function(){return null});
  ccP=window.XT_CC.then(function(j){var c=(j&&j.country)||'';if(c)LS.set('xt_cc',c);return c}).catch(function(){return ''})}catch(e){}
 function applyCC(c){if(manual||!c)return;
  /* بلد مش معروف (XX/T1/فراغ) أو VPN: منقلبش لغة الزائر بالإنجليزي، بنسيب تخمين المتصفح */
