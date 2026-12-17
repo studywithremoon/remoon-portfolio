@@ -29,7 +29,9 @@
   function sset(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
   function go(u) { try { location.replace(u); } catch (e) { location.href = u; } }
   function browserLang() { return (navigator.language || '').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en'; }
-  function langFor(c) { return c ? (AR.indexOf(c) >= 0 ? 'ar' : 'en') : browserLang(); }
+  // an Arabic browser always gets Arabic, whatever country the IP resolves to
+  // (VPN, roaming, travel). The country only decides for non-Arabic browsers.
+  function langFor(c) { if (browserLang() === 'ar') return 'ar'; return c ? (AR.indexOf(c) >= 0 ? 'ar' : 'en') : browserLang(); }
 
   // ---- country cache (7 days) -------------------------------------------------
   function ccGet() {
