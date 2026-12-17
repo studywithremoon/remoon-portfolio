@@ -3,6 +3,7 @@
    the page reads the newest date and shows it, so nothing has to be edited by hand. */
 (function () {
   var UPDATES = [
+    { d: '2026-12-17', ar: 'كورس وظائف بالعربي: من الـCV للمقابلة', en: 'A new Arabic job-search course: CV to interview', u: '/ra-k7f3q9/#/course/jobs' },
     { d: '2026-12-16', ar: 'بنك تمارين Excel: ١٠ تمارين بإجاباتهم', en: 'An Excel practice set: 10 exercises with answers', u: '/ra-k7f3q9/excel-practice/' },
     { d: '2026-12-14', ar: 'مراجعة متباعدة للفلاش كاردز', en: 'Spaced review for the flashcards', u: '/ra-k7f3q9/#/review' },
     { d: '2026-12-13', ar: 'نقل تقدمك لجهاز تاني برابط واحد', en: 'Move your progress to another device with one link', u: '/ra-k7f3q9/#/progress' },
