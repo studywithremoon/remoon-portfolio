@@ -8,8 +8,9 @@ const SESS_FNS={xt_admin_tree_phone:1,xt_admin_reset_list:1,xt_admin_gifts:1,xt_
 const ORN=[['sapphire','ياقوت أزرق — 80 جنيه'],['amethyst','ياقوت بنفسجي — 70 جنيه'],['emerald','زمرد — 50 جنيه'],['ruby','ياقوت أحمر — 120 جنيه'],['pinkpearl','لؤلؤ وردي — 60 جنيه'],['wreath','لؤلؤ ذهبي — 90 جنيه'],['crystal','ندفة كريستال — 150 جنيه'],['goldball','كرة ذهبية منقوشة — 100 جنيه'],['crown2','شجرة مرصعة — 200 جنيه']];
 const MSG={denied:'الجلسة خلصت — اكتب كلمة السر تاني',throttled:'اتقفل الدخول 10 دقايق بسبب محاولات غلط كتير',bad_pass:'كلمة السر غلط',no_pass:'مفيش كلمة سر معينة',weak:'كلمة السر لازم ٨ حروف أو أكتر',has_pass:'في كلمة سر موجودة',no_tree:'الشجرة مش موجودة',bad:'زينة غير معروفة',no_row:'مش موجود',already:'محذوفة أصلاً',locked_msgs:'الرسايل مقفولة لحد ١ يناير ٢٠٢٧',net:'مفيش اتصال — جرب تاني',unknown:'حصلت مشكلة — جرب تاني',notadmin:'الإيميل ده مش إيميل الأدمن',failed:'العملية مانجحتش — جرب تاني'};
 function say(t,ok){const m=q('msg');if(!m)return;m.textContent=t||'';m.className=ok?'ok':'er'}
-const sess=()=>{try{return sessionStorage.getItem('xt_adm_sess')||''}catch(e){return ''}};
-const setSess=(t)=>{try{t?sessionStorage.setItem('xt_adm_sess',t):sessionStorage.removeItem('xt_adm_sess')}catch(e){}};
+const SK='xt_adm_sess';
+const sess=()=>{try{const v=localStorage.getItem(SK)||'';const i=v.indexOf('|');if(i<0){if(v)localStorage.removeItem(SK);return ''}const t=v.slice(0,i),e=+v.slice(i+1);if(!t||!e||e<=Date.now()){localStorage.removeItem(SK);return ''}return t}catch(e){return ''}};
+const setSess=(t)=>{try{if(t)localStorage.setItem(SK,t+'|'+(Date.now()+90*864e5));else localStorage.removeItem(SK)}catch(e){}};
 function mkErr(code,extra){return {ok:false,code:code,msg:MSG[code]||MSG.unknown,extra:extra||null}}
 function normalize(j,opt){
   opt=opt||{};
@@ -54,7 +55,7 @@ const dts=(v)=>{const e=node('span','',dt(v));e.dir='ltr';return e};
 const dt=(v)=>{if(!v)return '—';try{const d=new Date(v),p=(n)=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}catch(e){return String(v)}}
 function node(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
 function busy(btn,on){if(!btn)return;if(on){btn.dataset.old=btn.textContent;btn.disabled=true;btn.textContent='…'}else{btn.disabled=false;if(btn.dataset.old){btn.textContent=btn.dataset.old;delete btn.dataset.old}}}
-function showTab(n){document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===n)));['msgs','nums','orn','tree','req','acct'].forEach(k=>{q('tab-'+k).hidden=(k!==n)});if(n==='msgs'&&!ROWS.length)loadMsgs();if(n==='nums'&&!NUMS.length)loadNums();if(n==='acct')T('acctSess','الجلسة شغالة ١٢ ساعة من آخر دخول. لو خلصت هتطلب كلمة السر تاني.')}
+function showTab(n){document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===n)));['msgs','nums','orn','tree','req','acct'].forEach(k=>{q('tab-'+k).hidden=(k!==n)});if(n==='msgs'&&!ROWS.length)loadMsgs();if(n==='nums'&&!NUMS.length)loadNums();if(n==='acct')T('acctSess','الجلسة شغالة ٩٠ يوم من آخر دخول. لو خلصت هتطلب كلمة السر تاني.')}
 function openPanel(){q('gate').hidden=true;q('panel').hidden=false;q('stats').hidden=false;showTab('msgs');loadStats();startAuto()}
 
 async function tokenLogin(t){
@@ -66,7 +67,7 @@ async function tokenLogin(t){
     const j=await res.json().catch(()=>null);
     if(res.ok&&typeof j==='string'){ if(tokOk(j))tok=j; else code=j; }
   }catch(e){}
-  if(tok){setSess(tok);openPanel();say('اتفتحت اللوحة',1);return}
+  if(tok){q('orn').innerHTML=ORN.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('');setSess(tok);openPanel();say('اتفتحت اللوحة',1);return}
   T('gTitle','دخول اللوحة');q('gInRow').hidden=false;q('pwRow').hidden=false;
   say(code==='locked'?MSG.throttled:'اللينك مش صالح أو اتلغى');
 }
@@ -78,6 +79,11 @@ function boot(){
   if(mt){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}tokenLogin(mt[1]);return}
   if(/access_token=/.test(h)){const p=new URLSearchParams(h.slice(1));AT=p.get('access_token');try{sessionStorage.setItem('xt_adm',AT)}catch(e){}history.replaceState(null,'',location.pathname)}
   else{try{AT=sessionStorage.getItem('xt_adm')}catch(e){}}
+  q('orn').innerHTML=ORN.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('');
+  if(!AT&&sess()){
+    rpc('xt_admin_all_msgs',{p_limit:1}).then(r=>{if(r.ok){openPanel();say('')}else{setSess('');T('who','');T('gTitle','دخول اللوحة');q('gInRow').hidden=false;q('pwRow').hidden=false;say('الجلسة خلصت — ادخل من جديد')}});
+    return;
+  }
   q('orn').innerHTML=ORN.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('');
   q('gInRow').hidden=false;q('pwRow').hidden=true;q('pSetRow').hidden=true;
   const j=AT?jw():null;
