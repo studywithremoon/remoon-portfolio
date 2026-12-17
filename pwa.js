@@ -49,6 +49,7 @@
   function hide() {
     if (btn && btn.parentNode) btn.parentNode.removeChild(btn);
     btn = null;
+    try { document.documentElement.classList.remove('re-pill'); } catch (e) {}
   }
 
   function show() {
@@ -66,6 +67,7 @@
         '.re-install svg{width:16px;height:16px;flex:0 0 auto;color:#c9a961}' +
         '.re-install .x{margin-inline-start:2px;opacity:.55;font-weight:400;font-size:15px;padding:0 2px}' +
         '.re-install .x:hover{opacity:1}' +
+        'html.re-pill{padding-bottom:66px}' +
         '@media print{.re-install{display:none!important}}';
       document.head.appendChild(css);
 
@@ -99,6 +101,8 @@
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); install(e); }
       });
       document.body.appendChild(btn);
+      /* keep the end of the page clear of the pill */
+      try { document.documentElement.classList.add('re-pill'); } catch (e) {}
     } catch (e) { btn = null; }
   }
 
