@@ -10,6 +10,8 @@
   window.__tsInstall = 1;
 
   var KEY = 'ts-install-dismissed';
+  var EN = (function () { try { return (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0; } catch (e) { return false; } })();
+  var LBL = EN ? { install: 'Install app', dismiss: 'Dismiss' } : { install: 'ثبّت التطبيق', dismiss: 'إخفاء' };
   var btn = null;
   var deferred = null;
 
@@ -52,11 +54,11 @@
       btn.className = 'ts-install';
       btn.setAttribute('role', 'button');
       btn.setAttribute('tabindex', '0');
-      btn.setAttribute('aria-label', 'ثبّت تطبيق Today Skill');
+      btn.setAttribute('aria-label', EN ? 'Install the Today Skill app' : 'ثبّت تطبيق Today Skill');
       btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
         'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/>' +
-        '<path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span>ثبّت التطبيق</span>' +
-        '<span class="x" role="button" tabindex="0" aria-label="إخفاء">×</span>';
+        '<path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span>' + LBL.install + '</span>' +
+        '<span class="x" role="button" tabindex="0" aria-label="' + LBL.dismiss + '">×</span>';
 
       btn.addEventListener('click', function (e) {
         try {
