@@ -74,7 +74,7 @@ body.has3d .hero .bgfx{display:none}
 .eyebrow:before{content:"";width:46px;height:1px;background:rgba(201,169,97,.5);display:block}
 h1.name{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(84px,11.4vw,184px);
   line-height:.9;letter-spacing:-.012em;margin:0;direction:ltr;unicode-bidi:isolate;text-align:start}
-h1.name .ln{display:block}
+h1.name .ln-ar{display:block;font-size:inherit}
 h1.name .w{display:inline-block;white-space:nowrap}
 h1.name i{font-style:normal;display:inline-block;
   background-image:linear-gradient(178deg,#fbf1d8 0%,#efd9a8 28%,#dcbe83 52%,#c9a961 72%,#9d7a37 100%);
@@ -397,8 +397,8 @@ footer .row2{border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:1
     <div class="inner">
       <div class="wrap">
         <p class="eyebrow">بورتفوليو</p>
-        <h1 class="name" id="name"><span class="ln">Remoon Esam</span></h1>
-                <p class="hero-id" data-en="Remoon Esam, 19, a student at the Faculty of Management, Economics and Political Science at Lotus University, available for new projects.">ريمون عصام، ١٩ سنة، طالب في كلية الإدارة والاقتصاد والعلوم السياسية بجامعة اللوتس، متاح لمشاريع جديدة</p>
+        <h1 class="name" id="name"><span class="ln-ar">ريمون عصام — مصمم مواقع</span></h1>
+                <p class="hero-id" data-en="Remoon Esam — an Egyptian web designer and developer. He builds fast Arabic websites for phones; all his work is live at remoon.is-a.dev.">ريمون عصام — مصمم ومطور مواقع مصري. يبني مواقع عربية سريعة على الموبايل، وشغله كله منشور على remoon.is-a.dev.</p>
         <div class="rule"></div>
         <p class="lead">أصمّم وأبني مواقع عربية للمحلات والمشاريع الصغيرة. كل اللي تحت شغّال على النت الآن.</p>
         <div class="links">
@@ -532,6 +532,10 @@ footer .row2{border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:1
 #learn .learn-d{display:block;font-size:15px;line-height:1.85;opacity:.78;max-width:62ch}
 #learn .learn-go{display:inline-block;margin-top:16px;font-size:13.5px;color:var(--gold)}
 @media(max-width:560px){#learn .learn{padding:20px 18px 18px;border-radius:16px}#learn .learn-d{font-size:14px}}
+
+/* Arabic h1: the Latin display face breaks Arabic joining — use an Arabic face, no letter-spacing */
+h1.name,h1.name .ln-ar{font-family:'Amiri','IBM Plex Sans Arabic',Georgia,serif;font-size:clamp(30px,8.6vw,52px);line-height:1.38;letter-spacing:normal;word-spacing:normal;text-align:center;white-space:normal}
+h1.name .ln{display:block}
 </style>
 <section class="sec" id="learn">
   <div class="wrap">
@@ -554,7 +558,7 @@ footer .row2{border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:1
       <a class="btn ghost mag" href="https://www.linkedin.com/in/remoon-esam" target="_blank" rel="noopener">LinkedIn</a><a class="btn ghost mag" href="https://www.instagram.com/remoon_esam" target="_blank" rel="noopener">Instagram</a>
     </div>
     <p class="visits" style="margin:8px 0 0;font-size:13px;opacity:.72">زيارات الموقع لحد دلوقتي: <b style="font-weight:600;color:inherit;font-size:inherit"><bdi id="pvnum" data-fb="89000" style="font:inherit;color:inherit">89,000+</bdi></b></p>
-    <div class="row2"><span><bdi data-en="© 2026 Remoon Esam. All rights reserved.">© 2026 Remoon Esam. All rights reserved.</bdi> · <a href="/rights/">الحقوق والاستخدام</a></span><span><a href="/portfolio/">البورتفوليو</a> · <a href="/work/">أعمالي</a> <a href="/sites/">المواقع</a> · <a href="/cv/">السيرة</a> · <a href="/?lang=en">English</a></span></div>
+    <div class="row2"><span><bdi data-en="© 2026 Remoon Esam. All rights reserved.">© 2026 Remoon Esam. All rights reserved.</bdi> · <a href="/rights/">الحقوق والاستخدام</a></span><span><a href="/remoon-esam/">ريمون عصام</a> · <a href="/portfolio/">البورتفوليو</a> · <a href="/work/">أعمالي</a> <a href="/sites/">المواقع</a> · <a href="/cv/">السيرة</a> · <a href="/?lang=en">English</a></span></div>
     <span class="legal-links"><a href="/privacy/">الخصوصية</a> · <a href="/terms/">الشروط</a> · <a href="/licenses/">التراخيص</a></span>
   </div>
 <p class="rx-credit" dir="rtl">تصميم وتطوير: <a href="https://remoon.is-a.dev/remoon-esam/" target="_blank" rel="noopener">ريمون عصام</a></p></footer>
