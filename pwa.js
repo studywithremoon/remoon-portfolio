@@ -9,6 +9,9 @@
   window.__rePwa = 1;
 
   var KEY = 're-install-dismissed';
+  /* Demo samples and internal tool pages are shown to clients as a preview of their own site;
+     an "install this app" pill there is noise, so those paths never get it. */
+  var SKIP_PATH = /^\/(demo-|d-|c-|term1|ra-k7f3q9|tree|pos-preview|kb0e9da15|x7ba5c0db|own-|pf-|mozakra)/;
   var btn = null;
   var deferred = null;
 
@@ -50,6 +53,7 @@
 
   function show() {
     if (btn || dismissed() || isStandalone()) return;
+    try { if (SKIP_PATH.test(location.pathname)) return; } catch (e) {}
     try {
       var css = document.createElement('style');
       css.textContent =
