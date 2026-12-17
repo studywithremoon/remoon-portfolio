@@ -292,6 +292,90 @@ footer .eyebrow{color:var(--gold-2)}
 
 /* sticky cta */
 .sticky-cta{background:rgba(42,13,24,.96);border-top:1px solid rgba(231,197,136,.3)}
+
+/* ===== v5: full-bleed hero · packages · team · before/after · bolder type ===== */
+h2,.sec-head h2{font-size:clamp(32px,8.4vw,56px);line-height:1.12;letter-spacing:-.02em}
+.sec-head .sub{font-size:13.5px}
+h3{font-size:18px;letter-spacing:-.01em}
+
+/* hero full-bleed */
+.hero{position:relative;min-height:min(94svh,780px);display:flex;align-items:flex-end;background:#2A0D18;overflow:hidden;padding:0}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(26,7,14,.78) 0%,rgba(32,9,18,.38) 28%,rgba(42,13,24,.7) 68%,rgba(42,13,24,.97) 100%)}
+.hero-in{position:relative;z-index:2;width:100%;padding:clamp(70px,17vw,140px) 0 clamp(96px,14vw,72px)}
+.hero h1{font-size:clamp(44px,12.6vw,88px);line-height:1.06;text-shadow:0 3px 34px rgba(0,0,0,.42)}
+.hero .lede{font-size:clamp(15px,4.1vw,18px);max-width:30ch;color:rgba(255,246,238,.95);text-shadow:0 2px 14px rgba(0,0,0,.4)}
+.hero .eyebrow{color:var(--gold-2);text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.hero .trust{color:rgba(255,246,238,.85)}
+
+/* packages */
+#packages{background:linear-gradient(180deg,#FDF3E7,#F6E3D2)}
+.pkg-grid{display:grid;gap:16px}
+.pkg{position:relative;background:#fff;border:1px solid rgba(163,50,74,.18);border-radius:20px;padding:26px 20px 22px;
+  box-shadow:0 14px 34px rgba(94,27,46,.08);transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.pkg:hover{transform:translateY(-6px);box-shadow:0 26px 54px rgba(94,27,46,.17);border-color:rgba(194,86,107,.42)}
+.pkg h3{color:var(--burgundy);font-size:19px}
+.pkg-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;margin-top:10px;font-family:var(--head);font-size:42px;font-weight:700;color:var(--rose-deep);line-height:1}
+.pkg-price .cur{font-size:16px;color:#8A6420;font-family:'Cairo',sans-serif}
+.pkg-price b{font-family:'Cairo',sans-serif;font-size:9.5px;font-weight:600;letter-spacing:.1em;color:#8A6420;background:#F7E8C9;border:1px solid #EBD2A0;border-radius:999px;padding:3px 9px;margin-inline-start:6px}
+.pkg ul{list-style:none;margin:16px 0 20px;display:grid;gap:8px;font-size:12.5px;color:#6B4A52;line-height:1.75}
+.pkg li{display:flex;gap:8px;align-items:flex-start}
+.pkg li:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rose);margin-top:8px;flex:0 0 auto}
+.pkg .btn{width:100%}
+.pkg.top{background:linear-gradient(170deg,#5E1B2E,#7C2542);border-color:rgba(231,197,136,.45);box-shadow:0 24px 54px rgba(94,27,46,.3)}
+.pkg.top h3{color:#FDF3E7}
+.pkg.top .pkg-price{color:var(--gold-2)}
+.pkg.top ul{color:rgba(251,239,226,.9)}
+.pkg.top li:before{background:var(--gold-2)}
+.pkg.top .btn{background:linear-gradient(120deg,#E7C588,#D9AE6B);color:#3A1220;border-color:transparent}
+.pkg-badge{position:absolute;top:-11px;inset-inline-start:20px;background:linear-gradient(120deg,#E7C588,#D9AE6B);color:#3A1220;font-size:10px;font-weight:700;letter-spacing:.08em;padding:5px 11px;border-radius:999px;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.pkg-note{margin-top:18px;font-size:11.5px;color:#7A555C;text-align:center;line-height:1.9}
+
+/* team */
+#team{background:linear-gradient(180deg,#F8E9DE,#F1D9CD)}
+.team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tm{background:#fff;border:1px solid rgba(163,50,74,.14);border-radius:18px;overflow:hidden;box-shadow:0 12px 28px rgba(94,27,46,.07);transition:transform .35s ease,box-shadow .35s ease}
+.tm:hover{transform:translateY(-4px);box-shadow:0 22px 46px rgba(94,27,46,.15)}
+.tm-img{overflow:hidden;background:#EFDDD3}
+.tm-img img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center 32%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.tm:hover .tm-img img{transform:scale(1.06)}
+.tm h3{font-size:15.5px;padding:12px 12px 0;color:var(--burgundy)}
+.tm p{font-size:11.5px;color:#7A555C;padding:4px 12px 14px;line-height:1.85}
+
+/* before / after */
+#results{background:linear-gradient(170deg,#5E1B2E,#3A1220)}
+#results .eyebrow{color:var(--gold-2)}
+#results .sec-head h2{color:#FDF3E7}
+#results .sec-head .sub{color:rgba(251,239,226,.82)}
+.ba-grid{display:grid;gap:18px}
+.ba-pair{display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:16px;overflow:hidden;border:1px solid rgba(231,197,136,.4);background:rgba(231,197,136,.4)}
+.ba figure{position:relative;margin:0;overflow:hidden}
+.ba img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 28%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.ba figure:hover img{transform:scale(1.05)}
+.ba figcaption{position:absolute;bottom:9px;inset-inline-start:9px;background:rgba(42,13,24,.85);color:#FDF3E7;font-size:10px;padding:4px 11px;border-radius:999px;border:1px solid rgba(231,197,136,.45)}
+.ba h3{margin-top:11px;font-size:15px;color:#FDF3E7;text-align:center;letter-spacing:0}
+
+/* sticky nav that darkens */
+.bar{transition:background .3s ease,box-shadow .3s ease,border-color .3s ease}
+.bar.scrolled{background:rgba(42,13,24,.95);border-bottom-color:rgba(231,197,136,.28);box-shadow:0 12px 32px rgba(0,0,0,.3)}
+.bar.scrolled .bname{color:#FDF3E7}
+.bar.scrolled .bsub{color:var(--gold-2)}
+
+/* reveal on scroll */
+html.js .reveal{opacity:0;transform:translateY(24px);animation:none;
+  transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1)}
+html.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html.js .reveal{opacity:1;transform:none;transition:none}}
+
+@media(min-width:760px){
+  .hero{min-height:min(88vh,820px)}
+  .pkg-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .team-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .ba-grid{grid-template-columns:1fr 1fr;gap:26px}
+  .tm h3{font-size:16.5px}
+}
 </style>
 </head>
 <body>
@@ -307,24 +391,19 @@ footer .eyebrow{color:var(--gold-2)}
 </div></header>
 
 <main id="top">
-<section class="hero"><div class="wrap">
-  <div class="hero-grid">
-    <div>
-      <p class="eyebrow">صالون تجميل</p>
-      <h1><span>إطلالتك</span><span class="foil">تفاصيلها هنا</span></h1>
-      <p class="lede">شعر، مكياج، بشرة، أظافر، وتجهيز عرايس. كل حاجة في مكان واحد، وبإيد متخصصة.</p>
-      <div class="actions">
-        <a class="btn" href="#book">احجزي موعدك</a>
-        <a class="btn line" href="#gallery">شوفي الشغل</a>
-      </div>
-      <div class="trust"><span>حجز مسبق</span><span>خدمات متكاملة</span><span>تجهيز عرايس</span></div>
+<section class="hero">
+  <div class="hero-bg"><picture><source media="(max-width:759px)" srcset="img/hero-full-700.webp"><img src="img/hero-full-1200.webp" width="1400" height="900" alt="داخل الصالون" fetchpriority="high" decoding="async"></picture></div>
+  <div class="hero-in"><div class="wrap">
+    <p class="eyebrow">صالون تجميل · القاهرة</p>
+    <h1><span>إطلالتك</span><span class="foil">تفاصيلها هنا</span></h1>
+    <p class="lede">شعر، مكياج، بشرة، أظافر، وتجهيز عرايس. كل حاجة في مكان واحد، وبإيد متخصصة.</p>
+    <div class="actions">
+      <a class="btn" href="#book">احجزي موعدك</a>
+      <a class="btn line" href="#gallery">شوفي الشغل</a>
     </div>
-    <div class="hero-shot">
-      <div class="arch"><picture><source media="(max-width:759px)" srcset="img/hero2-450.webp"><img src="img/hero2-900.webp" width="900" height="1350" alt="تصفيف شعر بإكسسوار" fetchpriority="high" decoding="async"></picture></div>
-      <div class="hero-badge"><b>6 أيام في الأسبوع</b>مواعيد مرنة من الصبح لبالليل</div>
-    </div>
-  </div>
-</div></section>
+    <div class="trust"><span>6 أيام في الأسبوع</span><span>خدمات متكاملة</span><span>تجهيز عرايس</span></div>
+  </div></div>
+</section>
 
 <section id="services"><div class="wrap">
   <div class="sec-head reveal">
@@ -344,6 +423,36 @@ footer .eyebrow{color:var(--gold-2)}
   </div>
 </div></section>
 
+<section id="packages"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="eyebrow">الباقات والأسعار</p>
+    <h2>باقات جاهزة</h2>
+    <p class="sub">ثلاث باقات مختصرة بتوضّح شكل التسعير في الموقع. الأرقام هنا نموذجية للعرض.</p>
+  </div>
+  <div class="pkg-grid reveal">
+    <article class="pkg">
+      <h3>الباقة الأساسية</h3>
+      <p class="pkg-price"><span class="cur">ج.م</span>350<b>سعر نموذجي</b></p>
+      <ul><li>سشوار وتصفيف</li><li>مكياج ناعم للنهار</li><li>استشارة سريعة للشعر</li></ul>
+      <a class="btn line" href="#book">اختاري الباقة</a>
+    </article>
+    <article class="pkg top">
+      <span class="pkg-badge">الأكثر طلبًا</span>
+      <h3>باقة المناسبات</h3>
+      <p class="pkg-price"><span class="cur">ج.م</span>850<b>سعر نموذجي</b></p>
+      <ul><li>مكياج سواريه كامل</li><li>تصفيف شعر مناسب للفستان</li><li>تركيب رموش</li><li>تثبيت مكياج لآخر الليل</li></ul>
+      <a class="btn" href="#book">اختاري الباقة</a>
+    </article>
+    <article class="pkg">
+      <h3>باقة العروس</h3>
+      <p class="pkg-price"><span class="cur">ج.م</span>2500<b>سعر نموذجي</b></p>
+      <ul><li>تجربة مكياج قبل اليوم</li><li>مكياج وتصفيف يوم الفرح</li><li>تعديل بعد الصور</li><li>متابعة على واتساب</li></ul>
+      <a class="btn line" href="#book">اختاري الباقة</a>
+    </article>
+  </div>
+  <p class="pkg-note">الأسعار والتفاصيل هنا نموذجية للعرض بس — الصالون هو اللي بيحدد الأسعار الفعلية والباقات النهائية.</p>
+</div></section>
+
 <section id="gallery"><div class="wrap">
   <div class="sec-head reveal">
     <p class="eyebrow">المعرض</p>
@@ -357,6 +466,44 @@ footer .eyebrow{color:var(--gold-2)}
     <figure><picture><source media="(max-width:759px)" srcset="img/g3-450.webp"><img src="img/g3-900.webp" width="900" height="1436" alt="أظافر مانيكير" loading="lazy" decoding="async"></picture><figcaption>أظافر</figcaption></figure>
     <figure><picture><source media="(max-width:759px)" srcset="img/g5-450.webp"><img src="img/g5-900.webp" width="900" height="1229" alt="عناية بالبشرة" loading="lazy" decoding="async"></picture><figcaption>بشرة</figcaption></figure>
     <figure class="wide"><picture><source media="(max-width:759px)" srcset="img/g1-450.webp"><img src="img/g1-900.webp" width="900" height="1600" alt="داخل الصالون" loading="lazy" decoding="async"></picture><figcaption>داخل الصالون</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="team"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="eyebrow">الفريق</p>
+    <h2>إيدين شغّالة</h2>
+    <p class="sub">أربع تخصصات بتشتغل مع بعض في نفس المكان. الأدوار دي نموذجية، والأسماء والصور بتتحدد من الصالون.</p>
+  </div>
+  <div class="team-grid reveal">
+    <article class="tm"><div class="tm-img"><picture><source media="(max-width:759px)" srcset="img/team-hair-450.webp"><img src="img/team-hair-900.webp" width="900" height="1200" alt="خبيرة شعر" loading="lazy" decoding="async"></picture></div><h3>خبيرة شعر</h3><p>قص وتصفيف وصبغات، واختيار الدرجة المناسبة للون البشرة.</p></article>
+    <article class="tm"><div class="tm-img"><picture><source media="(max-width:759px)" srcset="img/team-makeup-450.webp"><img src="img/team-makeup-900.webp" width="900" height="1200" alt="مكياج أرتست" loading="lazy" decoding="async"></picture></div><h3>مكياج أرتست</h3><p>مكياج ناعم للنهار وسواريه للخروج، بدرجات تناسب إضاءة الصور.</p></article>
+    <article class="tm"><div class="tm-img"><picture><source media="(max-width:759px)" srcset="img/team-skin-450.webp"><img src="img/team-skin-900.webp" width="900" height="1200" alt="أخصائية بشرة" loading="lazy" decoding="async"></picture></div><h3>أخصائية بشرة</h3><p>تنظيف وترطيب وروتين بسيط تقدر تكمل بيه في البيت.</p></article>
+    <article class="tm"><div class="tm-img"><picture><source media="(max-width:759px)" srcset="img/team-nails-450.webp"><img src="img/team-nails-900.webp" width="900" height="1200" alt="أخصائية أظافر" loading="lazy" decoding="async"></picture></div><h3>أخصائية أظافر</h3><p>مانيكير وبديكير وطلاء جل بلمسة نظيفة ومرتبة.</p></article>
+  </div>
+</div></section>
+
+<section id="results"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="eyebrow">قبل وبعد</p>
+    <h2>الفرق ببان</h2>
+    <p class="sub">صور توضيحية من مكتبة مجانية، مش عميلات الصالون. بتوضّح شكل القسم في الموقع النهائي.</p>
+  </div>
+  <div class="ba-grid reveal">
+    <div class="ba">
+      <div class="ba-pair">
+        <figure><img src="img/ba1-before-900.webp" width="900" height="1200" alt="قبل التصفيف" loading="lazy" decoding="async"><figcaption>قبل</figcaption></figure>
+        <figure><img src="img/ba1-after-900.webp" width="900" height="1200" alt="بعد التصفيف" loading="lazy" decoding="async"><figcaption>بعد</figcaption></figure>
+      </div>
+      <h3>قص وتصفيف</h3>
+    </div>
+    <div class="ba">
+      <div class="ba-pair">
+        <figure><img src="img/ba2-before-900.webp" width="900" height="1200" alt="قبل المكياج" loading="lazy" decoding="async"><figcaption>قبل</figcaption></figure>
+        <figure><img src="img/ba2-after-900.webp" width="900" height="1200" alt="بعد المكياج" loading="lazy" decoding="async"><figcaption>بعد</figcaption></figure>
+      </div>
+      <h3>مكياج</h3>
+    </div>
   </div>
 </div></section>
 
@@ -430,5 +577,5 @@ footer .eyebrow{color:var(--gold-2)}
 </div></footer>
 
 <div class="sticky-cta"><a class="btn" href="#book">احجزي موعدك</a></div>
-<script src="/protect.js?v=1" defer></script>
+<script src="ui.js?v=1" defer></script><script src="/protect.js?v=1" defer></script>
 </body></html>
