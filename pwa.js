@@ -1,0 +1,113 @@
+/* REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam. All rights reserved. */
+/* Install layer: manifest link, service worker, and an in-page install button.
+   The button only ever appears after beforeinstallprompt fires, and disappears when
+   the app is installed or the browser cannot install it. Nothing here blocks a page:
+   every step is wrapped, and a failure leaves the site exactly as it was. */
+(function () {
+  'use strict';
+  if (window.__rePwa) return;
+  window.__rePwa = 1;
+
+  var KEY = 're-install-dismissed';
+  var btn = null;
+  var deferred = null;
+
+  function isStandalone() {
+    try {
+      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+             window.navigator.standalone === true;
+    } catch (e) { return false; }
+  }
+
+  function ensureManifest() {
+    try {
+      if (document.querySelector('link[rel="manifest"]')) return;
+      var l = document.createElement('link');
+      l.rel = 'manifest';
+      l.href = '/manifest.webmanifest';
+      document.head.appendChild(l);
+    } catch (e) {}
+  }
+
+  function registerSW() {
+    try {
+      if (!('serviceWorker' in navigator)) return;
+      if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
+      });
+    } catch (e) {}
+  }
+
+  function dismissed() {
+    try { return sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; }
+  }
+
+  function hide() {
+    if (btn && btn.parentNode) btn.parentNode.removeChild(btn);
+    btn = null;
+  }
+
+  function show() {
+    if (btn || dismissed() || isStandalone()) return;
+    try {
+      var css = document.createElement('style');
+      css.textContent =
+        '.re-install{position:fixed;inset-inline-start:14px;bottom:14px;z-index:9000;display:flex;align-items:center;gap:8px;' +
+        'background:#0f0e12;color:#f2ede4;border:1px solid rgba(201,169,97,.55);border-radius:999px;' +
+        'padding:9px 14px 9px 12px;font:600 13.5px/1 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;' +
+        'box-shadow:0 10px 28px rgba(0,0,0,.45);cursor:pointer;direction:inherit}' +
+        '.re-install:hover{border-color:#c9a961}' +
+        '.re-install:focus-visible{outline:3px solid #c9a961;outline-offset:2px}' +
+        '.re-install svg{width:16px;height:16px;flex:0 0 auto;color:#c9a961}' +
+        '.re-install .x{margin-inline-start:2px;opacity:.55;font-weight:400;font-size:15px;padding:0 2px}' +
+        '.re-install .x:hover{opacity:1}' +
+        '@media print{.re-install{display:none!important}}';
+      document.head.appendChild(css);
+
+      btn = document.createElement('div');
+      btn.className = 're-install';
+      btn.setAttribute('role', 'button');
+      btn.setAttribute('tabindex', '0');
+      btn.setAttribute('aria-label', 'ثبّت التطبيق');
+      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/>' +
+        '<path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span>ثبّت التطبيق</span>' +
+        '<span class="x" role="button" tabindex="0" aria-label="إخفاء">×</span>';
+
+      function install(ev) {
+        if (ev && ev.target && ev.target.className === 'x') {
+          try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+          hide();
+          return;
+        }
+        if (!deferred) return;
+        var p = deferred;
+        deferred = null;
+        hide();
+        try {
+          p.prompt();
+          p.userChoice.then(function () { try { p = null; } catch (e) {} }).catch(function () {});
+        } catch (e) {}
+      }
+      btn.addEventListener('click', install);
+      btn.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); install(e); }
+      });
+      document.body.appendChild(btn);
+    } catch (e) { btn = null; }
+  }
+
+  try {
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferred = e;
+      show();
+    });
+    window.addEventListener('appinstalled', function () { deferred = null; hide(); });
+    if (isStandalone()) { /* already installed: never show */ }
+  } catch (e) {}
+
+  ensureManifest();
+  registerSW();
+})();
