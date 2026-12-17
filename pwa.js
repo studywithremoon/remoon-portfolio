@@ -27,6 +27,7 @@
 
   function ensureManifest() {
     try {
+      if (SKIP_PATH.test(location.pathname)) return;
       if (document.querySelector('link[rel="manifest"]')) return;
       var l = document.createElement('link');
       l.rel = 'manifest';
