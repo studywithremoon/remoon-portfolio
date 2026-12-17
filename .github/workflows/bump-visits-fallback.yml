@@ -8,6 +8,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - name: Replace fallback number
         run: |
           grep -rl '75,000+' --include=*.html . > /tmp/files.txt || true
@@ -15,7 +17,7 @@ jobs:
           while read -r f; do
             sed -i 's/data-fb="75000"/data-fb="89000"/g; s/>75,000+</>89,000+</g' "$f"
           done < /tmp/files.txt
-          grep -rl '75,000+' --include=*.html . | wc -l
+          echo "left: $(grep -rl '75,000+' --include=*.html . | wc -l)"
       - name: Guards
         run: |
           python3 .github/protect_guard.py check .
@@ -27,4 +29,5 @@ jobs:
           git add -A
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "visits: الرقم الاحتياطي في الفوتر 89,000+"
+          git pull --rebase origin main
           git push
