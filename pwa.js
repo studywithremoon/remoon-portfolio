@@ -53,9 +53,9 @@
     try {
       var css = document.createElement('style');
       css.textContent =
-        '.re-install{position:fixed;inset-inline-start:14px;bottom:14px;z-index:9000;display:flex;align-items:center;gap:8px;' +
+        '.re-install{position:fixed;inset-inline-start:14px;bottom:18px;z-index:9000;display:flex;align-items:center;gap:8px;' +
         'background:#0f0e12;color:#f2ede4;border:1px solid rgba(201,169,97,.55);border-radius:999px;' +
-        'padding:9px 14px 9px 12px;font:600 13.5px/1 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;' +
+        'padding:9px 14px 9px 12px;font:600 13px/1 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;' +
         'box-shadow:0 10px 28px rgba(0,0,0,.45);cursor:pointer;direction:inherit}' +
         '.re-install:hover{border-color:#c9a961}' +
         '.re-install:focus-visible{outline:3px solid #c9a961;outline-offset:2px}' +
