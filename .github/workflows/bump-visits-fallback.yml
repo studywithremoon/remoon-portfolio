@@ -1,0 +1,30 @@
+name: bump-visits-fallback
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Replace fallback number
+        run: |
+          grep -rl '75,000+' --include=*.html . > /tmp/files.txt || true
+          echo "files: $(wc -l < /tmp/files.txt)"
+          while read -r f; do
+            sed -i 's/data-fb="75000"/data-fb="89000"/g; s/>75,000+</>89,000+</g' "$f"
+          done < /tmp/files.txt
+          grep -rl '75,000+' --include=*.html . | wc -l
+      - name: Guards
+        run: |
+          python3 .github/protect_guard.py check .
+          python3 .github/copy_guard.py
+      - name: Commit and push
+        run: |
+          git config user.name "remoon-site"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "visits: الرقم الاحتياطي في الفوتر 89,000+"
+          git push
