@@ -130,6 +130,11 @@ footer b{color:var(--cream);font-weight:600}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 html.js .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.orb,.wave i,.voice-demo i{animation:none}}
+
+#promises{background:linear-gradient(180deg,var(--ink-2),#081018)}
+.promise-grid{display:grid;gap:16px}
+@media(min-width:720px){.promise-grid{grid-template-columns:repeat(3,1fr)}}
+#promises .card{background:linear-gradient(170deg,rgba(31,191,155,.12),rgba(255,255,255,.03))}
 </style>
 </head><body id="top">
 
@@ -207,6 +212,33 @@ html.js .reveal.in{opacity:1;transform:none}
   </div>
 </section>
 
+
+<section id="promises">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">وعود ذكي</p>
+      <h2>ثلاث حاجات وعدنا بيها من الأول</h2>
+      <p class="lead">دي مش مميزات إضافية، دي أساس المنتج نفسه.</p>
+    </div>
+    <div class="promise-grid">
+      <article class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3.5 4.5 7v5.5c0 4.2 3.1 7.4 7.5 8.5 4.4-1.1 7.5-4.3 7.5-8.5V7L12 3.5Z"/><path d="m8.8 12.2 2.3 2.3 4.3-4.6"/></svg></div>
+        <h3>مجاني بالكامل</h3>
+        <p>مفيش اشتراك ولا نسخة مدفوعة. ذكي هيكون مجاني كله، من أوله لآخره.</p>
+      </article>
+      <article class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 16 0"/><path d="M4 12c3-2 5-3 8-3s5 1 8 3"/><circle cx="12" cy="17" r="2.2"/></svg></div>
+        <h3>من غير حدود</h3>
+        <p>مفيش حد أقصى للاستخدام اليومي. تتكلم معاه قد ما تحب، من غير عدّاد.</p>
+      </article>
+      <article class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 8.5a15 15 0 0 1 18 0"/><path d="M6 12a10.5 10.5 0 0 1 12 0"/><path d="M9 15.5a6 6 0 0 1 6 0"/><circle cx="12" cy="19" r="1.6"/><path d="m3.5 3.5 17 17"/></svg></div>
+        <h3>بيشتغل من غير نت</h3>
+        <p>الردود الأساسية والمنبهات شغالة أوفلاين، حتى لو النت قطع أو مفيش شبكة.</p>
+      </article>
+    </div>
+  </div>
+</section>
 <section id="soon">
   <div class="wrap">
     <div class="soon-box reveal">
@@ -228,7 +260,7 @@ html.js .reveal.in{opacity:1;transform:none}
   <div class="wrap">
     <span class="mark"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="3.4"/></svg></span>
     <p><b>ذكي</b> — مساعد شخصي على الموبايل، بصوت مصري. الصفحة دي للتعريف قبل الإطلاق.</p>
-    <div class="foot-links"><a href="#features">المميزات</a><a href="#soon">قريبًا</a></div>
+    <div class="foot-links"><a href="#features">المميزات</a><a href="#promises">الوعود</a><a href="#soon">قريبًا</a></div>
     <p class="rx-credit">تصميم وتطوير: <a href="https://remoon.is-a.dev/remoon-esam/">ريمون عصام</a> · © 2026</p>
   </div>
 </footer>
