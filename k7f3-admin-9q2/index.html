@@ -1,0 +1,181 @@
+<!-- © 2026 Remoon Esam — Egypt. All rights reserved. Unauthorized copying, reuse or redistribution is prohibited. -->
+<!doctype html><html lang="ar" dir="rtl"><head><meta name="author" content="Remoon Esam"><meta name="copyright" content="© 2026 Remoon Esam. All rights reserved."><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://gneyvisgmyjxslpcnflj.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="/protect.css?v=3"><link rel="icon" href="data:,"><title>لوحة التحكم — شجرة الأمنيات</title>
+<style>
+:root{--bg:#04120d;--card:#ffffff0a;--gold:#e9cf93;--cream:#f6efe2;--line:#e9cf9366;--dim:#9db3a8;--ok:#bfeccd;--er:#ffb3b3}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Cairo,system-ui,"Segoe UI",Tahoma,sans-serif;color:var(--cream);background:radial-gradient(90% 70% at 50% 20%,#0f3a2a,#04120d 75%);padding:18px 14px 28px}
+.wrap{width:100%;max-width:760px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}
+.hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;min-width:0}
+h1{margin:0;font-size:1.35rem;color:var(--gold)}
+.who{font-size:.78rem;opacity:.75;direction:ltr;margin-inline-start:auto;max-width:100%;min-width:0;overflow-wrap:anywhere;word-break:break-all}
+.stats{display:flex;flex-wrap:wrap;gap:8px;width:100%;min-width:0}
+.stat{flex:1 1 84px;min-width:0;border:1px solid var(--line);border-radius:14px;padding:8px 10px;background:var(--card);text-align:center}
+.stat b{display:block;font-size:1.15rem;color:var(--gold);direction:ltr}
+.stat span{font-size:.7rem;opacity:.7}
+.card{border:1px solid var(--line);border-radius:22px;padding:18px 15px;background:var(--card)}
+h2{margin:0 0 4px;color:var(--gold);font-size:1.1rem}
+p.hint{margin:0 0 12px;font-size:.82rem;opacity:.7;line-height:1.7}
+label{display:block;margin:12px 0 6px;color:var(--gold);font-size:.85rem}
+input,select,button{font:inherit;font-size:1rem}
+input,select{width:100%;color:#fff;background:#0000003a;border:1px solid #ffffff2a;border-radius:14px;padding:12px}
+select option{color:#000}
+input[type=search]{padding:12px}
+.btn{width:100%;margin-top:12px;border:0;border-radius:999px;padding:14px;font-weight:600;color:#2b2210;background:linear-gradient(180deg,#fffaf0,#efe3cb);cursor:pointer}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:#3a3a3a;color:var(--gold)}
+.btn.sm{width:auto;margin:0;padding:7px 14px;font-size:.82rem}
+.row2{display:flex;gap:8px;flex-wrap:wrap;min-width:0}
+.row2>*{flex:1 1 120px;min-width:0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:#ffffff08;color:var(--cream);border-radius:999px;padding:9px 14px;font-size:.86rem;cursor:pointer;white-space:nowrap}
+.tab[aria-selected=true]{background:var(--gold);color:#2b2210;font-weight:700;border-color:var(--gold)}
+#msg{margin-top:4px;min-height:1.4em;text-align:center;font-size:.9rem;line-height:1.6}
+#msg.ok{color:var(--ok)}#msg.er{color:var(--er)}
+.list{display:grid;gap:8px;margin-top:10px}
+.item{border:1px solid #ffffff1f;border-radius:14px;padding:10px 12px;background:#ffffff06}
+.item.gone{opacity:.45}
+.item .top{display:flex;justify-content:space-between;gap:8px;font-size:.86rem}
+.item .top b{font-weight:600}
+.item .meta{font-size:.72rem;opacity:.65;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.item .meta span[dir=ltr]{direction:ltr;unicode-bidi:embed;opacity:.85}
+.item .body{margin:6px 0 0;font-size:.9rem;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+.item .body.clip{max-height:4.8em;overflow:hidden}
+.item .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:.76rem}
+.item .foot a{color:var(--gold);direction:ltr;text-decoration:none}
+.item a{color:var(--gold);text-decoration:none}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.tools .count{font-size:.8rem;opacity:.7;margin-inline-start:auto}
+.pager{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:12px;font-size:.85rem}
+.pager button{border:1px solid var(--line);background:#ffffff08;color:var(--cream);border-radius:999px;padding:7px 14px;cursor:pointer}
+.pager button:disabled{opacity:.35;cursor:default}
+.ft{text-align:center;font-size:.64rem;letter-spacing:.04em;opacity:.45;line-height:1.6;margin-top:8px}
+.ft .rx-credit{font-size:.62rem;margin:2px 0 0}
+.ft a{color:inherit}
+[hidden]{display:none!important}
+@media(max-width:520px){.tabs{flex-wrap:wrap;overflow:visible}.tab{flex:1 1 auto;text-align:center}}
+@media(max-width:420px){h1{font-size:1.15rem}.card{padding:15px 12px}.stat b{font-size:1rem}.who{flex:1 1 100%;text-align:left;margin:0}.item .top{flex-wrap:wrap}}
+</style></head><body>
+<div class="wrap">
+<header class="hd"><h1>لوحة التحكم</h1><div class="who" id="who"></div><div class="stats" id="stats" hidden></div></header>
+
+<div class="card" id="gate">
+  <h2 id="gTitle">دخول اللوحة</h2>
+  <p class="hint" id="gHint">اللوحة خاصة. الدخول بحساب جوجل الأدمن، وبعدها كلمة السر.</p>
+  <div id="gInRow" hidden><button class="btn" id="gIn">دخول الأدمن بجوجل</button></div>
+  <div id="pwRow" hidden>
+    <label for="pw">كلمة سر اللوحة</label>
+    <input id="pw" type="password" dir="ltr" autocomplete="current-password" placeholder="كلمة السر">
+    <button class="btn" id="pGo">دخول</button>
+    <button class="btn ghost" id="pForgot">نسيت كلمة السر</button>
+    <div id="pResetRow" hidden>
+      <label for="pr1">كلمة سر جديدة (٨ حروف أو أكتر)</label>
+      <input id="pr1" type="password" dir="ltr" autocomplete="new-password">
+      <input id="pr2" type="password" dir="ltr" autocomplete="new-password" placeholder="تأكيد كلمة السر" style="margin-top:8px">
+      <button class="btn" id="pReset">احفظ كلمة السر الجديدة</button>
+    </div>
+  </div>
+  <div id="pSetRow" hidden>
+    <label for="pw1">اعمل كلمة سر للوحة (أول مرة — ٨ حروف أو أكتر)</label>
+    <input id="pw1" type="password" dir="ltr" autocomplete="new-password">
+    <input id="pw2" type="password" dir="ltr" autocomplete="new-password" placeholder="تأكيد كلمة السر" style="margin-top:8px">
+    <button class="btn" id="pSet">احفظ وادخل</button>
+  </div>
+</div>
+
+<main id="panel" hidden>
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="msgs" aria-selected="true">الرسايل</button>
+    <button class="tab" role="tab" data-tab="nums" aria-selected="false">الأرقام</button>
+    <button class="tab" role="tab" data-tab="orn" aria-selected="false">الزينة</button>
+    <button class="tab" role="tab" data-tab="tree" aria-selected="false">الشجرة</button>
+    <button class="tab" role="tab" data-tab="req" aria-selected="false">الطلبات</button>
+    <button class="tab" role="tab" data-tab="acct" aria-selected="false">الحساب</button>
+  </nav>
+
+  <section class="card" id="tab-msgs">
+    <h2>الرسايل</h2>
+    <p class="hint">كل اللي اتكتب على كل الأشجار. الرسايل نفسها بتتفتح للزوار أول يناير ٢٠٢٧، ودي شاشتك إنت.</p>
+    <input id="q" type="search" placeholder="دوّر: اسم، كود شجرة، صاحب شجرة، رقم، نص رسالة" autocomplete="off">
+    <div class="row2" style="margin-top:8px">
+      <select id="fKind"><option value="all">كل الرسايل</option><option value="voice">فيها صوت</option><option value="text">نص بس</option><option value="hidden">المحذوفة</option></select>
+      <select id="fTree"><option value="">كل الأشجار</option></select>
+    </div>
+    <div class="tools">
+      <button class="btn sm ghost" id="mReload">تحديث</button>
+      <button class="btn sm ghost" id="mCsv">تصدير CSV</button>
+      <label style="margin:0;display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--cream);opacity:.8"><input type="checkbox" id="mAuto" style="width:auto;margin:0" checked> تحديث تلقائي</label>
+      <span class="count" id="mCount"></span>
+    </div>
+    <div class="list" id="mList"></div>
+    <div class="pager" id="mPager" hidden><button id="mPrev">السابق</button><span id="mPage"></span><button id="mNext">التالي</button></div>
+  </section>
+
+  <section class="card" id="tab-nums" hidden>
+    <h2>الأرقام</h2>
+    <p class="hint">كل رقم اتساب على الشجرة، بعدد الهدايا وآخر مرة. دوس على الرقم يفتح واتساب.</p>
+    <div class="tools"><button class="btn sm ghost" id="nReload">تحديث</button><button class="btn sm ghost" id="nCsv">تصدير CSV</button><span class="count" id="nCount"></span></div>
+    <div class="list" id="nList"></div>
+  </section>
+
+  <section class="card" id="tab-orn" hidden>
+    <h2>تفعيل الزينة PRO</h2>
+    <p class="hint">اكتب كود الشجرة أو لينكها، اختار الزينة، ودوس فعّل.</p>
+    <label for="tr">كود الشجرة أو لينكها</label>
+    <input id="tr" placeholder="مثلاً: MQW92RNX" dir="ltr" autocapitalize="characters">
+    <label for="orn">الزينة</label>
+    <select id="orn"></select>
+    <div class="row2" style="margin-top:12px"><button class="btn" id="go">فعّل</button><button class="btn ghost" id="lock">شيل الزينة</button></div>
+  </section>
+
+  <section class="card" id="tab-tree" hidden>
+    <h2>الشجرة</h2>
+    <p class="hint">إخفاء أسماء المُهدين عن الزوار، ونقل ملكية الشجرة لإيميل جوجل.</p>
+    <label for="ht">كود الشجرة</label>
+    <input id="ht" dir="ltr" autocapitalize="characters" placeholder="4LV6MHLK">
+    <div class="row2" style="margin-top:12px"><button class="btn" id="hOn">اخفِ الأسماء</button><button class="btn ghost" id="hOff">أظهر الأسماء</button></div>
+    <hr style="border:0;border-top:1px solid #ffffff14;margin:18px 0">
+    <label for="rt">كود الشجرة (نقل الملكية)</label>
+    <input id="rt" dir="ltr" autocapitalize="characters" placeholder="MQW92RNX">
+    <label for="re">إيميل جوجل الجديد للمالك</label>
+    <input id="re" type="email" dir="ltr" placeholder="name@gmail.com">
+    <label for="rc">اكتب كود الشجرة تاني للتأكيد</label>
+    <input id="rc" dir="ltr" autocapitalize="characters" placeholder="MQW92RNX">
+    <button class="btn" id="rGo">انقل الملكية</button>
+    <hr style="border:0;border-top:1px solid #ffffff14;margin:18px 0">
+    <label for="ptt">رقم صاحب الشجرة</label>
+    <input id="ptt" dir="ltr" autocapitalize="characters" placeholder="MQW92RNX">
+    <button class="btn ghost" id="ptGo">اعرض الرقم</button>
+    <div id="ptOut" style="margin-top:10px;font-size:.85rem"></div>
+    <hr style="border:0;border-top:1px solid #ffffff14;margin:18px 0">
+    <label for="gt">اقرأ رسايل شجرة بالكود</label>
+    <input id="gt" dir="ltr" autocapitalize="characters" placeholder="MQW92RNX">
+    <button class="btn ghost" id="gGo">اقرأ الرسايل</button>
+    <div id="gifts" class="list"></div>
+  </section>
+
+  <section class="card" id="tab-req" hidden>
+    <h2>طلبات استرجاع الحساب</h2>
+    <p class="hint">اللي طلبوا يرجعوا شجرتهم. بعد ما تخلص، دوس «شيل الطلب».</p>
+    <div class="tools"><button class="btn sm ghost" id="rrGo">اعرض الطلبات</button><span class="count" id="rrCount"></span></div>
+    <div class="list" id="rrOut"></div>
+  </section>
+
+  <section class="card" id="tab-acct" hidden>
+    <h2>الحساب</h2>
+    <p class="hint" id="acctSess"></p>
+    <label for="pwo">كلمة السر الحالية</label>
+    <input id="pwo" type="password" dir="ltr" autocomplete="current-password">
+    <label for="pwn">كلمة السر الجديدة (٨ حروف أو أكتر)</label>
+    <input id="pwn" type="password" dir="ltr" autocomplete="new-password">
+    <button class="btn" id="pCh">غيّر كلمة السر</button>
+    <button class="btn ghost" id="pOut">اخرج من اللوحة</button>
+  </section>
+</main>
+
+<div id="msg" role="status"></div>
+<footer class="ft"><span dir="ltr">© 2026 Remoon Esam — Egypt</span><p class="rx-credit" dir="rtl">تصميم وتطوير: <a href="https://remoon.is-a.dev/" target="_blank" rel="noopener">ريمون عصام</a></p></footer>
+</div>
+<script src="admin.js"></script>
+<script src="/protect.js?v=1" defer></script>
+</body></html>
