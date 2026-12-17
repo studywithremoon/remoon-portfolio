@@ -1,0 +1,21 @@
+{
+  "id": "/ra-k7f3q9/",
+  "name": "Today Skill — كورسات مجانية بالعربي",
+  "short_name": "Today Skill",
+  "description": "كورسات مجانية بالعربي المبسّط في Excel وتحليل البيانات وPower BI وSQL وPython والتصميم والعمل الحر.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/ra-k7f3q9/",
+  "scope": "/ra-k7f3q9/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b0910",
+  "theme_color": "#0b0910",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-192-maskable.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
