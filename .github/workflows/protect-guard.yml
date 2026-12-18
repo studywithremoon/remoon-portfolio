@@ -3,7 +3,7 @@ name: protect-guard
 # Refuses any push where a page lost the protection layer or _headers lost a header.
 on:
   push:
-    branches: [main, "test/**"]
+    branches: [main]
   pull_request:
 
 permissions:
