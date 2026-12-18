@@ -659,11 +659,23 @@
   const loadScript = src => new Promise((resolve, reject) => {
     if (loaded[src]) return loaded[src].then(resolve, reject);
     loaded[src] = new Promise((res, rej) => {
-      const s = document.createElement('script');
-      s.src = src;
-      s.onload = res;
-      s.onerror = () => rej(new Error('مش قادرين نحمّل ' + src));
-      document.head.appendChild(s);
+      let attempt = 0;
+      const tryOnce = () => {
+        const s = document.createElement('script');
+        s.src = attempt ? src + (src.indexOf('?') < 0 ? '?' : '&') + 'r=' + attempt + '-' + Date.now() : src;
+        let done = false;
+        const timer = setTimeout(() => { if (done) return; done = true; s.remove(); next(); }, 15000);
+        const next = () => {
+          attempt++;
+          if (attempt < 3) { setTimeout(tryOnce, 500 * attempt); return; }
+          delete loaded[src];
+          rej(new Error('مش قادرين نحمّل ' + src + ' — اتأكد من النت وحاول تاني'));
+        };
+        s.onload = () => { if (done) return; done = true; clearTimeout(timer); res(); };
+        s.onerror = () => { if (done) return; done = true; clearTimeout(timer); s.remove(); next(); };
+        document.head.appendChild(s);
+      };
+      tryOnce();
     });
     loaded[src].then(resolve, reject);
   });
