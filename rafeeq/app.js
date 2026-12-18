@@ -2404,6 +2404,35 @@
   }
   function askMaleVoice() { return askArVoices().find(v => ASK_MALE.test(v.name)) || null; }
   function askVoicePref() { try { return localStorage.getItem('rafeeq.voice') || ''; } catch (e) { return ''; } }
+  /* اختيار واحد للصوت في كل حتة: المحفوظ ← الراجل ← أي صوت عربي (مع علم إنه مش راجل) */
+  function askPickVoice() {
+    const pref = askVoicePref();
+    if (pref) { const c = askArVoices().find(v => v.name === pref); if (c) return { v: c, kind: 'pref' }; }
+    const male = askMaleVoice();
+    if (male) return { v: male, kind: 'male' };
+    const any = askArVoice();
+    return any ? { v: any, kind: 'any' } : { v: null, kind: 'none' };
+  }
+  /* آيفون ساعات بيأخر ظهور صوت Majed — محاولة واحدة كفاية بعد voiceschanged */
+  /* استنى voiceschanged دايمًا (حتى لو فيه أصوات تانية ظاهرة)، لأن Majed على آيفون بيوصل متأخر */
+  function askWaitVoices(ms) {
+    return new Promise(res => {
+      let done = false;
+      const fin = () => { if (done) return; done = true; res(); };
+      try { speechSynthesis.addEventListener('voiceschanged', fin, { once: true }); } catch (e) {}
+      setTimeout(fin, ms || 1200);
+    });
+  }
+  async function askPickVoiceWithRetry() {
+    const p1 = askPickVoice();
+    if (p1.kind === 'male' || p1.kind === 'pref') return p1;
+    await askWaitVoices(1200);
+    const p2 = askPickVoice();
+    if (p2.kind === 'male' || p2.kind === 'pref') return p2;
+    return p2.v ? p2 : p1;
+  }
+  const ASK_NO_MALE = ['مفيش صوت عربي راجل على الجهاز ده، فبنقرا بأقرب صوت عربي متاح. تقدر تختار صوت تاني من «حسابي» ← صوت الشرح، أو تضيف صوت راجل من إعدادات الجهاز.',
+                       'No male Arabic voice on this device, so reading with the closest Arabic voice. Pick another in Profile → Explanation voice, or add a male voice in device settings.'];
   function askSpeed() { const v = parseFloat(localStorage.getItem('rafeeq.speed') || ''); return isFinite(v) && v >= 0.8 && v <= 1.6 ? v : 1.2; }
   function askSetSpeed(v) { try { localStorage.setItem('rafeeq.speed', String(v)); } catch (e) {} }
   function askSetVoice(v) { try { localStorage.setItem('rafeeq.voice', v); } catch (e) {} }
@@ -2422,7 +2451,7 @@
       askArVoices().map(v => `<option value="${esc(v.name)}"${askVoicePref() === v.name ? ' selected' : ''}>${esc(v.name)} (${esc(v.lang)})${ASK_MALE.test(v.name) ? ' — راجل' : ''}</option>`).join('');
   }
   function askVoiceHint() {
-    if (askArVoices().length) return askMaleVoice() ? '' : 'مفيش صوت عربي راجل على الجهاز ده، فبنختار أول صوت عربي متاح. تقدر تختار صوت تاني من القايمة فوق.';
+    if (askArVoices().length) return askMaleVoice() ? '' : 'مفيش صوت عربي راجل على الجهاز ده، فبنختار أول صوت عربي متاح. تقدر تختار صوت تاني من القايمة فوق، أو تضيف صوت راجل من إعدادات الجهاز.';
     return 'مفيش صوت عربي على الجهاز ده. تقدر تضيفه من إعدادات الجهاز: ويندوز: Settings ← Time & language ← Language & region ← أضف العربية ← Speech. أندرويد: Settings ← System ← Languages ← Text-to-speech ← ثبّت صوت عربي. آيفون: Settings ← Accessibility ← Spoken Content ← Voices ← Arabic.';
   }
   /* كلام منطوق للمعادلات: أرقام بالحروف ورموز بالكلام */
@@ -2502,19 +2531,14 @@
     if (!clean) return toast(L.pick('مفيش كلام يتقرا', 'Nothing to read'));
     let pref = askVoicePref();
     if (pref === 'server') { askSetVoice(''); pref = ''; }
-    const pick = () => {
-      const chosen = pref ? (askVoices().find(v => v.name === pref) || null) : null;
-      const autoMale = !pref ? askMaleVoice() : null;
-      return chosen || autoMale || askArVoice();
-    };
-    let device = pick();
-    if (!device) { await askVoicesReady(1200); device = pick(); }
-    if (device) { askSayDevice(clean, device); return; }
+    const picked = await askPickVoiceWithRetry();
+    const device = picked.v;
+    if (device) { askSayDevice(clean, device, picked.kind === 'any' ? L.pick(ASK_NO_MALE[0], ASK_NO_MALE[1]) : ''); return; }
     /* مفيش صوت عربي على الجهاز: بنعرض زرار موافقة قبل ما أي نص يتبعت للسيرفر */
     if (askState) { askState.sayErr = 'device'; askState.sayText = clean; route(); }
     toast(L.pick('مفيش صوت عربي على الجهاز ده — من «حسابي» تقدر تعرف إزاي تضيف صوت عربي', 'No Arabic voice on this device - see Profile for how to add one'));
   }
-  function askSayDevice(clean, forced) {
+  function askSayDevice(clean, forced, note) {
     if (!('speechSynthesis' in window)) { toast(L.pick('الصوت مش شغال على الجهاز ده — الجواب مكتوب قدامك', 'No audio on this device — the answer is written above')); return; }
     const go = (v) => {
       try {
@@ -2523,7 +2547,7 @@
         u.rate = askSpeed();
         speechSynthesis.speak(u);
       } catch (e) { toast(L.pick('مش قادرين نشغل الصوت', 'Could not start the voice')); return; }
-      if (v) toast(L.pick('بيقرا الجواب… اضغط تاني عشان توقف', 'Reading… tap again to stop'));
+      if (v) toast(note || L.pick('بيقرا الجواب… اضغط تاني عشان توقف', 'Reading… tap again to stop'));
       else {
         if (askState) askState.noVoice = true;
         toast(L.pick('صوت عربي مش متاح على الجهاز — بنقرا بصوت الجهاز', 'No Arabic voice on this device — reading with the default voice'));
@@ -2669,7 +2693,7 @@
   }
 
   /* ---------- صوت ---------- */
-  function speak(text) {
+  async function speak(text) {
     try {
       if (!('speechSynthesis' in window)) return toast('المتصفح ده مش بيدعم القراءة الصوتية');
       const t = String(text || '').trim();
@@ -2679,15 +2703,21 @@
       const vs = speechSynthesis.getVoices() || [];
       const wantAr = L.isArabic(t);
       const wantZh = !wantAr && /[\u3400-\u4DBF\u4E00-\u9FFF]/.test(t);
-      const v = wantAr
-        ? (vs.find(x => /^ar/i.test(x.lang)) || vs.find(x => /arabic/i.test(x.name)))
-        : wantZh
-          ? (vs.find(x => /^zh/i.test(x.lang)) || vs.find(x => /chinese|中文|普通話|普通话/i.test(x.name)))
-          : (vs.find(x => /^en[-_]/i.test(x.lang)) || vs.find(x => /english/i.test(x.name)));
+      let v = null, note = '';
+      if (wantAr) {
+        const picked = await askPickVoiceWithRetry();
+        v = picked.v;
+        if (picked.kind === 'any') note = ASK_NO_MALE[0];
+      } else if (wantZh) {
+        v = vs.find(x => /^zh/i.test(x.lang)) || vs.find(x => /chinese|中文|普通話|普通话/i.test(x.name)) || null;
+      } else {
+        v = vs.find(x => /^en[-_]/i.test(x.lang)) || vs.find(x => /english/i.test(x.name)) || null;
+      }
       if (v) u.voice = v;
-      u.lang = v ? v.lang : (wantAr ? 'ar-EG' : wantZh ? 'zh-CN' : 'en-US'); u.rate = wantAr ? 0.95 : 1;
+      u.lang = v ? v.lang : (wantAr ? 'ar-EG' : wantZh ? 'zh-CN' : 'en-US');
+      u.rate = askSpeed();
       speechSynthesis.speak(u);
-      toast('بيقرا... اضغط تاني عشان توقف');
+      toast(note || 'بيقرا... اضغط تاني عشان توقف');
     } catch (e) { toast('مش قادرين نشغل الصوت'); }
   }
 
