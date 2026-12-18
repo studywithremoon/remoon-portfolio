@@ -36,3 +36,16 @@ regexes = [
 paths = [
   '''(^|/)nativity/ui-push\.js$''',
 ]
+
+# /visits/ gate: the page compares SHA-256 of the access code in the URL. The digest is a
+# one-way hash of a link code, not a credential, and it is public in the page by design.
+# The full value was committed once before it was split into pieces, so history keeps it.
+[[allowlists]]
+description = "visits page access-code digest (SHA-256, not a secret)"
+regexTarget = "match"
+regexes = [
+  '''8de0926a51b867f2426fbeeb378ff26f46dc38fc065ea56468760fe1416f47cc''',
+]
+paths = [
+  '''(^|/)visits/visits\.js$''',
+]
