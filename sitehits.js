@@ -15,9 +15,11 @@
     el = document.createElement('div');
     el.id = 'sitehits';
     el.setAttribute('dir', 'rtl');
-    el.style.cssText = 'display:none;margin:22px auto 26px;max-width:640px;padding:0 16px;text-align:center;' +
+    el.style.cssText = 'display:none;margin:22px auto 96px;max-width:640px;padding:0 16px;text-align:center;' +
       'font:12.5px/1.9 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;opacity:.62;letter-spacing:.01em';
-    (document.body || document.documentElement).appendChild(el);
+    var f = document.querySelector('footer');
+    if (f && f.parentNode) f.parentNode.insertBefore(el, f);
+    else (document.body || document.documentElement).appendChild(el);
     return el;
   }
 
