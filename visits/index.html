@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!-- © 2026 Remoon Esam. All rights reserved. -->
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الزيارات — ريمون عصام</title>
+<meta name="description" content="لوحة زيارات محمية.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="copyright" content="© 2026 Remoon Esam. All rights reserved.">
+<meta name="author" content="Remoon Esam">
+<meta name="theme-color" content="#0B1A2E">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src https://remoon-hits-api.khedma-app.workers.dev https://giftree.pages.dev 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<link rel="stylesheet" href="/protect.css?v=3">
+<style>
+:root{--ink:#0B1A2E;--ink-2:#12263F;--gold:#C9A961;--turq:#2FB6A8;--mut:#93A6BC;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 80% at 50% -10%,#152C47 0%,#0B1A2E 55%,#07111E 100%);color:#EEF3F9;
+  font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.85;-webkit-font-smoothing:antialiased;min-height:100vh;padding:26px 18px 40px}
+.wrap{width:min(760px,100%);margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}
+.mk{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(140deg,var(--gold),#a8894a);color:#0B1A2E;font-weight:800}
+.tt{font-size:15px;font-weight:700}
+.tt span{display:block;font-size:11px;color:var(--mut);font-weight:400;letter-spacing:.06em}
+h1{font-size:clamp(22px,6vw,30px);margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--mut);font-size:13.5px;margin:0 0 22px}
+.big{background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:22px;padding:26px 22px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.big .k{font-size:12.5px;color:var(--mut);letter-spacing:.04em}
+.big b{display:block;font-size:clamp(38px,12vw,58px);font-weight:800;line-height:1.15;margin:8px 0 2px;
+  background:linear-gradient(96deg,#F4E3B8,var(--gold) 55%,#8FD9CF);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.big .s{font-size:12px;color:var(--mut)}
+.rows{display:grid;gap:12px;margin-top:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:15px 17px}
+.row .n{font-size:13.5px;color:#DCE6F1}
+.row .n small{display:block;font-size:11px;color:var(--mut);margin-top:2px}
+.row b{font-size:22px;font-variant-numeric:tabular-nums;color:#fff}
+.row.tree b{color:#8FD9CF}
+.row.site b{color:#F4E3B8}
+.note{margin-top:18px;font-size:12px;color:var(--mut);line-height:1.9}
+.err{color:#FFB4A8}
+.lock{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px;padding:22px;font-size:14px;line-height:1.9}
+.foot{margin-top:26px;font-size:11.5px;color:var(--mut);text-align:center}
+.foot a{color:#B9CADD}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head><body>
+<div class="wrap">
+  <div class="top">
+    <div class="tt">لوحة الزيارات<span>REM VISITS</span></div>
+    <div class="mk" aria-hidden="true">R</div>
+  </div>
+
+  <div id="locked" hidden>
+    <h1>الصفحة محمية</h1>
+    <div class="lock">اللينك لازم يكون فيه المفتاح الصح. لو معاك اللينك الكامل، افتحه زي ما هو.</div>
+  </div>
+
+  <div id="panel" hidden>
+    <h1>الزيارات</h1>
+    <p class="sub">أرقام حقيقية من العدّاد، بتتقرا وقت الفتح.</p>
+
+    <div class="big">
+      <div class="k">إجمالي الزيارات</div>
+      <b id="total">—</b>
+      <div class="s" id="stamp">بيتم القراءة…</div>
+    </div>
+
+    <div class="rows">
+      <div class="row site"><span class="n">remoon.is-a.dev<small>كل صفحات الموقع + رفيق</small></span><b id="v-site">—</b></div>
+      <div class="row tree"><span class="n">شجرة الأمنيات<small>giftree.pages.dev — العدّاد الجديد</small></span><b id="v-tree">—</b></div>
+    </div>
+
+    <p class="note" id="note">العدّاد بيعدّ <b>زيارات صفحات</b>، مش زوار مختلفين. الأرقام بتتحدث لوحدها كل دقيقة، ولو العدّاد وقع الصفحة بتقول إن مفيش رقم دلوقتي بدل ما تعرض رقم مش حقيقي.</p>
+  </div>
+
+  <p class="rx-credit" style="margin-top:22px;font-size:12px;color:#93A6BC;text-align:center">تصميم وتطوير: <a href="https://remoon.is-a.dev/remoon-esam/" style="color:#B9CADD">ريمون عصام</a> · © 2026</p>
+</div>
+
+<script src="visits.js?v=1" defer></script>
+<script src="/protect.js?v=1" defer></script>
+</body></html>
