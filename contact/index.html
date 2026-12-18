@@ -5,7 +5,7 @@
 <head>
 <script src="/gh-noindex.js?v=1" defer></script>
 <meta charset="utf-8"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://remoon-counter.pages.dev https://remoon-counter.pages.dev https://remoon.is-a.dev 'sha256-WayttOwMhb7t3mOv64a7kEMEXglFUZFwEXZ5/wnnSDo=' 'sha256-fnAcu4TjzAm4hB5Kmh6Rf0R+aYpAm79nCZhdFKTEQlY=' 'sha256-4pkpW+P8+SoMNkNmxdPkB5yWldSto2oTDjHRH+2G+HY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://remoon-hits-api.khedma-app.workers.dev 'self' https://remoon-contact.khedma-app.workers.dev https://giftree.pages.dev https://jwxgewsmiltfhysbtpvn.supabase.co https://remoon-counter.pages.dev https://remoon-geo.pages.dev; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://remoon-counter.pages.dev https://remoon-counter.pages.dev https://remoon.is-a.dev 'sha256-hMFdYIGHc8CzUCTvl8IabVXW3oAPBbEIQNecw8OXYM0=' 'sha256-XF2lfaOA61meskdCKX3dlPnTqgdpdVk2xabxthxYmDg=' 'sha256-PGl3wj4UB48jjCnp2yvW7lxtfAlzvKyE/nXuZSpwHLU=' 'sha256-WayttOwMhb7t3mOv64a7kEMEXglFUZFwEXZ5/wnnSDo=' 'sha256-GC5Oa5pivXWclyoYI0xNi1ndeX+Ir9zTvXpI4Xaal/4=' 'sha256-4pkpW+P8+SoMNkNmxdPkB5yWldSto2oTDjHRH+2G+HY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://remoon-hits-api.khedma-app.workers.dev 'self' https://remoon-contact.khedma-app.workers.dev https://giftree.pages.dev https://jwxgewsmiltfhysbtpvn.supabase.co https://remoon-counter.pages.dev https://remoon-geo.pages.dev; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a090c">
 <title>ريمون عصام — تواصل معايا</title>
@@ -118,8 +118,8 @@
   </div>
   <div><button type="submit">جهّز الرسالة وافتح واتساب</button></div>
   <div class="ok" id="cf-ok" role="status" aria-live="polite">
-    <b>تمام، رسالتك جاهزة.</b>
-    <p>واتساب فتح في تاب جديد والرسالة مكتوبة جواه. دوس «إرسال» وخلاص.</p>
+    <b id="cf-ok-b">تمام، رسالتك جاهزة.</b>
+    <p id="cf-ok-p">دوس على الزرار اللي تحت، الرسالة هتلاقيها مكتوبة جوه واتساب.</p>
     <a id="cf-fallback" href="https://wa.me/201223352462?text=%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D8%A7%D9%83%D9%85%20%D9%81%D9%8A%20%D9%85%D9%88%D9%82%D8%B9%20%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D8%A7%D9%8A%D8%A7%3A%20" target="_blank" rel="noopener">لو واتساب مفتحش، اضغط هنا</a>
   </div>
 </form>
@@ -145,7 +145,12 @@
     var ok=document.getElementById('cf-ok');
     document.getElementById('cf-fallback').href=url;
     ok.classList.add('show');
-    window.open(url,'_blank','noopener');
+    var w=null;
+    try{w=window.open(url,'_blank');}catch(err){w=null}
+    if(w){try{w.opener=null}catch(err){}}
+    var ob=document.getElementById('cf-ok-b'),op=document.getElementById('cf-ok-p');
+    if(w){ob.textContent='تم — بندك فتح على واتساب';op.textContent='دوس «إرسال» جوه واتساب وهوصلك على طول.'}
+    else{ob.textContent='الرسالة جاهزة';op.textContent='المتصفح منع فتح واتساب لوحده. اضغط الزرار اللي تحت، الرسالة هتلاقيها مكتوبة جوه واتساب.'}
     ok.scrollIntoView({block:'nearest'});
   });
 })();
@@ -173,6 +178,6 @@
 <script src="/counter.js?v=6" defer></script>
 <script>(function(){var r=document.documentElement,red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;r.classList.add('js');var R=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)||red){for(var i=0;i<R.length;i++)R[i].classList.add('in')}else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});R.forEach(function(x){if(x.getBoundingClientRect().top<window.innerHeight){x.style.transition='none';x.classList.add('in')}else{io.observe(x)}})}})();</script>
 <script src="/ig.js?v=20261213" defer></script>
-<span data-rem-own="REM-OWN-2026-7Q4N2" aria-hidden="true" hidden></span><script src="/visits.js?v=15" defer></script><script src="/cfmail.js?v=2" defer></script>
+<span data-rem-own="REM-OWN-2026-7Q4N2" aria-hidden="true" hidden></span><script src="/visits.js?v=15" defer></script><script src="/cfmail.js?v=3" defer></script>
 <script src="/protect.js?v=1" defer></script></body>
 </html>
