@@ -1,0 +1,96 @@
+name: protect-revert
+
+# If protect-guard fails because a page lost the protection layer (missing credit
+# line, protect.js, protect.css or the copyright meta), publish nothing broken:
+# revert that single commit on the branch that was pushed, and record why.
+# If the guard failed for any other reason (script error, missing _headers rule),
+# do NOT revert — record it and leave the branch alone.
+
+on:
+  workflow_run:
+    workflows: ["protect-guard"]
+    types: [completed]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  revert:
+    if: github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read the failed run's log
+        id: decide
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -uo pipefail
+          mkdir -p /tmp/logs
+          code=$(curl -sL -o /tmp/logs.zip -w '%{http_code}' \
+            -H "Authorization: token $GH_TOKEN" \
+            "https://api.github.com/repos/$REPO/actions/runs/$RUN_ID/logs")
+          echo "log download http=$code"
+          if [ "$code" != "200" ]; then
+            echo "reason=unreadable" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          unzip -q -o /tmp/logs.zip -d /tmp/logs || true
+          if grep -rq "PROTECTION CHECK FAILED" /tmp/logs; then
+            echo "reason=protection" >> "$GITHUB_OUTPUT"
+            grep -rh "PROTECTION CHECK FAILED" -A 20 /tmp/logs \
+              | sed 's/^[0-9T:.Z-]* //' | grep -E 'lacks|missing|protect\.(js|css)|_headers' \
+              | sort -u | head -20 > /tmp/reason.txt || true
+          else
+            echo "reason=other" >> "$GITHUB_OUTPUT"
+          fi
+          echo "--- reason ---"
+          cat /tmp/reason.txt 2>/dev/null || echo "(none)"
+
+      - name: Check out the pushed branch
+        if: steps.decide.outputs.reason == 'protection'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_branch }}
+          fetch-depth: 0
+
+      - name: Revert the offending commit
+        if: steps.decide.outputs.reason == 'protection'
+        env:
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+        run: |
+          set -euo pipefail
+          git config user.name "protect-revert"
+          git config user.email "protect-revert@users.noreply.github.com"
+          current=$(git rev-parse HEAD)
+          if [ "$current" != "$HEAD_SHA" ]; then
+            echo "branch moved on ($current != $HEAD_SHA) — nothing to revert"
+            exit 0
+          fi
+          msg=$(git log -1 --format=%s)
+          case "$msg" in
+            Revert\ *|*"[protect-revert]"*)
+              echo "HEAD is already a revert — stopping to avoid a loop"
+              exit 0 ;;
+          esac
+          reason=$(paste -sd '; ' /tmp/reason.txt 2>/dev/null || echo "protection layer missing")
+          git revert --no-edit "$HEAD_SHA"
+          printf '%s | %s | %s | %s | %s\n' \
+            "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$BRANCH" "${HEAD_SHA:0:7}" "reverted" "$reason" \
+            >> .github/protect-revert.log
+          git add .github/protect-revert.log
+          git commit --amend --no-edit -m "Revert \"$msg\" [protect-revert]
+
+protect-guard failed: $reason
+run: $RUN_URL"
+          git push origin "HEAD:$BRANCH"
+          echo "reverted ${HEAD_SHA:0:7} on $BRANCH: $reason" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Record a non-protection failure without reverting
+        if: steps.decide.outputs.reason == 'other'
+        run: |
+          echo "protect-guard failed for a reason other than the protection layer — no revert" >> "$GITHUB_STEP_SUMMARY"
