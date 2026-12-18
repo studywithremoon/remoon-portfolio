@@ -1,0 +1,98 @@
+<!-- REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam. All rights reserved. · Original work: https://remoon.is-a.dev/ · Unauthorized copying, reuse or redistribution is prohibited. -->
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0b0f">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>لوحة الأرقام — Remoon Esam</title>
+<meta name="author" content="Remoon Esam">
+<meta name="copyright" content="© 2026 Remoon Esam. All rights reserved.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="لوحة الأرقام — Remoon Esam">
+<meta property="og:url" content="https://remoon.is-a.dev/s7k2-dash/">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--bg:#0a0b0f;--line:rgba(255,255,255,.10);--ink:#f2efe6;--dim:#a2a7b4;--gold:#d8b866;--gold2:#f3dda2;--bad:#ff8a7a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(1000px 560px at 80% -10%,#1a2233 0%,#0a0b0f 60%);color:var(--ink);
+     font-family:"Cairo",Tahoma,system-ui,sans-serif;padding:24px 14px 34px}
+.wrap{width:100%;max-width:700px;margin:0 auto}
+h1{margin:0 0 6px;font-size:clamp(21px,6vw,26px);font-weight:800}
+.sub{margin:0 0 18px;color:var(--dim);font-size:13.5px;line-height:1.7}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+@media(max-width:430px){.grid{grid-template-columns:1fr}}
+.cell{background:linear-gradient(180deg,#171d29,#101420);border:1px solid rgba(216,184,102,.22);border-radius:18px;padding:16px 15px 14px}
+.cell .lbl{color:var(--gold);font-size:12.5px;font-weight:700;margin-bottom:6px}
+.cell .num{font-size:clamp(28px,8.6vw,38px);font-weight:800;line-height:1.05;color:var(--gold2);font-variant-numeric:tabular-nums;letter-spacing:-.6px}
+.cell .hint{margin-top:6px;color:var(--dim);font-size:12px;line-height:1.6}
+.card{background:#12151d;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px;font-size:13px;line-height:1.8;color:var(--dim)}
+.card b{color:var(--ink)}
+.na{color:var(--bad);font-weight:700}
+.meta{font-size:12px;color:var(--dim);text-align:center;margin:14px 0 6px}
+footer{text-align:center;font-size:12px;color:var(--dim);line-height:1.9}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>لوحة الأرقام</h1>
+  <p class="sub">الأرقام الحقيقية للموقع. الزائر بيشوف الرقم المسجّل الكلي، وإنت بتشوف اللي اتعدّ بعد ما العدّاد بقى يتخطى الأتمتة.</p>
+
+  <div class="grid">
+    <div class="cell"><div class="lbl">زيارات بشرية النهاردة</div><div class="num" id="today">—</div><div class="hint" id="today-hint">—</div></div>
+    <div class="cell"><div class="lbl">إمبارح</div><div class="num" id="yest">—</div><div class="hint">يوم كامل</div></div>
+    <div class="cell"><div class="lbl">آخر ٧ أيام</div><div class="num" id="d7">—</div><div class="hint">من ١٧ ديسمبر (بداية الفلترة المستقرة)</div></div>
+    <div class="cell"><div class="lbl">آخر ٣٠ يوم</div><div class="num" id="d30">—</div><div class="hint" id="d30-hint">—</div></div>
+  </div>
+
+  <div class="card">
+    <div><b>الرقم اللي الزائر بيشوفه:</b> <span id="public">—</span> — ده إجمالي كل الصفوف المسجّلة، ومكتوب تحته «زيارات مسجّلة منذ الإطلاق».</div>
+    <div><b>من ١٧ ديسمبر:</b> <span id="settled">—</span> زيارة اتعدّت بعد ما الفلتر استقر.</div>
+    <div><b>رفيق:</b> <span id="rafeeq">—</span> زيارة على <bdi dir="ltr">/rafeeq/</bdi> من نفس التاريخ.</div>
+  </div>
+
+  <div class="card">
+    <div><b>زوّار فريدين:</b> <span class="na">مش متاح</span> — العدّاد مش بيجمع كوكيز ولا IP ولا بصمة جهاز، فمفيش طريقة نقيس بيها «شخص واحد» من غير ما نغيّر اللي بنجمعه. لو عايز الرقم ده، لازم قرارك إننا نجمّع بصمة مجهولة (hash) ونحتفظ بيها ٢٤ ساعة بس.</div>
+  </div>
+
+  <p class="meta" id="meta">بيانات محسوبة من قاعدة العدّاد — قراءة بس، مفيش صف بيتعدّل أو يتمسح.</p>
+  <footer>
+    <p class="rx-credit" dir="rtl">تصميم وتطوير: <a href="https://remoon.is-a.dev/remoon-esam/" target="_blank" rel="noopener" style="color:inherit">ريمون عصام</a></p>
+    <div>© 2026 Remoon Esam. All rights reserved.</div>
+  </footer>
+</div>
+<script>
+(function () {
+  function n(x) { return (x === null || x === undefined || isNaN(x)) ? '—' : Number(x).toLocaleString('en-US'); }
+  function set(id, v) { var e = document.getElementById(id); if (e) e.textContent = n(v); }
+  function load() {
+    fetch('summary.json?x=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        set('today', d.today); set('yest', d.yesterday);
+        set('d7', d.human_days7); set('d30', d.human_days30);
+        set('settled', d.human_since_settled); set('rafeeq', d.rafeeq_since_2026_12_15);
+        var dh = document.getElementById('d30-hint');
+        if (dh) dh.textContent = 'البيانات بتبدأ من ' + (d.settled_from || '—');
+        var th = document.getElementById('today-hint');
+        if (th) th.textContent = 'مقارنة بإمبارح: ' + n(d.yesterday);
+        var m = document.getElementById('meta');
+        if (m) m.textContent = 'آخر تحديث: ' + (d.generated_at || '—') + ' · قراءة بس من قاعدة العدّاد';
+      })
+      .catch(function () {
+        var m = document.getElementById('meta');
+        if (m) m.textContent = 'مش قادر أقرا الملف دلوقتي — جرّب تحديث الصفحة.';
+      });
+    fetch('https://remoon-hits-api.khedma-app.workers.dev/stats?s=remoon.is-a.dev', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (d && d.total) set('public', d.total); })
+      .catch(function () {});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
+})();
+</script>
+<script src="/protect.js?v=1" defer></script>
+<link rel="stylesheet" href="/protect.css?v=3">
+</body>
+</html>
