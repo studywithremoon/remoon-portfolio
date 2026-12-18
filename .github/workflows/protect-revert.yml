@@ -83,10 +83,8 @@ jobs:
             "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$BRANCH" "${HEAD_SHA:0:7}" "reverted" "$reason" \
             >> .github/protect-revert.log
           git add .github/protect-revert.log
-          git commit --amend --no-edit -m "Revert \"$msg\" [protect-revert]
-
-protect-guard failed: $reason
-run: $RUN_URL"
+          printf '%s\n\n%s\n%s\n' "Revert \"$msg\" [protect-revert]" "protect-guard failed: $reason" "run: $RUN_URL" > /tmp/msg.txt
+          git commit --amend -F /tmp/msg.txt
           git push origin "HEAD:$BRANCH"
           echo "reverted ${HEAD_SHA:0:7} on $BRANCH: $reason" >> "$GITHUB_STEP_SUMMARY"
 
