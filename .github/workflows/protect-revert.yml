@@ -63,7 +63,7 @@ jobs:
           BRANCH: ${{ github.event.workflow_run.head_branch }}
           RUN_URL: ${{ github.event.workflow_run.html_url }}
         run: |
-          set -euo pipefail
+          set -uo pipefail
           git config user.name "protect-revert"
           git config user.email "protect-revert@users.noreply.github.com"
           current=$(git rev-parse HEAD)
@@ -71,22 +71,36 @@ jobs:
             echo "branch moved on ($current != $HEAD_SHA) — nothing to revert"
             exit 0
           fi
-          msg=$(git log -1 --format=%s)
-          case "$msg" in
-            Revert\ *|*"[protect-revert]"*)
-              echo "HEAD is already a revert — stopping to avoid a loop"
-              exit 0 ;;
-          esac
           reason=$(paste -sd '; ' /tmp/reason.txt 2>/dev/null || echo "protection layer missing")
-          git revert --no-edit "$HEAD_SHA"
-          printf '%s | %s | %s | %s | %s\n' \
-            "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$BRANCH" "${HEAD_SHA:0:7}" "reverted" "$reason" \
-            >> .github/protect-revert.log
-          git add .github/protect-revert.log
-          printf '%s\n\n%s\n%s\n' "Revert \"$msg\" [protect-revert]" "protect-guard failed: $reason" "run: $RUN_URL" > /tmp/msg.txt
+          n=0
+          while true; do
+            if python3 .github/protect_guard.py check . >/tmp/g.txt 2>&1; then
+              echo "protection check passes now"
+              break
+            fi
+            msg=$(git log -1 --format=%s)
+            case "$msg" in
+              Revert\ *|*"[protect-revert]"*)
+                echo "HEAD is already a revert — stopping to avoid a loop"
+                break ;;
+            esac
+            n=$((n+1))
+            if [ "$n" -gt 5 ]; then
+              echo "still failing after 5 reverts — nothing pushed"
+              exit 1
+            fi
+            git revert --no-edit HEAD || { echo "git revert failed"; exit 1; }
+          done
+          if [ "$n" -eq 0 ]; then
+            echo "no revert needed — the check passes at this commit"
+            exit 0
+          fi
+          printf '%s\n\n%s\n%s\n' "Revert $n commit(s) that broke the protection layer [protect-revert]" "protect-guard failed: $reason" "run: $RUN_URL" > /tmp/msg.txt
+          printf '%s | %s | %s | reverted %s commit(s) | %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$BRANCH" "${HEAD_SHA:0:7}" "$n" "$reason" >> .github/protect-revert.log
+          git add -f .github/protect-revert.log
           git commit --amend -F /tmp/msg.txt
           git push origin "HEAD:$BRANCH"
-          echo "reverted ${HEAD_SHA:0:7} on $BRANCH: $reason" >> "$GITHUB_STEP_SUMMARY"
+          echo "reverted $n commit(s) on $BRANCH: $reason" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Record a non-protection failure without reverting
         if: steps.decide.outputs.reason == 'other'
