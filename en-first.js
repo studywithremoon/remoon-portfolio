@@ -13,6 +13,7 @@
     if (/bot|crawl|spider|slurp|bingpreview|google-inspectiontool|lighthouse|headless|facebookexternalhit|whatsapp|telegrambot/i.test(ua)) return;
     var p = location.pathname;
     if (p === '/portfolio/' || p === '/portfolio/index.html') {
+      try { sessionStorage.setItem('enfirst-phase', document.body ? 'body-parsed' : 'head-before-body'); } catch (e) {}
       location.replace('/en/portfolio/' + q + (location.hash || ''));
     }
   } catch (e) {}
