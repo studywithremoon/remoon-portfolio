@@ -73,20 +73,18 @@ jobs:
           fi
           reason=$(paste -sd '; ' /tmp/reason.txt 2>/dev/null || echo "protection layer missing")
           n=0
-          while true; do
-            if python3 .github/protect_guard.py check . >/tmp/g.txt 2>&1; then
-              echo "protection check passes now"
-              break
-            fi
+          while ! python3 .github/protect_guard.py check . >/tmp/g.txt 2>&1; do
             msg=$(git log -1 --format=%s)
             case "$msg" in
               Revert\ *|*"[protect-revert]"*)
-                echo "HEAD is already a revert — stopping to avoid a loop"
-                break ;;
+                echo "HEAD is already a revert and the check still fails — refusing to push"
+                cat /tmp/g.txt
+                exit 1 ;;
             esac
             n=$((n+1))
             if [ "$n" -gt 5 ]; then
               echo "still failing after 5 reverts — nothing pushed"
+              cat /tmp/g.txt
               exit 1
             fi
             git revert --no-edit HEAD || { echo "git revert failed"; exit 1; }
