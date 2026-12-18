@@ -1,4 +1,4 @@
-/* نسخة الفورم على الإيميل — مسار جانبي، ولو فشل الواتساب بيفضل شغال زي ما هو */
+/* نسخة الفورم على الإيميل — نسخة احتياطية صامتة: بتتبعت في الخلفية ومبتقولش للزائر حاجة */
 (function () {
   var f = document.getElementById('cf');
   if (!f) return;
@@ -13,18 +13,6 @@
       var t = setTimeout(function () { c.abort(); }, 4000);
       fetch(EP, { method: 'POST', mode: 'cors', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: c.signal })
         .then(function (r) { clearTimeout(t); return r.ok ? r.json() : null; })
-        .then(function (d) {
-          if (!d || !d.ok) return;
-          var ok = document.getElementById('cf-ok');
-          if (ok && !ok.querySelector('.mailsent')) {
-            var en = (document.documentElement.getAttribute('lang') || '').toLowerCase().indexOf('en') === 0;
-            var p = document.createElement('p');
-            p.className = 'mailsent';
-            p.setAttribute('dir', en ? 'ltr' : 'rtl');
-            p.textContent = en ? 'A copy of this message reached my email too.' : 'ووصلتني نسخة على الإيميل كمان.';
-            ok.appendChild(p);
-          }
-        })
         .catch(function () {});
     } catch (e) {}
   }, false);
