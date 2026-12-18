@@ -1,36 +1,158 @@
 Remoon Esam
+ريمون عصام
+Available for freelance projects and internships
+
 Web designer and developer · Student at Lotus University
-Egypt · +20 122 335 2462 · remooesam8@gmail.com
-LinkedIn: https://www.linkedin.com/in/remoon-esam
-Website: https://remoon.is-a.dev
 
-Summary
-Second-year student, self-taught web designer and developer. I build fast Arabic (RTL) websites for mobile with HTML, CSS and JavaScript: small-business sites that take orders through WhatsApp, and learning sites. Available for new projects and freelance work.
+Egypt — Minya Governorate
 
-Skills
-- HTML5
-- CSS3
-- JavaScript
-- Arabic RTL websites
-- Mobile-first design
-- WhatsApp ordering
-- Web performance
++20 122 335 2462
 
-Education
-Lotus University — Faculty of Management, Economics and Political Science, second year (current)
+remooesam8@gmail.com
 
-Languages
-- Arabic: native
-- English: upper intermediate
+6
 
-Selected projects
-1. Today Skill — a learning platform: 13 free data courses and 113 short lessons in Egyptian Arabic, with exercises and an exam at the end of every course. (HTML · CSS · JS)
-2. Rafeeq — a study app that summarises the material and turns it into revision cards and questions; files are processed on the device. (HTML · CSS · JS · Supabase)
-3. CodeWithRemoon — a full Arabic programming course: 16 units, 50 lessons, 177 concept cards, an exam per unit and a certificate with a verification number. (HTML · CSS · JS · Supabase)
-4. Wishing Tree — a gift-tree site where friends leave notes and hang decorations on one shared tree. (HTML · CSS · JS · Cloudflare)
-5. Fast Delivery — a live delivery site: the service explained, an order page, and ordering through WhatsApp. (HTML · CSS · JS)
+24
 
-Numbers
-6 apps · 24 business sites · 11 design templates · 41 projects
+11
 
-© 2026 Remoon Esam — Egypt. All rights reserved.
+41
+
+apps
+
+business sites
+
+design demos
+
+projects
+
+remoon.is-a.dev
+
+SELECTED WORK · ALL LINKS LIVE
+01
+
+Today Skill
+
+02
+
+Rafeeq
+
+Learning platform: 14 free courses in data, Excel, SQL and
+Python, and 124 short lessons in Egyptian Arabic audio,
+with exercises and a timed quiz at the end of every course.
+
+Study app: paste a lesson or upload a PDF and it returns a
+summary, revision cards and self-test questions. Files are
+processed on the device, not on a server.
+
+remoon.is-a.dev/ra-k7f3q9 · HTML · CSS · JS
+
+remoon.is-a.dev/rafeeq · HTML · CSS · JS · Supabase
+
+03
+
+CodeWithRemoon
+
+04
+
+Wishing Tree
+
+A complete programming course in Arabic: 16 units, 50
+lessons and 177 concept cards, a quiz for every unit, and a
+completion certificate with a verification number.
+
+Gift site: friends leave messages and hang decorations on
+one shared tree, and each person opens their own tree
+from a link.
+
+remoon.is-a.dev/codewithremoon · HTML · CSS · JS · Supabase
+
+giftree.pages.dev · HTML · CSS · JS · Cloudflare
+
+05
+
+Fast delivery
+
+06
+
+A working delivery site: the service explained, an order
+page in three steps, delivery areas and prices, and the
+order reaching the owner on WhatsApp with the
+customer's details.
+
+Study site
+
+Free study site for the six second-year subjects: organised
+summaries, practice questions marked instantly, revision
+cards and a timed exam.
+remoon.is-a.dev/term1 · HTML · CSS · JS
+
+remoon.is-a.dev/d-1d1a6a · HTML · CSS · JS
+
+PROFILE
+
+E D U C AT I O N
+
+Second-year student of Management, Economics and Political
+Science at Lotus University, and a self-taught web designer and
+
+Lotus University
+
+developer. I build fast Arabic (right-to-left) websites that work on
+
+Second year · present
+
+a phone first, using HTML, CSS and JavaScript: business sites
+that take orders on WhatsApp, and learning platforms.
+SKILLS
+HTML5
+
+CSS3
+
+Mobile-first design
+
+JavaScript
+
+Arabic RTL layouts
+
+WhatsApp ordering flow
+
+Web performance
+
+Faculty of Management, Economics and Political Science ·
+
+LANGUAGES
+
+Arabic
+
+Native
+
+English
+
+Intermediate
+
+VISITS
+
+38,000+
+visits
+
+1,450+
+trees
+
+5,400+
+gifts
+
+Numbers from the Wishing Tree's own data, not an estimate.
+
+Let's talk about a project
+Send me a message and I will reply.
+
+© 2026 Remoon Esam. All rights reserved.
+
+Message me on WhatsApp
+
+linkedin.com/in/remoon-esam
+
+See the work
+
+remoon.is-a.dev/cv
