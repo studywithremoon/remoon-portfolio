@@ -86,4 +86,4 @@
 })();
 /* Install layer (manifest + service worker + install button). Loaded here so every page gets it
    without touching each page. Failures are silent and never affect protection. */
-(function(){try{var s=document.createElement('script');s.src='/pwa.js?v=2';s.defer=true;document.head.appendChild(s);}catch(e){}})();
+(function(){try{var s=document.createElement('script');s.src='/pwa.js?v=3';s.defer=true;document.head.appendChild(s);}catch(e){}})();
