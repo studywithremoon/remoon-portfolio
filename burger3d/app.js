@@ -33,7 +33,7 @@ const L = {
 const MENU = [
   { id: 'bun-brioche', cat: 'bun', ar: 'خبز بريوش بالسمسم', en: 'Sesame brioche bun', price: 20, max: 1, kind: 'bun', tone: 0xc98a45 },
   { id: 'bun-brown', cat: 'bun', ar: 'خبز أسمر', en: 'Wholegrain bun', price: 18, max: 1, kind: 'bun', tone: 0x9c6a34 },
-  { id: 'patty-beef', cat: 'patty', ar: 'برجر لحم بقري', en: 'Beef patty', price: 45, max: 2, kind: 'patty', tone: 0x4b2b19 },
+  { id: 'patty-beef', cat: 'patty', ar: 'برجر لحم بقري', en: 'Beef patty', price: 45, max: 2, kind: 'patty', tone: 0x6d4429 },
   { id: 'patty-chicken', cat: 'patty', ar: 'دجاج مقرمش', en: 'Crispy chicken', price: 42, max: 2, kind: 'patty', tone: 0xc58a34 },
   { id: 'cheese-cheddar', cat: 'cheese', ar: 'جبنة شيدر', en: 'Cheddar', price: 15, max: 3, kind: 'cheese', tone: 0xffb020 },
   { id: 'cheese-swiss', cat: 'cheese', ar: 'جبنة سويسري', en: 'Swiss cheese', price: 17, max: 3, kind: 'cheese', tone: 0xffd873 },
@@ -108,6 +108,7 @@ key.shadow.camera.near = 0.5; key.shadow.camera.far = 18;
 key.shadow.bias = -0.0016; key.shadow.radius = 3; key.shadow.normalBias = 0.02;
 const rim = new THREE.DirectionalLight(0xff8a3a, 2.6); rim.position.set(-4.2, 2.4, -4.6); scene.add(rim);
 const fill = new THREE.DirectionalLight(0x9fc0ff, 0.75); fill.position.set(-3.4, -0.6, 3.6); scene.add(fill);
+const under = new THREE.DirectionalLight(0xffd9b4, 1.15); under.position.set(1.2, -3.2, 3.4); scene.add(under);
 const topLight = new THREE.DirectionalLight(0xffffff, 0.9); topLight.position.set(0, 9, 1.2); scene.add(topLight);
 
 /* studio environment (procedural, no download) */
@@ -259,20 +260,20 @@ function buildTextures() {
 
   /* patty: char, fat marbling, grill marks */
   TEX.pattyCanvas = paint(256, (g, s) => {
-    g.fillStyle = '#5c3520'; g.fillRect(0, 0, s, s);
+    g.fillStyle = '#7a4a2c'; g.fillRect(0, 0, s, s);
     const r = seeded(29);
     for (let i = 0; i < 420; i++) {
       const v = r(), rad = 3 + r() * 22;
       g.fillStyle = v > 0.72 ? `rgba(150,98,62,${0.05 + r() * 0.18})`
         : v > 0.4 ? `rgba(92,52,30,${0.05 + r() * 0.2})`
-          : `rgba(34,18,10,${0.05 + r() * 0.22})`;
+          : `rgba(78,38,20,${0.05 + r() * 0.2})`;
       g.beginPath(); g.arc(r() * s, r() * s, rad, 0, 6.284); g.fill();
     }
     for (let i = 0; i < 60; i++) { // fat flecks (these stay glossy)
       g.fillStyle = `rgba(196,150,104,${0.12 + r() * 0.28})`;
       g.beginPath(); g.arc(r() * s, r() * s, 1 + r() * 5, 0, 6.284); g.fill();
     }
-    g.globalAlpha = 0.5; g.strokeStyle = '#170b05'; g.lineWidth = 9;
+    g.globalAlpha = 0.42; g.strokeStyle = '#40200e'; g.lineWidth = 9;
     for (let i = 0; i < 4; i++) { // grill marks
       g.beginPath(); g.moveTo(-20, 40 + i * 62); g.lineTo(s + 20, 60 + i * 62); g.stroke();
     }
@@ -340,7 +341,7 @@ function mats(id, tone) {
         seed: std({ color: 0xfff0d2, roughness: 0.55 }),
       };
       case 'patty': return {
-        body: phys({ color: tone, map: TEX.patty, normalMap: TEX.pattyN, normalScale: new THREE.Vector2(1.1, 1.1), roughnessMap: TEX.pattyR, roughness: 0.8, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.45 }),
+        body: phys({ color: tone, map: TEX.patty, normalMap: TEX.pattyN, normalScale: new THREE.Vector2(1.1, 1.1), roughnessMap: TEX.pattyR, roughness: 0.72, metalness: 0, clearcoat: 0.45, clearcoatRoughness: 0.45 }),
         crumb: std({ color: tone, roughness: 0.9 }),
       };
       case 'cheese': return {
