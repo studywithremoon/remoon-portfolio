@@ -93,7 +93,15 @@ jobs:
             echo "no revert needed — the check passes at this commit"
             exit 0
           fi
-          printf '%s\n\n%s\n%s\n' "Revert $n commit(s) that broke the protection layer [protect-revert]" "protect-guard failed: $reason" "run: $RUN_URL" > /tmp/msg.txt
+          {
+            printf 'Revert %s commit(s) that broke the protection layer [protect-revert]\n\n' "$n"
+            printf 'protect-guard failed:\n'
+            if [ -s /tmp/reason.txt ]; then sed 's/^/  /' /tmp/reason.txt; else printf '  %s\n' "$reason"; fi
+            printf '\nFix it in one step, then push again:\n'
+            printf '  python3 .github/protect_guard.py inject .   # adds /protect.js, /protect.css, the rx-credit line and the copyright meta wherever they are missing\n'
+            printf '  python3 .github/protect_guard.py check .    # must print: protection ok\n\n'
+            printf 'run: %s\n' "$RUN_URL"
+          } > /tmp/msg.txt
           printf '%s | %s | %s | reverted %s commit(s) | %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$BRANCH" "${HEAD_SHA:0:7}" "$n" "$reason" >> .github/protect-revert.log
           git add -f .github/protect-revert.log
           git commit --amend -F /tmp/msg.txt
