@@ -29,8 +29,12 @@ def _get(path):
 def _refetch():
     for f in ('index.html','app.js','i18n.js','sb.js','config.js','vc.js','2-hero.webp','favicon.png','manifest.webmanifest','icon-192.png','icon-512.png','ver.txt'):
         (OUT / f).write_bytes(_get('/' + f))
-    for f in ('b2ed8126498d.woff2','f8c8bb314ff3.woff2'):
-        d = OUT / 'f'; d.mkdir(parents=True, exist_ok=True)
+    d = OUT / 'f'; d.mkdir(parents=True, exist_ok=True)
+    # take the font list from the page itself, so a new build that adds a face
+    # can never leave the mirror pointing at a file it never copied.
+    _fonts = sorted(set(re.findall(r'f/([0-9a-f]{12}\.woff2)', (OUT / 'index.html').read_text(encoding='utf-8'))))
+    if not _fonts: _fonts = ['b2ed8126498d.woff2','f8c8bb314ff3.woff2']
+    for f in _fonts:
         (d / f).write_bytes(_get('/f/' + f))
     d = OUT / 'o'; d.mkdir(exist_ok=True)
     for n in sorted(set(re.findall(r'/o/([a-z0-9_-]+\.webp)', (OUT / 'app.js').read_text(encoding='utf-8')))):
