@@ -108,6 +108,22 @@
       document.body.appendChild(btn);
       /* keep the end of the page clear of the pill */
       try { document.documentElement.classList.add('re-pill'); } catch (e) {}
+      /* the pill is fixed, so it sits on top of whatever scrolls under it. The footer is
+         the one block that always ends up there, so hide the pill while a footer is on
+         screen instead of covering the last line of the page. */
+      try {
+        var foot = document.querySelector('footer, .ft, .footer, #foot');
+        if (foot && 'IntersectionObserver' in window) {
+          var fio = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              if (!btn) return;
+              btn.style.visibility = en.isIntersecting ? 'hidden' : 'visible';
+              btn.style.pointerEvents = en.isIntersecting ? 'none' : '';
+            });
+          }, { threshold: 0 });
+          fio.observe(foot);
+        }
+      } catch (e) {}
     } catch (e) { btn = null; }
   }
 
