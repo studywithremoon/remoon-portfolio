@@ -326,6 +326,32 @@ function buildTextures() {
   TEX.tomato = colorTex(TEX.tomatoCanvas);
 }
 
+/* photographic crust: Poly Haven "Hamburger Buns" scan (CC0), pre-blended seamless */
+function loadPhotoBun() {
+  try {
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload = () => {
+      try {
+        const c = document.createElement('canvas'); c.width = c.height = 256;
+        const g = c.getContext('2d'); g.drawImage(img, 0, 0, 256, 256);
+        const map = colorTex(c); map.repeat.set(2, 2);
+        const nrm = normalFrom(c, 2.4); nrm.repeat.set(2, 2);
+        const oldBun = TEX.bun;
+        TEX.bun = map; TEX.bunN = nrm;
+        for (const set of matCache.values()) {
+          if (set.body && set.body.map === oldBun) {
+            set.body.map = map;
+            set.body.normalMap = nrm;
+            set.body.needsUpdate = true;
+          }
+        }
+      } catch (e) {}
+    };
+    img.src = './bun.jpg';
+  } catch (e) {}
+}
+
 const matCache = new Map();
 function std(o) { return new THREE.MeshStandardMaterial(o); }
 function phys(o) { return new THREE.MeshPhysicalMaterial(o); }
@@ -756,6 +782,7 @@ document.addEventListener('visibilitychange', () => { last = performance.now(); 
 /* ------------------------------------------------------------------ */
 
 try { buildTextures(); } catch (e) {}
+loadPhotoBun();
 applyLang();
 resize();
 rebuild();
