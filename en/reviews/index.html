@@ -15,7 +15,7 @@
 <meta name="description" content="Visitor reviews published on the sites: filter by site and see the average rating.">
 <meta name="robots" content="index,follow">
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://remoon-counter.pages.dev 'sha256-WayttOwMhb7t3mOv64a7kEMEXglFUZFwEXZ5/wnnSDo=' 'sha256-+TpkwoOG0Cw4ZPMTmupa1FNjBxjhEeJn0Wr+gMYZU0o='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://remoon-hits-api.khedma-app.workers.dev 'self' https://jwxgewsmiltfhysbtpvn.supabase.co https://remoon-counter.pages.dev https://remoon-geo.pages.dev; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://remoon-counter.pages.dev 'sha256-WayttOwMhb7t3mOv64a7kEMEXglFUZFwEXZ5/wnnSDo=' 'sha256-WhCqPQsSRr1+rC2TOWPpFVTuoHkyspKPhoPFWC7tVGo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://remoon-hits-api.khedma-app.workers.dev 'self' https://jwxgewsmiltfhysbtpvn.supabase.co https://remoon-counter.pages.dev https://remoon-geo.pages.dev https://remoon-reviews.khedma-app.workers.dev; base-uri 'self'; form-action 'self'">
 <style>
 :root{--gold:#d4af37;--bg:#0b0c10;--card:rgba(255,255,255,.05)}
 *{box-sizing:border-box}
@@ -71,7 +71,7 @@ footer a{color:inherit}
 <div class="empty" id="empty" hidden>No reviews published yet. The first one to arrive appears here once it has been read.</div>
 <div data-reviews></div>
 <script src="/lang.js?v=22" defer></script>
-<script src="/reviews.js?v=20261220a" data-site="remoon.is-a.dev" defer></script>
+<script src="/reviews.js?v=20261220b" data-site="remoon.is-a.dev" defer></script>
 <footer><a href="/reviews/" hreflang="ar" lang="ar" dir="rtl">العربية</a> · <a href="https://www.instagram.com/remoon_esam" target="_blank" rel="noopener noreferrer" aria-label="Instagram @remoon_esam" style="color:inherit;text-decoration:none;border-bottom:1px dotted rgba(128,128,128,.55);direction:ltr;display:inline-block;margin-inline-start:7px;opacity:.85;font-size:.95em">@remoon_esam</a> · <a href="/en/about/">Main site</a> · <a href="/en/sites/">All sites</a> <div class="rc-copy" dir="ltr" style="font-size:13px;line-height:1.9;opacity:.85;text-align:center;font-family:inherit;margin:8px 0 0;unicode-bidi:isolate">© 2026 Remoon Esam. All rights reserved. · <a href="/en/rights/">Rights &amp; Usage</a></div><div style="font-size:12.5px;opacity:.72;margin-top:8px">No tracking, and no visit data sent to any third party.</div><span class="legal-links"><a href="/en/privacy/">Privacy</a> · <a href="/en/terms/">Terms</a> · <a href="/en/licenses/">Licenses</a></span>
   <p class="visits" style="margin:8px 0 0;font-size:13px;opacity:.72">Recorded visits since launch: <b style="font-weight:600;color:inherit;font-size:inherit"><bdi id="pvnum" data-fb="89000" style="font:inherit;color:inherit">89,000+</bdi></b></p>
 <p class="rx-credit" dir="ltr">Designed &amp; built by <a href="https://remoon.is-a.dev/remoon-esam/" target="_blank" rel="noopener">Remoon Esam</a></p>
@@ -110,37 +110,50 @@ footer a{color:inherit}
     }
   }
   function starRow(avg){var full=Math.round(avg);return stars(full)}
-  function loadStats(){
+  var RVALL='https://remoon-reviews.khedma-app.workers.dev/';
+  function addCard(site,avg,total){
+    var box=document.getElementById('sites');
+    var el=document.createElement('div');el.className='scard';
+    el.innerHTML='<div class="sn">'+esc(nm(site))+'</div><div class="sa">'+starRow(avg)+' <b>'+(Math.round(avg*10)/10)+'</b></div><div class="sc">'+total+' rated';
+    box.appendChild(el);
+  }
+  function legacyLoad(){
     fetch(STATS,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({p_site:'all',p_limit:1})})
       .then(function(r){return r.json()}).then(function(d){
-        if(d&&(d.total||d.count)>0){document.getElementById('overall').innerHTML='· Overall average <b>'+(Math.round(d.avg*10)/10)+'</b> of 5 · '+(d.total||d.count)+' ratings';}
+        if(d&&(d.total||d.count)>0){document.getElementById('overall').innerHTML='· Overall average <b>'+(Math.round(sum/tot*10)/10)+'</b> of 5 · '+tot+' ratings';}
       }).catch(function(){});
-    var box=document.getElementById('sites');
+    var done=0;
     SITES.forEach(function(site){
-      fetch(STATS,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({p_site:site,p_limit:1})})
-        .then(function(r){return r.json()}).then(function(d){
-          if(!d||!(d.total||d.count))return;
-          var el=document.createElement('div');el.className='scard';
-          el.innerHTML='<div class="sn">'+esc(nm(site))+'</div><div class="sa">'+starRow(d.avg)+' <b>'+(Math.round(d.avg*10)/10)+'</b></div><div class="sc">'+(d.total||d.count)+' rated</div>';
-          box.appendChild(el);
-        }).catch(function(){});
+      fetch(API,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({p_limit:60,p_site:site})})
+        .then(function(r){return r.json()})
+        .then(function(d){
+          if(d&&d.items&&d.items.length){d.items.forEach(function(it){all.push({name:it.name,body:it.body,rating:it.rating,created_at:it.created_at,site:site})})}
+        })
+        .catch(function(){})
+        .then(function(){done++;if(done===SITES.length)render()});
     });
+    setTimeout(function(){if(done<SITES.length)render()},6000);
   }
-  loadStats();
-  document.getElementById('f').addEventListener('change',render);
-  var sel=document.getElementById('f');
-  for(var s=0;s<SITES.length;s++){var o=document.createElement('option');o.value=SITES[s];o.textContent=nm(SITES[s]);sel.appendChild(o)}
-  var done=0;
-  SITES.forEach(function(site){
-    fetch(API,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({p_limit:60,p_site:site})})
-      .then(function(r){return r.json()})
+  function loadStats(){
+    var ctl=null,tm=null;
+    try{ctl=new AbortController();tm=setTimeout(function(){try{ctl.abort()}catch(e){}},8000)}catch(e){}
+    fetch(RVALL,{cache:'no-store',signal:ctl?ctl.signal:undefined})
+      .then(function(r){if(tm)clearTimeout(tm);if(!r.ok)throw 0;return r.json()})
       .then(function(d){
-        if(d&&d.items&&d.items.length){d.items.forEach(function(it){all.push({name:it.name,body:it.body,rating:it.rating,created_at:it.created_at,site:site})})}
+        if(!d||!d.sites)throw 0;
+        var keys=Object.keys(d.sites).sort(function(a,b){return SITES.indexOf(a)-SITES.indexOf(b)});
+        var tot=0,sum=0;
+        keys.forEach(function(site){
+          var g=d.sites[site]||{},its=g.items||[];
+          var n=Number(g.total)||its.length,a=Number(g.avg)||0;
+          its.forEach(function(it){all.push({name:it.name,body:it.body,rating:it.rating,created_at:it.created_at,site:site})});
+          addCard(site,a,n);tot+=n;sum+=a*n;
+        });
+        if(tot>0){document.getElementById('overall').innerHTML='· Overall average <b>'+(Math.round(sum/tot*10)/10)+'</b> of 5 · '+tot+' ratings';}
+        render();
       })
-      .catch(function(){})
-      .then(function(){done++;if(done===SITES.length)render()});
-  });
-  setTimeout(function(){if(done<SITES.length)render()},6000);
+      .catch(function(){if(tm)clearTimeout(tm);legacyLoad()});
+  }
 })();
 </script>
 <script src="/counter.js?v=6" defer></script>
