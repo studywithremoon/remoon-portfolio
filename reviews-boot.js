@@ -70,7 +70,6 @@
           its.forEach(function(it){all.push({name:it.name,body:it.body,rating:it.rating,created_at:it.created_at,site:site})});
           addCard(site,a,n);tot+=n;sum+=a*n;
         });
-        if(tot>0){document.getElementById('overall').innerHTML='· المتوسط العام <b>'+(Math.round(sum/tot*10)/10)+'</b> من 5 · '+tot+' تقييم';}
         render();
       })
       .catch(function(){if(tm)clearTimeout(tm);legacyLoad()});
