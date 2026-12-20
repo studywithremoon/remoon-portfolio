@@ -1,4 +1,4 @@
-/* Nada Elmahalwy demo — sticky nav state, reveal on scroll, demo form notice */
+/* Nada Elmahalwy demo — sticky nav state, reveal on scroll, booking form to WhatsApp */
 (function () {
   var h = document.documentElement;
   h.className += (h.className ? ' ' : '') + 'js';
@@ -7,13 +7,24 @@
   if (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var note = form.querySelector('.form-note');
-      if (!note) return;
-      var f = form.querySelector('#f-name');
-      var name = f && f.value ? f.value.trim() : '';
-      note.textContent = 'ده نموذج للعرض بس، ' + (name ? name + '، ' : '') + 'مفيش بيانات اتبعتت ولا اتحفظت في أي مكان.';
-      note.style.color = '#5E1B2E';
-      note.style.fontWeight = '600';
+      var val = function (sel) {
+        var el = form.querySelector(sel);
+        return el && el.value ? String(el.value).trim() : '';
+      };
+      var lines = ['مرحبًا، عايزة أحجز موعد في Nada Elmahalwy Beauty Salon'];
+      var name = val('#f-name'), svc = val('#f-svc'), day = val('#f-date'), note = val('#f-note');
+      if (name) lines.push('الاسم: ' + name);
+      if (svc) lines.push('الخدمة: ' + svc);
+      if (day) lines.push('اليوم: ' + day);
+      if (note) lines.push('ملاحظات: ' + note);
+      var url = 'https://wa.me/201223352462?text=' + encodeURIComponent(lines.join('\n'));
+      window.open(url, '_blank', 'noopener');
+      var msg = form.querySelector('.form-note');
+      if (msg) {
+        msg.textContent = 'فتحنا واتساب برسالة فيها طلبك — ابعتيه وهنرد عليك.';
+        msg.style.color = '#5E1B2E';
+        msg.style.fontWeight = '600';
+      }
     });
   }
 
