@@ -161,7 +161,19 @@
         var right = el('span', 'rv-star', stars(it.rating || 0));
         top.appendChild(right);
         card.appendChild(top);
-        card.appendChild(el('p', null, it.body || ''));
+        var arRe = /[\u0600-\u06FF]/;
+        var bodyP = el('p', null, it.body || '');
+        if (arRe.test(it.body || '')) {
+          bodyP.setAttribute('lang', 'ar');
+          bodyP.setAttribute('dir', 'rtl');
+          bodyP.style.textAlign = 'right';
+        }
+        card.appendChild(bodyP);
+        if (EN && arRe.test(it.body || '')) {
+          var arTag = el('span', 'rv-lang', t('مكتوب بالعربي', 'written in Arabic'));
+          arTag.style.cssText = 'display:inline-block;margin-top:6px;font-size:11.5px;opacity:.62;border:1px solid currentColor;border-radius:999px;padding:1px 9px';
+          card.appendChild(arTag);
+        }
         var meta = el('div', 'rv-top');
         meta.style.opacity = '.55'; meta.style.fontSize = '12px'; meta.style.marginTop = '6px';
         meta.appendChild(el('span', null, when(it.created_at)));
