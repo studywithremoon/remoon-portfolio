@@ -75,4 +75,8 @@
       })
       .catch(function(){if(tm)clearTimeout(tm);legacyLoad()});
   }
+  loadStats();
+  document.getElementById('f').addEventListener('change',render);
+  var sel=document.getElementById('f');
+  for(var s=0;s<SITES.length;s++){var o=document.createElement('option');o.value=SITES[s];o.textContent=nm(SITES[s]);sel.appendChild(o)}
 })();
