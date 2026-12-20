@@ -31,35 +31,48 @@
     }
   }
   function starRow(avg){var full=Math.round(avg);return stars(full)}
-  function loadStats(){
+  var RVALL='https://remoon-reviews.khedma-app.workers.dev/';
+  function addCard(site,avg,total){
+    var box=document.getElementById('sites');
+    var el=document.createElement('div');el.className='scard';
+    el.innerHTML='<div class="sn">'+esc(nm(site))+'</div><div class="sa">'+starRow(avg)+' <b>'+(Math.round(avg*10)/10)+'</b></div><div class="sc">'+total+' مقيّم';
+    box.appendChild(el);
+  }
+  function legacyLoad(){
     fetch(STATS,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({p_site:'all',p_limit:1})})
       .then(function(r){return r.json()}).then(function(d){
-        if(d&&(d.total||d.count)>0){document.getElementById('overall').innerHTML='· المتوسط العام <b>'+(Math.round(d.avg*10)/10)+'</b> من 5 · '+(d.total||d.count)+' تقييم';}
+        if(d&&(d.total||d.count)>0){document.getElementById('overall').innerHTML='· المتوسط العام <b>'+(Math.round(sum/tot*10)/10)+'</b> من 5 · '+tot+' تقييم';}
       }).catch(function(){});
-    var box=document.getElementById('sites');
+    var done=0;
     SITES.forEach(function(site){
-      fetch(STATS,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({p_site:site,p_limit:1})})
-        .then(function(r){return r.json()}).then(function(d){
-          if(!d||!(d.total||d.count))return;
-          var el=document.createElement('div');el.className='scard';
-          el.innerHTML='<div class="sn">'+esc(nm(site))+'</div><div class="sa">'+starRow(d.avg)+' <b>'+(Math.round(d.avg*10)/10)+'</b></div><div class="sc">'+(d.total||d.count)+' مقيّم</div>';
-          box.appendChild(el);
-        }).catch(function(){});
+      fetch(API,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({p_limit:60,p_site:site})})
+        .then(function(r){return r.json()})
+        .then(function(d){
+          if(d&&d.items&&d.items.length){d.items.forEach(function(it){all.push({name:it.name,body:it.body,rating:it.rating,created_at:it.created_at,site:site})})}
+        })
+        .catch(function(){})
+        .then(function(){done++;if(done===SITES.length)render()});
     });
+    setTimeout(function(){if(done<SITES.length)render()},6000);
   }
-  loadStats();
-  document.getElementById('f').addEventListener('change',render);
-  var sel=document.getElementById('f');
-  for(var s=0;s<SITES.length;s++){var o=document.createElement('option');o.value=SITES[s];o.textContent=nm(SITES[s]);sel.appendChild(o)}
-  var done=0;
-  SITES.forEach(function(site){
-    fetch(API,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify({p_limit:60,p_site:site})})
-      .then(function(r){return r.json()})
+  function loadStats(){
+    var ctl=null,tm=null;
+    try{ctl=new AbortController();tm=setTimeout(function(){try{ctl.abort()}catch(e){}},8000)}catch(e){}
+    fetch(RVALL,{cache:'no-store',signal:ctl?ctl.signal:undefined})
+      .then(function(r){if(tm)clearTimeout(tm);if(!r.ok)throw 0;return r.json()})
       .then(function(d){
-        if(d&&d.items&&d.items.length){d.items.forEach(function(it){all.push({name:it.name,body:it.body,rating:it.rating,created_at:it.created_at,site:site})})}
+        if(!d||!d.sites)throw 0;
+        var keys=Object.keys(d.sites).sort(function(a,b){return SITES.indexOf(a)-SITES.indexOf(b)});
+        var tot=0,sum=0;
+        keys.forEach(function(site){
+          var g=d.sites[site]||{},its=g.items||[];
+          var n=Number(g.total)||its.length,a=Number(g.avg)||0;
+          its.forEach(function(it){all.push({name:it.name,body:it.body,rating:it.rating,created_at:it.created_at,site:site})});
+          addCard(site,a,n);tot+=n;sum+=a*n;
+        });
+        if(tot>0){document.getElementById('overall').innerHTML='· المتوسط العام <b>'+(Math.round(sum/tot*10)/10)+'</b> من 5 · '+tot+' تقييم';}
+        render();
       })
-      .catch(function(){})
-      .then(function(){done++;if(done===SITES.length)render()});
-  });
-  setTimeout(function(){if(done<SITES.length)render()},6000);
+      .catch(function(){if(tm)clearTimeout(tm);legacyLoad()});
+  }
 })();
