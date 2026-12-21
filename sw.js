@@ -2,13 +2,14 @@
 /* Service worker: keeps the site installable and fast, and never serves stale HTML.
    Rules:
    - HTML and navigations: network-first, cache only a copy for offline fallback.
-   - Static assets (fonts, images, css, js): stale-while-revalidate, one versioned cache.
+   - Scripts and styles: network-first, so a number or a fix shows on the first load.
+   - Fonts and images: stale-while-revalidate, one versioned cache.
    - Never cached: /stats, /hit, /all, counter, any POST/PUT/DELETE, any cross-origin request,
      any JSON or API call, and anything under the counter or tree data endpoints.
    - If anything throws, the request goes straight to the network. */
 'use strict';
 
-var VERSION = 'v1-20261217';
+var VERSION = 'v1-20261221';
 var STATIC_CACHE = 're-static-' + VERSION;
 var PAGE_CACHE = 're-pages-' + VERSION;
 var OFFLINE_URL = '/offline.html';
@@ -64,7 +65,23 @@ self.addEventListener('fetch', function (e) {
     return;
   }
 
-  if (/\.(woff2?|png|jpe?g|webp|avif|svg|ico|css|js|mjs)(\?|$)/i.test(url.pathname)) {
+  if (/\.(css|js|mjs)(\?|$)/i.test(url.pathname)) {
+    /* network-first: a stale counts.js is how a visitor ends up seeing old numbers */
+    e.respondWith(
+      fetch(req).then(function (res) {
+        if (res && res.ok) {
+          var copy = res.clone();
+          caches.open(STATIC_CACHE).then(function (c) { c.put(req, copy); }).catch(function () {});
+        }
+        return res;
+      }).catch(function () {
+        return caches.match(req).then(function (hit) { return hit || Response.error(); });
+      })
+    );
+    return;
+  }
+
+  if (/\.(woff2?|png|jpe?g|webp|avif|svg|ico)(\?|$)/i.test(url.pathname)) {
     e.respondWith(
       caches.open(STATIC_CACHE).then(function (c) {
         return c.match(req).then(function (hit) {
