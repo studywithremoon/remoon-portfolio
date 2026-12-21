@@ -9,9 +9,12 @@
   window.__rePwa = 1;
 
   var KEY = 're-install-dismissed';
-  /* English pages get an English button, Arabic pages the Arabic one. */
-  var EN = (function () { try { var l = (document.documentElement.lang || '').toLowerCase(); return l.indexOf('en') === 0 || (!l && location.pathname.indexOf('/en/') === 0); } catch (e) { return false; } })();
-  var LBL = EN ? { install: 'Install app', dismiss: 'Dismiss' } : { install: 'ثبّت التطبيق', dismiss: 'إخفاء' };
+  /* English pages get an English button, Arabic pages the Arabic one. Read at the moment the
+     pill is built, not at parse time: pages that switch language in JS (rafeeq and friends)
+     set html[lang] after this file runs, and an eager read left an Arabic pill on an English page. */
+  function isEN() { try { var l = (document.documentElement.lang || '').toLowerCase(); return l.indexOf('en') === 0 || (!l && location.pathname.indexOf('/en/') === 0); } catch (e) { return false; } }
+  function lbls() { return isEN() ? { install: 'Install app', dismiss: 'Dismiss' } : { install: 'ثبّت التطبيق', dismiss: 'إخفاء' }; }
+  var LBL = lbls();
   /* Demo samples and internal tool pages are shown to clients as a preview of their own site;
      an "install this app" pill there is noise, so those paths never get it. */
   var SKIP_PATH = /^\/(burger3d|demo-|d-|c-|term1|ra-k7f3q9|tree|pos-preview|kb0e9da15|x7ba5c0db|own-|pf-|mozakra|k7f3-admin-9q2)/;
@@ -58,6 +61,7 @@
 
   function show() {
     if (btn || dismissed() || isStandalone()) return;
+    LBL = lbls();
     try { if (SKIP_PATH.test(location.pathname)) return; } catch (e) {}
     try { if (document.querySelector('.dmt, .dmb')) return; } catch (e) {}
     try {
@@ -106,6 +110,17 @@
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); install(e); }
       });
       document.body.appendChild(btn);
+      /* if the page switches language while the pill is on screen, follow it */
+      try {
+        var lblEl = btn.querySelector('span'), xEl = btn.querySelector('.x');
+        new MutationObserver(function () {
+          if (!btn) return;
+          var L = lbls();
+          if (lblEl) lblEl.textContent = L.install;
+          if (xEl) xEl.setAttribute('aria-label', L.dismiss);
+          btn.setAttribute('aria-label', L.install);
+        }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'data-lang'] });
+      } catch (e) {}
       /* keep the end of the page clear of the pill */
       try { document.documentElement.classList.add('re-pill'); } catch (e) {}
       /* the pill is fixed, so it sits on top of whatever scrolls under it. The footer is
