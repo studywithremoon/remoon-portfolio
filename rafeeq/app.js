@@ -1204,7 +1204,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const DAY = 864e5;
-  const L = window.RAFEEQ_I18N || { num: n => Number(n || 0).toLocaleString('ar-EG'), locale: () => 'ar-EG', lang: 'ar', pick: (a, e) => a, isArabic: () => true };
+  const L = window.RAFEEQ_I18N || { num: n => Number(n || 0).toLocaleString('en-US'), locale: () => 'ar-EG-u-nu-latn', lang: 'ar', pick: (a, e) => a, isArabic: () => true };
   const ar = n => L.num(n);
   const essayBlock = m => {
     try {

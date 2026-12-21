@@ -23,7 +23,8 @@
   }
   function save() { try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) {} }
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  const nf = (n) => new Intl.NumberFormat('ar-EG').format(n);
+  /* Latin digits everywhere: Arabic-Indic digits are not used on this site. */
+  const nf = (n) => new Intl.NumberFormat('en-US').format(n);
 
   function initTheme() {
     const t = state.theme || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
@@ -595,7 +596,7 @@ ${DB.modules.length > 6 ? `    <div class="section-head"><h2>باقي المسا
     }
     const c = state.cert;
     const d = parseCertId(c.id) || {};
-    const dateStr = new Date(d.d || Date.now()).toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+    const dateStr = new Date(d.d || Date.now()).toLocaleDateString('ar-EG-u-nu-latn', { year: 'numeric', month: 'long', day: 'numeric' });
     const verifyUrl = location.origin + location.pathname + '#/verify/' + c.id;
     main.innerHTML = `<div class="cert-shell">
       <div class="cert-actions"><button class="btn btn-primary btn-sm" id="printCert" type="button">طباعة / حفظ PDF</button><button class="btn btn-ghost btn-sm" id="copyVerify" type="button">نسخ رابط التحقق</button><a class="btn btn-ghost btn-sm" href="#/verify/${c.id}">صفحة التحقق</a></div>
@@ -649,7 +650,7 @@ ${DB.modules.length > 6 ? `    <div class="section-head"><h2>باقي المسا
       const d = parseCertId(val);
       if (!d) return `<div class="badge-no">✗ الرقم غير صحيح أو مش صادر من الموقع</div>
         <p class="small muted" style="margin-top:.8rem">اتأكد إن الرقم منسوخ كامل، زي CWR-XXXX-XXXXXXX. لو الرقم كامل ومازال مرفوض، يبقى الشهادة مش صادرة من النسخة الحالية من الموقع.</p>`;
-      const dateStr = new Date(d.d || Date.now()).toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+      const dateStr = new Date(d.d || Date.now()).toLocaleDateString('ar-EG-u-nu-latn', { year: 'numeric', month: 'long', day: 'numeric' });
       return `<div class="badge-ok">✓ رقم شهادة صادر من CodeWithRemoon ${/^CWS-/.test(val.trim()) ? '(كورس أمان المواقع)' : '(منهج البرمجة الكامل)'}</div>
         <div class="stat-grid" style="margin-top:1rem">
           <div class="stat"><b style="font-size:1.15rem">${esc(d.n)}</b><span>الاسم</span></div>

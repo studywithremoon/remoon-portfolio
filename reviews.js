@@ -10,7 +10,7 @@
   var site = (me && me.getAttribute('data-site')) || location.hostname.replace(/^www\./, '');
   var root = document.querySelector('[data-reviews]');
   var EN = !!((me && me.getAttribute('data-lang') === 'en') || (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0);
-  function arNum(n) { if (EN) return String(n); try { return Number(n).toLocaleString('ar-EG'); } catch (e) { return String(n); } }
+  function arNum(n) { if (EN) return String(n); try { return Number(n).toLocaleString('en-US'); } catch (e) { return String(n); } }
   function t(ar, en) { return EN ? en : ar; }
   if (!root) return;
 

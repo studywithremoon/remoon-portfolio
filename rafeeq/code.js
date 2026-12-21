@@ -100,7 +100,7 @@ const EX = [
 function viewEx(id) {
   if (!id) {
     const done = JSON.parse(lget('done', '[]'));
-    return page(hero('تمارين الكود', `${done.length.toLocaleString('ar-EG')} من ${EX.length.toLocaleString('ar-EG')} اتحلوا`, true),
+    return page(hero('تمارين الكود', `${done.length.toLocaleString('en-US')} من ${EX.length.toLocaleString('en-US')} اتحلوا`, true),
       EX.map(e => `<a class="item" href="#/code/ex/${e.id}"><span class="ic">${done.includes(e.id) ? ic('quiz') : ic('code')}</span><span class="tx"><b>${e.t}</b><small>${done.includes(e.id) ? 'اتحل' : 'جافاسكريبت'}</small></span><span class="chev">‹</span></a>`).join(''), '');
   }
   const e = EX.find(x => x.id === id); if (!e) return R.go('#/code/ex');
@@ -121,7 +121,7 @@ async function doCheck(id) {
   const ok = r.results.filter(x => x.ok).length, all = r.results.length;
   if (ok === all) { const d = JSON.parse(lget('done', '[]')); if (!d.includes(id)) { d.push(id); lset('done', JSON.stringify(d)); } }
   const next = EX[EX.findIndex(x => x.id === id) + 1];
-  box.innerHTML = `<div class="card ${ok === all ? 'good' : 'bad'}"><h3>${ok === all ? 'برافو! الحل صح' : `نجح ${ok.toLocaleString('ar-EG')} من ${all.toLocaleString('ar-EG')}`}</h3>
+  box.innerHTML = `<div class="card ${ok === all ? 'good' : 'bad'}"><h3>${ok === all ? 'برافو! الحل صح' : `نجح ${ok.toLocaleString('en-US')} من ${all.toLocaleString('en-US')}`}</h3>
     ${r.results.map(x => `<div class="tc ${x.ok ? 'ok' : 'no'}" dir="ltr">${x.ok ? '✓' : '✗'} ${esc(e.fn)}(${esc(x.args.map(a => JSON.stringify(a)).join(', '))}) ${x.ok ? '' : `→ got ${esc(x.got)}, expected ${esc(x.exp)}`}</div>`).join('')}
     ${ok === all && next ? `<a class="btn block" style="margin-top:10px;text-align:center;text-decoration:none;display:block" href="#/code/ex/${next.id}">التمرين اللي بعده</a>` : ''}</div>`;
 }
