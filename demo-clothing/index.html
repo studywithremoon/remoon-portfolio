@@ -210,7 +210,7 @@ const CATS=['الكل','سنيكرز','تيشيرتات','جينز','فساتي�
 let cat='الكل',cart={},favs={};
 try{cart=JSON.parse(localStorage.getItem('stylemode_cart')||'{}');favs=JSON.parse(localStorage.getItem('stylemode_fav')||'{}')}catch(e){}
 const $=s=>document.querySelector(s);
-const IMGS={'p-jeans':'img/p-jeans.jpg','p-dress':'img/p-dress.jpg','photo-1523275335684-37898b6baf30':'img/photo-1523275335684-37898b6baf30.webp','photo-1542291026-7eec264c27ff':'img/photo-1542291026-7eec264c27ff.webp','photo-1576566588028-4147f3842f27':'img/photo-1576566588028-4147f3842f27.webp','photo-1521572163474-6864f9cf17ab':'img/photo-1521572163474-6864f9cf17ab.webp','photo-1549298916-b41d501d3772':'img/photo-1549298916-b41d501d3772.webp','photo-1595950653106-6c9ebd614d3a':'img/photo-1595950653106-6c9ebd614d3a.webp','photo-1560769629-975ec94e6a86':'img/photo-1560769629-975ec94e6a86.webp','photo-1579586337278-3befd40fd17a':'img/photo-1579586337278-3befd40fd17a.webp','photo-1588850561407-ed78c282e89b':'img/photo-1588850561407-ed78c282e89b.webp','photo-1548036328-c9fa89d128fa':'img/photo-1548036328-c9fa89d128fa.webp'};
+const IMGS={'p-jeans':'img/p-jeans.webp','p-dress':'img/p-dress.webp','photo-1523275335684-37898b6baf30':'img/photo-1523275335684-37898b6baf30.webp','photo-1542291026-7eec264c27ff':'img/photo-1542291026-7eec264c27ff.webp','photo-1576566588028-4147f3842f27':'img/photo-1576566588028-4147f3842f27.webp','photo-1521572163474-6864f9cf17ab':'img/photo-1521572163474-6864f9cf17ab.webp','photo-1549298916-b41d501d3772':'img/photo-1549298916-b41d501d3772.webp','photo-1595950653106-6c9ebd614d3a':'img/photo-1595950653106-6c9ebd614d3a.webp','photo-1560769629-975ec94e6a86':'img/photo-1560769629-975ec94e6a86.webp','photo-1579586337278-3befd40fd17a':'img/photo-1579586337278-3befd40fd17a.webp','photo-1588850561407-ed78c282e89b':'img/photo-1588850561407-ed78c282e89b.webp','photo-1548036328-c9fa89d128fa':'img/photo-1548036328-c9fa89d128fa.webp'};
 const im=u=>IMGS[u]||'';
 const fmt=n=>n.toLocaleString('en-US')+' ج';
 function stars(r){return '★'.repeat(r)+'☆'.repeat(5-r)}
@@ -259,7 +259,7 @@ function sendReq(){
 // countdown
 let end=Date.now()+(5*3600+42*60+18)*1000;
 setInterval(()=>{let d=Math.max(0,end-Date.now());const h=Math.floor(d/3.6e6),m=Math.floor(d%3.6e6/6e4),s=Math.floor(d%6e4/1e3);const e=$('#timer');if(e)e.innerHTML=`<i>${String(h).padStart(2,'0')}</i><i>:</i><i>${String(m).padStart(2,'0')}</i><i>:</i><i>${String(s).padStart(2,'0')}</i>`},1000);
-render();document.getElementById('hero-img').src=IMGS['photo-1549298916-b41d501d3772'];
+render();
 document.addEventListener('click',function(e){var el=e.target.closest('[data-act]');if(!el)return;var a=el.getAttribute('data-act'),v=el.getAttribute('data-v'),w=el.getAttribute('data-v2');
 switch(a){case'openCart':openCart();break;case'render':render();break;case'closeCart':closeCart();break;case'checkout':checkout();break;case'copy':copyCode(el);break;case'sendReq':sendReq();break;case'cat':cat=v;render();break;case'fav':fav(+v);break;case'add':add(+v);break;case'setq':setQ(+v,+w);break;}});
 document.addEventListener('input',function(e){var t=e.target;if(t&&t.hasAttribute&&t.hasAttribute('data-oninput'))render();});
