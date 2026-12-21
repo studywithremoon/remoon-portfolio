@@ -5,15 +5,16 @@
 (function () {
   'use strict';
   var UPDATES = [
-    { d: '2026-12-19', ar: 'إصلاحات على مستوى الموقع: ٢٨ لينك ميت، خطوط ناقصة في صفحة الشجرة، وخانة الميزانية في نموذج التواصل الإنجليزي', en: 'Site-wide fixes: 28 dead links, missing fonts on the tree page, and the budget field on the English contact form', u: '/changelog/' },
+    { d: '2026-12-21', ar: 'البورتفوليو بقى 13 نموذج تصميم و46 مشروع، والنموذجين الجداد بقى لهم صورة معاينة على واتساب، وأرقام الكورس بقت لاتينية', en: 'The portfolio now counts 13 design demos and 46 projects, the two new demos have a WhatsApp preview image, and the course numbers use Latin digits', u: '/changelog/' },
+    { d: '2026-12-19', ar: 'إصلاحات على مستوى الموقع: 28 لينك ميت، خطوط ناقصة في صفحة الشجرة، وخانة الميزانية في نموذج التواصل الإنجليزي', en: 'Site-wide fixes: 28 dead links, missing fonts on the tree page, and the budget field on the English contact form', u: '/changelog/' },
     { d: '2026-12-18', ar: 'حماية الحقوق بقت تمنع النشر لو سطر الحقوق ناقص', en: 'The rights layer now blocks a deploy when the credit line is missing', u: '/changelog/' }
   ];
   var AR_M = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   var EN_M = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  function arNum(s) { return String(s).replace(/[0-9]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'[+c]; }); }
+  /* Latin digits in both languages; Arabic-Indic digits are not used on this site. */
   function fmt(d, lang) {
     var p = String(d).split('-'), y = +p[0], m = +p[1], day = +p[2];
-    if (lang === 'ar') return arNum(day + ' ' + AR_M[m - 1] + ' ' + y);
+    if (lang === 'ar') return day + ' ' + AR_M[m - 1] + ' ' + y;
     return day + ' ' + EN_M[m - 1] + ' ' + y;
   }
   var lang = (document.documentElement.lang || 'ar').toLowerCase().slice(0, 2);
