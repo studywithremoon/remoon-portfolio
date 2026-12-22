@@ -994,8 +994,8 @@ function mElMake(){
   if(mEl)return mEl;
   const a=document.createElement('audio');
   a.id='bgm';a.loop=true;a.preload='auto';a.volume=.55;a.setAttribute('playsinline','');a.setAttribute('webkit-playsinline','');a.setAttribute('aria-hidden','true');
-  const MB=(/(^|\.)giftree\.pages\.dev$/.test(location.hostname)?'':'https://giftree.pages.dev');const s1=document.createElement('source');s1.src=MB+'/tree/music/bgm.ogg?v=20261218A';s1.type='audio/ogg';
-  const s2=document.createElement('source');s2.src=MB+'/tree/music/bgm.mp3?v=20261218A';s2.type='audio/mpeg';
+  const s1=document.createElement('source');s1.src='/tree/music/bgm.ogg?v=20261218A';s1.type='audio/ogg';
+  const s2=document.createElement('source');s2.src='/tree/music/bgm.mp3?v=20261218A';s2.type='audio/mpeg';
   a.appendChild(s1);a.appendChild(s2);a.style.display='none';document.body.appendChild(a);
   a.addEventListener('playing',()=>{on=true;mTries=0;mLast=a.currentTime;mUI(1);mWatchStart();mArmDetach()});
   a.addEventListener('pause',()=>{if(mUserOff||document.hidden)return;setTimeout(()=>{if(!mUserOff&&!document.hidden&&mEl&&mEl.paused)mTry()},350)});
