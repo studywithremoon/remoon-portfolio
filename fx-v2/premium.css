@@ -13,8 +13,8 @@
 .fx-v2 .item {
   box-shadow:
     0 1px 0 rgba(255, 255, 255, .06) inset,
-    0 18px 40px -18px rgba(0, 0, 0, .55),
-    0 2px 6px rgba(0, 0, 0, .18);
+    0 26px 60px -22px rgba(0, 0, 0, .70),
+    0 3px 8px rgba(0, 0, 0, .22);
   border-color: rgba(255, 255, 255, .10);
 }
 
@@ -45,7 +45,7 @@
   position: absolute;
   inset: -10% -20% auto -20%;
   height: 70%;
-  background: radial-gradient(50% 60% at 50% 0%, rgba(255, 255, 255, .10), transparent 70%);
+  background: radial-gradient(55% 65% at 50% 0%, rgba(255, 255, 255, .18), transparent 72%);
   z-index: -1;
   pointer-events: none;
 }
@@ -85,7 +85,7 @@
 .fx-v2 .btn:hover, .fx-v2 a.btn:hover, .fx-v2 button.btn:hover { transform: translateY(-1px); }
 
 /* 4) a quieter, more even rhythm */
-.fx-v2 section { padding-block: clamp(28px, 5vw, 56px); }
+.fx-v2 section { padding-block: clamp(30px, 5vw, 62px); }
 .fx-v2 h1, .fx-v2 h2 { letter-spacing: -.012em; }
 .fx-v2 p, .fx-v2 li { line-height: 1.72; }
 .fx-v2 .wrap > * + * { margin-top: clamp(12px, 1.6vw, 20px); }
@@ -93,8 +93,8 @@
 /* 5) the preview label, so nobody mistakes a draft for the live page */
 .fx-badge {
   position: fixed;
-  inset-inline-end: 12px;
-  inset-block-end: 12px;
+  inset-inline-start: 12px;
+  inset-block-start: 12px;
   z-index: 9999;
   padding: 7px 12px;
   border-radius: 999px;
