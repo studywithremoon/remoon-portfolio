@@ -52,10 +52,12 @@
 }
 
 /* 3) a light sweep across the primary buttons */
-.fx-v2 .btn,
+/* only real buttons: on /offer/ .cta is a wrapper div, and styling it drew a ghost
+   outline behind the two buttons */
 .fx-v2 a.btn,
 .fx-v2 button.btn,
-.fx-v2 .cta,
+.fx-v2 a.cta,
+.fx-v2 button.cta,
 .fx-v2 button[type="submit"] {
   position: relative;
   overflow: hidden;
@@ -64,10 +66,10 @@
     0 10px 24px -12px rgba(0, 0, 0, .65);
   transition: transform .18s ease, box-shadow .18s ease;
 }
-.fx-v2 .btn::after,
 .fx-v2 a.btn::after,
 .fx-v2 button.btn::after,
-.fx-v2 .cta::after {
+.fx-v2 a.cta::after,
+.fx-v2 button.cta::after {
   content: "";
   position: absolute;
   top: -60%;
@@ -79,11 +81,11 @@
   pointer-events: none;
   transition: left .55s ease;
 }
-.fx-v2 .btn:hover::after,
 .fx-v2 a.btn:hover::after,
 .fx-v2 button.btn:hover::after,
-.fx-v2 .cta:hover::after { left: 130%; }
-.fx-v2 .btn:hover, .fx-v2 a.btn:hover, .fx-v2 button.btn:hover { transform: translateY(-1px); }
+.fx-v2 a.cta:hover::after,
+.fx-v2 button.cta:hover::after { left: 130%; }
+.fx-v2 a.btn:hover, .fx-v2 button.btn:hover, .fx-v2 a.cta:hover, .fx-v2 button.cta:hover { transform: translateY(-1px); }
 
 /* 4) a quieter, more even rhythm */
 .fx-v2 section { padding-block: clamp(30px, 5vw, 62px); }
@@ -111,23 +113,28 @@
   .fx-v2 .btn:hover, .fx-v2 a.btn:hover, .fx-v2 button.btn:hover { transform: none; }
 }
 
-/* 6) the language band under the header read as an empty black strip: it now blends
-   into the page and carries a small label, so it looks like a deliberate switcher */
+/* 6) the language pill sat in a full-width black strip under the header. It is now a
+   compact switcher: small label + pill, no band, no divider. */
 .fx-v2 #lgbar {
-  background: linear-gradient(180deg, rgba(0, 0, 0, .38), rgba(0, 0, 0, 0)) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, .08);
-  min-height: 42px;
-  padding-inline: 16px;
-  justify-content: space-between !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  min-height: 0 !important;
+  display: flex !important;
   align-items: center;
+  gap: 8px;
+  justify-content: flex-start !important;
+  padding: 10px 16px 0 !important;
+  width: auto !important;
+  max-width: 100%;
 }
-.fx-v2 #lgbar::before {
+.fx-v2 #lgbar::after {
   content: "اللغة";
   font: 600 11px/1 system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
   letter-spacing: .14em;
-  opacity: .55;
+  opacity: .62;
 }
-html[lang="en"] .fx-v2 #lgbar::before { content: "Language"; }
+html[lang="en"] .fx-v2 #lgbar::after { content: "Language"; }
 
 /* 7) the name on the home hero: one solid line on a phone, never two lonely words */
 @media (max-width: 560px) {
@@ -137,6 +144,7 @@ html[lang="en"] .fx-v2 #lgbar::before { content: "Language"; }
     text-wrap: balance;
   }
   .fx-v2 h1.name .ln { white-space: nowrap; }
+  .fx-v2 h1.name .w { display: inline-block !important; }
   .fx-v2 .hero { padding-top: clamp(14px, 5vw, 34px) !important; }
   .fx-v2 h1.name + * { margin-top: 10px !important; }
 }
