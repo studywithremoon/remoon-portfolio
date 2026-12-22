@@ -108,6 +108,11 @@ if _app.exists():
 if 'media-src' in idx and "'self'" not in idx.split('media-src', 1)[1].split(';')[0]:
     idx = idx.replace('media-src ', "media-src 'self' ", 1)
     print("csp: media-src 'self' allowed")
+# 4) the ornament sprite is a css url() on the giftree origin (the app builds it
+#    absolute), so img-src has to allow that host or every ornament renders blank
+if 'img-src' in idx and 'https://giftree.pages.dev' not in idx.split('img-src', 1)[1].split(';')[0]:
+    idx = idx.replace('img-src ', 'img-src https://giftree.pages.dev ', 1)
+    print('csp: giftree allowed in img-src')
 idx = idx.replace('https://remoon.is-a.dev/tree/en/', 'https://giftree.pages.dev/en/')
 idx = re.sub(r'<meta property="og:image" content="[^"]*">', '', idx)
 idx = re.sub(r'<meta name="version" content="[^"]*">', '', idx)
