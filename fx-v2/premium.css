@@ -1,0 +1,111 @@
+/* © 2026 Remoon Esam. All rights reserved. */
+/* fx-v2 — a preview-only polish layer. It never changes a page's palette: every
+   effect is white/black light on top of the colours the page already uses, so each
+   site keeps its own identity. Nothing here is loaded by a live page. */
+
+/* 1) deeper, softer shadows + a hairline of light on card edges */
+.fx-v2 .card,
+.fx-v2 .tile,
+.fx-v2 .stat,
+.fx-v2 article,
+.fx-v2 .box,
+.fx-v2 .panel,
+.fx-v2 .item {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, .06) inset,
+    0 18px 40px -18px rgba(0, 0, 0, .55),
+    0 2px 6px rgba(0, 0, 0, .18);
+  border-color: rgba(255, 255, 255, .10);
+}
+
+/* the light reflection that runs along the top edge of a card */
+.fx-v2 .card::before,
+.fx-v2 .tile::before,
+.fx-v2 .stat::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .55), transparent);
+  opacity: .55;
+  pointer-events: none;
+}
+.fx-v2 .card, .fx-v2 .tile, .fx-v2 .stat { position: relative; }
+
+/* 2) a soft glow behind the hero, tinted by the page's own text colour */
+.fx-v2 .hero,
+.fx-v2 header.hero,
+.fx-v2 .hero-wrap {
+  position: relative;
+  isolation: isolate;
+}
+.fx-v2 .hero::after,
+.fx-v2 header.hero::after {
+  content: "";
+  position: absolute;
+  inset: -10% -20% auto -20%;
+  height: 70%;
+  background: radial-gradient(50% 60% at 50% 0%, rgba(255, 255, 255, .10), transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* 3) a light sweep across the primary buttons */
+.fx-v2 .btn,
+.fx-v2 a.btn,
+.fx-v2 button.btn,
+.fx-v2 .cta,
+.fx-v2 button[type="submit"] {
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, .35) inset,
+    0 10px 24px -12px rgba(0, 0, 0, .65);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.fx-v2 .btn::after,
+.fx-v2 a.btn::after,
+.fx-v2 button.btn::after,
+.fx-v2 .cta::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  bottom: -60%;
+  left: -120%;
+  width: 45%;
+  background: linear-gradient(104deg, transparent, rgba(255, 255, 255, .55) 45%, rgba(255, 255, 255, .85) 50%, rgba(255, 255, 255, .55) 55%, transparent);
+  transform: rotate(12deg);
+  pointer-events: none;
+  transition: left .55s ease;
+}
+.fx-v2 .btn:hover::after,
+.fx-v2 a.btn:hover::after,
+.fx-v2 button.btn:hover::after,
+.fx-v2 .cta:hover::after { left: 130%; }
+.fx-v2 .btn:hover, .fx-v2 a.btn:hover, .fx-v2 button.btn:hover { transform: translateY(-1px); }
+
+/* 4) a quieter, more even rhythm */
+.fx-v2 section { padding-block: clamp(28px, 5vw, 56px); }
+.fx-v2 h1, .fx-v2 h2 { letter-spacing: -.012em; }
+.fx-v2 p, .fx-v2 li { line-height: 1.72; }
+.fx-v2 .wrap > * + * { margin-top: clamp(12px, 1.6vw, 20px); }
+
+/* 5) the preview label, so nobody mistakes a draft for the live page */
+.fx-badge {
+  position: fixed;
+  inset-inline-end: 12px;
+  inset-block-end: 12px;
+  z-index: 9999;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font: 600 12px/1 system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  color: #0b0b0b;
+  background: #ffd98a;
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .6);
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-v2 .btn::after, .fx-v2 a.btn::after, .fx-v2 button.btn::after { transition: none; }
+  .fx-v2 .btn:hover, .fx-v2 a.btn:hover, .fx-v2 button.btn:hover { transform: none; }
+}
