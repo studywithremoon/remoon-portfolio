@@ -148,3 +148,17 @@ html[lang="en"] .fx-v2 #lgbar::after { content: "Language"; }
   .fx-v2 .hero { padding-top: clamp(14px, 5vw, 34px) !important; }
   .fx-v2 h1.name + * { margin-top: 10px !important; }
 }
+
+/* 8) the wordmark in the phone header: one line, and the links still fit next to it */
+@media (max-width: 560px) {
+  .fx-v2 .nav-nm {
+    white-space: nowrap !important;
+    font-size: 19px !important;
+    letter-spacing: 0 !important;
+  }
+  .fx-v2 .nav { padding: 8px 12px !important; gap: 4px !important; }
+}
+@media (max-width: 359px) {
+  .fx-v2 .nav-nm { font-size: 16px !important; }
+  .fx-v2 .nav { padding: 8px 8px !important; gap: 2px !important; }
+}
