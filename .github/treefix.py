@@ -27,7 +27,7 @@ def _get(path):
             raise
     raise RuntimeError('too many redirects: ' + path)
 def _refetch():
-    for f in ('index.html','app.js','i18n.js','sb.js','config.js','vc.js','2-hero.webp','favicon.png','manifest.webmanifest','icon-192.png','icon-512.png','ver.txt'):
+    for f in ('index.html','app.js','i18n.js','sb.js','config.js','vc.js','2-hero.webp','2-hero-fb.png','fonts.css','hero-fallback.js','favicon.png','manifest.webmanifest','icon-192.png','icon-512.png','ver.txt'):
         (OUT / f).write_bytes(_get('/' + f))
     d = OUT / 'f'; d.mkdir(parents=True, exist_ok=True)
     # take the font list from the page itself, so a new build that adds a face
@@ -104,8 +104,11 @@ if _ajs_p.exists():
         _ajs_p.write_text(_ajs3, encoding='utf-8')
         print('treefix: rewrote /music/ -> /tree/music/ in app.js')
 
-idx = re.sub(r'(src|href)="/(app\.js|i18n\.js|sb\.js|config\.js|vc\.js|2-hero\.webp|favicon\.png|manifest\.webmanifest|icon-192\.png|icon-512\.png|f/)',
+idx = re.sub(r'(src|href|srcset)="/(app\.js|i18n\.js|sb\.js|config\.js|vc\.js|2-hero\.webp|2-hero-fb\.png|fonts\.css|hero-fallback\.js|favicon\.png|manifest\.webmanifest|icon-192\.png|icon-512\.png|f/)',
              r'\1="/tree/\2', idx)
+# the boot list is a json data block, not an executable script, so rewriting its paths
+# cannot invalidate the csp script hashes
+idx = re.sub(r'"(/(?:config|sb|app)\.js)(\?[^"]*)?"', r'"/tree\1\2"', idx)
 idx = idx.replace('https://giftree.pages.dev/', 'https://remoon.is-a.dev/tree/')
 # the mirror hosts the app only; the content pages live on giftree, so their links
 # must stay absolute instead of being rewritten to a /tree/ path that does not exist
