@@ -205,6 +205,15 @@ else:
 import subprocess as _sp
 _sp.run(["python3", ".github/fontfix.py"], check=False)
 
+# the build now ships a second stylesheet whose @font-face urls are root paths
+_fc = OUT / 'fonts.css'
+if _fc.exists():
+    _c = _fc.read_text(encoding='utf-8')
+    _c2 = _c.replace('url(/f/', 'url(/tree/f/').replace("url('/f/", "url('/tree/f/").replace('url("/f/', 'url("/tree/f/')
+    if _c2 != _c:
+        _fc.write_text(_c2, encoding='utf-8')
+        print('treefix: fonts.css /f/ -> /tree/f/')
+
 # share links built on the mirror must point at the canonical host: /t/<id> returns 404
 # from GitHub Pages (no server-side routing there) while giftree serves it with the og tags
 # WhatsApp needs. Same for the version probe at the site root.
