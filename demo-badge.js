@@ -29,10 +29,13 @@
     var els=document.querySelectorAll('body *');
     for(var i=0;i<els.length;i++){var e=els[i];
       if(e===strip||strip.contains(e))continue;
-      var cs=getComputedStyle(e);if(cs.position!=='fixed'&&cs.position!=='sticky')continue;
+      var cs=getComputedStyle(e);
+      var absHdr=cs.position==='absolute'&&(e.tagName==='HEADER'||e.classList.contains('top')||e.classList.contains('hdr'));
+      if(cs.position!=='fixed'&&cs.position!=='sticky'&&!absHdr)continue;
       if(cs.display==='none'||cs.visibility==='hidden')continue;
       var r=e.getBoundingClientRect();
       if(r.height<10||r.height>window.innerHeight*0.5)continue;
+      if(absHdr&&r.top>2)continue;
       if(!e.hasAttribute('data-dmb-top'))e.setAttribute('data-dmb-top',cs.top);
       var ot=parseFloat(e.getAttribute('data-dmb-top'));
       if(isNaN(ot)||ot>200)continue;
