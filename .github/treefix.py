@@ -51,11 +51,25 @@ def _ver():
     _v = (OUT / 'ver.txt').read_text(encoding='utf-8').strip() if (OUT / 'ver.txt').exists() else ''
     return (_m.group(1) if _m else ''), _v
 
-for _attempt in range(3):
-    _a, _b = _ver()
-    if _a and _a == _b: break
-    print('sync attempt %d: index says %r, ver.txt says %r - refetching' % (_attempt + 1, _a, _b))
+# giftree can ship a new build without touching ver.txt (the app.js token is a
+# content hash), so comparing the two local files misses a whole deploy. the real
+# signal is the app.js token in the page giftree serves right now.
+def _tok(h):
+    m = re.search(r'app\.js\?v=([0-9A-Za-z]+)', h)
+    return m.group(1) if m else ''
+try:
+    _ridx = _get('/').decode('utf-8', 'replace')
+except Exception as _e:
+    _ridx = ''
+    print('treefix: could not read giftree index:', _e)
+_lidx = (OUT / 'index.html').read_text(encoding='utf-8')
+if _ridx and _tok(_ridx) and _tok(_ridx) != _tok(_lidx):
+    print('treefix: giftree app.js %s -> %s, refetching' % (_tok(_lidx) or '?', _tok(_ridx)))
     try: _refetch()
+    except Exception as _e: print('refetch failed:', _e)
+
+# ver.txt on giftree is not a reliable build stamp (it lags the page by a build), so
+# the sync is driven by the page's own app.js token above, not by comparing the two.
     except Exception as e: print('refetch failed:', e)
     time.sleep(6)
 idx = (OUT / 'index.html').read_text(encoding='utf-8')
@@ -65,9 +79,17 @@ ver = m.group(1) if m else datetime.datetime.utcnow().strftime('%Y%m%d%H')
 # files from two different versions. refuse to commit a mixed snapshot.
 _vf = OUT / 'ver.txt'
 if _vf.exists():
-    _fetched = _vf.read_text(encoding='utf-8').strip()
-    if _fetched != ver:
-        sys.exit('version mismatch: index.html says %s, ver.txt says %s - the files came from two different deploys, skipping this sync' % (ver, _fetched))
+    # the files are pulled one at a time, so a deploy landing mid-fetch would leave a
+    # mix of two builds. giftree's ver.txt can lag its page by a build, so the page's
+    # own app.js token is the identity we check: re-read it and make sure it held.
+    _before = (re.search(r'app\.js\?v=([0-9A-Za-z]+)', idx) or [None, ''])[1] if re.search(r'app\.js\?v=([0-9A-Za-z]+)', idx) else ''
+    try:
+        _rnow = _get('/').decode('utf-8', 'replace')
+        _after = (re.search(r'app\.js\?v=([0-9A-Za-z]+)', _rnow).group(1) if re.search(r'app\.js\?v=([0-9A-Za-z]+)', _rnow) else '')
+    except Exception:
+        _after = _before
+    if _before and _after and _before != _after:
+        sys.exit('snapshot moved during fetch: page token %s -> %s, skipping this sync' % (_before, _after))
 # mirror rewrite: /o/ (ornament images) is a root path on giftree but lives at /tree/o/
 # here. Without this, opening any tree on the mirror renders broken ornament images.
 _ajs_p = OUT / 'app.js'
