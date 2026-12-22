@@ -36,6 +36,10 @@ def _refetch():
     if not _fonts: _fonts = ['b2ed8126498d.woff2','f8c8bb314ff3.woff2']
     for f in _fonts:
         (d / f).write_bytes(_get('/f/' + f))
+    d = OUT / 'music'; d.mkdir(exist_ok=True)
+    for n in ('bgm.ogg', 'bgm.mp3'):
+        try: (d / n).write_bytes(_get('/music/' + n))
+        except Exception: pass
     d = OUT / 'o'; d.mkdir(exist_ok=True)
     for n in sorted(set(re.findall(r'/o/([a-z0-9_-]+\.webp)', (OUT / 'app.js').read_text(encoding='utf-8')))):
         try: (d / n).write_bytes(_get('/o/' + n))
@@ -73,6 +77,10 @@ if _ajs_p.exists():
     if _ajs2 != _ajs:
         _ajs_p.write_text(_ajs2, encoding='utf-8')
         print('treefix: rewrote /o/ -> /tree/o/ in app.js')
+    _ajs3 = re.sub(r"""(["'])/music/(bgm\.(?:ogg|mp3))""", r"\1/tree/music/\2", _ajs2)
+    if _ajs3 != _ajs2:
+        _ajs_p.write_text(_ajs3, encoding='utf-8')
+        print('treefix: rewrote /music/ -> /tree/music/ in app.js')
 
 idx = re.sub(r'(src|href)="/(app\.js|i18n\.js|sb\.js|config\.js|vc\.js|2-hero\.webp|favicon\.png|manifest\.webmanifest|icon-192\.png|icon-512\.png|f/)',
              r'\1="/tree/\2', idx)
@@ -97,6 +105,9 @@ if _app.exists():
     if _b != _a:
         _app.write_text(_b, encoding='utf-8')
         print('mirror fix: ver.txt now reads from /tree/ver.txt')
+if 'media-src' in idx and "'self'" not in idx.split('media-src', 1)[1].split(';')[0]:
+    idx = idx.replace('media-src ', "media-src 'self' ", 1)
+    print("csp: media-src 'self' allowed")
 idx = idx.replace('https://remoon.is-a.dev/tree/en/', 'https://giftree.pages.dev/en/')
 idx = re.sub(r'<meta property="og:image" content="[^"]*">', '', idx)
 idx = re.sub(r'<meta name="version" content="[^"]*">', '', idx)
