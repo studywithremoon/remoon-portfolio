@@ -64,6 +64,16 @@ if _vf.exists():
     _fetched = _vf.read_text(encoding='utf-8').strip()
     if _fetched != ver:
         sys.exit('version mismatch: index.html says %s, ver.txt says %s - the files came from two different deploys, skipping this sync' % (ver, _fetched))
+# mirror rewrite: /o/ (ornament images) is a root path on giftree but lives at /tree/o/
+# here. Without this, opening any tree on the mirror renders broken ornament images.
+_ajs_p = OUT / 'app.js'
+if _ajs_p.exists():
+    _ajs = _ajs_p.read_text(encoding='utf-8')
+    _ajs2 = re.sub(r"""(["'])/o/([a-z0-9_-]+\.(?:webp|avif))""", r"\1/tree/o/\2", _ajs)
+    if _ajs2 != _ajs:
+        _ajs_p.write_text(_ajs2, encoding='utf-8')
+        print('treefix: rewrote /o/ -> /tree/o/ in app.js')
+
 idx = re.sub(r'(src|href)="/(app\.js|i18n\.js|sb\.js|config\.js|vc\.js|2-hero\.webp|favicon\.png|manifest\.webmanifest|icon-192\.png|icon-512\.png|f/)',
              r'\1="/tree/\2', idx)
 idx = idx.replace('https://giftree.pages.dev/', 'https://remoon.is-a.dev/tree/')
