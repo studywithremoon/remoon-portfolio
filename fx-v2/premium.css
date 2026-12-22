@@ -38,12 +38,13 @@
 .fx-v2 .hero-wrap {
   position: relative;
   isolation: isolate;
+  overflow-x: clip;   /* the glow must never widen the page */
 }
 .fx-v2 .hero::after,
 .fx-v2 header.hero::after {
   content: "";
   position: absolute;
-  inset: -10% -20% auto -20%;
+  inset: 0 0 auto 0;
   height: 70%;
   background: radial-gradient(55% 65% at 50% 0%, rgba(255, 255, 255, .18), transparent 72%);
   z-index: -1;
