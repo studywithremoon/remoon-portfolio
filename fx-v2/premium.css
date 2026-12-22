@@ -110,3 +110,33 @@
   .fx-v2 .btn::after, .fx-v2 a.btn::after, .fx-v2 button.btn::after { transition: none; }
   .fx-v2 .btn:hover, .fx-v2 a.btn:hover, .fx-v2 button.btn:hover { transform: none; }
 }
+
+/* 6) the language band under the header read as an empty black strip: it now blends
+   into the page and carries a small label, so it looks like a deliberate switcher */
+.fx-v2 #lgbar {
+  background: linear-gradient(180deg, rgba(0, 0, 0, .38), rgba(0, 0, 0, 0)) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  min-height: 42px;
+  padding-inline: 16px;
+  justify-content: space-between !important;
+  align-items: center;
+}
+.fx-v2 #lgbar::before {
+  content: "اللغة";
+  font: 600 11px/1 system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  letter-spacing: .14em;
+  opacity: .55;
+}
+html[lang="en"] .fx-v2 #lgbar::before { content: "Language"; }
+
+/* 7) the name on the home hero: one solid line on a phone, never two lonely words */
+@media (max-width: 560px) {
+  .fx-v2 h1.name {
+    font-size: clamp(32px, 10.2vw, 58px) !important;
+    line-height: .96 !important;
+    text-wrap: balance;
+  }
+  .fx-v2 h1.name .ln { white-space: nowrap; }
+  .fx-v2 .hero { padding-top: clamp(14px, 5vw, 34px) !important; }
+  .fx-v2 h1.name + * { margin-top: 10px !important; }
+}
