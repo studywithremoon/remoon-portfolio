@@ -37,7 +37,7 @@
       var a = document.createElement('a');
       a.href = latest.u;
       a.textContent = lang === 'ar'
-        ? 'آخر تحديث: ' + fmt(latest.d, 'ar') + ' — ' + latest.ar
+        ? 'آخر تحديث: ' + fmt(latest.d, 'ar')
         : 'Last update: ' + fmt(latest.d, 'en') + ' — ' + latest.en;
       nodes[j].appendChild(a);
     }
