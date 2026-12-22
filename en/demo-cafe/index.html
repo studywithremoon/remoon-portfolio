@@ -6,7 +6,7 @@
 <base href="/demo-cafe/">
 <meta charset="UTF-8"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://remoon.is-a.dev https://remoon-counter.pages.dev https://remoon-counter.pages.dev 'sha256-WayttOwMhb7t3mOv64a7kEMEXglFUZFwEXZ5/wnnSDo=' 'sha256-GUO1d8i1BxzPREyEHdSyrl3AFmxkPTW2S/S3apHPuR0=' 'sha256-AEdEb1XZceZm73I+DGxBL9IjkD57BgRqY451uJ1h6Ts='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://remoon.is-a.dev; connect-src https://remoon-hits-api.khedma-app.workers.dev 'self' https://giftree.pages.dev https://jwxgewsmiltfhysbtpvn.supabase.co https://remoon-counter.pages.dev https://remoon-geo.pages.dev; media-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://remoon.is-a.dev https://remoon-counter.pages.dev https://remoon-counter.pages.dev 'sha256-WayttOwMhb7t3mOv64a7kEMEXglFUZFwEXZ5/wnnSDo=' 'sha256-ZSr9INwpio6qrw7XeLNQdY08ngodMfHQP37tWzCA6Ew=' 'sha256-AEdEb1XZceZm73I+DGxBL9IjkD57BgRqY451uJ1h6Ts='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://remoon.is-a.dev; connect-src https://remoon-hits-api.khedma-app.workers.dev 'self' https://giftree.pages.dev https://jwxgewsmiltfhysbtpvn.supabase.co https://remoon-counter.pages.dev https://remoon-geo.pages.dev; media-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
@@ -404,7 +404,7 @@ const cart=new Map();
 
 function cardHTML(it,cls){
   return `<div class="${cls}" data-id="${it.id}">
-    <div class="ph"><img src="${it.img}" alt="${it.name}" loading="lazy">${it.best?'<span class="tag">Most ordered</span>':''}</div>
+    <div class="ph"><img src="${it.img}" srcset="${it.img.replace('.webp','-360.webp')} 360w, ${it.img} 640w" sizes="(max-width:760px) 45vw, 300px" alt="${it.name}" loading="lazy" decoding="async">${it.best?'<span class="tag">Most ordered</span>':''}</div>
     <div class="bd">
       <h3>${it.name}</h3>
       <p class="d">${it.d}</p>
