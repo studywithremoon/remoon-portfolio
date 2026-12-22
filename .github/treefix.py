@@ -164,6 +164,17 @@ else:
 import subprocess as _sp
 _sp.run(["python3", ".github/fontfix.py"], check=False)
 
+# share links built on the mirror must point at the canonical host: /t/<id> returns 404
+# from GitHub Pages (no server-side routing there) while giftree serves it with the og tags
+# WhatsApp needs. Same for the version probe at the site root.
+_ajs3 = (OUT / 'app.js').read_text(encoding='utf-8')
+_a3 = _ajs3.replace("return location.origin+'/t/'+tree+'#!m='+payload",
+                    "return (location.hostname==='giftree.pages.dev'?location.origin:'https://giftree.pages.dev')+'/t/'+tree+'#!m='+payload")
+_a3 = _a3.replace('fetch("/ver.txt?"+Date.now()','fetch("https://giftree.pages.dev/ver.txt?"+Date.now()')
+if _a3 != _ajs3:
+    (OUT / 'app.js').write_text(_a3, encoding='utf-8')
+    print('treefix: share links + ver.txt -> giftree')
+
 # version check: this copy has no /ver.txt of its own
 _ap = OUT / 'app.js'
 _a = _ap.read_text(encoding='utf-8')
