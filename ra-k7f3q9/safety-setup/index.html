@@ -41,6 +41,23 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 36px;colo
 footer a{color:var(--mut)}
 @media(max-width:520px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap}}
 @media(max-width:380px){h1{font-size:23px}.lede{font-size:15px}table{font-size:12.5px}th,td{padding:5px 6px}}
+.steps{margin:16px 0 22px;table-layout:auto}
+.steps th{white-space:nowrap;vertical-align:top;padding:10px 10px;line-height:1.5;font-size:13.5px}
+.steps td{vertical-align:top;line-height:1.7}
+.steps tr:first-child th{border-bottom:2px solid rgba(201,169,97,.45);padding-bottom:11px}
+.steps th:first-child,.steps td:first-child{width:86px;min-width:86px;text-align:center;white-space:nowrap;color:var(--acc);font-weight:700}
+.steps td:first-child{font-weight:700}
+@media(max-width:520px){
+ .steps{display:block;overflow:visible;white-space:normal;border:0}
+ .steps.check th,.steps.check td{white-space:normal;min-width:0;font-size:13px;padding:7px 8px}
+ .steps.cards tr:first-child{display:none}
+ .steps.cards tr{display:block;border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:9px 11px;background:var(--card)}
+ .steps.cards td{display:block;border:0;padding:2px 0;text-align:start;min-width:0;width:auto}
+ .steps.cards td:first-child{color:var(--acc);font-weight:700;font-size:15px;margin-bottom:2px}
+ .steps.cards td:nth-child(2)::before{content:'تعمل إيه: ';color:var(--mut);font-weight:400}
+ .steps.cards td:nth-child(3)::before{content:'الوقت: ';color:var(--mut);font-weight:400}
+ .steps.cards td:nth-child(4)::before{content:'ليه: ';color:var(--mut);font-weight:400}
+}
 </style>
 <link rel="stylesheet" href="/protect.css?v=3">
 </head>
@@ -52,7 +69,7 @@ footer a{color:var(--mut)}
 <div class="note"><b>طريقة الشغل:</b> امشي على الخطوات بالترتيب وحدد الوقت. لو معاك ٢٠ دقيقة بس، اعمل الخطوة ١ و٢ — دول اللي بيمنعوا أكبر خسارة. التمارين تحت آخر حاجة.</div>
 
 <h2>الترتيب اللي بيشتغل</h2>
-<table><tr><th>الخطوة</th><th>تعمل إيه</th><th>الوقت</th><th>ليه في المكان ده</th></tr>
+<table class="steps cards"><tr><th>الخطوة</th><th>تعمل إيه</th><th>الوقت</th><th>ليه في المكان ده</th></tr>
 <tr><td>١</td><td>الإيميل اللي بتستخدمه في كل حاجة: أقوى تحقق بخطوتين متاح، وبعدين احفظ أكواد الاسترداد</td><td>١٥ دقيقة</td><td>كل الحسابات التانية بتترجع من خلاله، فهو المفتاح الأساسي</td></tr>
 <tr><td>٢</td><td>ظبّط مدير كلمات سر بكلمة مرور طويلة واحدة ما استخدمتهاش قبل كده</td><td>٢٠ دقيقة</td><td>مفيش حساب هياخد كلمة سر خاصة قبل ما يكون فيه مكان تحفظها فيه</td></tr>
 <tr><td>٣</td><td>الحسابات الخمسة اللي فيها فلوس أو هوية: البنك، المحفظة، الحكومة، الشغل، حساب السوشيال الأساسي</td><td>٢٠ دقيقة</td><td>دول اللي الخسارة فيهم حقيقية</td></tr>
@@ -62,7 +79,7 @@ footer a{color:var(--mut)}
 </table>
 
 <h2>إزاي تعرف إنك خلصت</h2>
-<table><tr><th>الفحص</th><th>خلصت لما</th></tr>
+<table class="steps check"><tr><th>الفحص</th><th>خلصت لما</th></tr>
 <tr><td>الإيميل الأساسي</td><td>الخطوة التانية شغالة، وأكواد الاسترداد محفوظة في مكان مش الموبايل</td></tr>
 <tr><td>مدير كلمات السر</td><td>الحسابات الخمسة بتوع الخطوة ٣ على الأقل ليهم كلمة سر خاصة جوّاه</td></tr>
 <tr><td>مفيش تكرار</td><td>مش قادر تسمّي كلمة سر واحدة مشتركة بين حسابين</td></tr>
