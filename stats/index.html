@@ -2,7 +2,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://remoon-counter.pages.dev 'sha256-M9g3GoSj0FAbBe2uWJwQuBlWfGh9f0I42LUC5kRqlHY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://iteczyffjacaxernesqf.supabase.co https://jwxgewsmiltfhysbtpvn.supabase.co https://gneyvisgmyjxslpcnflj.supabase.co https://wspcdmreegxsmnjpjjbs.supabase.co; font-src 'self' data:; connect-src 'self' https://remoon-counter.pages.dev https://remoon-hits-api.khedma-app.workers.dev https://remoon-geo.pages.dev https://giftree.pages.dev https://remoon-contact.khedma-app.workers.dev https://invitation-rsvp.khedma-app.workers.dev https://rafeeq-ask.khedma-app.workers.dev https://jwxgewsmiltfhysbtpvn.supabase.co https://iteczyffjacaxernesqf.supabase.co https://gneyvisgmyjxslpcnflj.supabase.co https://wspcdmreegxsmnjpjjbs.supabase.co; frame-src 'self' https://giftree.pages.dev; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://remoon-counter.pages.dev 'sha256-TwUM+s1Z8Lh9Ai5B5DpfkfY4Xoa/gjho3poBfWIjil0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://iteczyffjacaxernesqf.supabase.co https://jwxgewsmiltfhysbtpvn.supabase.co https://gneyvisgmyjxslpcnflj.supabase.co https://wspcdmreegxsmnjpjjbs.supabase.co; font-src 'self' data:; connect-src 'self' https://remoon-counter.pages.dev https://remoon-hits-api.khedma-app.workers.dev https://remoon-geo.pages.dev https://giftree.pages.dev https://remoon-contact.khedma-app.workers.dev https://invitation-rsvp.khedma-app.workers.dev https://rafeeq-ask.khedma-app.workers.dev https://jwxgewsmiltfhysbtpvn.supabase.co https://iteczyffjacaxernesqf.supabase.co https://gneyvisgmyjxslpcnflj.supabase.co https://wspcdmreegxsmnjpjjbs.supabase.co; frame-src 'self' https://giftree.pages.dev; form-action 'self'">
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -78,6 +78,7 @@
       <div class="lbl">زيارات الموقع</div>
       <div class="num"><span class="skel" aria-hidden="true"></span></div>
       <div class="hint">remoon.is-a.dev</div>
+      <div class="hint" id="v-remoon" hidden></div>
     </div>
     <div class="stat" id="s-tree">
       <div class="lbl">زيارات شجرة الأمنيات</div>
@@ -127,6 +128,11 @@
         el.classList.remove('na');
         el.querySelector('.num').textContent=fmt.format(v);
         if(id==='remoon'){
+          var vr=document.getElementById('v-remoon');
+          if(vr && typeof j.visitors==='number'){
+            vr.textContent='زوار فريدين: النهاردة '+fmt.format(j.visitors_today||0)+' · إجمالي '+fmt.format(j.visitors);
+            vr.removeAttribute('hidden');
+          }
           var pv=document.getElementById('pvnum');
           if(pv){ pv.textContent=fmt.format(v); var vp=document.querySelector('p.visits'); if(vp) vp.removeAttribute('hidden'); }
         }
@@ -147,7 +153,7 @@
   load();
 })();
 </script>
-<script src="/counter.js?v=6" defer></script><footer style="padding:16px;text-align:center;font-size:12px;opacity:.75"><bdi data-en="© 2026 Remoon Esam. All rights reserved.">© 2026 Remoon Esam. All rights reserved.</bdi>  <p class="visits" style="margin:8px 0 0;font-size:13px;opacity:.72">زيارات: <b style="font-weight:600;color:inherit;font-size:inherit"><bdi id="pvnum" data-fb="89000" style="font:inherit;color:inherit">89,000+</bdi></b> · <span data-en="Visitors:">زوار:</span> <b style="font-weight:600;color:inherit;font-size:inherit"><bdi id="pvvis" data-fb="0" style="font:inherit;color:inherit">—</bdi></b></p>
+<script src="/counter.js?v=6" defer></script><footer style="padding:16px;text-align:center;font-size:12px;opacity:.75"><bdi data-en="© 2026 Remoon Esam. All rights reserved.">© 2026 Remoon Esam. All rights reserved.</bdi>  <p class="visits" style="margin:8px 0 0;font-size:13px;opacity:.72">زيارات: <b style="font-weight:600;color:inherit;font-size:inherit"><bdi id="pvnum" data-fb="89000" style="font:inherit;color:inherit">89,000+</bdi></b></p>
 <p class="rx-credit" dir="rtl">تصميم وتطوير: <a href="https://remoon.is-a.dev/remoon-esam/" target="_blank" rel="noopener">ريمون عصام</a></p>
 <div class="lu" data-last-update></div>
 <script src="/last-update.js?v=2" defer></script>

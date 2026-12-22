@@ -3,7 +3,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'sha256-VA20M4/XNYwDbvMNpu0+aiilvAGUkHj+OE5oa8LsiZk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://remoon-hits-api.khedma-app.workers.dev; form-action 'self'; frame-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'sha256-FIzVtvuW+9NiI7/qOLzaZyTuVCgpl0PqeCwvYYBjEn0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://remoon-hits-api.khedma-app.workers.dev; form-action 'self'; frame-src 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a0b0f">
@@ -49,7 +49,8 @@ footer{text-align:center;font-size:12px;color:var(--dim);line-height:1.9}
   </div>
 
   <div class="card">
-    <div><b>الرقم اللي الزائر بيشوفه:</b> <span id="public">—</span> — ده إجمالي كل الصفوف المسجّلة، ومكتوب تحته «زيارات مسجّلة منذ الإطلاق».</div>
+    <div><b>الرقم اللي الزائر بيشوفه:</b> <span id="public">—</span> — ده إجمالي كل الصفوف المسجّلة، ومكتوب تحته «زيارات: … · زوار: …».</div>
+    <div><b>الزوار الفريدين:</b> النهاردة <span id="vtd">—</span> · إجمالي <span id="vtt">—</span> — بيتحسبوا من هاش يومي متغيّر (IP + المتصفح)، بدون كوكيز، والعدّ بدأ 2026-12-22.</div>
     <div><b>من ١٧ ديسمبر:</b> <span id="settled">—</span> زيارة اتعدّت بعد ما الفلتر استقر.</div>
     <div><b>رفيق:</b> <span id="rafeeq">—</span> زيارة على <bdi dir="ltr">/rafeeq/</bdi> من نفس التاريخ.</div>
   </div>
@@ -91,7 +92,7 @@ footer{text-align:center;font-size:12px;color:var(--dim);line-height:1.9}
       });
     fetch('https://remoon-hits-api.khedma-app.workers.dev/stats?s=remoon.is-a.dev', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
-      .then(function (d) { if (d && d.total) set('public', d.total); })
+      .then(function (d) { if (d && d.total) set('public', d.total); if (d) { set('vtd', d.visitors_today); set('vtt', d.visitors); } })
       .catch(function () {});
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
