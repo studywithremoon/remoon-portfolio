@@ -31,7 +31,9 @@
       if (saveWarned) return;
       saveWarned = true;
       try { toast('المتصفح مش قادر يحفظ تقدّمك — افتح الموقع في نافذة عادية أو اسمح بالتخزين، وإلا التقدّم هيضيع عند الإغلاق.'); } catch (_) {}
+      return;
     }
+    try { window.__cwrSync && window.__cwrSync.push(); } catch (_) {}
   }
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   /* Latin digits everywhere: Arabic-Indic digits are not used on this site. */
@@ -809,6 +811,90 @@ ${DB.modules.length > 6 ? `    <div class="section-head"><h2>باقي المسا
     route();
     onScroll();
   }
+
+  /* ---------- progress sync: code-based, no account, no personal data ---------- */
+  (function () {
+    const SB = 'https://gneyvisgmyjxslpcnflj.supabase.co';
+    const AK = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImduZXl2aXNnbXlqeHNscGNuZmxqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNTA0ODgsImV4cCI6MjExMTcyNjQ4OH0.WLDud8_SZSIkWovcB29Ow6uwGjN2JAdobSxvNrCC1P4';
+    const CKEY = 'cwr.sync';
+    const AB = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let timer = null, busy = false, panel = null;
+    const code = () => { try { return localStorage.getItem(CKEY) || ''; } catch (e) { return ''; } };
+    const setCode = (c) => { try { c ? localStorage.setItem(CKEY, c) : localStorage.removeItem(CKEY); } catch (e) {} };
+    function rpc(name, body) {
+      return fetch(SB + '/rest/v1/rpc/' + name, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', apikey: AK, Authorization: 'Bearer ' + AK },
+        body: JSON.stringify(body || {})
+      }).then((r) => { if (!r.ok) throw new Error('http-' + r.status); return r.json(); });
+    }
+    function gen() { let s = ''; for (let i = 0; i < 6; i++) s += AB[Math.floor(Math.random() * AB.length)]; return s; }
+    function msg(t, bad) { if (!panel) return; const m = panel.querySelector('.cwrSyncMsg'); if (m) { m.textContent = t; m.style.color = bad ? '#fca5a5' : '#a7f3d0'; } }
+    function push() {
+      const c = code(); if (!c || busy) return;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        busy = true;
+        rpc('xt_sync_put', { p_code: c, p_data: state })
+          .then((r) => { if (r && r.ok) msg('محفوظ على السحابة · ' + new Date().toLocaleTimeString('ar-EG')); })
+          .catch(() => msg('السحابة مش متاحة دلوقتي — تقدّمك محفوظ على الجهاز', true))
+          .then(() => { busy = false; });
+      }, 1500);
+    }
+    function restore(c) {
+      msg('بجيب تقدّمك…');
+      rpc('xt_sync_get', { p_code: c }).then((r) => {
+        if (!r || !r.ok) {
+          msg(r && r.err === 'nocode' ? 'مفيش تقدّم محفوظ بالكود ده — راجع الكود' : 'الكود غلط — لازم 6–8 حروف وأرقام', true);
+          return;
+        }
+        state = Object.assign({ lessons: {}, quiz: {}, exam: {}, cards: {}, name: '', cert: null, theme: '', last: null }, r.data || {});
+        try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) {}
+        setCode(String(r.code || c).toUpperCase());
+        msg('تم الاسترجاع — بنحدّث الصفحة…');
+        setTimeout(() => location.reload(), 700);
+      }).catch(() => msg('مش قادر أوصل للسحابة دلوقتي — جرّب تاني', true));
+    }
+    function build() {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = 'مزامنة التقدّم';
+      b.setAttribute('aria-label', 'حفظ واسترجاع التقدّم بكود');
+      b.style.cssText = 'position:fixed;inset-inline-start:14px;bottom:14px;z-index:9000;min-height:42px;padding:0 14px;border-radius:999px;border:1px solid rgba(201,169,97,.55);background:rgba(10,20,18,.92);color:#e8cf8f;font:700 14px system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)';
+      b.addEventListener('click', () => { panel ? (panel.remove(), panel = null) : open(); });
+      document.body.appendChild(b);
+    }
+    function open() {
+      panel = document.createElement('div');
+      panel.style.cssText = 'position:fixed;inset-inline:12px;bottom:66px;z-index:9001;max-width:420px;margin:auto;padding:14px;border-radius:16px;background:#0d1a18;border:1px solid rgba(201,169,97,.4);color:#e8e3d5;font:14px/1.8 system-ui,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.5)';
+      const c = code();
+      panel.innerHTML =
+        '<div style="font-weight:800;margin-bottom:6px">تقدّمك على السحابة</div>' +
+        '<div style="opacity:.8;margin-bottom:10px">كود قصير بس — من غير إيميل ولا تسجيل. أي حد يعرف الكود يفتح تقدّمك، فخليه لنفسك.</div>' +
+        (c ? '<div style="margin-bottom:8px">كودك: <b dir="ltr" style="letter-spacing:2px;font-size:1.1em">' + c + '</b></div>' : '') +
+        '<button type="button" class="cwrSyncNew" style="all:unset;cursor:pointer;display:inline-block;padding:8px 12px;border-radius:10px;background:#c9a961;color:#0b2a26;font-weight:800;margin-bottom:12px">' + (c ? 'اعمل كود جديد' : 'اعمل كود واحفظ تقدّمك') + '</button>' +
+        '<div style="border-top:1px solid rgba(255,255,255,.12);padding-top:10px">' +
+        '<div style="margin-bottom:6px">عندك كود من جهاز تاني؟</div>' +
+        '<input class="cwrSyncIn" dir="ltr" maxlength="8" placeholder="ABC123" style="all:unset;box-sizing:border-box;width:100%;padding:9px 11px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#fff;letter-spacing:2px;margin-bottom:8px">' +
+        '<button type="button" class="cwrSyncGo" style="all:unset;cursor:pointer;display:inline-block;padding:8px 12px;border-radius:10px;background:#1f3b35;color:#e8cf8f;font-weight:800">استرجع تقدّمي</button>' +
+        '</div><div class="cwrSyncMsg" style="margin-top:10px;min-height:1.2em;font-weight:700"></div>';
+      document.body.appendChild(panel);
+      panel.querySelector('.cwrSyncNew').addEventListener('click', () => {
+        const nc = gen();
+        msg('بنسجّل الكود…');
+        rpc('xt_sync_put', { p_code: nc, p_data: state })
+          .then((r) => { if (r && r.ok) { setCode(r.code || nc); panel.remove(); panel = null; open(); msg('الكود جاهز — اكتبه في أي جهاز تاني'); } else msg('مقدرتش أعمل كود — جرّب تاني', true); })
+          .catch(() => msg('مش قادر أوصل للسحابة دلوقتي — جرّب تاني', true));
+      });
+      panel.querySelector('.cwrSyncGo').addEventListener('click', () => {
+        const v = (panel.querySelector('.cwrSyncIn').value || '').trim().toUpperCase();
+        if (!/^[A-Z0-9]{6,8}$/.test(v)) { msg('الكود لازم 6–8 حروف أو أرقام', true); return; }
+        restore(v);
+      });
+    }
+    window.__cwrSync = { push: push };
+    document.addEventListener('DOMContentLoaded', () => { try { build(); } catch (e) {} });
+  })();
 
   if ('serviceWorker' in navigator) { /* no SW: keeps content always fresh */ }
   document.addEventListener('DOMContentLoaded', boot);
