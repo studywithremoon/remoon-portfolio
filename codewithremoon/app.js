@@ -866,7 +866,7 @@ ${DB.modules.length > 6 ? `    <div class="section-head"><h2>باقي المسا
     }
     function open() {
       panel = document.createElement('div');
-      panel.style.cssText = 'position:fixed;inset-inline:12px;bottom:66px;z-index:9001;max-width:420px;margin:auto;padding:14px;border-radius:16px;background:#0d1a18;border:1px solid rgba(201,169,97,.4);color:#e8e3d5;font:14px/1.8 system-ui,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.5)';
+      panel.style.cssText = 'position:fixed;inset-inline:12px;bottom:78px;z-index:9001;max-width:420px;margin:auto;padding:14px;border-radius:16px;background:#0d1a18;border:1px solid rgba(201,169,97,.4);color:#e8e3d5;font:14px/1.8 system-ui,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.5)';
       const c = code();
       panel.innerHTML =
         '<div style="font-weight:800;margin-bottom:6px">تقدّمك على السحابة</div>' +
