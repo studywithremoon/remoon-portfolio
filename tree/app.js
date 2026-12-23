@@ -13,7 +13,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 const __V=(function(){try{var s=document.querySelector('script[src*="app.js"]');var m=s&&s.src.match(/[?&]v=([A-Za-z0-9]+)/);if(m&&m[1])return m[1]}catch(e){}return "20261211MT"})();
 fetch("/tree/ver.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{t=t.trim();if(t&&t.length<40&&t.indexOf("<")<0&&t!==__V){try{sessionStorage.setItem("vr_new",t)}catch(e){}}}).catch(()=>{})
 ;
-window.ORN={"amethyst":"/tree/o/amethyst.webp?v=20261208CZ","angel":"/tree/o/angel.webp?v=20261208CZ","ball":"/tree/o/ball.webp?v=20261208CZ","bell":"/tree/o/bell.webp?v=20261208CZ","candle":"/tree/o/candle.webp?v=20261208CZ","candy":"/tree/o/candy.webp?v=20261208CZ","crown2":"/tree/o/crown2.webp?v=20261208CZ","crystal":"/tree/o/crystal.webp?v=20261208CZ","emerald":"/tree/o/emerald.webp?v=20261208CZ","flake":"/tree/o/flake.webp?v=20261208CZ","gem":"/tree/o/gem.webp?v=20261208CZ","gift":"/tree/o/gift.webp?v=20261208CZ","gift2":"/tree/o/gift2.webp?v=20261208CZ","globe":"/tree/o/globe.webp?v=20261208CZ","goldball":"/tree/o/goldball.webp?v=20261208CZ","heart":"/tree/o/heart.webp?v=20261208CZ","house":"/tree/o/house.webp?v=20261208CZ","medal":"/tree/o/medal.webp?v=20261208CZ","medal2":"/tree/o/medal2.webp?v=20261208CZ","pinkpearl":"/tree/o/pinkpearl.webp?v=20261208CZ","reindeer":"/tree/o/reindeer.webp?v=20261208CZ","ruby":"/tree/o/ruby.webp?v=20261208CZ","santa":"/tree/o/santa.webp?v=20261208CZ","sapphire":"/tree/o/sapphire.webp?v=20261208CZ","silverball":"/tree/o/silverball.webp?v=20261208CZ","star":"/tree/o/star.webp?v=20261208CZ","star2":"/tree/o/star2.webp?v=20261208CZ","stocking":"/tree/o/stocking.webp?v=20261208CZ","tree":"/tree/o/tree.webp?v=20261208CZ","wreath":"/tree/o/wreath.webp?v=20261208CZ"};window.ORN=new Proxy(window.ORN,{get:(t,k)=>t[k]||'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'});window.__ornP=null;window.loadOrn=function(){return window.__ornP||(window.__ornP=Promise.resolve())};
+window.__XT_BUILD='20261223Q';window.ORN={"amethyst":"/tree/o/amethyst.webp?v=20261208CZ","angel":"/tree/o/angel.webp?v=20261208CZ","ball":"/tree/o/ball.webp?v=20261208CZ","bell":"/tree/o/bell.webp?v=20261208CZ","candle":"/tree/o/candle.webp?v=20261208CZ","candy":"/tree/o/candy.webp?v=20261208CZ","crown2":"/tree/o/crown2.webp?v=20261208CZ","crystal":"/tree/o/crystal.webp?v=20261208CZ","emerald":"/tree/o/emerald.webp?v=20261208CZ","flake":"/tree/o/flake.webp?v=20261208CZ","gem":"/tree/o/gem.webp?v=20261208CZ","gift":"/tree/o/gift.webp?v=20261208CZ","gift2":"/tree/o/gift2.webp?v=20261208CZ","globe":"/tree/o/globe.webp?v=20261208CZ","goldball":"/tree/o/goldball.webp?v=20261208CZ","heart":"/tree/o/heart.webp?v=20261208CZ","house":"/tree/o/house.webp?v=20261208CZ","medal":"/tree/o/medal.webp?v=20261208CZ","medal2":"/tree/o/medal2.webp?v=20261208CZ","pinkpearl":"/tree/o/pinkpearl.webp?v=20261208CZ","reindeer":"/tree/o/reindeer.webp?v=20261208CZ","ruby":"/tree/o/ruby.webp?v=20261208CZ","santa":"/tree/o/santa.webp?v=20261208CZ","sapphire":"/tree/o/sapphire.webp?v=20261208CZ","silverball":"/tree/o/silverball.webp?v=20261208CZ","star":"/tree/o/star.webp?v=20261208CZ","star2":"/tree/o/star2.webp?v=20261208CZ","stocking":"/tree/o/stocking.webp?v=20261208CZ","tree":"/tree/o/tree.webp?v=20261208CZ","wreath":"/tree/o/wreath.webp?v=20261208CZ"};window.ORN=new Proxy(window.ORN,{get:(t,k)=>t[k]||'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'});window.__ornP=null;window.loadOrn=function(){return window.__ornP||(window.__ornP=Promise.resolve())};
 ;window.__pt='';(function(){const pm=location.pathname.match(/^\/t\/(?:[A-Za-z0-9-]*-)?([A-Za-z0-9]{8})\/?$/);
 if(pm){window.__pt=pm[1];return}
 if(/!m=/.test(location.hash))return;
@@ -836,6 +836,7 @@ function sendOnce(job){const p='xt_send_keyed';
  return run().catch(e=>{clearTimeout(tm);if(e&&e.name==='AbortError')throw new Error('timeout');throw e})}
 function resendJob(job){
  try{thanks(1)}catch(_){}
+ try{if(!job.key)job.key=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('k'+Date.now()+'-'+Math.random().toString(36).slice(2,10));qSave(job)}catch(_){}
  sendJob(job,()=>{}).then(r=>{
   try{qDone(job)}catch(_){}
   try{const pp=G.find(g=>g.pending);if(pp){pp.pending=0;if(r&&r.id)pp.id=r.id;window.__drop=pp;paintTree();setTimeout(()=>{window.__drop=null},1400)}}catch(_){}
@@ -850,14 +851,17 @@ async function sendJob(job,onSoft){let last=null;for(let i=0;i<3;i++){try{return
 /* offline queue: a failed send is kept and retried automatically (idempotent on job.key) */
 const QKEY='xt_q';
 function qRead(){try{return JSON.parse(localStorage.getItem(QKEY)||'[]')||[]}catch(e){return []}}
-function qWrite(a){try{localStorage.setItem(QKEY,JSON.stringify(a.slice(-20)))}catch(e){}}
+function qWrite(a){try{localStorage.setItem(QKEY,JSON.stringify(a.slice(-5)))}catch(e){}}
+function slog(tree,mode,ok,err,msgLen){try{fetch('/api/slog',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({tree:String(tree||''),mode:mode||'t',ok:!!ok,err:err?String(err):'',msg_len:msgLen||0})}).catch(function(){})}catch(e){}}
+function qNotice(n){try{let d=document.getElementById('qNote');if(!n){if(d)d.remove();return}if(!d){d=document.createElement('div');d.id='qNote';document.body.appendChild(d)}d.textContent=isEN()?(n+(n>1?' messages are still sending…':' message is still sending…')):(arNum(String(n))+(n>1?' رسايل لسه بتتبعت…':' رسالة لسه بتتبعت…'));d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#0f2a1f;color:#f4e7c8;border:1px solid #e9cf9366;border-radius:12px;padding:10px 12px;font-size:.82rem;text-align:center;box-shadow:0 8px 24px #00000055'}catch(_){}}
 function qSave(job){const a=qRead().filter(j=>j.key!==job.key);a.push({key:job.key,mode:job.mode,tree:job.tree,name:job.name,msg:job.msg,sel:job.sel,phone:job.phone||null,cc:job.cc||null,b64:job.b64||null,mime:job.mime||null,at:Date.now()});qWrite(a)}
 function qDone(job){qWrite(qRead().filter(j=>j.key!==job.key))}
 let qBusy=false;
-async function qFlush(){if(qBusy)return;const q=qRead();if(!q.length)return;qBusy=true;
- for(const j of q){if(Date.now()-(j.at||0)>864e5){qWrite(qRead().filter(x=>x.key!==j.key));continue}
-  try{await sendOnce(j);qDone(j)}catch(e){if(e&&e.hard)qWrite(qRead().filter(x=>x.key!==j.key))}}
- qBusy=false;if(!qRead().length){const b=document.getElementById('sendFail');if(b)b.remove()}}
+async function qFlush(){if(qBusy)return;const q=qRead();if(!q.length)return;qBusy=true;try{qNotice(q.length)}catch(_){}
+ for(const j of q){if(!j.key){qWrite(qRead().filter(x=>x!==j));continue}
+  if(Date.now()-(j.at||0)>864e5){qWrite(qRead().filter(x=>x.key!==j.key));continue}
+  try{await sendOnce(j);qDone(j);try{slog(j.tree,j.mode,true,'queue',(j.msg||'').length)}catch(_){}}catch(e){try{slog(j.tree,j.mode,false,'queue:'+((e&&e.message)||''),(j.msg||'').length)}catch(_){}if(e&&e.hard)qWrite(qRead().filter(x=>x.key!==j.key))}}
+ qBusy=false;try{qNotice(0)}catch(_){};if(!qRead().length){const b=document.getElementById('sendFail');if(b)b.remove()}}
 try{window.addEventListener('online',()=>{qFlush()})}catch(e){}
 try{setTimeout(()=>{qFlush()},4000)}catch(e){}
 function toastPlace(){const d=document.getElementById('sendFail');if(!d)return;try{const sh=document.getElementById('sheet');const on=sh&&sh.classList.contains('on');d.style.bottom=on?(Math.round(sh.getBoundingClientRect().height)+14)+'px':'14px'}catch(_){}}
@@ -920,10 +924,12 @@ function composer(){try{window.__gStep='write'}catch(e){};mode='t';vblob=null;ib
   window.__fresh=1;try{sessionStorage.setItem('xt_fresh',T.id)}catch(e){}window.__sentSel=sel;window.__sentName=name;upHit('send');
   G.push({name:name,message:msg,ornament:sel,has_voice:mode=='v',has_image:mode=='i',pending:1});
   head();paintTree();(myKey(T.id)?ctaOwner:ctaVisitor)();navTree(T.id);const __sq=(window.__sq=(window.__sq||0)+1);window.__sd=0;setTimeout(()=>{if(window.__sd!==__sq)thanks(1)},60);
+  try{if(!job.key)job.key=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('k'+Date.now()+'-'+Math.random().toString(36).slice(2,10));qSave(job)}catch(_){}
   sendJob(job,()=>{}).then(r=>{
     window.__sd=__sq;
     const _gb=document.getElementById('gGo');if(_gb){_gb.disabled=false;_gb.textContent=isEN()?'Send gift':'إرسال الهدية'}
     qDone(job);
+    try{slog(job.tree,job.mode,true,'',(job.msg||'').length)}catch(_){}
     const bd=document.getElementById('sendFail');if(bd)bd.remove();
     try{thanks()}catch(_){}
     try{if(r&&r.id){const sm=JSON.parse(localStorage.getItem('xt_sent')||'[]');sm.push({t:job.tree,i:r.id,n:name});localStorage.setItem('xt_sent',JSON.stringify(sm.slice(-200)));try{localStorage.setItem('xt_vname',name)}catch(e){}}}catch(e){}
@@ -937,6 +943,7 @@ function composer(){try{window.__gStep='write'}catch(e){};mode='t';vblob=null;ib
     if(gi>=0)G.splice(gi,1);
     try{paintTree()}catch(_){}
     try{qWrite(qRead().filter(x=>x.key!==job.key))}catch(_){}
+    try{slog(job.tree,job.mode,false,((e&&e.message)||'hard'),(job.msg||'').length)}catch(_){}
     const rate=!!(e&&e.rate);
     openSheet((rate?(en?'Too many gifts — wait a minute':'بعتّ كتير — استنى دقيقة'):(en?'Not sent — try again':'ما اتبعتتش — حاول تاني')),'','',
       '<div class="tbtn"><button class="pill" id="tRetry">'+(en?'Try again':'حاول تاني')+'</button></div>');
@@ -946,8 +953,9 @@ function composer(){try{window.__gStep='write'}catch(e){};mode='t';vblob=null;ib
     if(gi>=0)G.splice(gi,1);
     try{paintTree()}catch(_){}
     try{const _e=document.getElementById('sentEnv');if(_e)_e.classList.remove('on')}catch(_){}
-    try{qWrite(qRead().filter(x=>x.key!==job.key))}catch(_){}
-    openSheet((en?'Not sent — try again':'ما اتبعتتش — حاول تاني'),'','',
+    try{slog(job.tree,job.mode,false,('soft:'+((e&&e.message)||'')),(job.msg||'').length)}catch(_){}
+    /* soft failure: keep the job in the queue so it retries automatically when they come back */
+    openSheet((en?'Not sent yet — saved on your phone, it will retry automatically':'ما اتبعتتش لسه — محفوظة عندك وهنحاول نبعتها تلقائي لما تفتح الموقع تاني'),'','',
       '<div class="tbtn"><button class="pill" id="tRetry2">'+(en?'Try again':'حاول تاني')+'</button></div>');
     $('tRetry2').onclick=()=>{try{closeSheet()}catch(_){};resendJob(job)};
   }
