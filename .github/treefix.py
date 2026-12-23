@@ -196,6 +196,12 @@ if old in ajs:
     print('host guard patched')
 else:
     print('WARN host guard pattern not found')
+# newer giftree builds use a full anchored regex instead of a plain prefix
+m = re.search(r"/\^\((localhost[^)]*)\)\$/", ajs)
+if m and 'remoon\\.is-a\\.dev' not in m.group(1):
+    ajs = ajs.replace(m.group(0), '/^(remoon\\.is-a\\.dev|' + m.group(1) + ')$/', 1)
+    (OUT / 'app.js').write_text(ajs, encoding='utf-8')
+    print('host guard patched (regex form)')
 # --- patches for the copy that runs on remoon.is-a.dev/tree/ ---
 ajs = (OUT / 'app.js').read_text(encoding='utf-8')
 _pv = re.sub(r"const PV=myKey\(id\)\?Promise\.resolve\(null\):fetch\('/api/v/'[^;]*;",
