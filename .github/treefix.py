@@ -247,6 +247,18 @@ if 'fetch("/ver.txt' in _a:
 # the sync overwrites tree/index.html, so put the site-wide hardening back on it
 _sp.run(["python3", ".github/treeharden.py"], check=False)
 
+# the page's own inline build guard still probes the giftree root path. on the mirror
+# that path does not exist, so every load logged a 404 and the guard never ran. point it
+# at the mirror's own copy (this edits an inline script, so the csp hashes must be
+# regenerated afterwards: .github/cspgen.py fix).
+_i0 = OUT / 'index.html'
+_h0 = _i0.read_text(encoding='utf-8')
+_h1 = (_h0.replace("fetch('/ver.txt?g='", "fetch('/tree/ver.txt?g='")
+          .replace('fetch("/ver.txt?g="', 'fetch("/tree/ver.txt?g="'))
+if _h1 != _h0:
+    _i0.write_text(_h1, encoding='utf-8')
+    print('treefix: inline ver.txt probe -> /tree/ver.txt')
+
 # --- reviews widget on the mirror (giftree itself is untouched) ---
 _idx = OUT / 'index.html'
 _h = _idx.read_text(encoding='utf-8')
