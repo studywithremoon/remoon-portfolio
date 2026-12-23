@@ -19,9 +19,20 @@
 
   function load() {
     try { return Object.assign({ lessons: {}, quiz: {}, exam: {}, cards: {}, name: '', cert: null, theme: '', last: null }, JSON.parse(localStorage.getItem(LS) || '{}')); }
-    catch (e) { return { lessons: {}, quiz: {}, exam: {}, cards: {}, name: '', cert: null, theme: '', last: null }; }
+    catch (e) {
+      window.addEventListener('load', () => { try { toast('تقدّمك المحفوظ في المتصفح ده اتلف ومقدرناش نقراه — ابدأ من جديد أو ارجع لنسخة محفوظة عندك.'); } catch (_) {} });
+      return { lessons: {}, quiz: {}, exam: {}, cards: {}, name: '', cert: null, theme: '', last: null };
+    }
   }
-  function save() { try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) {} }
+  let saveWarned = false;
+  function save() {
+    try { localStorage.setItem(LS, JSON.stringify(state)); }
+    catch (e) {
+      if (saveWarned) return;
+      saveWarned = true;
+      try { toast('المتصفح مش قادر يحفظ تقدّمك — افتح الموقع في نافذة عادية أو اسمح بالتخزين، وإلا التقدّم هيضيع عند الإغلاق.'); } catch (_) {}
+    }
+  }
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   /* Latin digits everywhere: Arabic-Indic digits are not used on this site. */
   const nf = (n) => new Intl.NumberFormat('en-US').format(n);
