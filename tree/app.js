@@ -249,7 +249,7 @@ function pingView(id){try{if(window.__pv)return;window.__pv=1;let _p=String(loca
 const APIB=(/(^|\.)giftree\.pages\.dev$/.test(location.hostname))?'':'https://giftree.pages.dev';
 const url=id=>'https://giftree.pages.dev/t/'+id;
 let T=null,G=[],timer=null,OPEN=new Date(2027,0,1).getTime(),SKEW=0,cdt=null;
-const now=()=>Date.now()+SKEW,locked=()=>now()<OPEN;
+const now=()=>Date.now()+SKEW,locked=()=>{try{if(T&&T.msg_open&&myKey(T.id))return false}catch(e){}return now()<OPEN};
 const ARD='0123456789',cdNum=n=>String(n).replace(/\d/g,d=>ARD[d]),arNum=n=>cdEN()?String(n):cdNum(n),cdEN=()=>{try{return (localStorage.getItem('xt_lang')||document.documentElement.lang||'')==='en'}catch(e){return document.documentElement.lang==='en'}};
 function cdUnit(n,one,two,few,many,en){if(!n)return '';if(cdEN())return n+en;
  /* عزل الرقم بـLRI/PDI عشان ترتيب bidi ما يقلبش «16 يوم و19 ساعة» لـ«يوم 19 ساعة 16» */
@@ -728,7 +728,7 @@ async function giftsImgDl(btn){
   }catch(e){try{alert(isEN()?'Could not make the image, try again':'تعذّر تجهيز الصورة، جرّب تاني')}catch(_){}}
   finally{if(btn){delete btn.dataset.busy;btn.textContent='صورة الرسايل'}}
 }
-function giftRowHtml(g,own,L){return '<div class="lrow" data-g="'+g.id+'"><img '+oi(g.ornament)+' alt="زينة الشجرة"><div><b>'+((own&&g.name)?esc(g.name):'')+'</b><span>'+(g.message?esc(g.message):g.has_voice?(L?'رسالة صوتية مقفولة':'رسالة صوتية'):(L?'رسالة مقفولة حتى رأس السنة':(own?'تركها على الشجرة':'رسالة خاصة — تصل إلى صاحب الشجرة فقط')))+'</span></div>'+(L?'<svg class="lk2" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>':'')+'</div>'}
+function giftRowHtml(g,own,L){const vPlayBtn=(g.has_voice&&!L)?'<button class="pv" data-v="'+g.id+'" type="button" aria-label="'+(isEN()?'Play voice message':'شغّل الرسالة الصوتية')+'" style="flex:0 0 auto;align-self:center;width:34px;height:34px;border-radius:50%;border:1px solid #e9cf9366;background:#0f1c0b;color:#f3dfa9;font-size:.8rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin:0 6px">▶</button><span class="pvbar" data-b="'+g.id+'" style="flex:1 1 100%;height:3px;background:#ffffff22;border-radius:2px;overflow:hidden;margin:6px 0 0;display:none"><i style="display:block;height:100%;width:0;background:#e9cf93"></i></span><span class="pvt" data-t="'+g.id+'" style="display:none;font-size:.72rem;opacity:.75;margin-top:2px">0:00</span>':'';return '<div class="lrow" data-g="'+g.id+'"><img '+oi(g.ornament)+' alt="زينة الشجرة"><div><b>'+((own&&g.name)?esc(g.name):'')+'</b><span>'+(g.message?esc(g.message):g.has_voice?(L?'رسالة صوتية مقفولة':'رسالة صوتية'):(L?'رسالة مقفولة حتى رأس السنة':(own?'تركها على الشجرة':'رسالة خاصة — تصل إلى صاحب الشجرة فقط')))+'</span>'+vPlayBtn+'</div>'+(L?'<svg class="lk2" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>':'')+'</div>'}
 async function imgBlob(t,k,g){
   let c=null;try{c=await caches.open('xt-img-v1')}catch(e){}
   let hk=0;for(let i=0;i<k.length;i++)hk=(hk*31+k.charCodeAt(i))>>>0;
@@ -742,6 +742,27 @@ async function imgBlob(t,k,g){
   return {bl:bl,cached:false}
 }
 function loadGiftImages(){const own=window.__gOwn,L=window.__gL;if(!own||L||!T)return;const k=myKey(T.id);fetch(SBc.url+'/rest/v1/rpc/xt_gift_image_ids',{method:'POST',cache:'no-store',headers:{apikey:SBc.key,Authorization:'Bearer '+SBc.key,'Content-Type':'application/json'},body:JSON.stringify({p_tree:T.id,p_key:k})}).then(r=>r.ok?r.json():[]).then(ids=>{(ids||[]).forEach(id=>{const row=document.querySelector('.lrow[data-g="'+id+'"]');if(!row||row.querySelector('.imgbtn'))return;const bt=document.createElement('button');bt.type='button';bt.className='imgbtn';bt.textContent='عرض الصورة';row.appendChild(bt);bt.onclick=async()=>{bt.disabled=true;bt.textContent='جارٍ تحميل الصورة…';try{let _done=false;try{const res=await imgBlob(T.id,k,id);if(res&&res.locked){bt.disabled=false;bt.textContent='الصورة بتتفتح أول يناير';return}if(res&&res.bl){const im=document.createElement('img');im.alt='صورة من هدية';im.className='gimg';im.src=URL.createObjectURL(res.bl);bt.replaceWith(im);_done=true}}catch(e){}if(!_done){const r2=await fetch(SBc.url+'/rest/v1/rpc/xt_get_gift_image',{method:'POST',cache:'no-store',headers:{apikey:SBc.key,Authorization:'Bearer '+SBc.key,'Content-Type':'application/json'},body:JSON.stringify({p_tree:T.id,p_key:k,p_gift:id,p_tz:tzoff()})});const j2=await r2.json();if(!j2||!j2.ok)throw 1;const im2=document.createElement('img');im2.alt='صورة من هدية';im2.className='gimg';im2.src='data:'+j2.mime+';base64,'+j2.b64;bt.replaceWith(im2)}}catch(e){bt.disabled=false;bt.textContent='تعذّر عرض الصورة، حاول مرة أخرى'}}})}).catch(()=>{})}
+function vFmt(t){t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
+function vStopAll(except){document.querySelectorAll('.pv').forEach(b=>{if(b!==except&&b.__a){try{b.__a.pause()}catch(e){}b.textContent='▶'}})}
+function vPlay(btn){
+  const id=Number(btn.dataset.v);if(!id)return;
+  if(btn.__a){if(btn.__a.paused){btn.__a.play().then(()=>{btn.textContent='❚❚'}).catch(()=>{})}else{btn.__a.pause();btn.textContent='▶'}return}
+  const bar=document.querySelector('.pvbar[data-b="'+id+'"]'),tt=document.querySelector('.pvt[data-t="'+id+'"]');
+  vStopAll(btn);btn.disabled=true;btn.textContent='…';
+  const k=(T&&myKey(T.id))||'';
+  fetch('/api/voice/'+id+'?t='+encodeURIComponent(T.id)+'&k='+encodeURIComponent(k),{cache:'no-store'})
+    .then(r=>{if(!r.ok)throw new Error(String(r.status));return r.blob()})
+    .then(bl=>{
+      const a=new Audio(URL.createObjectURL(bl));btn.__a=a;btn.disabled=false;btn.textContent='❚❚';
+      if(bar)bar.style.display='block';if(tt)tt.style.display='block';
+      a.onloadedmetadata=()=>{if(tt)tt.textContent='0:00 / '+vFmt(a.duration)};
+      a.ontimeupdate=()=>{if(bar){const i=bar.firstElementChild;if(i)i.style.width=(a.duration?a.currentTime/a.duration*100:0)+'%'}if(tt)tt.textContent=vFmt(a.currentTime)+' / '+vFmt(a.duration)};
+      a.onended=()=>{btn.textContent='▶';if(bar){const i=bar.firstElementChild;if(i)i.style.width='0%'}if(tt)tt.textContent='0:00 / '+vFmt(a.duration)};
+      a.play().catch(()=>{btn.textContent='▶'});
+    })
+    .catch(()=>{btn.disabled=false;btn.textContent='▶';try{openSheet(isEN()?'Could not play':'تعذّر التشغيل','','<p style="margin:0;line-height:1.9">'+(isEN()?'The voice message could not be loaded.':'الرسالة الصوتية مش راضية تتحمّل. جرّب تاني.')+'</p>','<button class="pill" id="vpOk">تمام</button>');const b=$('vpOk');if(b)b.onclick=closeSheet}catch(e){}});
+}
+document.addEventListener('click',function(e){const b=e.target&&e.target.closest?e.target.closest('.pv'):null;if(b){e.preventDefault();e.stopPropagation();vPlay(b)}},true);
 function renderGiftList(){const own=window.__gOwn,L=window.__gL;const q=(window.__gQ||'').trim().toLowerCase();let list=window.__gAll||[];
  if(q)list=list.filter(g=>String(g.name||'').toLowerCase().indexOf(q)>=0||String(g.message||'').toLowerCase().indexOf(q)>=0);
  const n=window.__gN||20,vis=list.slice(0,n);
