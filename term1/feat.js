@@ -23,7 +23,7 @@ try{
   if(proto&&proto.setItem){
     var orig=proto.setItem;
     proto.setItem=function(k,v){
-      try{return orig.call(this,k,v)}
+      try{var r0=orig.call(this,k,v);try{window.__sdSync&&window.__sdSync.push()}catch(_){}return r0}
       catch(e){warn('متصفحك مش قادر يحفظ تقدّمك — افتح الموقع في نافذة عادية أو اسمح بالتخزين، وإلا التقدّم هيضيع عند الإغلاق.');throw e}
     };
   }
@@ -382,4 +382,95 @@ setTimeout(hide,2600);
 }}catch(e){}}
 var f=document.querySelector('footer');
 if(f&&!f.querySelector('.sd-upd')){var u=document.createElement('span');u.className='sd-upd';u.textContent='آخر تحديث: ٢٩ نوفمبر ٢٠٢٦';f.appendChild(u)}
-}catch(e){}})();
+}catch(e){}/* ---------- progress sync: code-based, no account, no personal data ---------- */
+(function(){
+var SB='https://gneyvisgmyjxslpcnflj.supabase.co';
+var AK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImduZXl2aXNnbXlqeHNscGNuZmxqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNTA0ODgsImV4cCI6MjExMTcyNjQ4OH0.WLDud8_SZSIkWovcB29Ow6uwGjN2JAdobSxvNrCC1P4';
+var CKEY='sd.sync', AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789', PREF=['sd-','fr2-'];
+var timer=null, busy=false, panel=null;
+function code(){try{return localStorage.getItem(CKEY)||''}catch(e){return ''}}
+function setCode(c){try{c?localStorage.setItem(CKEY,c):localStorage.removeItem(CKEY)}catch(e){}}
+function rpc(n,b){return fetch(SB+'/rest/v1/rpc/'+n,{method:'POST',headers:{'Content-Type':'application/json',apikey:AK,Authorization:'Bearer '+AK},body:JSON.stringify(b||{})}).then(function(r){if(!r.ok)throw new Error('http-'+r.status);return r.json()})}
+function gen(){var s='';for(var i=0;i<6;i++)s+=AB[Math.floor(Math.random()*AB.length)];return s}
+function snapshot(){
+  var o={};
+  try{
+    for(var i=0;i<localStorage.length;i++){
+      var k=localStorage.key(i);
+      if(!k||k===CKEY)continue;
+      var ok=false;
+      for(var j=0;j<PREF.length;j++){if(k.indexOf(PREF[j])===0){ok=true;break}}
+      if(!ok)continue;
+      o[k]=localStorage.getItem(k);
+    }
+  }catch(e){}
+  return {v:1, kv:o};
+}
+function restoreKv(kv){
+  var n=0;
+  try{
+    Object.keys(kv||{}).forEach(function(k){
+      if(k===CKEY)return;
+      var v=kv[k];
+      if(typeof v!=='string')return;
+      try{localStorage.setItem(k,v);n++}catch(e){}
+    });
+  }catch(e){}
+  return n;
+}
+function msg(t,bad){if(!panel)return;var m=panel.querySelector('.sdSyncMsg');if(m){m.textContent=t;m.style.color=bad?'#fca5a5':'#a7f3d0'}}
+function push(){
+  var c=code(); if(!c||busy)return;
+  clearTimeout(timer);
+  timer=setTimeout(function(){
+    busy=true;
+    rpc('xt_sync_put',{p_code:c,p_data:snapshot()}).then(function(r){if(r&&r.ok)msg('محفوظ على السحابة · '+new Date().toLocaleTimeString('ar-EG'))}).catch(function(){msg('السحابة مش متاحة دلوقتي — تقدّمك محفوظ على الجهاز',true)}).then(function(){busy=false});
+  },1800);
+}
+function open(){
+  panel=document.createElement('div');
+  panel.style.cssText='position:fixed;inset-inline:12px;bottom:112px;z-index:2147482900;max-width:420px;margin:auto;padding:14px;border-radius:16px;background:#0d1a18;border:1px solid rgba(201,169,97,.4);color:#e8e3d5;font:14px/1.8 system-ui,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.5);text-align:start';
+  var c=code();
+  panel.innerHTML='<div style="font-weight:800;margin-bottom:6px">تقدّمك على السحابة</div>'+
+    '<div style="opacity:.8;margin-bottom:10px">كود قصير بس — من غير إيميل ولا تسجيل. أي حد يعرف الكود يفتح تقدّمك، فخليه لنفسك.</div>'+
+    (c?'<div style="margin-bottom:8px">كودك: <b dir="ltr" style="letter-spacing:2px;font-size:1.1em">'+c+'</b></div>':'')+
+    '<button type="button" class="sdSyncNew" style="all:unset;cursor:pointer;display:inline-block;padding:8px 12px;border-radius:10px;background:#c9a961;color:#0b2a26;font-weight:800;margin-bottom:12px">'+(c?'اعمل كود جديد':'اعمل كود واحفظ تقدّمك')+'</button>'+
+    '<div style="border-top:1px solid rgba(255,255,255,.12);padding-top:10px">'+
+    '<div style="margin-bottom:6px">عندك كود من جهاز تاني؟</div>'+
+    '<input class="sdSyncIn" dir="ltr" maxlength="8" placeholder="ABC123" style="all:unset;box-sizing:border-box;width:100%;padding:9px 11px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#fff;letter-spacing:2px;margin-bottom:8px">'+
+    '<button type="button" class="sdSyncGo" style="all:unset;cursor:pointer;display:inline-block;padding:8px 12px;border-radius:10px;background:#1f3b35;color:#e8cf8f;font-weight:800">استرجع تقدّمي</button>'+
+    '</div><div class="sdSyncMsg" style="margin-top:10px;min-height:1.2em;font-weight:700"></div>';
+  document.body.appendChild(panel);
+  panel.querySelector('.sdSyncNew').addEventListener('click',function(){
+    var nc=gen(); msg('بنسجّل الكود…');
+    rpc('xt_sync_put',{p_code:nc,p_data:snapshot()}).then(function(r){
+      if(r&&r.ok){setCode(r.code||nc);panel.remove();panel=null;open();msg('الكود جاهز — اكتبه في أي جهاز تاني')}
+      else msg('مقدرتش أعمل كود — جرّب تاني',true);
+    }).catch(function(){msg('مش قادر أوصل للسحابة دلوقتي — جرّب تاني',true)});
+  });
+  panel.querySelector('.sdSyncGo').addEventListener('click',function(){
+    var v=(panel.querySelector('.sdSyncIn').value||'').trim().toUpperCase();
+    if(!/^[A-Z0-9]{6,8}$/.test(v)){msg('الكود لازم 6–8 حروف أو أرقام',true);return}
+    msg('بجيب تقدّمك…');
+    rpc('xt_sync_get',{p_code:v}).then(function(r){
+      if(!r||!r.ok){msg(r&&r.err==='nocode'?'مفيش تقدّم محفوظ بالكود ده — راجع الكود':'الكود غلط — لازم 6–8 حروف وأرقام',true);return}
+      var n=restoreKv((r.data&&r.data.kv)||{});
+      setCode(String(r.code||v).toUpperCase());
+      msg('تم الاسترجاع ('+n+' مفتاح) — بنحدّث الصفحة…');
+      setTimeout(function(){location.reload()},700);
+    }).catch(function(){msg('مش قادر أوصل للسحابة دلوقتي — جرّب تاني',true)});
+  });
+}
+window.__sdSync={push:push};
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    var b=document.createElement('button');
+    b.type='button';b.textContent='مزامنة التقدّم';b.setAttribute('aria-label','حفظ واسترجاع التقدّم بكود');
+    b.style.cssText='position:fixed;inset-inline-start:14px;bottom:14px;z-index:2147482800;min-height:42px;padding:0 14px;border-radius:999px;border:1px solid rgba(201,169,97,.55);background:rgba(10,20,18,.92);color:#e8cf8f;font:700 14px system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)';
+    b.addEventListener('click',function(){panel?(panel.remove(),panel=null):open()});
+    document.body.appendChild(b);
+  }catch(e){}
+});
+})();
+
+})();
