@@ -12,7 +12,7 @@ function warn(msg){
   try{
     var d=document.createElement('div');
     d.setAttribute('role','alert');
-    d.style.cssText='position:fixed;inset-inline:12px;bottom:12px;z-index:2147483000;max-width:520px;margin:auto;padding:12px 14px;border-radius:14px;background:#7f1d1d;color:#fff;font:700 14px/1.65 system-ui,-apple-system,sans-serif;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.45)';
+    d.style.cssText='position:fixed;inset-inline:12px;bottom:84px;z-index:2147483000;max-width:520px;margin:auto;padding:12px 14px;border-radius:14px;background:#7f1d1d;color:#fff;font:700 14px/1.65 system-ui,-apple-system,sans-serif;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.45)';
     d.textContent=msg;
     (document.body||document.documentElement).appendChild(d);
     setTimeout(function(){try{d.remove()}catch(e){}},14000);
