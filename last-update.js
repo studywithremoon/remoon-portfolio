@@ -5,6 +5,7 @@
 (function () {
   'use strict';
   var UPDATES = [
+    { d: '2026-12-23', ar: 'لينكات الشجرة القديمة (/t/…) بقت تفتح على الشجرة على طول، وصفحة الشجرة رجعت تعرض صورتها في معاينة واتساب وفيسبوك', en: 'Old tree links (/t/…) open the tree again, and the tree page shows its preview picture on WhatsApp and Facebook again', u: '/changelog/' },
     { d: '2026-12-21', ar: 'البورتفوليو بقى 13 نموذج تصميم و46 مشروع، والنموذجين الجداد بقى لهم صورة معاينة على واتساب، وأرقام الكورس بقت لاتينية', en: 'The portfolio now counts 13 design demos and 46 projects, the two new demos have a WhatsApp preview image, and the course numbers use Latin digits', u: '/changelog/' },
     { d: '2026-12-19', ar: 'إصلاحات على مستوى الموقع: 28 لينك ميت، خطوط ناقصة في صفحة الشجرة، وخانة الميزانية في نموذج التواصل الإنجليزي', en: 'Site-wide fixes: 28 dead links, missing fonts on the tree page, and the budget field on the English contact form', u: '/changelog/' },
     { d: '2026-12-18', ar: 'حماية الحقوق بقت تمنع النشر لو سطر الحقوق ناقص', en: 'The rights layer now blocks a deploy when the credit line is missing', u: '/changelog/' }
