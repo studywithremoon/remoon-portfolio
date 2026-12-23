@@ -3,6 +3,7 @@
    the page reads the newest date and shows it, so nothing has to be edited by hand. */
 (function () {
   var UPDATES = [
+    { d: '2026-12-23', ar: 'صفحة الفاتورة والتحصيل: إزاي تاخد فلوسك في ميعادها', en: 'A page on invoices and getting paid on time', u: '/ra-k7f3q9/freelance-invoice/' },
     { d: '2026-12-22', ar: 'خطة إعداد الأمان في قعدة واحدة: تشيك ليست و٥ تمارين', en: 'A one-sitting online safety setup plan: checklist and 5 exercises', u: '/ra-k7f3q9/safety-setup/' },
     { d: '2026-12-21', ar: 'القسم ٩ في كورس SQL المتقدم: حدود التواريخ اللي بتغيّر أرقامك', en: 'Section 9 in the advanced SQL course: date boundaries that change your numbers', u: '/ra-k7f3q9/en/sqlpro/' },
     { d: '2026-12-20', ar: 'الدرس ٩ في كورس العمل الحر: إزاي تاخد فلوسك في ميعادها', en: 'Lesson 9 in the freelancing course: getting paid on time', u: '/ra-k7f3q9/en/freelance/' },
