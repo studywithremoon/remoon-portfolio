@@ -591,16 +591,18 @@ function formSheet(edit){const t=edit?T:{};emo=edit?(t.emoji||''):EMO[0];
   catch(e){$('fErr').textContent=errMsg(e);$('fGo').disabled=false;$('fGo').textContent='حاول مرة أخرى'}}}
 function oi(k){const u=ORN[k]||ORN.ball,m=u.replace("/o/","/o/m/"),sm=u.replace("/o/","/o/s/"),l=u.replace("/o/","/o/l/");return 'src="'+u+'" srcset="'+sm+' 96w, '+m+' 192w, '+l+' 384w, '+u+' 512w" sizes="72px" decoding="async"'}
 /* share */
+const TREE_EMOJI=String.fromCodePoint(0x1F384);
+function shareSafe(s){s=String(s||'');let o='';for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);if(c>=0xD800&&c<=0xDBFF){const d=s.charCodeAt(i+1);if(d>=0xDC00&&d<=0xDFFF){o+=s.charAt(i)+s.charAt(i+1);i++;}continue;}if(c>=0xDC00&&c<=0xDFFF)continue;o+=s.charAt(i);}return o.replace(/\uFFFD/g,'')}
 function shareMsg(){
   const n=(G||[]).length, en=(uiLang()==='en');
-  if(en)return (n?('My wish tree already has '+n+(n===1?' gift':' gifts')+' 🎄 '):'I made a wish tree 🎄 ')+'Leave me a message and hang an ornament — messages open on 1 January:\n';
-  return (n?('شجرتي وصلها '+cdNum(n)+(n===1?' هدية':' هدايا')+' 🎄 '):'عملت شجرة أمنيات 🎄 ')+'اكتب لي رسالة وعلّق زينة، والرسايل بتتفتح 1 يناير:\n';
+  if(en)return (n?('My wish tree already has '+n+(n===1?' gift':' gifts')+' '+TREE_EMOJI+' '):'I made a wish tree 🎄 ')+'Leave me a message and hang an ornament — messages open on 1 January:\n';
+  return (n?('شجرتي وصلها '+cdNum(n)+(n===1?' هدية':' هدايا')+' '+TREE_EMOJI+' '):'عملت شجرة أمنيات 🎄 ')+'اكتب لي رسالة وعلّق زينة، والرسايل بتتفتح 1 يناير:\n';
 }
 function visitorShareMsg(){const en=(uiLang()==='en');const ow=(T&&(T.owner_name||T.title))||'';const n=(G||[]).length;
- if(en){const lw=latinName(ow);return (lw?('Gifts for '+lw+' 🎄 '):'A wish tree 🎄 ')}+(n?(n+(n===1?' gift so far':' gifts so far')+'. '):'')+'Write a message and hang an ornament — messages open on 1 January:\n';
- return (ow?('شجرة '+ow+' 🎄 '):'شجرة أمنيات 🎄 ')+(n?('وصلها '+cdNum(n)+(n===1?' هدية':' هدايا')+'. '):'')+'اكتبله رسالة وعلّق زينة، الرسايل بتتفتح ١ يناير:\n';}
-function visitorShareHref(){try{return 'https://wa.me/?text='+encodeURIComponent(visitorShareMsg()+url(T.id))}catch(e){return '#'}}
-function waShareHref(){try{return 'https://wa.me/?text='+encodeURIComponent(shareMsg()+url(T.id))}catch(e){return '#'}}
+ if(en){const lw=latinName(ow);return (lw?('Gifts for '+lw+' '+TREE_EMOJI+' '):'A wish tree 🎄 ')}+(n?(n+(n===1?' gift so far':' gifts so far')+'. '):'')+'Write a message and hang an ornament — messages open on 1 January:\n';
+ return (ow?('شجرة '+ow+' '+TREE_EMOJI+' '):'شجرة أمنيات 🎄 ')+(n?('وصلها '+cdNum(n)+(n===1?' هدية':' هدايا')+'. '):'')+'اكتبله رسالة وعلّق زينة، الرسايل بتتفتح ١ يناير:\n';}
+function visitorShareHref(){try{return 'https://wa.me/?text='+encodeURIComponent(shareSafe(visitorShareMsg()+url(T.id)))}catch(e){try{return 'https://wa.me/?text='+encodeURIComponent(shareSafe(visitorShareMsg()+url(T.id)).replace(/[\u{1F300}-\u{1FAFF}]/gu,''))}catch(_){return '#'}}}
+function waShareHref(){try{return 'https://wa.me/?text='+encodeURIComponent(shareSafe(shareMsg()+url(T.id)))}catch(e){try{return 'https://wa.me/?text='+encodeURIComponent(shareSafe(shareMsg()+url(T.id)).replace(/[\u{1F300}-\u{1FAFF}]/gu,''))}catch(_){return '#'}}}
 function renderRecoveryCode(id){const slot=$('rcSlot');if(!slot)return;let code='';try{code=(JSON.parse(localStorage.getItem('xt_rcodes')||'{}')||{})[id]||''}catch(e){}if(!code)return;slot.innerHTML='<div class="paper" style="text-align:center">كود الاسترجاع <b dir="ltr">'+esc(code)+'</b><br><button type="button" class="pill ghost" id="rcCb">انسخ كود الاسترجاع</button></div>';$('rcCb').onclick=async()=>{try{await navigator.clipboard.writeText(code);$('rcCb').textContent='اتنسخ'}catch(e){const ta=document.createElement('textarea');ta.value=code;slot.appendChild(ta);ta.select();if(document.execCommand('copy'))$('rcCb').textContent='اتنسخ';ta.remove()}}}
 function shareSheet(){if(!T||!T.id)return;const u=url(T.id),base=shareMsg();try{ev('share',T.id)}catch(e){}
  const mkq=s=>{try{const q=qrcode(0,'M');q.addData(s);q.make();return q.createDataURL(6,4)}catch(e){return ''}};
