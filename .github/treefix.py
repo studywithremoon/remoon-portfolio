@@ -139,7 +139,12 @@ if 'img-src' in idx and 'https://giftree.pages.dev' not in idx.split('img-src', 
     idx = idx.replace('img-src ', 'img-src https://giftree.pages.dev ', 1)
     print('csp: giftree allowed in img-src')
 idx = idx.replace('https://remoon.is-a.dev/tree/en/', 'https://giftree.pages.dev/en/')
-idx = re.sub(r'<meta property="og:image" content="[^"]*">', '', idx)
+# 5) the link preview image must survive every sync. it used to be stripped here,
+#    which left share cards on whatsapp/facebook with no picture at all. drop every
+#    og:image spelling the source may ship, then put back exactly one pointing at
+#    the mirror's own copy of share.jpg.
+idx = re.sub(r'<meta\s+(?:property="og:image"\s+content="[^"]*"|content="[^"]*"\s+property="og:image")\s*/?>', '', idx)
+idx = idx.replace('</head>', '<meta property="og:image" content="https://remoon.is-a.dev/tree/share.jpg">' + '</head>', 1)
 idx = re.sub(r'<meta name="version" content="[^"]*">', '', idx)
 badge = '<meta name="version" content="%s">' % ver
 idx = idx.replace('</head>', badge + '</head>', 1)
