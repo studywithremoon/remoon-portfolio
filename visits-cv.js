@@ -5,7 +5,9 @@
   'use strict';
   var API = 'https://remoon-counter.pages.dev/stats?s=';
   var SITE = 'remoon.is-a.dev';
-  var TREE = 'giftree.pages.dev';
+  /* The tree's own counter is the only figure the tree reports to visitors, so the CV
+     reads the same endpoint the tree uses (views), never our page counter. */
+  var TREE_API = 'https://giftree.pages.dev/api/stats';
   var AR = /^ar/i.test(document.documentElement.lang || 'ar');
 
   function set(id, n) {
@@ -25,7 +27,15 @@
       .catch(function () { set(id, 0); });
   }
 
-  function boot() { load(SITE, 'cv-site-visits'); load(TREE, 'cv-tree-visits'); }
+  function loadTree() {
+    if (typeof fetch !== 'function') return;
+    fetch(TREE_API, { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && typeof d.views === 'number') set('cv-tree-visits', d.views); })
+      .catch(function () { set('cv-tree-visits', 0); });
+  }
+
+  function boot() { load(SITE, 'cv-site-visits'); loadTree(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
