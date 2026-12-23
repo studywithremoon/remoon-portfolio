@@ -42,6 +42,16 @@ def pages_of(root):
             if '.git' not in p.parts and p.name not in SKIP]
 
 
+# Pages where the owner decided the extra credit line goes: the single English copyright
+# line is the ownership mark there (23 Dec 2026, /offer/ + /cv/ in both languages).
+NO_CREDIT = {
+    'offer/index.html',
+    'en/offer/index.html',
+    'cv/index.html',
+    'en/cv/index.html',
+}
+
+
 def missing_on(page):
     text = page.read_text(encoding='utf-8', errors='surrogateescape')
     lack = []
@@ -49,8 +59,12 @@ def missing_on(page):
         lack.append('protect.js')
     if '/protect.css' not in text:
         lack.append('protect.css')
-    if 'rx-credit' not in text:
+    rel = page.as_posix()
+    rel = rel.split('/repo5/', 1)[1] if '/repo5/' in rel else rel
+    if 'rx-credit' not in text and rel not in NO_CREDIT:
         lack.append('credit line')
+    if rel in NO_CREDIT and '© 2026 Remoon Esam. All rights reserved.' not in text:
+        lack.append('copyright line')
     if 'name="copyright"' not in text:
         lack.append('copyright meta')
     return lack
