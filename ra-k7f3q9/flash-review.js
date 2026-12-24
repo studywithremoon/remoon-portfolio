@@ -23,6 +23,7 @@
     } catch (e) {}
     return false;
   }
+  function hasReviews() { try { return Object.keys(g(SRS, {}) || {}).length > 0; } catch (e) { return false; } }
   function sv(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function ar(s) { return String(s).replace(/[0-9]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'[+c]; }); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -87,15 +88,18 @@
       '@media(max-width:380px){.fr{padding:11px}.fr .front{font-size:16px}.fr .back{font-size:14.5px}.fr a.btn,.fr button{width:100%;text-align:center}}';
     document.head.appendChild(st);
   }
-  function homeBanner(app, n) {
+  function homeBanner(app, n, reviewed) {
     style();
     if (app.querySelector('.fr-banner')) return;
     var d = document.createElement('div');
     d.className = 'fr fr-banner';
+    /* before the first real review the due count is every card that exists, which is a
+       scary number for someone who has only opened one lesson: invite them instead. */
     d.innerHTML = '<h2>مراجعة النهاردة</h2><p>' +
-      (n ? 'عندك <b>' + ar(n) + '</b> بطاقة مستحقة للمراجعة. المراجعة المتباعدة بترجّع البطاقة قبل ما تنساها، مش بعد.' :
+      (!reviewed ? 'بطاقات جديدة جاهزة للمراجعة. ابدأ بأول بطاقة، والمراجعة المتباعدة بترجّعها قبل ما تنساها، مش بعد.' :
+        n ? 'عندك <b>' + ar(n) + '</b> بطاقة مستحقة للمراجعة. المراجعة المتباعدة بترجّع البطاقة قبل ما تنساها، مش بعد.' :
         'مفيش بطاقات مستحقة النهاردة. لو عايز تبدأ، افتح المراجعة وهتلاقي بطاقات جديدة.') +
-      '</p><div class="row"><a class="btn" href="#/review">' + (n ? 'ابدأ المراجعة (' + ar(Math.min(n, MAX)) + ')' : 'افتح المراجعة') + '</a></div>';
+      '</p><div class="row"><a class="btn" href="#/review">' + (reviewed && n ? 'ابدأ المراجعة (' + ar(Math.min(n, MAX)) + ')' : 'افتح المراجعة') + '</a></div>';
     var grid = app.querySelector('.grid') || app.querySelector('section');
     if (grid && grid.parentNode) grid.parentNode.insertBefore(d, grid);
     else app.appendChild(d);
@@ -156,7 +160,7 @@
         if (!a2 || a2.querySelector('.fr-banner')) return;
         if (!hasProgress()) return;
         var n = due(cards()).length;
-        homeBanner(a2, n);
+        homeBanner(a2, n, hasReviews());
       }, 700);
     }
   }
