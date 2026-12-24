@@ -47,22 +47,33 @@
   }
   function fetchCountry() {
     var urls = ['https://remoon-geo.pages.dev/geo', 'https://giftree.pages.dev/api/country'];
-    function one(i) {
-      if (i >= urls.length) return Promise.reject();
+    function one(u) {
       var ctrl = W.AbortController ? new W.AbortController() : null;
       var timer = setTimeout(function () { try { if (ctrl) ctrl.abort(); } catch (e) {} }, 600);
-      return fetch(urls[i], { mode: 'cors', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', signal: ctrl ? ctrl.signal : undefined })
+      return fetch(u, { mode: 'cors', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', signal: ctrl ? ctrl.signal : undefined })
         .then(function (r) { return r.json(); })
         .then(function (j) {
           clearTimeout(timer);
           var c = ((j && (j.country || j.cf && j.cf.country)) || '').toUpperCase();
           if (!/^[A-Z]{2}$/.test(c)) throw 0;
-          ccSet(c);
           return c;
         })
-        .catch(function () { clearTimeout(timer); return one(i + 1); });
+        .catch(function () { clearTimeout(timer); throw 0; });
     }
-    return one(0);
+    // both endpoints in parallel, first valid answer wins: a slow or blocked
+    // endpoint now costs one 600ms timeout instead of two in a row
+    return new Promise(function (resolve, reject) {
+      var left = urls.length, done = false;
+      urls.forEach(function (u) {
+        one(u).then(function (c) {
+          if (done) return;
+          done = true; ccSet(c); resolve(c);
+        }, function () {
+          left--;
+          if (!left && !done) reject(new Error('geo'));
+        });
+      });
+    });
   }
 
   // ---- hold the paint until the language is known -----------------------------
@@ -228,6 +239,7 @@
     else if (!jumped && !BOT && !/[?&]nolang=1/.test(location.search)) {
       var c0 = forced || ccGet();
       if (c0) { route(langFor(c0)); }
+      else if (browserLang() === 'ar') { route('ar'); }
       else {
         hold();
         fetchCountry().then(function (c) { release(); route(langFor(c)); })
@@ -238,7 +250,7 @@
     // ---- same-URL page: in-place swap ----
     var hasEN = !!d.querySelector('[data-en]');
     if (hasEN && !BOT) {
-      var target = pref || (forced || ccGet() ? langFor(forced || ccGet()) : null);
+      var target = pref || (forced || ccGet() ? langFor(forced || ccGet()) : (browserLang() === 'ar' ? 'ar' : null));
       if (target) {
         if (target === 'en' && cur() !== 'en') {
           if (d.readyState === 'loading') { hold(); d.addEventListener('DOMContentLoaded', function () { applySwap('en'); release(); pill(); }); }
