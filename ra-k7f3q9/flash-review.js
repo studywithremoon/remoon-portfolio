@@ -13,7 +13,9 @@
   function hasProgress() {
     try {
       if (Object.keys(g(SRS, {}) || {}).length) return true;
-      var keys = ['skl-last', 'skl-days', 'skl-know', 'skl-bm', 'skl-exam', 'skl-wk', 'skl-pr', 'skl-pass', 'skl-certs'];
+      /* skl-days and skl-wk are written on the first page view (visit streak, weekly
+         goal), so they are not progress: only a lesson opened or a card answered is. */
+      var keys = ['skl-last', 'skl-know', 'skl-bm', 'skl-exam', 'skl-pr', 'skl-pass', 'skl-certs'];
       for (var i = 0; i < keys.length; i++) {
         var v = raw(keys[i]);
         if (v && v !== 'null' && v !== '{}' && v !== '[]' && v !== '0') return true;
