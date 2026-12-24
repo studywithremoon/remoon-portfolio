@@ -391,7 +391,7 @@ var timer=null, busy=false, panel=null;
 function code(){try{return localStorage.getItem(CKEY)||''}catch(e){return ''}}
 function setCode(c){try{c?localStorage.setItem(CKEY,c):localStorage.removeItem(CKEY)}catch(e){}}
 function rpc(n,b){return fetch(SB+'/rest/v1/rpc/'+n,{method:'POST',headers:{'Content-Type':'application/json',apikey:AK,Authorization:'Bearer '+AK},body:JSON.stringify(b||{})}).then(function(r){if(!r.ok)throw new Error('http-'+r.status);return r.json()})}
-function gen(){var s='';for(var i=0;i<6;i++)s+=AB[Math.floor(Math.random()*AB.length)];return s}
+function gen(){var s='';for(var i=0;i<8;i++)s+=AB[Math.floor(Math.random()*AB.length)];return s}
 function snapshot(){
   var o={};
   try{

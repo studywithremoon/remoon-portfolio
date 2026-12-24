@@ -828,7 +828,7 @@ ${DB.modules.length > 6 ? `    <div class="section-head"><h2>باقي المسا
         body: JSON.stringify(body || {})
       }).then((r) => { if (!r.ok) throw new Error('http-' + r.status); return r.json(); });
     }
-    function gen() { let s = ''; for (let i = 0; i < 6; i++) s += AB[Math.floor(Math.random() * AB.length)]; return s; }
+    function gen() { let s = ''; for (let i = 0; i < 8; i++) s += AB[Math.floor(Math.random() * AB.length)]; return s; }
     function msg(t, bad) { if (!panel) return; const m = panel.querySelector('.cwrSyncMsg'); if (m) { m.textContent = t; m.style.color = bad ? '#fca5a5' : '#a7f3d0'; } }
     function push() {
       const c = code(); if (!c || busy) return;
