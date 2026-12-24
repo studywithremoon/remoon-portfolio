@@ -6,6 +6,21 @@
   var SRS = 'skl-srs', DAY = 86400000, MAX = 20;
   var STEPS = [1, 3, 7, 16, 35];
   function g(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  /* A brand-new visitor has no progress, and every card would count as "due", which
+     reads as a 600-card backlog before they have even started. The review card only
+     makes sense once someone has opened a lesson or answered a card. */
+  function raw(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function hasProgress() {
+    try {
+      if (Object.keys(g(SRS, {}) || {}).length) return true;
+      var keys = ['skl-last', 'skl-days', 'skl-know', 'skl-bm', 'skl-exam', 'skl-wk', 'skl-pr', 'skl-pass', 'skl-certs'];
+      for (var i = 0; i < keys.length; i++) {
+        var v = raw(keys[i]);
+        if (v && v !== 'null' && v !== '{}' && v !== '[]' && v !== '0') return true;
+      }
+    } catch (e) {}
+    return false;
+  }
   function sv(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function ar(s) { return String(s).replace(/[0-9]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'[+c]; }); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -137,6 +152,7 @@
       setTimeout(function () {
         var a2 = document.getElementById('app');
         if (!a2 || a2.querySelector('.fr-banner')) return;
+        if (!hasProgress()) return;
         var n = due(cards()).length;
         homeBanner(a2, n);
       }, 700);
