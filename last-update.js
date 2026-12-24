@@ -1,6 +1,8 @@
 /* REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam. All rights reserved. · Original work: https://remoon.is-a.dev/ */
-/* Site-wide "last update" strip. Add one entry at the top of UPDATES with each change;
-   the strip reads the newest date and shows it, so no page has to be edited by hand.
+/* Site-wide "last update" strip. The date is not typed by hand: it is read from the
+   server, from the Last-Modified header of the page carrying the strip, so it always
+   says when this page was really last published. The UPDATES list below only supplies
+   the English one-line note, and only when its newest entry is for that same day.
    Styles are injected here so any page can carry the strip without touching its CSS. */
 (function () {
   'use strict';
@@ -18,11 +20,28 @@
     if (lang === 'ar') return day + ' ' + AR_M[m - 1] + ' ' + y;
     return day + ' ' + EN_M[m - 1] + ' ' + y;
   }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function stamp(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
   var lang = (document.documentElement.lang || 'ar').toLowerCase().slice(0, 2);
   if (lang !== 'ar') lang = 'en';
   var latest = null;
   for (var i = 0; i < UPDATES.length; i++) { if (!latest || UPDATES[i].d > latest.d) latest = UPDATES[i]; }
-  if (!latest) return;
+
+  function paint(dateStr, entry) {
+    var nodes = document.querySelectorAll('[data-last-update]');
+    for (var j = 0; j < nodes.length; j++) {
+      var a = nodes[j].querySelector('a');
+      if (!a) {
+        a = document.createElement('a');
+        a.href = (entry && entry.u) || '/changelog/';
+        nodes[j].appendChild(a);
+      }
+      a.textContent = lang === 'ar'
+        ? 'آخر تحديث: ' + fmt(dateStr, 'ar')
+        : 'Last update: ' + fmt(dateStr, 'en') + (entry ? ' — ' + entry.en : '');
+    }
+  }
+
   function run() {
     var nodes = document.querySelectorAll('[data-last-update]');
     if (!nodes.length) return;
@@ -33,15 +52,23 @@
         '.lu a:hover{opacity:1}';
       document.head.appendChild(css);
     } catch (e) {}
-    for (var j = 0; j < nodes.length; j++) {
-      if (nodes[j].querySelector('a')) continue;
-      var a = document.createElement('a');
-      a.href = latest.u;
-      a.textContent = lang === 'ar'
-        ? 'آخر تحديث: ' + fmt(latest.d, 'ar')
-        : 'Last update: ' + fmt(latest.d, 'en') + ' — ' + latest.en;
-      nodes[j].appendChild(a);
-    }
+    if (!latest) return;
+    paint(latest.d, latest);
+    if (typeof fetch !== 'function') return;
+    /* the real date: when this page was last published, straight from the server */
+    try {
+      fetch(location.href.split('#')[0], { method: 'HEAD', cache: 'no-store' })
+        .then(function (r) { return r && r.ok ? r.headers.get('Last-Modified') : null; })
+        .then(function (lm) {
+          if (!lm) return;
+          var d = new Date(lm);
+          if (isNaN(d.getTime())) return;
+          var s = stamp(d);
+          if (s === latest.d) return;
+          paint(s, null);
+        })
+        .catch(function () {});
+    } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();
