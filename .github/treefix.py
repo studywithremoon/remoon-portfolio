@@ -259,6 +259,19 @@ if _h1 != _h0:
     _i0.write_text(_h1, encoding='utf-8')
     print('treefix: inline ver.txt probe -> /tree/ver.txt')
 
+# the build guard must not stay inline: its text changes with every build, so its csp
+# hash goes stale on each deploy and the browser blocks it. keep it in /tree/vercheck.js.
+_vi = OUT / 'index.html'
+_hv = _vi.read_text(encoding='utf-8')
+_vm = re.search(r'<script>\(function\(\)\{try\{var done=function\(\)\{.*?\}\)\(\);</script>', _hv, re.S)
+if _vm and 'xt_bg' in _vm.group(0):
+    _vc = OUT / 'vercheck.js'
+    if not _vc.exists():
+        print('WARN tree/vercheck.js missing - leaving the inline guard in place')
+    else:
+        _vi.write_text(_hv.replace(_vm.group(0), '<script src="/tree/vercheck.js?v=1" defer></script>'), encoding='utf-8')
+        print('treefix: build guard -> /tree/vercheck.js')
+
 # --- reviews widget on the mirror (giftree itself is untouched) ---
 _idx = OUT / 'index.html'
 _h = _idx.read_text(encoding='utf-8')
