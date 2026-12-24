@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#080B10">
 <link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://remoon-counter.pages.dev 'sha256-WayttOwMhb7t3mOv64a7kEMEXglFUZFwEXZ5/wnnSDo=' 'sha256-u8zJofB46Vc/HrTqgPkDb3Ri/JcPlAQUZlSl7zAZzk8='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src https://remoon-hits-api.khedma-app.workers.dev 'self' https://jwxgewsmiltfhysbtpvn.supabase.co https://remoon-counter.pages.dev https://giftree.pages.dev https://remoon-geo.pages.dev; media-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WayttOwMhb7t3mOv64a7kEMEXglFUZFwEXZ5/wnnSDo=' 'sha256-u8zJofB46Vc/HrTqgPkDb3Ri/JcPlAQUZlSl7zAZzk8='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src https://remoon-hits-api.khedma-app.workers.dev 'self' https://jwxgewsmiltfhysbtpvn.supabase.co https://giftree.pages.dev https://remoon-geo.pages.dev; media-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta property="og:type" content="profile"><meta property="og:url" content="https://remoon.is-a.dev/cv/"><meta property="og:title" content="ريمون عصام | Remoon Esam — السيرة الذاتية (CV)"><meta property="og:description" content="مصمم ومطوّر مواقع من مصر: مشاريع منشورة، مهارات، وسيرة للتحميل."><meta property="og:image" content="https://remoon.is-a.dev/og-cv.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ريمون عصام | Remoon Esam — السيرة الذاتية (CV)">
 <meta name="twitter:description" content="مصمم ومطوّر مواقع من مصر: مشاريع منشورة، مهارات، وسيرة للتحميل.">
@@ -79,7 +79,7 @@
     <a href="#skills"><i>03</i><span data-en="Skills">المهارات</span></a>
     <a href="#edu"><i>04</i><span data-en="Education">التعليم</span></a>
     <a href="#lang"><i>05</i><span data-en="Languages">اللغات</span></a>
-    <a href="#visits"><i>06</i><span data-en="Visits">الزيارات</span></a>
+    <a href="#visits"><i>06</i><span data-en="Tree">الشجرة</span></a>
   </nav>
 
   <div>
@@ -180,13 +180,15 @@
     </section>
 
     <section class="sec" id="visits">
-      <div class="sec-h"><span class="n">06</span><h2 data-en="Visits">الزيارات</h2><span class="ln" aria-hidden="true"></span></div>
+      <div class="sec-h"><span class="n">06</span><h2 data-en="The tree in numbers">الشجرة بالأرقام</h2><span class="ln" aria-hidden="true"></span></div>
       <div class="body">
-        <div class="nums two">
-           <div><b id="cv-site-visits" dir="ltr">—</b><span data-en="site visits">زيارات الموقع</span></div>
-           <div><b id="cv-tree-visits" dir="ltr">—</b><span data-en="tree visits">زيارات الشجرة</span></div>
-         </div>
-        <p style="font-size:13.5px;color:var(--mut);margin-top:12px" data-en="Both numbers are read live: site visits from our own counter, tree visits from the Wishing Tree's counter.">الرقمين بيتقروا حيّ من العدّاد: زيارات الموقع من عدّاد الموقع، وزيارات الشجرة من عدّاد الشجرة.</p>
+        <div class="nums three">
+          <div><b id="cv-tree-views" dir="ltr">—</b><span data-en="views">مشاهدة</span></div>
+          <div><b id="cv-tree-trees" dir="ltr">—</b><span data-en="trees">شجرة</span></div>
+          <div><b id="cv-tree-gifts" dir="ltr">—</b><span data-en="gifts">هدية</span></div>
+        </div>
+        <p style="font-size:13.5px;color:var(--mut);margin-top:12px" data-en="All three figures come from the Wishing Tree's own counter, read live, not an estimate.">التلات أرقام من عدّاد شجرة الأمنيات نفسه، بتتقرأ حيّ، مش تقدير.</p>
+        <p style="font-size:12.5px;color:var(--mut);margin-top:6px"><span data-en="Last read">آخر قراءة</span>: <span id="cvwhen">—</span></p>
       </div>
     </section>
 
@@ -220,6 +222,6 @@
 <script src="/counter.js?v=6" defer></script>
 <script src="/lang.js?v=23"></script>
 
-<span data-rem-own="REM-OWN-2026-7Q4N2" aria-hidden="true" hidden></span><script src="/cvstats.js?v=2" defer></script><script src="/visits.js?v=16" defer></script>
+<span data-rem-own="REM-OWN-2026-7Q4N2" aria-hidden="true" hidden></span><script src="/visits.js?v=16" defer></script>
 <div id="rem-credit" dir="rtl" style="max-width:1180px;margin:0 auto;padding:16px 20px 26px;box-sizing:border-box;text-align:center;font-size:13px;line-height:1.9;color:inherit;opacity:.85;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif"><a href="https://www.instagram.com/remoon_esam" target="_blank" rel="noopener noreferrer" aria-label="Instagram @remoon_esam" style="color:inherit;text-decoration:none;border-bottom:1px dotted rgba(128,128,128,.55);direction:ltr;display:inline-block;margin-inline-start:7px">@remoon_esam</a></div>
-<script src="/protect.js?v=1" defer></script><script src="/counts.js?v=2" defer></script><script src="/visits-cv.js?v=2" defer></script></body></html>
+<script src="/protect.js?v=1" defer></script><script src="/counts.js?v=2" defer></script><script src="/visits-cv.js?v=3" defer></script></body></html>
