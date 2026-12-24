@@ -272,6 +272,20 @@ if _vm and 'xt_bg' in _vm.group(0):
         _vi.write_text(_hv.replace(_vm.group(0), '<script src="/tree/vercheck.js?v=1" defer></script>'), encoding='utf-8')
         print('treefix: build guard -> /tree/vercheck.js')
 
+# giftree ships ver.txt and the app's own build stamp separately and they drift apart, so
+# the guard saw a mismatch on every fresh visit and reloaded the page once for nothing.
+# stamp the app with the version this mirror actually serves.
+_vf2 = OUT / 'ver.txt'
+if _vf2.exists():
+    _vfs = _vf2.read_text(encoding='utf-8').strip()
+    _ap2 = OUT / 'app.js'
+    if _vfs and _ap2.exists():
+        _a4 = _ap2.read_text(encoding='utf-8')
+        _a5 = re.sub(r"__XT_BUILD\s*=\s*'[^']*'", "__XT_BUILD='%s'" % _vfs, _a4, count=1)
+        if _a5 != _a4:
+            _ap2.write_text(_a5, encoding='utf-8')
+            print('treefix: __XT_BUILD -> %s' % _vfs)
+
 # --- reviews widget on the mirror (giftree itself is untouched) ---
 _idx = OUT / 'index.html'
 _h = _idx.read_text(encoding='utf-8')
