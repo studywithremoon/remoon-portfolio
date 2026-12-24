@@ -53,7 +53,8 @@
       document.head.appendChild(css);
     } catch (e) {}
     if (!latest) return;
-    paint(latest.d, latest);
+    /* date only: no changelog sentence in a public footer */
+    paint(latest.d, null);
     if (typeof fetch !== 'function') return;
     /* the real date: when this page was last published, straight from the server */
     try {
