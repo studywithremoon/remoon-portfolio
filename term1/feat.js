@@ -432,12 +432,12 @@ function open(){
   panel.style.cssText='position:fixed;inset-inline:12px;bottom:112px;z-index:2147482900;max-width:420px;margin:auto;padding:14px;border-radius:16px;background:#0d1a18;border:1px solid rgba(201,169,97,.4);color:#e8e3d5;font:14px/1.8 system-ui,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.5);text-align:start';
   var c=code();
   panel.innerHTML='<div style="font-weight:800;margin-bottom:6px">تقدّمك على السحابة</div>'+
-    '<div style="opacity:.8;margin-bottom:10px">كود قصير بس — من غير إيميل ولا تسجيل. أي حد يعرف الكود يفتح تقدّمك، فخليه لنفسك.</div>'+
+    '<div style="opacity:.8;margin-bottom:10px">كود قصير بس — من غير إيميل ولا تسجيل. أي حد يعرف الكود يفتح تقدّمك، فخليه لنفسك ومتكتبهوش في مكان عام. لو نسيته، ابدأ من جديد — مفيش استرجاع تاني.</div>'+
     (c?'<div style="margin-bottom:8px">كودك: <b dir="ltr" style="letter-spacing:2px;font-size:1.1em">'+c+'</b></div>':'')+
     '<button type="button" class="sdSyncNew" style="all:unset;cursor:pointer;display:inline-block;padding:8px 12px;border-radius:10px;background:#c9a961;color:#0b2a26;font-weight:800;margin-bottom:12px">'+(c?'اعمل كود جديد':'اعمل كود واحفظ تقدّمك')+'</button>'+
     '<div style="border-top:1px solid rgba(255,255,255,.12);padding-top:10px">'+
     '<div style="margin-bottom:6px">عندك كود من جهاز تاني؟</div>'+
-    '<input class="sdSyncIn" dir="ltr" maxlength="8" placeholder="ABC123" style="all:unset;box-sizing:border-box;width:100%;padding:9px 11px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#fff;letter-spacing:2px;margin-bottom:8px">'+
+    '<input class="sdSyncIn" dir="ltr" maxlength="8" placeholder="K7F3Q9M2" style="all:unset;box-sizing:border-box;width:100%;padding:9px 11px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#fff;letter-spacing:2px;margin-bottom:8px">'+
     '<button type="button" class="sdSyncGo" style="all:unset;cursor:pointer;display:inline-block;padding:8px 12px;border-radius:10px;background:#1f3b35;color:#e8cf8f;font-weight:800">استرجع تقدّمي</button>'+
     '</div><div class="sdSyncMsg" style="margin-top:10px;min-height:1.2em;font-weight:700"></div>';
   document.body.appendChild(panel);
