@@ -1257,7 +1257,9 @@ function paintVerse(){
  try{
   const el=document.getElementById('verse');if(!el)return;
   if(!window.__v)window.__v=VERSES[Math.floor(Math.random()*VERSES.length)];
-  const v=window.__v,en=isEN();
+  let v=window.__v;const en=isEN();
+  /* ٢٥ ديسمبر: حماية — لو الآية المختارة إنجليزيتها ناقصة أو فيها عربي، ارجع لأول آية إنجليزية سليمة */
+  if(en&&(!v||!v.en||/[\u0600-\u06FF]/.test(v.en))){v=VERSES[0]}
   el.textContent=en?v.en:v.ar;
   el.lang=en?'en':'ar';el.dir=en?'ltr':'rtl';
  }catch(e){}
