@@ -139,6 +139,10 @@ if 'img-src' in idx and 'https://giftree.pages.dev' not in idx.split('img-src', 
     idx = idx.replace('img-src ', 'img-src https://giftree.pages.dev ', 1)
     print('csp: giftree allowed in img-src')
 idx = idx.replace('https://remoon.is-a.dev/tree/en/', 'https://giftree.pages.dev/en/')
+# 4b) hreflang must name an alternate of the same page on the same host. the mirror
+#     has no english copy of its own, so the source's en alternate (which points at
+#     the giftree origin) is dropped. ar and x-default stay as they are.
+idx = re.sub(r'<link[^>]+hreflang="en"[^>]*>', '', idx)
 # 5) the link preview image must survive every sync. it used to be stripped here,
 #    which left share cards on whatsapp/facebook with no picture at all. drop every
 #    og:image spelling the source may ship, then put back exactly one pointing at
