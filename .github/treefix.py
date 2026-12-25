@@ -57,6 +57,26 @@ def _ver():
 def _tok(h):
     m = re.search(r'app\.js\?v=([0-9A-Za-z]+)', h)
     return m.group(1) if m else ''
+# --- always re-pull the core files through a cache-busted URL ------------------
+# the workflow's curl loop asks for plain https://giftree.pages.dev/<file> and Pages
+# serves assets as `cache-control: immutable`, so an edge node can hand the runner a
+# copy that is hours old. that is how the mirror sat on an old build while every run
+# went green: the copy it fetched was identical to what was already committed. _get()
+# cache-busts, so pull the core set through it on every run.
+_core = ('index.html','app.js','i18n.js','sb.js','config.js','vc.js','ver.txt','sw.js',
+         'fonts.css','hero-fallback.js','2-hero.webp','2-hero-fb.png','favicon.png',
+         'manifest.webmanifest','icon-192.png','icon-512.png')
+_bad = []
+for _f in _core:
+    try:
+        (OUT / _f).write_bytes(_get('/' + _f))
+    except Exception as _e:
+        _bad.append(_f)
+if _bad:
+    print('WARN could not refresh from giftree: ' + ', '.join(_bad))
+else:
+    print('treefix: core files re-pulled with a cache buster (%d)' % len(_core))
+
 try:
     _ridx = _get('/').decode('utf-8', 'replace')
 except Exception as _e:
