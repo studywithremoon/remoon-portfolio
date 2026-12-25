@@ -1264,3 +1264,17 @@ function paintVerse(){
 try{paintVerse()}catch(e){}
 
 function fmtN(n){try{return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')}catch(e){return String(n)}}
+/* ٢٥ ديسمبر (#١٣): مؤشر تحميل بسيط أعلى الصفحة — بيظهر مع أي تنقّل ويختفي أول ما المحتوى يرسم */
+;(function(){try{
+ var bar=document.getElementById('xtLoadBar');if(!bar)return;
+ var t1=null;
+ function show(){try{bar.classList.remove('off')}catch(e){}clearTimeout(t1);t1=setTimeout(hide,7000)}
+ function hide(){try{bar.classList.add('off')}catch(e){}clearTimeout(t1)}
+ window.xtLoadShow=show;window.xtLoadHide=hide;
+ function watch(el){if(!el||!window.MutationObserver)return;try{new MutationObserver(function(){hide()}).observe(el,{childList:true,subtree:true,characterData:true})}catch(e){}}
+ function arm(){watch(document.getElementById('cta'));watch(document.getElementById('tBig'));watch(document.getElementById('tSub'))}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arm);else arm();
+ window.addEventListener('hashchange',show);
+ window.addEventListener('load',function(){setTimeout(hide,400)});
+ show();
+}catch(e){}})();

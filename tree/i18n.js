@@ -152,12 +152,32 @@ try{document.documentElement.lang=lang;document.documentElement.dir=lang==='en'?
 /* كشف الدولة من السيرفر: بنستخدمها قبل أول رسم بدل ما نعمل reload */
 var ccP=null;
 try{window.XT_CC=window.XT_CC||fetch('https://remoon-geo.pages.dev/geo').then(function(r){return r.json()}).catch(function(){return null});
- ccP=window.XT_CC.then(function(j){var c=(j&&j.country)||'';if(c)LS.set('xt_cc',c);return c}).catch(function(){return ''})}catch(e){}
+ ccP=window.XT_CC.then(function(j){var c=(j&&j.country)||'';if(c){LS.set('xt_cc',c);LS.set('xt_cc_ts',String(Date.now()))};return c}).catch(function(){return ''})}catch(e){}
 function applyCC(c){if(manual||!c)return;
  /* بلد مش معروف (XX/T1/فراغ) أو VPN: منقلبش لغة الزائر بالإنجليزي، بنسيب تخمين المتصفح */
  if(c==='XX'||c==='T1')return;
  var want=AR.indexOf(c)>=0?'ar':'en';if(want!==lang){lang=want;window.XT_LANG=lang}}
 function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+/* ٢٥ ديسمبر: شيت الحذف/الإخفاء (#/delete) كان عربي بالكامل في الوضع الإنجليزي — النصوص هنا */
+Object.assign(D,{
+"إخفاء شجرتك أو مسحها":"Hide or delete your tree",
+"الإخفاء بيوقف اللينك وبيحفظ كل حاجة — وترجّعها في أي وقت":"Hiding stops the link and keeps everything. You can bring it back any time",
+"الإخفاء:":"Hiding:",
+"الشجرة وهداياها بيفضلوا زي ما هم، بس اللينك بيقف ومحدش يقدر يفتح الشجرة، ومش بتظهر في العدادات.":"The tree and its gifts stay exactly as they are, but the link stops working, nobody can open the tree, and it no longer shows in the counters.",
+"الرجوع:":"Bringing it back:",
+"من «شجراتك المخفية» في الصفحة الرئيسية — كل حاجة بترجع زي ما كانت بالظبط.":"From 'Your hidden trees' on the home page. Everything comes back exactly as it was.",
+"المسح النهائي:":"Final deletion:",
+"يدوي بطلب منك على واتساب، ومش ممكن التراجع عنه.":"It is manual, by request from you on WhatsApp, and it cannot be undone.",
+"الإخفاء بيتم بمفتاح شجرتك الموجود على الجهاز ده.":"Hiding uses your tree key, which is on this device.",
+"اخفي شجرتي":"Hide my tree",
+"طلب المسح النهائي عبر واتساب":"Request final deletion on WhatsApp",
+"رجوع":"Back",
+"متأكد؟ اللينك هيقف — اضغط تاني":"Sure? The link will stop. Tap again",
+"تم إخفاء الشجرة":"Tree hidden",
+"شجرتك اتخفت. اللينك مش شغال دلوقتي، وكل الهدايا محفوظة. ترجّعها من «شجراتك المخفية» في الصفحة الرئيسية.":"Your tree is hidden. The link is off right now and every gift is kept. Bring it back from 'Your hidden trees' on the home page.",
+"الشجرة مخفية بالفعل":"The tree is already hidden",
+"تعذّر الإخفاء، جرّب تاني":"Couldn't hide it, try again"
+});
 var keys=Object.keys(D).sort(function(a,b){return b.length-a.length});
 var re=new RegExp(keys.filter(function(k){return k.length>=8}).map(esc).join('|'),'g');
 var DG={'0':'0','1':'1','2':'2','3':'3','4':'4','5':'5','6':'6','7':'7','8':'8','9':'9'};
@@ -187,5 +207,5 @@ function start(){button();if(lang!=='en'){var fs=document.querySelector('.ft spa
  new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='characterData')doNode(m.target);else if(m.type==='attributes')doNode(m.target);else for(var j=0;j<m.addedNodes.length;j++)doNode(m.addedNodes[j])}}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});}
 function begin(){if(lang==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()}
-if(ccP&&!manual&&!LS.get('xt_cc')){Promise.race([ccP,new Promise(function(r){setTimeout(function(){r('')},600)})]).then(function(c){applyCC(c);begin()}).catch(begin)}else begin();
+if(ccP&&!manual&&!(LS.get('xt_cc')&&(Date.now()-parseInt(LS.get('xt_cc_ts')||'0',10)<21600000))){Promise.race([ccP,new Promise(function(r){setTimeout(function(){r('')},600)})]).then(function(c){applyCC(c);begin()}).catch(begin)}else begin();
 })();
