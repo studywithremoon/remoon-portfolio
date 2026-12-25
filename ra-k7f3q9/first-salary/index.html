@@ -60,6 +60,13 @@ footer a{color:var(--mut)}
  .steps.cards td:nth-child(4)::before{content:'ليه: ';color:var(--mut);font-weight:400}
 }
 .num{letter-spacing:.05em;font-weight:600}
+@media(max-width:520px){
+ .steps.plain{table-layout:auto;width:100%}
+ .steps.plain th,.steps.plain td{white-space:normal;min-width:0;font-size:12.5px;padding:6px 7px;line-height:1.6}
+ .steps.cols3{table-layout:fixed}
+ .steps.cols3 th:first-child,.steps.cols3 td:first-child{width:24%;min-width:0}
+ .steps.cols3 th:nth-child(2),.steps.cols3 td:nth-child(2){width:28%;min-width:0}
+}
 </style>
 <link rel="stylesheet" href="/protect.css?v=3">
 </head>
@@ -71,7 +78,7 @@ footer a{color:var(--mut)}
 <div class="note"><b>طريقة الشغل:</b> متقرأش الصفحة دي وتقفل. اطلع بورقة، اكتب الراتب، وطبّق التقسيمة على أرقامك انت. التمارين تحت بتخلّي ده حقيقي مش كلام.</div>
 
 <h2>تقسيمة تبدأ بيها</h2>
-<table class="steps"><tr><th>البند</th><th>النسبة اللي تبدأ بيها</th><th>ليه</th></tr>
+<table class="steps plain cols3"><tr><th>البند</th><th>النسبة اللي تبدأ بيها</th><th>ليه</th></tr>
 <tr><td>الالتزامات الثابتة</td><td>نص الراتب تقريبًا</td><td>إيجار، مواصلات، نت، قسط، أي حاجة بتتكرر كل شهر — دي أول حاجة تتخصم لأنها مش اختيارية</td></tr>
 <tr><td>مصاريف اليوم</td><td>٣٠٪ تقريبًا</td><td>أكل وشرب وخروج — الجزء اللي بيسهل يضيع، فبياخد سقف واضح</td></tr>
 <tr><td>لنفسك على المدى الطويل</td><td>٢٠٪ تقريبًا</td><td>صندوق طوارئ الأول، وبعدين تعلّم أو أداة بتزوّد شغلك</td></tr>
@@ -79,7 +86,7 @@ footer a{color:var(--mut)}
 <p>النسب دي نقطة بداية مش قانون. لو الالتزامات الثابتة عندك أكتر من النص، البند اللي بيتقلّص هو مصاريف اليوم، مش صندوق الطوارئ.</p>
 
 <h2>صندوق الطوارئ قبل أي حاجة</h2>
-<table class="steps"><tr><th>السؤال</th><th>الإجابة العملية</th></tr>
+<table class="steps plain"><tr><th>السؤال</th><th>الإجابة العملية</th></tr>
 <tr><td>قد إيه؟</td><td>ابدأ بمصروف شهر واحد، وكمّل لحد ٣ شهور. الشهر الأول هو اللي بيمنعك تقترض أول ما يحصل عطل</td></tr>
 <tr><td>فين؟</td><td>حساب منفصل عن حساب المصاريف اليومية — الفصل أهم من نوع الحساب</td></tr>
 <tr><td>امتى تستخدمه؟</td><td>فقط في حاجة مش متوقعة وضرورية (علاج، عطل، فقد شغل). مش في تخفيضات ولا خروجة</td></tr>
@@ -88,7 +95,7 @@ footer a{color:var(--mut)}
 <div class="note"><b>القاعدة اللي بتفرق:</b> حوّل جزء الطوارئ في يوم الراتب نفسه، مش آخر الشهر. اللي بيفضل آخر الشهر غالبًا صفر.</div>
 
 <h2>إزاي تتبع مصاريفك من غير تعب</h2>
-<table class="steps"><tr><th>الطريقة</th><th>بتشتغل مع مين</th></tr>
+<table class="steps plain"><tr><th>الطريقة</th><th>بتشتغل مع مين</th></tr>
 <tr><td>سجّل كل مصروف لمدة أسبوعين بس</td><td>للي مش عارف فلوسه بتروح فين — أسبوعين كفاية تشوف النمط</td></tr>
 <tr><td>ثلاث خانات على الموبايل: ثابت / يومي / طوارئ</td><td>للي بيكره الجداول — تصنيف واحد لكل مصروف، خلاص</td></tr>
 <tr><td>مغلفات: مبلغ محدد لكل بند</td><td>للي بيصرف كاش — لما المبلغ يخلص، البند خلص</td></tr>
