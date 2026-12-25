@@ -82,7 +82,7 @@
   .search input::placeholder{color:#a99e92}
 
   /* categories */
-  .cats{display:flex;gap:8px;overflow-x:auto;padding:0 16px 12px;scrollbar-width:none}
+  .cats{position:relative;z-index:1;display:flex;gap:8px;overflow-x:auto;padding:0 16px 12px;scrollbar-width:none}
   .cats::-webkit-scrollbar{display:none}
   .chip{
     border:1px solid var(--line);background:var(--card);color:var(--ink-2);
@@ -239,6 +239,7 @@
     transform:translateY(12px);transition:.2s ease;pointer-events:none;
   }
   .toast.on{opacity:1;transform:translateY(0)}
+  .drawer.on ~ .toast{bottom:auto;top:10px}
 
   footer{padding:26px 18px 34px;text-align:center;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);margin-top:14px}
   footer b{color:var(--ink-2)}
@@ -249,7 +250,7 @@
   .q-clear{display:none;border:0;background:#efe7da;color:var(--ink-2);width:26px;height:26px;
     border-radius:50%;font-size:15px;line-height:1;flex:0 0 auto}
   .q-clear.on{display:block}
-  .search-wrap{position:relative}
+  .search-wrap{position:relative;z-index:2}
   .sug{position:absolute;inset-inline:16px;top:calc(100% - 4px);z-index:45;background:var(--card);
     border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 30px rgba(30,22,10,.14);
     overflow:hidden;display:none}
@@ -263,12 +264,12 @@
   .sug .sg-price{margin-inline-start:auto;font-size:12.5px;font-weight:800;color:var(--ink);white-space:nowrap}
   .sug .sg-none{padding:12px;font-size:13px;color:var(--muted);text-align:center}
 
-  .tools{display:flex;align-items:center;gap:10px;padding:2px 16px 10px;flex-wrap:wrap}
-  .selwrap{display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);
+  .tools{display:flex;flex-direction:column;gap:8px;padding:2px 16px 10px}
+  .selwrap{display:flex;align-items:center;align-self:flex-start;gap:7px;background:var(--card);border:1px solid var(--line);
     border-radius:12px;padding:7px 10px;font-size:12.5px;color:var(--muted)}
   .selwrap select{border:0;background:transparent;font-family:inherit;font-size:13px;font-weight:700;
     color:var(--ink);outline:0;max-width:11.5em}
-  .prices{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+  .prices{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;flex:none;margin:0 -16px;padding:0 16px}
   .prices::-webkit-scrollbar{display:none}
   .pchip{border:1px solid var(--line);background:var(--card);color:var(--ink-2);border-radius:999px;
     padding:6px 12px;font-size:12.5px;font-weight:700;white-space:nowrap}
