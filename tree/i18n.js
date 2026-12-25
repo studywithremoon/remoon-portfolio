@@ -141,9 +141,12 @@ var lang=manual||null;
 var TL='';try{var _tm=location.pathname.match(/^\/t\/([A-Z0-9]{8})/i);if(_tm){TL=(sessionStorage.getItem('xt_tl_'+_tm[1].toUpperCase())||'')}}catch(e){}
 if(!manual&&(TL==='ar'||TL==='en'))lang=TL;
 window.XT_SET_LANG=function(l){lang=l;window.XT_LANG=l;try{document.documentElement.lang=l;document.documentElement.dir=(l==='en'?'ltr':'rtl')}catch(e){}};
-function guess(){var c=LS.get('xt_cc');if(c)return AR.indexOf(c)>=0?'ar':'en';
- var nl=(navigator.language||'').toLowerCase(),tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
- return (nl.indexOf('ar')==0||/^(Africa\/(Cairo|Tripoli|Tunis|Algiers|Casablanca|Khartoum)|Asia\/(Riyadh|Dubai|Kuwait|Qatar|Bahrain|Muscat|Amman|Beirut|Damascus|Baghdad|Aden|Gaza|Hebron))/.test(tz))?'ar':'en'}
+/* ٢٥ ديسمبر (#١٢): لغة المتصفح أولًا — الـIP مش إشارة موثوقة. عربي في المتصفح = عربي فورًا بلا سؤال للسيرفر */
+function navSaysAr(){try{var l=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];for(var i=0;i<l.length;i++){if(String(l[i]||'').toLowerCase().indexOf('ar')===0)return true}return false}catch(e){return false}}
+function guess(){if(navSaysAr())return 'ar';
+ var c=LS.get('xt_cc');if(c)return AR.indexOf(c)>=0?'ar':'en';
+ var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+ return /^(Africa\/(Cairo|Tripoli|Tunis|Algiers|Casablanca|Khartoum)|Asia\/(Riyadh|Dubai|Kuwait|Qatar|Bahrain|Muscat|Amman|Beirut|Damascus|Baghdad|Aden|Gaza|Hebron))/.test(tz)?'ar':'en'}
 if(!lang)lang=guess();
 window.XT_LANG=lang;
 /* set the language on <html> now, before the country lookup resolves, so anything
@@ -207,5 +210,5 @@ function start(){button();if(lang!=='en'){var fs=document.querySelector('.ft spa
  new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='characterData')doNode(m.target);else if(m.type==='attributes')doNode(m.target);else for(var j=0;j<m.addedNodes.length;j++)doNode(m.addedNodes[j])}}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});}
 function begin(){if(lang==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()}
-if(ccP&&!manual&&!(LS.get('xt_cc')&&(Date.now()-parseInt(LS.get('xt_cc_ts')||'0',10)<21600000))){Promise.race([ccP,new Promise(function(r){setTimeout(function(){r('')},600)})]).then(function(c){applyCC(c);begin()}).catch(begin)}else begin();
+if(ccP&&!manual&&!navSaysAr()&&!(LS.get('xt_cc')&&(Date.now()-parseInt(LS.get('xt_cc_ts')||'0',10)<21600000))){Promise.race([ccP,new Promise(function(r){setTimeout(function(){r('')},600)})]).then(function(c){applyCC(c);begin()}).catch(begin)}else begin();
 })();
