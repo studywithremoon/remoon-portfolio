@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,follow">
 <meta name="author" content="Remoon Esam">
 <meta name="copyright" content="© 2026 Remoon Esam. All rights reserved.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yqcr+ulfatyLb4ZM+cNuq/VMj7UNRM43efeOkBZvL1g=' https://remoon.is-a.dev; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://remoon-hits-api.khedma-app.workers.dev; base-uri 'self'; form-action 'self'; frame-ancestors 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-HtOol4B1wHdLMZdPvukdzSCeEGduJ7lbxokg7waavwo='  https://remoon.is-a.dev; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://remoon-hits-api.khedma-app.workers.dev; base-uri 'self'; form-action 'self'; frame-ancestors 'self'">
 <link rel="stylesheet" href="/protect.css?v=3">
 <title>الساحر ستور — متجر إلكتروني</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -127,6 +127,9 @@
   .thumb{aspect-ratio:1/1;position:relative;display:grid;place-items:center;
     background:radial-gradient(120% 120% at 30% 20%,#fbf6ec 0%,#f1e8da 60%,#e9dfcd 100%)}
   .thumb svg{width:62%;height:62%;filter:drop-shadow(0 6px 10px rgba(40,30,15,.16))}
+  .thumb .pimg{width:100%;height:100%;object-fit:cover;display:block}
+  .sheet-hero .pimg{width:100%;height:100%;object-fit:cover;display:block}
+  .mini .pimg{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
   .tag{
     position:absolute;top:8px;right:8px;background:var(--ink);color:#f7efe1;font-size:10.5px;
     font-weight:700;padding:4px 9px;border-radius:999px;
@@ -410,6 +413,7 @@ const PRODUCTS = [
    specs:["3 سرعات","صوت هادي","USB","قاعدة ثابتة"]}
 ];
 
+const IMG = (k, alt, eager) => `<img class="pimg" src="/elsa7er/img/${k}.webp" alt="${alt||""}" width="640" height="640" loading="${eager?"eager":"lazy"}" decoding="async">`;
 const fmt = n => n.toLocaleString("en-US") + " جنيه";
 const $ = s => document.querySelector(s);
 
@@ -443,7 +447,7 @@ function renderGrid(){
   }
   $("#grid").innerHTML = list.map(p => `
     <article class="card" data-open="${p.id}">
-      <div class="thumb">${ICONS[p.icon]}${p.tag?`<span class="tag">${p.tag}</span>`:""}</div>
+      <div class="thumb">${IMG(p.icon, p.name)}${p.tag?`<span class="tag">${p.tag}</span>`:""}</div>
       <div class="card-body">
         <h4>${p.name}</h4>
         <div class="price">${fmt(p.price)} ${p.old?`<span class="old">${fmt(p.old)}</span>`:""}</div>
@@ -461,7 +465,7 @@ function renderGrid(){
 function openSheet(id){
   current = PRODUCTS.find(p => p.id === id);
   if(!current) return;
-  $("#sHero").innerHTML = ICONS[current.icon];
+  $("#sHero").innerHTML = IMG(current.icon, current.name, true);
   $("#sName").textContent = current.name;
   $("#sPrice").innerHTML = fmt(current.price) + (current.old?` <span class="old">${fmt(current.old)}</span>`:"");
   $("#sPrice2").textContent = fmt(current.price);
@@ -518,7 +522,7 @@ function renderCart(){
   $("#lines").innerHTML = cart.map(l => {
     const p = PRODUCTS.find(x => x.id === l.id);
     return `<div class="line">
-      <div class="mini">${ICONS[p.icon]}</div>
+      <div class="mini">${IMG(p.icon, p.name)}</div>
       <div class="info"><b>${p.name}</b><span>${fmt(p.price)} × ${l.q} = ${fmt(p.price*l.q)}</span></div>
       <div class="qty">
         <button data-minus="${p.id}" aria-label="تقليل">−</button>
