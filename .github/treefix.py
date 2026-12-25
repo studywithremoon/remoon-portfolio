@@ -27,7 +27,7 @@ def _get(path):
             raise
     raise RuntimeError('too many redirects: ' + path)
 def _refetch():
-    for f in ('index.html','app.js','i18n.js','sb.js','config.js','vc.js','2-hero.webp','2-hero-fb.png','fonts.css','hero-fallback.js','favicon.png','manifest.webmanifest','icon-192.png','icon-512.png','ver.txt'):
+    for f in ('index.html','app.js','i18n.js','sb.js','config.js','vc.js','2-hero.webp','2-hero-fb.png','fonts.css','hero-fallback.js','favicon.png','manifest.webmanifest','icon-192.png','icon-512.png','sw.js','ver.txt'):
         (OUT / f).write_bytes(_get('/' + f))
     d = OUT / 'f'; d.mkdir(parents=True, exist_ok=True)
     # take the font list from the page itself, so a new build that adds a face
@@ -70,8 +70,6 @@ if _ridx and _tok(_ridx) and _tok(_ridx) != _tok(_lidx):
 
 # ver.txt on giftree is not a reliable build stamp (it lags the page by a build), so
 # the sync is driven by the page's own app.js token above, not by comparing the two.
-    except Exception as e: print('refetch failed:', e)
-    time.sleep(6)
 idx = (OUT / 'index.html').read_text(encoding='utf-8')
 m = re.search(r'v=(\d{8}[A-Za-z]{0,2})', idx)
 ver = m.group(1) if m else datetime.datetime.utcnow().strftime('%Y%m%d%H')
@@ -103,6 +101,27 @@ if _ajs_p.exists():
     if _ajs3 != _ajs2:
         _ajs_p.write_text(_ajs3, encoding='utf-8')
         print('treefix: rewrote /music/ -> /tree/music/ in app.js')
+
+# the service worker ships as if it sat at the domain root. on the mirror it lives under
+# /tree/, so its shell list, its offline fallback and its notification icons have to move
+# with it — otherwise the offline page is the domain root and every shell fetch 404s.
+_swp = OUT / 'sw.js'
+if _swp.exists():
+    _sw = _swp.read_text(encoding='utf-8')
+    _sw2 = re.sub(r"const SHELL=\[[^\]]*\]",
+                  "const SHELL=['/tree/','/tree/app.js','/tree/i18n.js','/tree/config.js','/tree/sb.js','/tree/favicon.ico']",
+                  _sw, count=1)
+    _sw2 = _sw2.replace("caches.match('/')", "caches.match('/tree/')")
+    _sw2 = _sw2.replace("icon:'/icon-192.png'", "icon:'/tree/icon-192.png'")
+    _sw2 = _sw2.replace("badge:'/icon-192.png'", "badge:'/tree/icon-192.png'")
+    _sw2 = _sw2.replace("||'/'", "||'/tree/'")
+    _sw2 = _sw2.replace("u.pathname==='/ver.txt'", "u.pathname==='/tree/ver.txt'")
+    _sw2 = _sw2.replace("u.pathname==='/sw.js'", "u.pathname==='/tree/sw.js'")
+    if _sw2 != _sw:
+        _swp.write_text(_sw2, encoding='utf-8')
+        print('treefix: sw.js rewritten for /tree/')
+    if "'/tree/'" not in _sw2:
+        print('WARN sw.js found but the shell list was not rewritten for /tree/')
 
 idx = re.sub(r'(src|href|srcset)="/(app\.js|i18n\.js|sb\.js|config\.js|vc\.js|2-hero\.webp|2-hero-fb\.png|fonts\.css|hero-fallback\.js|favicon\.png|manifest\.webmanifest|icon-192\.png|icon-512\.png|f/)',
              r'\1="/tree/\2', idx)
@@ -193,13 +212,18 @@ if 'remoon-geo.pages.dev' not in _idx:
 
 # let the copy run on our own domain: the app refuses to start anywhere but giftree
 ajs = (OUT / 'app.js').read_text(encoding='utf-8')
-old = '^(giftree\\.pages\\.dev|localhost'
-if old in ajs:
-    ajs = ajs.replace(old, '^(remoon\\.is-a\\.dev|giftree\\.pages\\.dev|localhost', 1)
+if 'remoon\\.is-a\\.dev' in ajs and 'location.hostname' in ajs:
+    print('host guard ok (giftree already allows remoon.is-a.dev)')
+elif '^(giftree\\.pages\\.dev|localhost' in ajs:
+    ajs = ajs.replace('^(giftree\\.pages\\.dev|localhost', '^(remoon\\.is-a\\.dev|giftree\\.pages\\.dev|localhost', 1)
     (OUT / 'app.js').write_text(ajs, encoding='utf-8')
     print('host guard patched')
 else:
-    print('WARN host guard pattern not found')
+    _m0 = re.search(r"/\^\(([^)]*)\)\$/", ajs)
+    if _m0:
+        print('WARN host guard regex has no remoon.is-a.dev and was not patched: ' + _m0.group(0)[:120])
+    else:
+        print('WARN host guard pattern not found')
 # newer giftree builds use a full anchored regex instead of a plain prefix
 m = re.search(r"/\^\((localhost[^)]*)\)\$/", ajs)
 if m and 'remoon\\.is-a\\.dev' not in m.group(1):
@@ -208,13 +232,17 @@ if m and 'remoon\\.is-a\\.dev' not in m.group(1):
     print('host guard patched (regex form)')
 # --- patches for the copy that runs on remoon.is-a.dev/tree/ ---
 ajs = (OUT / 'app.js').read_text(encoding='utf-8')
-_pv = re.sub(r"const PV=myKey\(id\)\?Promise\.resolve\(null\):fetch\('/api/v/'[^;]*;",
-             "const PV=Promise.resolve(null);", ajs, count=1)
+_pv = ajs
+if '/api/v/' in ajs:
+    _pv = re.sub(r"const PV=myKey\(id\)\?[^;]*?/api/v/[^;]*;",
+                 "const PV=Promise.resolve(null);", ajs, count=1)
 if _pv != ajs:
     ajs = _pv
-    print('api/v cache call skipped (no such endpoint on this host)')
+    print('api/v cache call skipped (the endpoint answers 404 on this host)')
+elif '/api/v/' in ajs:
+    print('WARN api/v call found but the pattern did not match: ' + re.search(r".{0,40}/api/v/.{0,60}", ajs).group(0))
 else:
-    print('WARN api/v pattern not found')
+    print('api/v: no such call in this build')
 (OUT / 'app.js').write_text(ajs, encoding='utf-8')
 
 import subprocess as _sp
