@@ -87,10 +87,10 @@
   }
 
   var form = el('div', 'rv-form');
-  var fName = el('input'); fName.type = 'text'; fName.maxLength = 60; fName.placeholder = t('اسمك','Your name');
-  var lbName = el('label', null, t('الاسم','Name'));
+  var fName = el('input'); fName.type = 'text'; fName.maxLength = 60; fName.placeholder = t('اسمك','Your name'); fName.id = 'rvName';
+  var lbName = el('label', null, t('الاسم','Name')); lbName.setAttribute('for', 'rvName');
   var lbRate = el('label', null, t('تقييمك للموقع','Your rating'));
-  var pick = el('div', 'rv-pick');
+  var pick = el('div', 'rv-pick'); pick.setAttribute('role', 'group'); pick.setAttribute('aria-label', t('تقييمك للموقع من 5','Your rating out of 5'));
   var rating = 0;
   var starBtns = [];
   for (var i = 1; i <= 5; i++) {
@@ -103,8 +103,8 @@
       starBtns.push(b); pick.appendChild(b);
     })(i);
   }
-  var lbText = el('label', null, t('رأيك في الموقع','Your review'));
-  var fText = el('textarea'); fText.maxLength = 600; fText.placeholder = t('إيه اللي عجبك وإيه اللي محتاج تعديل','What works and what needs fixing');
+  var lbText = el('label', null, t('رأيك في الموقع','Your review')); lbText.setAttribute('for', 'rvBody');
+  var fText = el('textarea'); fText.id = 'rvBody'; fText.maxLength = 600; fText.placeholder = t('إيه اللي عجبك وإيه اللي محتاج تعديل','What works and what needs fixing');
   var lbMore = el('label', null, t('إيه اللي ناقص أو يتعدل؟ (اختياري)','Anything missing or to improve? (optional)'));
   var fMore = el('input'); fMore.type = 'text'; fMore.maxLength = 160; fMore.placeholder = t('مثال: عايز صفحة أسعار أو صور أوضح','e.g. a pricing page, or clearer photos'); fMore.setAttribute('aria-label', t('اقتراحك (اختياري)','Your suggestion (optional)'));
   var hp = el('input', 'rv-hp'); hp.type = 'text'; hp.tabIndex = -1; hp.autocomplete = 'off'; hp.setAttribute('aria-hidden', 'true');
