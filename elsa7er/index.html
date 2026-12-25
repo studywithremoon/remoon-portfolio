@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,follow">
 <meta name="author" content="Remoon Esam">
 <meta name="copyright" content="© 2026 Remoon Esam. All rights reserved.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-159GUsmLFpCGD6pUU3THCwhBy9EArCenw18EoYPqT9o='  https://remoon.is-a.dev; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://remoon-hits-api.khedma-app.workers.dev; base-uri 'self'; form-action 'self'; frame-ancestors 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QLJqWWWSUh1WngWabhFIvwLt1SQOcctuZi6U2+X2kVQ='  https://remoon.is-a.dev; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://remoon-hits-api.khedma-app.workers.dev; base-uri 'self'; form-action 'self'; frame-ancestors 'self'">
 <link rel="preload" as="image" href="/elsa7er/img/earbuds.webp">
 <link rel="preload" as="image" href="/elsa7er/img/watch.webp">
 <link rel="stylesheet" href="/protect.css?v=3">
@@ -116,7 +116,7 @@
 
   /* ---------- grid ---------- */
   .grid{
-    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 16px 8px;
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 16px 78px;
   }
   @media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
   @media(min-width:860px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -310,6 +310,7 @@
     display:flex;align-items:center;gap:5px;pointer-events:none}
   .zoom-hint svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2}
   .thumbs{display:flex;gap:8px;padding:11px 16px 0;overflow-x:auto;scrollbar-width:none}
+  .thumbs:empty{display:none}
   .thumbs::-webkit-scrollbar{display:none}
   .thumbs button{width:60px;height:60px;flex:0 0 auto;border-radius:12px;overflow:hidden;padding:0;
     border:1px solid var(--line);background:#f3ebdd}
@@ -367,11 +368,13 @@
     border-radius:14px;padding:13px;font-weight:800;font-size:14.5px}
 
   /* floating whatsapp */
-  .fab{position:fixed;left:14px;bottom:18px;z-index:56;width:52px;height:52px;border-radius:50%;
-    background:#1f9d55;color:#fff;display:grid;place-items:center;
-    box-shadow:0 10px 24px rgba(31,157,85,.34);transition:bottom .22s ease,opacity .18s ease}
-  .fab svg{width:26px;height:26px;fill:#fff}
-  body.bar-on .fab{bottom:92px}
+  .fab{position:fixed;left:12px;bottom:14px;z-index:56;width:48px;height:48px;border-radius:50%;
+    background:#1f9d55;color:#fff;display:grid;place-items:center;border:2px solid var(--paper);
+    box-shadow:0 10px 24px rgba(31,157,85,.34);opacity:0;pointer-events:none;transform:translateY(10px);
+    transition:bottom .22s ease,opacity .18s ease,transform .18s ease}
+  .fab.show{opacity:1;pointer-events:auto;transform:none}
+  .fab svg{width:24px;height:24px;fill:#fff}
+  body.bar-on .fab{bottom:86px}
   body.hide-fab .fab{opacity:0;pointer-events:none}
 
   @media(min-width:720px){
@@ -779,11 +782,6 @@ document.addEventListener("click", e => {
 });
 
 /* ---------- product sheet ---------- */
-const VIEWS = [
-  {k:"center", n:"الصورة"},
-  {k:"50% 15%", n:"قريب من فوق"},
-  {k:"50% 85%", n:"قريب من تحت"}
-];
 function openSheet(id){
   current = PRODUCTS.find(p => p.id === id);
   if(!current) return;
@@ -800,15 +798,18 @@ function openSheet(id){
     if(hero.classList.contains("zoomed")){ hero.classList.remove("zoomed"); img.style.transformOrigin = "center"; }
     else { img.style.transformOrigin = `${x}% ${y}%`; hero.classList.add("zoomed"); }
   };
-  $("#sThumbs").innerHTML = VIEWS.map((v, i) =>
-    `<button class="${i===0?'on':''}" data-view="${i}" aria-label="${v.n}">${IMG(current.img, current.name + " " + v.n, false, v.k)}</button>`).join("");
-  $("#sThumbs").querySelectorAll("[data-view]").forEach(b => b.onclick = () => {
-    const v = VIEWS[+b.dataset.view];
+  /* المصغّرات بتظهر بس لما يكون للمنتج أكتر من صورة حقيقية */
+  const photos = (current.photos && current.photos.length) ? current.photos : [current.img];
+  const th = $("#sThumbs");
+  th.innerHTML = photos.length > 1
+    ? photos.map((k, i) => `<button class="${i===0?'on':''}" data-view="${i}" aria-label="صورة ${i+1}">${IMG(k, current.name + " " + (i+1), false)}</button>`).join("")
+    : "";
+  th.querySelectorAll("[data-view]").forEach(b => b.onclick = () => {
     hero.classList.remove("zoomed");
     const img = hero.querySelector("img");
-    img.style.objectPosition = v.k;
+    img.src = "/elsa7er/img/" + photos[+b.dataset.view] + ".webp";
     img.style.transformOrigin = "center";
-    $("#sThumbs").querySelectorAll("button").forEach(x => x.classList.remove("on"));
+    th.querySelectorAll("button").forEach(x => x.classList.remove("on"));
     b.classList.add("on");
   });
   $("#sRate").innerHTML = `${STARS(current.rate)}<span>${current.rate.toFixed(1)}</span>`;
@@ -1049,6 +1050,11 @@ $("#sort").onchange = e => { sort = e.target.value; renderGrid(); };
 $("#fab").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("السلام عليكم، عايز أستفسر عن منتج من الساحر ستور")}`;
 
 $("#heroCta").onclick = () => document.getElementById("gridTitle").scrollIntoView({behavior:"smooth"});
+
+/* ---------- floating whatsapp: يظهر بعد الهيرو ---------- */
+const fabToggle = () => $("#fab").classList.toggle("show", window.scrollY > 180);
+window.addEventListener("scroll", fabToggle, {passive:true});
+fabToggle();
 
 /* ---------- init ---------- */
 renderCats();
