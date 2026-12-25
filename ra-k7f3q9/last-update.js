@@ -3,6 +3,7 @@
    the page reads the newest date and shows it, so nothing has to be edited by hand. */
 (function () {
   var UPDATES = [
+    { d: '2026-12-25', ar: 'صفحة أول راتب: إزاي تقسّمه صح', en: 'A first-salary page: how to split it', u: '/ra-k7f3q9/first-salary/' },
     { d: '2026-12-24', ar: 'صفحة أسئلة المقابلة: ١٥ سؤال وإزاي تجاوبهم', en: 'An interview questions page: 15 questions and how to answer them', u: '/ra-k7f3q9/interview-questions/' },
     { d: '2026-12-23', ar: 'صفحة الفاتورة والتحصيل: إزاي تاخد فلوسك في ميعادها', en: 'A page on invoices and getting paid on time', u: '/ra-k7f3q9/freelance-invoice/' },
     { d: '2026-12-22', ar: 'خطة إعداد الأمان في قعدة واحدة: تشيك ليست و٥ تمارين', en: 'A one-sitting online safety setup plan: checklist and 5 exercises', u: '/ra-k7f3q9/safety-setup/' },
