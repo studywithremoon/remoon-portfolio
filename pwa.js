@@ -74,7 +74,9 @@
         '.re-install:hover{border-color:#c9a961}' +
         '.re-install:focus-visible{outline:3px solid #c9a961;outline-offset:2px}' +
         '.re-install svg{width:16px;height:16px;flex:0 0 auto;color:#c9a961}' +
-        '.re-install .x{margin-inline-start:2px;opacity:.55;font-weight:400;font-size:15px;padding:0 2px}' +
+        '.re-install .x{position:relative;margin-inline-start:2px;opacity:.55;font-weight:400;font-size:15px;padding:0 2px;' +
+        'min-width:26px;min-height:26px;display:inline-flex;align-items:center;justify-content:center}' +
+        '.re-install .x::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}' +
         '.re-install .x:hover{opacity:1}' +
         'html.re-pill{padding-bottom:66px}' +
         '@media print{.re-install{display:none!important}}';
