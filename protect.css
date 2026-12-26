@@ -32,3 +32,9 @@ input,textarea,select,option,[contenteditable=""],[contenteditable="true"],.rx-a
     border-top:1px solid #bbb;margin:16px 0 0;padding:6px 0 0}
   .rx-credit a{color:#444!important;text-decoration:none!important;border-bottom:0!important}
 }
+
+/* 24px touch targets (WCAG 2.2 AA 2.5.8). Vertical padding on an inline link
+   grows its hit box without touching line height, so no layout shifts. */
+footer a,.legal-links a{padding-top:8px!important;padding-bottom:8px!important}
+.golink{display:inline-flex!important;padding:12px 8px!important;margin:-12px -8px!important}
+@media(max-width:359px){.re-install{display:none!important}}
