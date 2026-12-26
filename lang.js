@@ -285,7 +285,16 @@
     }
     a.setAttribute('aria-label', toEN ? 'Read this page in English' : 'Switch to Arabic');
     a.className = 'lgpill-inline';
-    var INLINE = 'font:600 13px/1 system-ui,Tahoma,sans-serif;padding:8px 13px;border-radius:999px;'
+    if (!d.getElementById('lg-hit')) {
+      var _hs = d.createElement('style');
+      _hs.id = 'lg-hit';
+      // the pill is 83x29 at most widths: the ::after widens the tap target to ~99x45
+      // without moving or resizing the pill itself.
+      _hs.textContent = '#lgpill::after{content:"";position:absolute;left:-8px;right:-8px;top:50%;'
+        + 'transform:translateY(-50%);height:44px}';
+      (d.head || d.documentElement).appendChild(_hs);
+    }
+    var INLINE = 'position:relative;font:600 13px/1 system-ui,Tahoma,sans-serif;padding:8px 13px;border-radius:999px;'
       + 'background:rgba(230,205,134,.10);color:#e6cd86;border:1px solid rgba(230,205,134,.45);'
       + 'text-decoration:none;white-space:nowrap;display:inline-block;vertical-align:middle;margin:0 2px;flex:0 0 auto';
     var narrow = W.innerWidth < 620;
