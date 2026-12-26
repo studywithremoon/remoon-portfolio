@@ -2,7 +2,7 @@
 <!doctype html>
 <html lang="en" dir="ltr">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://remoon-counter.pages.dev 'sha256-gOecpV+QvuGuRMwhF0aEmo3W3OJiF0UTMkLIId6w8nI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://iteczyffjacaxernesqf.supabase.co https://jwxgewsmiltfhysbtpvn.supabase.co https://gneyvisgmyjxslpcnflj.supabase.co https://wspcdmreegxsmnjpjjbs.supabase.co; font-src 'self' data:; connect-src 'self' https://remoon-counter.pages.dev https://remoon-hits-api.khedma-app.workers.dev https://remoon-geo.pages.dev https://giftree.pages.dev https://remoon-contact.khedma-app.workers.dev https://invitation-rsvp.khedma-app.workers.dev https://rafeeq-ask.khedma-app.workers.dev https://jwxgewsmiltfhysbtpvn.supabase.co https://iteczyffjacaxernesqf.supabase.co https://gneyvisgmyjxslpcnflj.supabase.co https://wspcdmreegxsmnjpjjbs.supabase.co; frame-src 'self' https://giftree.pages.dev; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://remoon-counter.pages.dev 'sha256-5tP9iJs3ZktZKOoihPl0H5/+O4FYmf6xuExPcn13D2M='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://iteczyffjacaxernesqf.supabase.co https://jwxgewsmiltfhysbtpvn.supabase.co https://gneyvisgmyjxslpcnflj.supabase.co https://wspcdmreegxsmnjpjjbs.supabase.co; font-src 'self' data:; connect-src 'self' https://remoon-counter.pages.dev https://remoon-hits-api.khedma-app.workers.dev https://remoon-geo.pages.dev https://giftree.pages.dev https://remoon-contact.khedma-app.workers.dev https://invitation-rsvp.khedma-app.workers.dev https://rafeeq-ask.khedma-app.workers.dev https://jwxgewsmiltfhysbtpvn.supabase.co https://iteczyffjacaxernesqf.supabase.co https://gneyvisgmyjxslpcnflj.supabase.co https://wspcdmreegxsmnjpjjbs.supabase.co; frame-src 'self' https://giftree.pages.dev; form-action 'self'">
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -88,10 +88,10 @@
   <p class="note-line">The two figures come from two separate counters that count differently, so they are not added into a single total.</p>
 
   <section class="grid" aria-label="Content numbers">
-    <div class="cell"><div class="n">9</div><div class="t">apps</div></div>
-    <div class="cell"><div class="n">24</div><div class="t">business sites</div></div>
-    <div class="cell"><div class="n">13</div><div class="t">design demos</div></div>
-    <div class="cell"><div class="n">46</div><div class="t">projects in the portfolio</div></div>
+    <div class="cell"><div class="n" data-count="apps">8</div><div class="t">apps</div></div>
+    <div class="cell"><div class="n" data-count="sites">24</div><div class="t">business sites</div></div>
+    <div class="cell"><div class="n" data-count="demos">13</div><div class="t">design demos</div></div>
+    <div class="cell"><div class="n" data-count="projects">45</div><div class="t">projects in the portfolio</div></div>
     <div class="cell"><div class="n">50</div><div class="t">programming lessons</div></div>
   </section>
 
@@ -105,7 +105,7 @@
 (function(){
   var SRC={
     remoon:{url:'https://remoon-counter.pages.dev/stats?s=remoon.is-a.dev', pick:function(j){return j && j.ok===true && typeof j.total==='number' ? j.total : null;}},
-    tree:{url:'https://giftree.pages.dev/api/stats', pick:function(j){return j && typeof j.views==='number' ? j.views : null;}}
+    tree:{url:'https://remoon-hits-api.khedma-app.workers.dev/stats?s=giftree.pages.dev', pick:function(j){return j && j.ok===true && typeof j.total==='number' ? j.total : null;}}
   };
   var fmt=new Intl.NumberFormat('en-US');
   var meta=document.getElementById('meta'), note=document.getElementById('note'), btn=document.getElementById('again');
@@ -129,7 +129,7 @@
       }).catch(function(){
         failed++;
         el.classList.add('na');
-        el.querySelector('.num').textContent='unavailable';
+        el.querySelector('.num').textContent='Could not load';
       }).then(function(){
         pending--;
         if(pending) return;
@@ -143,7 +143,7 @@
   load();
 })();
 </script>
-<script src="/counter.js?v=6" defer></script><footer style="padding:16px;text-align:center;font-size:12px;opacity:.75"><bdi>© 2026 Remoon Esam. All rights reserved.</bdi>  <p class="visits" style="margin:8px 0 0;font-size:13px;opacity:.72">Site visits: <b style="font-weight:600;color:inherit;font-size:inherit"><bdi id="pvnum" data-fb="89000" style="font:inherit;color:inherit">89,000+</bdi></b></p>
+<script src="/counts.js?v=2" defer></script><script src="/counter.js?v=6" defer></script><footer style="padding:16px;text-align:center;font-size:12px;opacity:.75"><bdi>© 2026 Remoon Esam. All rights reserved.</bdi>  <p class="visits" style="margin:8px 0 0;font-size:13px;opacity:.72">Site visits: <b style="font-weight:600;color:inherit;font-size:inherit"><bdi id="pvnum" data-fb="89000" style="font:inherit;color:inherit">89,000+</bdi></b></p>
 <p class="rx-credit" dir="ltr">Designed &amp; built by <a href="https://remoon.is-a.dev/remoon-esam/" target="_blank" rel="noopener">Remoon Esam</a></p>
 <div class="lu" data-last-update></div>
 <script src="/last-update.js?v=10" defer></script>
