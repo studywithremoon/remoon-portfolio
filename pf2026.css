@@ -55,8 +55,8 @@ ul{padding:0;list-style:none}
   letter-spacing:.14em;text-transform:uppercase;
 }
 html[lang="ar"] .eyebrow{letter-spacing:0;font-size:12.5px}
-.skip{position:absolute;inset-inline-start:-9999px}
-.skip:focus{inset-inline-start:12px;top:12px;z-index:50;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:4px;text-decoration:none}
+.skip{position:fixed;inset-inline-start:12px;top:12px;transform:translateY(-300%);z-index:50}
+.skip:focus{transform:none;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:4px;text-decoration:none}
 
 /* ---------- masthead ---------- */
 .mast{border-bottom:1px solid var(--line);background:var(--paper)}
