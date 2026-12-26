@@ -288,10 +288,10 @@
     if (!d.getElementById('lg-hit')) {
       var _hs = d.createElement('style');
       _hs.id = 'lg-hit';
-      // the pill is 83x29 at most widths: the ::after widens the tap target to ~99x45
+      // the pill is 83x29 at most widths: the ::after widens the tap target to ~99x48
       // without moving or resizing the pill itself.
       _hs.textContent = '#lgpill::after{content:"";position:absolute;left:-8px;right:-8px;top:50%;'
-        + 'transform:translateY(-50%);height:44px}';
+        + 'transform:translateY(-50%);height:48px}';
       (d.head || d.documentElement).appendChild(_hs);
     }
     var INLINE = 'position:relative;font:600 13px/1 system-ui,Tahoma,sans-serif;padding:8px 13px;border-radius:999px;'
