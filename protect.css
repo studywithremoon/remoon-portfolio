@@ -1,5 +1,11 @@
 /* REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam. All rights reserved. · Original work: https://remoon.is-a.dev/ */
 html{-webkit-text-size-adjust:100%}
+/* An RTL document puts the vertical scrollbar on the left. Chrome then measures
+   scrollWidth from the right edge, so the 8px gutter is counted as horizontal overflow
+   and every long Arabic page gains 8px of phantom side-scroll. clip (not hidden)
+   removes it on both boxes without making them scroll containers, so sticky headers
+   and position:fixed keep working. */
+html,body{overflow-x:clip}
 body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
 img,video,canvas{-webkit-user-drag:none}
 img{-webkit-touch-callout:none}
