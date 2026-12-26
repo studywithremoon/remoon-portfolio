@@ -5,4 +5,13 @@
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Permissions-Policy: camera=(), geolocation=(), payment=(), usb=()
+
+# Voice input: /rafeeq/ and /tree/ call getUserMedia for the microphone, so the
+# global microphone=() above would break them on hosts that honour this file
+# (GitHub Pages ignores it, which is why the feature works there today).
+/rafeeq/*
+  Permissions-Policy: camera=(), microphone=(self), geolocation=(), payment=(), usb=()
+
+/tree/*
+  Permissions-Policy: camera=(), microphone=(self), geolocation=(), payment=(), usb=()
