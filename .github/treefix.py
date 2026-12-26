@@ -65,7 +65,7 @@ def _tok(h):
 # cache-busts, so pull the core set through it on every run.
 _core = ('index.html','app.js','i18n.js','sb.js','config.js','vc.js','ver.txt','sw.js',
          'fonts.css','hero-fallback.js','2-hero.webp','2-hero-fb.png','favicon.png',
-         'manifest.webmanifest','icon-192.png','icon-512.png')
+         'manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png')
 _bad = []
 for _f in _core:
     try:
@@ -145,6 +145,10 @@ if _swp.exists():
 
 idx = re.sub(r'(src|href|srcset)="/(app\.js|i18n\.js|sb\.js|config\.js|vc\.js|2-hero\.webp|2-hero-fb\.png|fonts\.css|hero-fallback\.js|favicon\.png|manifest\.webmanifest|icon-192\.png|icon-512\.png|f/)',
              r'\1="/tree/\2', idx)
+# css url() references are not attributes, so the rewrite above never touched them. the
+# page's inline styles still pointed at root assets (/2-hero-fb.png, /o/atlas-kz*.webp)
+# which live under /tree/ on the mirror, so every one of them was a live 404 there.
+idx = re.sub(r'url\(/(o/[a-z0-9_-]+\.webp|2-hero-fb\.png|2-hero\.webp)\)', r'url(/tree/\1)', idx)
 # the boot list is a json data block, not an executable script, so rewriting its paths
 # cannot invalidate the csp script hashes
 idx = re.sub(r'"(/(?:config|sb|app)\.js)(\?[^"]*)?"', r'"/tree\1\2"', idx)
@@ -196,6 +200,17 @@ if 'giftree.pages.dev' not in idx:
     idx = idx.replace("connect-src 'self'", "connect-src 'self' https://giftree.pages.dev", 1)
     print('csp: giftree stats allowed')
 idx = re.sub(r'i18n\.js\?v=%s(-m1)*' % re.escape(ver), 'i18n.js?v=%s-m1' % ver, idx)
+# the manifest ships root-absolute icon paths and a root start_url; on the mirror the app
+# lives under /tree/, so every icon it names has to move with it. icon-maskable-512.png
+# was not even copied before, which left the manifest naming a file that never existed.
+_mp = OUT / 'manifest.webmanifest'
+if _mp.exists():
+    _m = _mp.read_text(encoding='utf-8')
+    _m2 = re.sub(r'"src"\s*:\s*"/(?!tree/)', '"src": "/tree/', _m)
+    _m2 = _m2.replace('"start_url": "/"', '"start_url": "/tree/"').replace('"scope": "/"', '"scope": "/tree/"')
+    if _m2 != _m:
+        _mp.write_text(_m2, encoding='utf-8')
+        print('treefix: manifest icons + start_url -> /tree/')
 (OUT / 'index.html').write_text(idx, encoding='utf-8')
 # --- absolute endpoints: this copy is served by GitHub Pages, which has no /api ---
 for name in ('config.js', 'i18n.js'):
