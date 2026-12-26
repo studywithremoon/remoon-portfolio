@@ -55,8 +55,8 @@ ul{padding:0;list-style:none}
 .lbl{font:600 11.5px/1.6 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
 html[lang="ar"] .lbl{letter-spacing:0;font-size:12px}
 .num{font-variant-numeric:tabular-nums}
-.skip{position:absolute;inset-inline-start:-9999px}
-.skip:focus{inset-inline-start:12px;top:12px;z-index:60;background:var(--acc);color:#04120E;padding:10px 16px;border-radius:3px;text-decoration:none}
+.skip{position:fixed;inset-inline-start:12px;top:12px;transform:translateY(-300%);z-index:60}
+.skip:focus{transform:none;background:var(--acc);color:#04120E;padding:10px 16px;border-radius:3px;text-decoration:none}
 
 /* ---------- top bar ---------- */
 .bar{border-bottom:1px solid var(--rule);background:rgba(8,11,16,.92)}

@@ -53,7 +53,7 @@
     + '[data-reviews] .rv-pick{display:flex;gap:6px;margin:0 0 12px;direction:ltr;justify-content:flex-end}'
     + '[data-reviews] .rv-pick button{background:none;border:0;font-size:26px;line-height:1;color:rgba(255,255,255,.32);cursor:pointer;padding:0 2px}'
     + '[data-reviews] .rv-pick button.on{color:#d4af37}'
-    + '[data-reviews] .rv-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}'
+    + '[data-reviews] .rv-hp{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;opacity:0}'
     + '[data-reviews] .rv-cap{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:14px}'
     + '[data-reviews] .rv-cap input{width:78px;margin:0}'
     + '[data-reviews] .rv-send{background:#d4af37;border:0;color:#1a1405;font:inherit;font-weight:800;font-size:14.5px;padding:11px 26px;border-radius:12px;cursor:pointer}'
