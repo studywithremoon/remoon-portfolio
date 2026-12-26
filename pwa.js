@@ -17,7 +17,7 @@
   var LBL = lbls();
   /* Demo samples and internal tool pages are shown to clients as a preview of their own site;
      an "install this app" pill there is noise, so those paths never get it. */
-  var SKIP_PATH = /^\/(burger3d|demo-|d-|c-|term1|ra-k7f3q9|tree|pos-preview|kb0e9da15|x7ba5c0db|own-|pf-|mozakra|elsa7er|k7f3-admin-9q2)/;
+  var SKIP_PATH = /^\/(burger3d|demo-|d-|c-|term1|ra-k7f3q9|tree|pos-preview|kb0e9da15|x7ba5c0db|own-|pf-|mozakra|elsa7er|k7f3-admin-9q2|offer\/|en\/offer\/)/;
   var btn = null;
   var deferred = null;
 
