@@ -377,6 +377,7 @@ if 'data-reviews' not in _h:
 if _changed:
     _idx.write_text(_h, encoding='utf-8')
 
+
 # --- mirror privacy pages + the tree's own protect.css (added 2026-12-27) ------
 # the tree's privacy pages live on giftree at /privacy/ and /en/privacy/, but the
 # mirror's footer pointed at the portfolio's /privacy/, so a tree visitor landed on
@@ -397,6 +398,10 @@ def _privacy_pass():
         h = h.replace('href="/en/#/delete"', 'href="https://giftree.pages.dev/en/#/delete"')
         h = h.replace('href="/#/delete"', 'href="/tree/#/delete"')
         h = h.replace('href="/favicon.png"', 'href="/tree/favicon.png"')
+        # the source links its own breadcrumb and language switch by absolute
+        # giftree URL, so a mirror visitor was sent off the mirror. rewrite the
+        # anchors only: <link rel=canonical> must keep naming the original.
+        h = re.sub(r'(<a\b[^>]*?href=")https://giftree\.pages\.dev/((?:en/)?privacy)/"', r'\1/tree/\2/"', h)
         h = h.replace('href="/en/privacy/"', 'href="/tree/en/privacy/"')
         h = h.replace('href="/privacy/"', 'href="/tree/privacy/"')
         for _p in ('faq', 'how', 'ideas', 'link'):
