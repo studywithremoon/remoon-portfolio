@@ -15,6 +15,16 @@
       return false;
     }
 
+    /* 0 · frame-busting. A meta CSP ignores frame-ancestors, so this is the only
+       clickjacking defence GitHub Pages allows: if the page is framed, break out;
+       when the parent is cross-origin and blocks navigation, hide the page. */
+    try {
+      if (window.top !== window.self) {
+        try { window.top.location = window.self.location; }
+        catch (e2) { document.documentElement.style.display = 'none'; }
+      }
+    } catch (e1) {}
+
     /* 1 · right click and mobile long press */
     document.addEventListener('contextmenu', function (e) {
       if (editable(e.target)) return;
