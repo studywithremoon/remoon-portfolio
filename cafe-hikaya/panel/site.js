@@ -63,17 +63,21 @@
           (function (img, url) {
             var orig = img.getAttribute('src');
             var origSet = img.getAttribute('srcset');
-            img.removeAttribute('srcset');
             img.onerror = function () {
               img.onerror = null;
               if (orig) img.setAttribute('src', orig);
               if (origSet) img.setAttribute('srcset', origSet); else img.removeAttribute('srcset');
             };
-            img.setAttribute('src', url);
-            // the hero photo also exists as a 640px copy next to this page: phones take it, desktop keeps the original
+            // the hero photo also exists as a 640px copy next to this page: phones take it, desktop keeps the original.
+            // Set the final srcset BEFORE touching src, and never strip a srcset we are about to restore:
+            // removing it makes the browser abort and re-request the 640 file that is already in flight.
             if (url && url.indexOf('mxab63r9-gcz36') > -1) {
               img.setAttribute('srcset', '/cafe-hikaya/img/cms-hero-640.webp 640w, ' + url + ' 1065w');
               img.setAttribute('sizes', '(max-width:700px) 62vw, 100vw');
+              img.setAttribute('src', url);
+            } else {
+              img.removeAttribute('srcset');
+              img.setAttribute('src', url);
             }
           })(el, r.value);
         }
