@@ -2,6 +2,27 @@
 /* لغة الموقع: عربي (فصحى بسيطة) لمصر والدول العربية، إنجليزي لباقي الدول. الكشف من /api/country (cf-ipcountry) + تبديل يدوي محفوظ */
 (function(){
 var D={
+"دخول بكود الشجرة": "Sign in with a tree code",
+"كود الشجرة وكلمة السر اللي عملتهم معاها": "The tree code and password you set up with it",
+"الدخول برقم التليفون": "Sign in with your phone number",
+"كود الشجرة والرقم اللي عملت بيه الشجرة": "The tree code and the number you created the tree with",
+"رجّع شجرتي بالرقم وكلمة السر": "Recover my tree with the number and password",
+"كود الاسترجاع (12 حرف)": "Recovery code (12 characters)",
+"ادخل بكود الاسترجاع": "Sign in with the recovery code",
+"رقم التليفون اللي عملت بيه الشجرة": "The phone number you created the tree with",
+"ابعت طلب الاسترجاع": "Send the recovery request",
+"لازم تكون داخل بحسابك الأول": "You need to be signed in first",
+"ادخل بالرقم وكلمة السر، وبعدين ارجع هنا تغيّرها.": "Sign in with your number and password, then come back here to change it.",
+"ابعتلنا على واتساب ونجهزلك كود": "Message us on WhatsApp and we will prepare a code for you",
+"اكتب كود الشجرة والرقم المسجّل عليها، واضغط الزرار — يفتح واتساب برسالة جاهزة. يرد عليك بكود تدخل بيه من «ادخل بكود الاسترجاع».": "Write the tree code and the registered number, then tap the button — WhatsApp opens with a ready message. You get a code back that you use from “Sign in with the recovery code”.",
+"رقمك": "Your number",
+"ابعت على واتساب": "Send on WhatsApp",
+"كود QR للشجرة": "The tree QR code",
+"امسحه بكاميرا أي موبايل وهيفتح الشجرة": "Scan it with any phone camera and the tree opens",
+"احفظ الكود كصورة": "Save the code as an image",
+"شجراتك المخفية": "Your hidden trees",
+"مفيش شجرات مخفية": "No hidden trees",
+"مفيش شجرات مخفية.": "No hidden trees.",
 "افتح شجرتك": "Open your tree",
 "تعذّر تحميل سؤال التأكيد — اضغط هنا للتحديث": "Could not load the check question — tap here to refresh",
 "سؤال التأكيد مش محمّل — اضغط على السؤال لتحديثه وجرّب تاني": "The check question did not load — tap it to refresh and try again",
@@ -185,8 +206,11 @@ var keys=Object.keys(D).sort(function(a,b){return b.length-a.length});
 var re=new RegExp(keys.filter(function(k){return k.length>=8}).map(esc).join('|'),'g');
 var DG={'0':'0','1':'1','2':'2','3':'3','4':'4','5':'5','6':'6','7':'7','8':'8','9':'9'};
 function tr(s){if(!/[\u0600-\u06FF]/.test(s))return s;var m=s.match(/^(\s*)([\s\S]*?)(\s*)$/),c=m[2];
+ /* نص ثنائي زي «كود الشجرة / Tree code»: في الإنجليزي ناخد الجزء الإنجليزي بس */
+ if(c.indexOf('/')>0){var bi=c.match(/^([\s\S]*[\u0600-\u06FF][\s\S]*?)\s*\/\s*([^\/]*[A-Za-z][^\/]*)$/);
+  if(bi&&!/[\u0600-\u06FF]/.test(bi[2]))return m[1]+bi[2].replace(/\s+$/,'')+m[3]}
  if(Object.prototype.hasOwnProperty.call(D,c))return m[1]+D[c]+m[3];
- c=c.replace(/^هدايا\s+/,'Gifts for ').replace(/^حوّل\s+(?=[\d0-9])/,'Transfer ').replace(/([\d0-9]+)\s*جنيه/g,'$1 EGP').replace(/([\d0-9]+)\s*هدية(\s+على الشجرة)?/g,function(m,n,o){n=n.replace(/[0-9]/g,function(x){return DG[x]});return n+(n==='1'?' gift':' gifts')+(o?' on the tree':'')}).replace(/ادفع\s*\$\s*(\d+)/g,'Pay $$$1').replace(/من الزر أدناه/g,'using the button below').replace(/(\d+)\s*\$/g,function(m,n){return '$'+n}).replace(re,function(k){return D[k]}).replace(/[0-9]/g,function(d){return DG[d]});
+ c=c.replace(/^هدايا\s+/,'Gifts for ').replace(/^حوّل\s+(?=[\d0-9])/,'Transfer ').replace(/([\d0-9]+)\s*جنيه/g,'$1 EGP').replace(/([\d0-9]+)\s*هدية(\s+على الشجرة)?/g,function(m,n,o){n=n.replace(/[0-9]/g,function(x){return DG[x]});return n+(n==='1'?' gift':' gifts')+(o?' on the tree':'')}).replace(/ادفع\s*\$\s*(\d+)/g,'Pay $$$1').replace(/من الزر أدناه/g,'using the button below').replace(/(\d+)\s*\$/g,function(m,n){return '$'+n}).replace(re,function(k,off,whole){var b=whole.charAt(off-1),a=whole.charAt(off+k.length);if(/[\u0600-\u06FF]/.test(b)||/[\u0600-\u06FF]/.test(a))return k;return D[k]}).replace(/[0-9]/g,function(d){return DG[d]});
  c=c.replace(/ساعتين\s*و?\s*/g,'2h ').replace(/يومين\s*و?\s*/g,'2d ').replace(/دقيقتين\s*و?\s*/g,'2m ').replace(/ثانيتين\s*و?\s*/g,'2s ');
  c=c.replace(/(\d+)\s*(?:يوم|أيام)\s*و?\s*/g,'$1d ').replace(/(\d+)\s*(?:ساعة|ساعات)\s*و?\s*/g,'$1h ').replace(/(\d+)\s*(?:دقيقة|دقائق)\s*و?\s*/g,'$1m ').replace(/(\d+)\s*(?:ثانية|ثواني)\s*/g,'$1s ').replace(/(\d+)\s*حرف/g,'$1 characters').replace(/\s+/g,' ').replace(/\s+$/,'');
  /* singular units carry no digit in Arabic ("ساعة" = one hour); only touch them inside a countdown
