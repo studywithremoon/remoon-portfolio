@@ -385,6 +385,38 @@ if _changed:
 # footer at them. protect.css also comes from the tree, not from the domain root.
 def _privacy_pass():
     p = pathlib.Path('tree')
+    def _layer(t):
+        """Add the site's protection layer and credit line to a copied page.
+
+        protect-guard refuses any push where a page lacks them, and a sync commit
+        carries [skip ci], so a bare page only fails the next real push. This is
+        the same layer treeharden.py puts on tree/index.html.
+        """
+        if 'name="copyright"' not in t:
+            m = re.search(r'</head\s*>', t, re.I)
+            if m:
+                t = (t[:m.start()]
+                     + '<meta name="author" content="Remoon Esam">'
+                     + '<meta name="copyright" content="\u00a9 2026 Remoon Esam">'
+                     + t[m.start():])
+        if '/protect.css' not in t:
+            t = t.replace('</head>', '<link rel="stylesheet" href="/protect.css?v=3">\n</head>', 1)
+        if '/protect.js' not in t:
+            t = t.replace('</body>', '<script src="/protect.js?v=1" defer></script>\n</body>', 1)
+        if 'rx-credit' not in t:
+            rtl = ('dir="rtl"' in t[:2000]) or ('lang="ar"' in t[:2000])
+            cr = ('<p class="rx-credit" dir="rtl">\u062a\u0635\u0645\u064a\u0645 \u0648\u062a\u0637\u0648\u064a\u0631: '
+                  '<a href="https://remoon.is-a.dev/remoon-esam/" target="_blank" rel="noopener">'
+                  '\u0631\u064a\u0645\u0648\u0646 \u0639\u0635\u0627\u0645</a></p>') if rtl else (
+                  '<p class="rx-credit" dir="ltr">Designed &amp; built by '
+                  '<a href="https://remoon.is-a.dev/remoon-esam/" target="_blank" rel="noopener">Remoon Esam</a></p>')
+            i = t.rfind('</footer>')
+            if i > 0:
+                t = t[:i] + cr + '\n' + t[i:]
+            elif '</body>' in t:
+                i = t.rfind('</body>')
+                t = t[:i] + cr + '\n' + t[i:]
+        return t
     (p / 'protect.css').write_bytes(_get('/protect.css'))
     (p / 'yr.js').write_bytes(_get('/yr.js'))
     for src, dst in (('/privacy/', p / 'privacy' / 'index.html'),
@@ -409,6 +441,11 @@ def _privacy_pass():
             h = h.replace('href="/en/%s/"' % _p, 'href="https://giftree.pages.dev/en/%s/"' % _p)
         h = h.replace('href="/en/"', 'href="https://giftree.pages.dev/en/"')
         h = h.replace('href="/"', 'href="/tree/"')
+        h = _layer(h)
+        _lack = [m for m in ('/protect.js', '/protect.css', 'rx-credit', 'name="copyright"') if m not in h]
+        if _lack:
+            print('REFUSING to write %s - protection layer missing: %s' % (dst, ', '.join(_lack)))
+            continue
         dst.write_text(h, encoding='utf-8')
         print('treefix: privacy page -> ' + str(dst))
     i = p / 'index.html'
