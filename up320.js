@@ -7,8 +7,10 @@
     if (window.innerWidth > 760) return;
     // on a slow or data-saving connection the small file is the whole point: keep it
     var c = navigator.connection || {};
+    // no Network Information API (Safari, older browsers): keep the small file, we cannot tell
+    if (!c.effectiveType) return;
     if (c.saveData) return;
-    if (c.effectiveType && /^(slow-)?[23]g$/.test(c.effectiveType)) return;
+    if (/^(slow-)?[23]g$/.test(c.effectiveType)) return;
     i.srcset = i.getAttribute('data-up');
     i.sizes = i.getAttribute('data-sz');
     i.removeAttribute('data-up');
