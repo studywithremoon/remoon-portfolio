@@ -58,10 +58,15 @@ function showTab(n){document.querySelectorAll('.tab').forEach(b=>b.setAttribute(
 function openPanel(){q('gate').hidden=true;q('panel').hidden=false;q('stats').hidden=false;showTab('msgs');loadStats();startAuto()}
 
 /* ---------- boot / gate ---------- */
-function boot(){
-  const h=location.hash;
-  if(/access_token=/.test(h)){const p=new URLSearchParams(h.slice(1));AT=p.get('access_token');try{sessionStorage.setItem('xt_adm',AT)}catch(e){}history.replaceState(null,'',location.pathname)}
-  else{try{AT=sessionStorage.getItem('xt_adm')}catch(e){}}
+async function boot(){
+  const h=location.hash,sp=new URLSearchParams(location.search||''),code=sp.get('code');
+  if(code){
+    const t=await pkceExchange(code);
+    try{history.replaceState(null,'',location.pathname)}catch(e){}
+    if(t){AT=t;try{sessionStorage.setItem('xt_adm',AT)}catch(e){}}
+  }
+  if(!AT&&/access_token=/.test(h)){const p=new URLSearchParams(h.slice(1));AT=p.get('access_token');try{sessionStorage.setItem('xt_adm',AT)}catch(e){}history.replaceState(null,'',location.pathname)}
+  if(!AT){try{AT=sessionStorage.getItem('xt_adm')}catch(e){}}
   q('orn').innerHTML=ORN.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('');
   q('gInRow').hidden=false;q('pwRow').hidden=true;q('pSetRow').hidden=true;
   const j=AT?jw():null;
@@ -83,7 +88,28 @@ function boot(){
   }
 }
 const REDIRECT='https://remoon.is-a.dev/k7f3-admin-9q2/';
-q('gIn').onclick=()=>{try{localStorage.setItem('admin_return','1')}catch(e){}location.href=S.url+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(REDIRECT)};
+const PKCE_KEY='xt_adm_pkce';
+function b64u(buf){const b=new Uint8Array(buf);let s='';for(let i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+async function pkceExchange(code){
+  let v='';try{v=localStorage.getItem(PKCE_KEY)||''}catch(e){}
+  if(!v)return '';
+  try{
+    const res=await fetch(S.url+'/auth/v1/token?grant_type=pkce',{method:'POST',headers:{'Content-Type':'application/json',apikey:S.key},body:JSON.stringify({auth_code:code,code_verifier:v})});
+    const j=await res.json().catch(function(){return null});
+    try{localStorage.removeItem(PKCE_KEY)}catch(e){}
+    if(res.ok&&j&&j.access_token){try{if(j.refresh_token)localStorage.setItem('xt_adm_rt',j.refresh_token)}catch(e){}return j.access_token}
+    return '';
+  }catch(e){return ''}
+}
+q('gIn').onclick=async()=>{try{localStorage.setItem('admin_return','1')}catch(e){}
+  let u=S.url+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(REDIRECT);
+  try{
+    const v=b64u(crypto.getRandomValues(new Uint8Array(48)));
+    const ch=b64u(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
+    localStorage.setItem(PKCE_KEY,v);
+    u+='&code_challenge='+ch+'&code_challenge_method=s256';
+  }catch(e){}
+  location.href=u};
 q('pGo').onclick=async()=>{const p=q('pw').value;if(!p){say('اكتب كلمة السر');return}
   busy(q('pGo'),1);const r=await rpc('xt_admin_pass',{p});busy(q('pGo'),0);
   if(r.ok&&tokOk(r.data)){setSess(r.data);q('pw').value='';openPanel();say('اتفتحت اللوحة',1)}
