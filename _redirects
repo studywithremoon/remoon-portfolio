@@ -20,3 +20,8 @@
 /ar/portfolio/*   /portfolio/:splat     301
 /en/all-work      /en/work/             301
 /en/all-work/*    /en/work/:splat       301
+/gallery/v2/  /gallery/v2.html  301
+/gallery/v3/  /gallery/v3.html  301
+/gallery/v4/  /gallery/v4.html  301
+/gallery/v4-ar/  /gallery/v4-ar.html  301
+/gallery/en-v3/  /gallery/en-v3.html  301

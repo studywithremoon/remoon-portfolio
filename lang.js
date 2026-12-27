@@ -346,7 +346,12 @@
       a.style.cssText = 'pointer-events:auto;font:700 12.5px/1 system-ui,Tahoma,sans-serif;color:#0A1830;background:rgba(255,255,255,.94);text-decoration:none;padding:8px 16px;border-radius:999px;box-shadow:0 2px 10px rgba(10,24,48,.18);white-space:nowrap';
       bar.appendChild(a);
       if (hdr && hdr.parentNode) hdr.parentNode.insertBefore(bar, hdr.nextSibling);
-      else if (d.body) d.body.insertBefore(bar, d.body.firstChild);
+      else if (d.body) {
+        // the skip link must stay the first focusable element: never insert the bar ahead of it
+        var sk0 = null, kids = d.body.children;
+        for (var k = 0; k < kids.length && k < 3; k++) { if (kids[k].classList && kids[k].classList.contains('skip')) { sk0 = kids[k]; break; } }
+        d.body.insertBefore(bar, sk0 ? sk0.nextSibling : d.body.firstChild);
+      }
       if (fixedHdr) {
         // a fixed header can sit below a notice strip, so anchor the bar to its real bottom
         var placeBar = function () {
