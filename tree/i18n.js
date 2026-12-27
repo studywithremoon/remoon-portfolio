@@ -207,7 +207,15 @@ Object.assign(D,{
 "تم إخفاء الشجرة":"Tree hidden",
 "شجرتك اتخفت. اللينك مش شغال دلوقتي، وكل الهدايا محفوظة. ترجّعها من «شجراتك المخفية» في الصفحة الرئيسية.":"Your tree is hidden. The link is off right now and every gift is kept. Bring it back from 'Your hidden trees' on the home page.",
 "الشجرة مخفية بالفعل":"The tree is already hidden",
-"تعذّر الإخفاء، جرّب تاني":"Couldn't hide it, try again"
+"تعذّر الإخفاء، جرّب تاني":"Couldn't hide it, try again",
+
+"الملف ده مش صورة مناسبة، اختر صورة أخرى": "That file isn't a usable image — pick another one",
+"الاسم أو اسم الشجرة طويل — قصّره شوية وجرّب تاني": "The name or tree name is too long — shorten it and try again",
+"تعذّر الإرسال — اتأكد من النت وجرّب تاني": "Couldn't send — check your connection and try again",
+"مقدرناش نرسل الهدية، اللينك مش صالح وحاول مرة أخرى": "Couldn't send the gift — this link isn't valid, try again",
+"بعتت كتير — استنى لحظة": "Too many gifts — wait a moment",
+"النت بطيء — جرّب تاني بعد لحظة": "Slow connection — try again in a moment",
+"الرسالة أطول من الحد": "The message is longer than the limit"
 });
 var keys=Object.keys(D).sort(function(a,b){return b.length-a.length});
 var re=new RegExp(keys.filter(function(k){return k.length>=8}).map(esc).join('|'),'g');
