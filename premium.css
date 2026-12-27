@@ -15,3 +15,6 @@ footer .legal-links{display:inline-block;padding-inline:16px 16px;padding-block:
 
 /* readable links in body copy and legal lines: never the browser default blue */
 main p a,main li a,.rc-copy a,.legal-links a,.fine a,footer p a{color:inherit;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+
+/* RX-CREDIT-FIX: readable muted footer text (>=5:1 on dark) */
+.rx-credit,.rx-credit a{color:#8A8378!important;opacity:1!important}
