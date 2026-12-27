@@ -376,3 +376,46 @@ if 'data-reviews' not in _h:
         print('WARN no </body> to inject the reviews widget')
 if _changed:
     _idx.write_text(_h, encoding='utf-8')
+
+# --- mirror privacy pages + the tree's own protect.css (added 2026-12-27) ------
+# the tree's privacy pages live on giftree at /privacy/ and /en/privacy/, but the
+# mirror's footer pointed at the portfolio's /privacy/, so a tree visitor landed on
+# a different site's policy. pull the real pages in under /tree/ and point the
+# footer at them. protect.css also comes from the tree, not from the domain root.
+def _privacy_pass():
+    p = pathlib.Path('tree')
+    (p / 'protect.css').write_bytes(_get('/protect.css'))
+    (p / 'yr.js').write_bytes(_get('/yr.js'))
+    for src, dst in (('/privacy/', p / 'privacy' / 'index.html'),
+                     ('/en/privacy/', p / 'en' / 'privacy' / 'index.html')):
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        h = _get(src).decode('utf-8', 'replace')
+        if 'privacy' not in h.lower():
+            print('WARN privacy page looks wrong: ' + src)
+            continue
+        h = h.replace('src="/yr.js"', 'src="/tree/yr.js"')
+        h = h.replace('href="/en/#/delete"', 'href="https://giftree.pages.dev/en/#/delete"')
+        h = h.replace('href="/#/delete"', 'href="/tree/#/delete"')
+        h = h.replace('href="/favicon.png"', 'href="/tree/favicon.png"')
+        h = h.replace('href="/en/privacy/"', 'href="/tree/en/privacy/"')
+        h = h.replace('href="/privacy/"', 'href="/tree/privacy/"')
+        for _p in ('faq', 'how', 'ideas', 'link'):
+            h = h.replace('href="/%s/"' % _p, 'href="https://giftree.pages.dev/%s/"' % _p)
+            h = h.replace('href="/en/%s/"' % _p, 'href="https://giftree.pages.dev/en/%s/"' % _p)
+        h = h.replace('href="/en/"', 'href="https://giftree.pages.dev/en/"')
+        h = h.replace('href="/"', 'href="/tree/"')
+        dst.write_text(h, encoding='utf-8')
+        print('treefix: privacy page -> ' + str(dst))
+    i = p / 'index.html'
+    s = i.read_text(encoding='utf-8')
+    s2 = (s.replace('href="/en/privacy/"', 'href="/tree/en/privacy/"')
+           .replace('href="/privacy/"', 'href="/tree/privacy/"')
+           .replace('href="/protect.css', 'href="/tree/protect.css'))
+    if s2 != s:
+        i.write_text(s2, encoding='utf-8')
+        print('treefix: footer privacy + protect.css -> /tree/')
+
+try:
+    _privacy_pass()
+except Exception as _e:
+    print('WARN privacy pass failed: %r' % (_e,))
