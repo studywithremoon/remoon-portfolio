@@ -83,7 +83,7 @@ function boot(){
   }
 }
 const REDIRECT='https://remoon.is-a.dev/k7f3-admin-9q2/';
-q('gIn').onclick=()=>{location.href=S.url+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(REDIRECT)};
+q('gIn').onclick=()=>{try{localStorage.setItem('admin_return','1')}catch(e){}location.href=S.url+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(REDIRECT)};
 q('pGo').onclick=async()=>{const p=q('pw').value;if(!p){say('اكتب كلمة السر');return}
   busy(q('pGo'),1);const r=await rpc('xt_admin_pass',{p});busy(q('pGo'),0);
   if(r.ok&&tokOk(r.data)){setSess(r.data);q('pw').value='';openPanel();say('اتفتحت اللوحة',1)}
