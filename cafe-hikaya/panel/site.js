@@ -74,9 +74,8 @@
             if (url && url.indexOf('mxab63r9-gcz36') > -1) {
               var cur = img.currentSrc || img.getAttribute('src') || '';
               if (cur.indexOf('cms-hero-640') > -1 && window.innerWidth <= 700) {
-                // phones already show this exact file: changing srcset/sizes here makes the browser
-                // drop the request that is in flight and fetch the same 35KB again.
-                img.setAttribute('src', url);
+                // phones already show this exact file. Touching src/srcset/sizes here makes the browser
+                // drop the request in flight and fetch the same 35KB a second time, so leave the img alone.
               } else {
                 img.setAttribute('srcset', '/cafe-hikaya/img/cms-hero-640.webp 640w, ' + url + ' 1065w');
                 img.setAttribute('sizes', '(max-width:700px) 62vw, 100vw');
