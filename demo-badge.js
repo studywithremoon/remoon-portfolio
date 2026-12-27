@@ -44,7 +44,13 @@
     }
   }
   function place(){
-    if(!strip.parentNode) document.body.insertBefore(strip,document.body.firstChild);
+    if(!strip.parentNode){
+      // keep the skip link the first focusable element: a keyboard user must be
+      // able to reach the content before this banner
+      var sk=document.querySelector('body > a.skip');
+      if(sk) document.body.insertBefore(strip,sk.nextSibling);
+      else document.body.insertBefore(strip,document.body.firstChild);
+    }
     var h=strip.getBoundingClientRect().height||34;
     var _cur=parseFloat(getComputedStyle(document.body).paddingTop)||0;
     var _want=Math.max(h,_cur);
