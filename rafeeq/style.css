@@ -500,7 +500,7 @@ main.wrap{animation:pageIn .28s cubic-bezier(.22,.8,.3,1) both}
 /* ---------- اللغة والاتجاه (عربي RTL / إنجليزي LTR) ---------- */
 .langchip{
   margin-inline-start:auto; flex:none; align-self:center;
-  background:rgba(255,255,255,.18); color:#fff;
+  background:#7A46C8; color:#fff;
   border:1px solid rgba(255,255,255,.4); border-radius:99px;
   padding:7px 13px; font:700 12.5px/1 "Segoe UI",Tahoma,system-ui,sans-serif;
   letter-spacing:.2px; cursor:pointer; -webkit-tap-highlight-color:transparent;
