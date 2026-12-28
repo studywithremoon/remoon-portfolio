@@ -215,7 +215,8 @@ Object.assign(D,{
 "مقدرناش نرسل الهدية، اللينك مش صالح وحاول مرة أخرى": "Couldn't send the gift — this link isn't valid, try again",
 "بعتت كتير — استنى لحظة": "Too many gifts — wait a moment",
 "النت بطيء — جرّب تاني بعد لحظة": "Slow connection — try again in a moment",
-"الرسالة أطول من الحد": "The message is longer than the limit"
+"الرسالة أطول من الحد": "The message is longer than the limit",
+"التسجيل طويل — جرّب تسجيل أقصر": "That recording is too long — try a shorter one"
 });
 var keys=Object.keys(D).sort(function(a,b){return b.length-a.length});
 var re=new RegExp(keys.filter(function(k){return k.length>=8}).map(esc).join('|'),'g');
