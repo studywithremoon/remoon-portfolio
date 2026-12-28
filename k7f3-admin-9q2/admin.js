@@ -45,7 +45,7 @@ async function rpc(name,body,opt){
   return r;
 }
 function relock(){setSess('');q('panel').hidden=true;q('gate').hidden=false;q('gInRow').hidden=true;q('pwRow').hidden=false;q('pSetRow').hidden=true;T('gTitle','دخول اللوحة');say(MSG.denied);try{q('pw').focus()}catch(e){}}
-const jw=()=>{try{return JSON.parse(atob(String(AT).split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))}catch(e){return null}};
+const jw=()=>{try{let p=String(AT).split('.')[1]||'';p=p.replace(/-/g,'+').replace(/_/g,'/');while(p.length%4)p+='=';return JSON.parse(decodeURIComponent(escape(atob(p))))}catch(e){return null}};
 const tokOk=(t)=>typeof t==='string'&&/^[0-9a-f]{48}$/.test(t);
 const codeOf=(v)=>{let t=String(v||'').trim();const m=t.match(/#\/t\/([A-Za-z0-9]+)/)||t.match(/\/t\/([A-Za-z0-9]{8})/);if(m)t=m[1];return t.toUpperCase()};
 const isCode=(t)=>/^[A-Z0-9]{8}$/.test(t);
@@ -60,17 +60,22 @@ function openPanel(){q('gate').hidden=true;q('panel').hidden=false;q('stats').hi
 /* ---------- boot / gate ---------- */
 async function boot(){
   const h=location.hash,sp=new URLSearchParams(location.search||''),code=sp.get('code');
+  const qErr=sp.get('error_description')||sp.get('error')||'';
+  let bootMsg='';
   if(code){
-    const t=await pkceExchange(code);
+    T('gTitle','بندوّر على الجلسة…');say('بنجيب جلستك من جوجل…');
+    const ex=await pkceExchange(code);
     try{history.replaceState(null,'',location.pathname)}catch(e){}
-    if(t){AT=t;try{sessionStorage.setItem('xt_adm',AT)}catch(e){}}
-  }
+    if(ex.token){AT=ex.token;try{sessionStorage.setItem('xt_adm',AT)}catch(e){}}
+    else{bootMsg=ex.msg||'الدخول مانجحش — دوس «دخول الأدمن بجوجل» تاني'}
+  }else if(qErr){bootMsg='جوجل رجّع خطأ: '+String(qErr).slice(0,140)}
+  if(!AT&&/error_description=/.test(h)){try{const p=new URLSearchParams(h.slice(1));bootMsg='جوجل رجّع خطأ: '+String(p.get('error_description')||p.get('error')||'').slice(0,140)}catch(e){}}
   if(!AT&&/access_token=/.test(h)){const p=new URLSearchParams(h.slice(1));AT=p.get('access_token');try{sessionStorage.setItem('xt_adm',AT)}catch(e){}history.replaceState(null,'',location.pathname)}
   if(!AT){try{AT=sessionStorage.getItem('xt_adm')}catch(e){}}
   q('orn').innerHTML=ORN.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('');
   q('gInRow').hidden=false;q('pwRow').hidden=true;q('pSetRow').hidden=true;
   const j=AT?jw():null;
-  if(!j||!j.exp||j.exp*1000<=Date.now()){T('who','');T('gTitle','دخول اللوحة');say('ادخل بحساب جوجل الأدمن');return}
+  if(!j||!j.exp||j.exp*1000<=Date.now()){T('who','');T('gTitle','دخول اللوحة');say(bootMsg||(AT?'الجلسة القديمة خلصت — ادخل بجوجل تاني':'ادخل بحساب جوجل الأدمن'));return}
   const em=String(j.email||'').toLowerCase();
   T('who',em);
   if(em!==AD){T('gTitle','مش مسموح');q('gInRow').hidden=false;say(MSG.notadmin);return}
@@ -92,14 +97,15 @@ const PKCE_KEY='xt_adm_pkce';
 function b64u(buf){const b=new Uint8Array(buf);let s='';for(let i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 async function pkceExchange(code){
   let v='';try{v=localStorage.getItem(PKCE_KEY)||''}catch(e){}
-  if(!v)return '';
+  if(!v)return {token:'',msg:'الجلسة اتفتحت في متصفح أو تبويب تاني — دوس «دخول الأدمن بجوجل» من هنا تاني.'};
   try{
     const res=await fetch(S.url+'/auth/v1/token?grant_type=pkce',{method:'POST',headers:{'Content-Type':'application/json',apikey:S.key},body:JSON.stringify({auth_code:code,code_verifier:v})});
     const j=await res.json().catch(function(){return null});
     try{localStorage.removeItem(PKCE_KEY)}catch(e){}
-    if(res.ok&&j&&j.access_token){try{if(j.refresh_token)localStorage.setItem('xt_adm_rt',j.refresh_token)}catch(e){}return j.access_token}
-    return '';
-  }catch(e){return ''}
+    if(res.ok&&j&&j.access_token){try{if(j.refresh_token)localStorage.setItem('xt_adm_rt',j.refresh_token)}catch(e){}return {token:j.access_token}}
+    const m=(j&&(j.msg||j.error_description||j.error_code))||('HTTP '+res.status);
+    return {token:'',msg:'التبادل فشل ('+String(m).slice(0,120)+') — دوس «دخول الأدمن بجوجل» تاني.'};
+  }catch(e){return {token:'',msg:'مفيش اتصال بسوبابيز — جرب تاني.'}}
 }
 q('gIn').onclick=async()=>{try{localStorage.setItem('admin_return','1')}catch(e){}
   let u=S.url+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(REDIRECT);
