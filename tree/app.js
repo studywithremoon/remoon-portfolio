@@ -30,7 +30,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 const __V=(function(){try{var s=document.querySelector('script[src*="app.js"]');var m=s&&s.src.match(/[?&]v=([A-Za-z0-9]+)/);if(m&&m[1])return m[1]}catch(e){}return "20261211MT"})();
 fetch("/tree/ver.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{t=t.trim();if(t&&t.length<40&&t.indexOf("<")<0&&t!==__V){try{sessionStorage.setItem("vr_new",t)}catch(e){}}}).catch(()=>{})
 ;
-window.__XT_BUILD='20261228ZF';window.ORN={"amethyst":"/tree/o/amethyst.webp?v=20261226A","angel":"/tree/o/angel.webp?v=20261226A","ball":"/tree/o/ball.webp?v=20261226A","bell":"/tree/o/bell.webp?v=20261226A","candle":"/tree/o/candle.webp?v=20261226A","candy":"/tree/o/candy.webp?v=20261226A","crown2":"/tree/o/crown2.webp?v=20261226A","crystal":"/tree/o/crystal.webp?v=20261226A","emerald":"/tree/o/emerald.webp?v=20261226A","flake":"/tree/o/flake.webp?v=20261226A","gem":"/tree/o/gem.webp?v=20261226A","gift":"/tree/o/gift.webp?v=20261226A","gift2":"/tree/o/gift2.webp?v=20261226A","globe":"/tree/o/globe.webp?v=20261226A","goldball":"/tree/o/goldball.webp?v=20261226A","heart":"/tree/o/heart.webp?v=20261226A","house":"/tree/o/house.webp?v=20261226A","medal":"/tree/o/medal.webp?v=20261226A","medal2":"/tree/o/medal2.webp?v=20261226A","pinkpearl":"/tree/o/pinkpearl.webp?v=20261226A","reindeer":"/tree/o/reindeer.webp?v=20261226A","ruby":"/tree/o/ruby.webp?v=20261226A","santa":"/tree/o/santa.webp?v=20261226A","sapphire":"/tree/o/sapphire.webp?v=20261226A","silverball":"/tree/o/silverball.webp?v=20261226A","star":"/tree/o/star.webp?v=20261226A","star2":"/tree/o/star2.webp?v=20261226A","stocking":"/tree/o/stocking.webp?v=20261226A","tree":"/tree/o/tree.webp?v=20261226A","wreath":"/tree/o/wreath.webp?v=20261226A"};window.ORN=new Proxy(window.ORN,{get:(t,k)=>t[k]||'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'});window.__ornP=null;window.loadOrn=function(){return window.__ornP||(window.__ornP=Promise.resolve())};
+window.__XT_BUILD='20261228ZL';window.ORN={"amethyst":"/tree/o/amethyst.webp?v=20261226A","angel":"/tree/o/angel.webp?v=20261226A","ball":"/tree/o/ball.webp?v=20261226A","bell":"/tree/o/bell.webp?v=20261226A","candle":"/tree/o/candle.webp?v=20261226A","candy":"/tree/o/candy.webp?v=20261226A","crown2":"/tree/o/crown2.webp?v=20261226A","crystal":"/tree/o/crystal.webp?v=20261226A","emerald":"/tree/o/emerald.webp?v=20261226A","flake":"/tree/o/flake.webp?v=20261226A","gem":"/tree/o/gem.webp?v=20261226A","gift":"/tree/o/gift.webp?v=20261226A","gift2":"/tree/o/gift2.webp?v=20261226A","globe":"/tree/o/globe.webp?v=20261226A","goldball":"/tree/o/goldball.webp?v=20261226A","heart":"/tree/o/heart.webp?v=20261226A","house":"/tree/o/house.webp?v=20261226A","medal":"/tree/o/medal.webp?v=20261226A","medal2":"/tree/o/medal2.webp?v=20261226A","pinkpearl":"/tree/o/pinkpearl.webp?v=20261226A","reindeer":"/tree/o/reindeer.webp?v=20261226A","ruby":"/tree/o/ruby.webp?v=20261226A","santa":"/tree/o/santa.webp?v=20261226A","sapphire":"/tree/o/sapphire.webp?v=20261226A","silverball":"/tree/o/silverball.webp?v=20261226A","star":"/tree/o/star.webp?v=20261226A","star2":"/tree/o/star2.webp?v=20261226A","stocking":"/tree/o/stocking.webp?v=20261226A","tree":"/tree/o/tree.webp?v=20261226A","wreath":"/tree/o/wreath.webp?v=20261226A"};window.ORN=new Proxy(window.ORN,{get:(t,k)=>t[k]||'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'});window.__ornP=null;window.loadOrn=function(){return window.__ornP||(window.__ornP=Promise.resolve())};
 ;window.__pt='';(function(){const pm=location.pathname.match(/^\/t\/(?:[A-Za-z0-9-]*-)?([A-Za-z0-9]{8})\/?$/);
 if(pm){window.__pt=pm[1];return}
 if(/!m=/.test(location.hash))return;
@@ -1051,7 +1051,7 @@ function giftCard(){const cv=document.createElement('canvas');cv.width=cv.height
   try{cv.toBlob(b=>{const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='wish-tree-'+T.id+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)},'image/png')}catch(e){}}
  const im=new Image();im.onload=()=>{try{x.drawImage(im,390,300,300,300)}catch(e){}done()};im.onerror=done;im.src=ORN[sel]||ORN.ball;return cv}
 /* pay */
-function paySheet(o){const USD=(typeof window.__pUSD==='boolean')?window.__pUSD:(C.cur()=='USD');try{window.__pUSD=undefined}catch(e){}const _P=(USD?(USD_P[o]||PRICE(o)):(EGP_P[o]||PRICE(o))),IP=(USD&&C.INTL_PAY&&C.INTL_PAY.enabled&&/^https:\/\//.test(C.INTL_PAY.url||'')&&C.INTL_PAY.label)?C.INTL_PAY:null,pr=_P,nm=NAME(o),u=url(T.id);const EN=(window.XT_LANG==='en')||USD,msg=EN?((arguments[1]?'I would like to upgrade an existing gift to the ornament ':'I would like to activate the ornament ')+nm+' ('+pr+' '+C.curLabel()+')\nTree code: '+T.id+'\n'+u+'\nI am sending you the transfer screenshot'):((arguments[1]?'أريد ترقية هدية موجودة إلى زينة ':'أريد تفعيل زينة ')+nm+' ('+pr+' '+C.curLabel()+')\nرمز الشجرة: '+T.id+'\n'+u+'\nأرسلت لك لقطة شاشة التحويل');
+function paySheet(o){const USD=(typeof window.__pUSD==='boolean')?window.__pUSD:(C.cur()=='USD');try{window.__pUSD=undefined}catch(e){}const _P=(USD?(USD_P[o]||PRICE(o)):(EGP_P[o]||PRICE(o))),IP=(USD&&C.INTL_PAY&&C.INTL_PAY.enabled&&/^https:\/\//.test(C.INTL_PAY.url||'')&&C.INTL_PAY.label)?C.INTL_PAY:null,pr=_P,nm=NAME(o),NM=(USD?NAME_EN(o):NAME(o)),u=url(T.id);const EN=(window.XT_LANG==='en')||USD,msg=EN?((arguments[1]?'I would like to upgrade an existing gift to the ornament ':'I would like to activate the ornament ')+NM+' ('+pr+' '+C.curLabel()+')\nTree code: '+T.id+'\n'+u+'\nI am sending you the transfer screenshot'):((arguments[1]?'أريد ترقية هدية موجودة إلى زينة ':'أريد تفعيل زينة ')+NM+' ('+pr+' '+C.curLabel()+')\nرمز الشجرة: '+T.id+'\n'+u+'\nأرسلت لك لقطة شاشة التحويل');
  /* ٢٨ ديسمبر (main): زائر بره مصر = شيت إنجليزي بالكامل، واتساب أول حاجة، بدون أي نص عربي */
  if(USD){
   const nmE=NAME_EN(o),prE=_P,waE='https://wa.me/'+C.WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg);
@@ -1365,4 +1365,69 @@ function fmtN(n){try{return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')}catch
 ;try{document.addEventListener('keydown',function(e){try{if(e.key!=='Escape'&&e.keyCode!==27)return;var b=document.getElementById('back');if(b&&b.classList.contains('on')){e.preventDefault();closeSheet()}}catch(_){}},true)}catch(e){}
 
 /* ٢٨ ديسمبر: ستايل الزينة المميزة بيتحقن من app.js — صفحة الشجرة متخزنة ساعة على الحافة فمينفعش نعتمد على تعديل HTML */
-(function(){try{if(document.getElementById('xtProCss'))return;var st=document.createElement('style');st.id='xtProCss';st.textContent='.og.ogpro{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:flex-start!important;gap:26px 12px!important;margin:0 0 10px!important}.og.ogpro .oc{flex:0 0 calc(50% - 8px)!important;width:calc(50% - 8px)!important;max-width:170px!important}.th{position:relative!important;z-index:2}.og.ogpro .oc{min-height:0}.og.ogpro .oc{aspect-ratio:auto!important;height:auto!important;overflow:visible!important;padding:8px 6px 12px!important;gap:7px!important;position:relative}.og.ogpro .ci{max-width:150px!important;border-color:#f3dc9d99!important;box-shadow:inset 0 0 30px #ffe7a633,0 0 22px #e9cf9340,0 12px 26px #000b!important}.og.ogpro .ci img{filter:drop-shadow(0 6px 12px #000a) saturate(1.12) brightness(1.06)}.oc .protag{position:static!important;top:auto!important;bottom:auto!important;transform:none!important;display:inline-flex;align-items:center;justify-content:center;font:800 .66rem/1 Cairo,sans-serif;color:#2a1c00;background:linear-gradient(180deg,#ffe9b0,#e6c274);border:1px solid #fff0c4;border-radius:999px;padding:6px 10px;margin-top:2px;box-shadow:0 2px 10px #e9cf9355,inset 0 1px 0 #fffdf3;white-space:nowrap}.tcode{margin:10px auto 0;width:max-content;max-width:100%;font:800 1.15rem/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;color:#fff6dc;background:#ffffff12;border:1px solid #e9cf9355;border-radius:12px;padding:9px 14px}@media(max-width:390px){.og.ogpro .ci{max-width:132px!important}.oc .protag{font-size:.62rem;padding:5px 8px}}';document.head.appendChild(st)}catch(e){}})();
+(function(){try{if(document.getElementById('xtProCss'))return;var st=document.createElement('style');st.id='xtProCss';st.textContent='.og.ogpro{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:flex-start!important;gap:26px 12px!important;margin:0 0 10px!important}.og.ogpro .oc{flex:0 0 calc(50% - 8px)!important;width:calc(50% - 8px)!important;max-width:170px!important}.th{position:relative!important;z-index:2}.og.ogpro .oc{min-height:0}.og.ogpro .oc{aspect-ratio:auto!important;height:auto!important;overflow:visible!important;padding:8px 6px 12px!important;gap:7px!important;position:relative}.og.ogpro .ci{max-width:150px!important;border-color:#f3dc9d99!important;box-shadow:inset 0 0 30px #ffe7a633,0 0 22px #e9cf9340,0 12px 26px #000b!important}.og.ogpro .ci img{filter:drop-shadow(0 6px 12px #000a) saturate(1.12) brightness(1.06)}.oc .protag{position:static!important;top:auto!important;bottom:auto!important;transform:none!important;display:inline-flex;align-items:center;justify-content:center;font:800 .66rem/1 Cairo,sans-serif;color:#2a1c00;background:linear-gradient(180deg,#ffe9b0,#e6c274);border:1px solid #fff0c4;border-radius:999px;padding:6px 10px;margin-top:2px;box-shadow:0 2px 10px #e9cf9355,inset 0 1px 0 #fffdf3;white-space:nowrap}.lrow{padding-inline:12px!important;min-width:0!important}.lrow .lnum{margin-inline-start:2px!important}.lrow:last-of-type{padding-bottom:150px!important;margin-bottom:0!important}.tcode{margin:10px auto 0;width:max-content;max-width:100%;font:800 1.15rem/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;color:#fff6dc;background:#ffffff12;border:1px solid #e9cf9355;border-radius:12px;padding:9px 14px}@media(max-width:390px){.og.ogpro .ci{max-width:132px!important}.oc .protag{font-size:.62rem;padding:5px 8px}}';document.head.appendChild(st)}catch(e){}})();
+
+/* ٢٨ ديسمبر (طلب ريمون): عارض صور بلوحة المالك — قلب بالسحب والأسهم ولوحة المفاتيح + عدّاد + تحميل مسبق */
+(function(){
+  var CUR=[],IDX=0,CACHE={},BUSY=false;
+  function css(){return 'position:fixed;inset:0;z-index:99999;background:rgba(3,10,7,.94);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;touch-action:pan-y'}
+  function btn(txt,style){var b=document.createElement('button');b.type='button';b.textContent=txt;b.style.cssText=style;return b}
+  function overlay(){var o=document.getElementById('xtIV');if(o)return o;o=document.createElement('div');o.id='xtIV';o.style.cssText=css();document.body.appendChild(o);return o}
+  function num(n){try{return (typeof arNum==='function')?arNum(n):String(n)}catch(e){return String(n)}}
+  function load(id){var k=myKey(T.id);return imgBlob(T.id,k,id).then(function(r){if(!r)return null;if(r.locked)return 'locked';if(r.bl)return URL.createObjectURL(r.bl);return null}).catch(function(){return null})}
+  function preload(i){[i-1,i+1].forEach(function(j){if(j<0||j>=CUR.length)return;var id=CUR[j];if(CACHE[id]!==undefined)return;CACHE[id]=null;load(id).then(function(u){CACHE[id]=u;if(u&&u!=='locked'){try{new Image().src=u}catch(e){}}})})}
+  function paint(){
+    var o=overlay();o.innerHTML='';
+    var wrap=document.createElement('div');wrap.style.cssText='position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:56px 12px 24px';
+    var cnt=document.createElement('div');cnt.style.cssText='position:absolute;top:16px;left:50%;transform:translateX(-50%);font:700 .95rem/1 Cairo,sans-serif;color:#f6ecd6;background:#ffffff14;border:1px solid #e9cf9355;border-radius:999px;padding:8px 16px';
+    cnt.textContent=num(IDX+1)+' '+ (window.XT_LANG==='en'?'of':'من') +' '+num(CUR.length);
+    var img=document.createElement('img');img.id='xtIVimg';img.alt='';img.style.cssText='max-width:92vw;max-height:78vh;border-radius:16px;box-shadow:0 24px 60px #000b;object-fit:contain;background:#04120d';
+    var msg=document.createElement('div');msg.id='xtIVmsg';msg.style.cssText='font:600 .9rem/1 Cairo,sans-serif;color:#9db3a8';msg.textContent='…';
+    var close=btn('✕','position:absolute;top:14px;inset-inline-start:14px;width:44px;height:44px;border-radius:50%;background:#ffffff18;border:1px solid #ffffff33;color:#fff;font:700 1.1rem/1 Cairo,sans-serif;cursor:pointer');
+    close.setAttribute('aria-label','إغلاق');
+    var prev=btn('›','position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:#ffffff1c;border:1px solid #ffffff33;color:#fff;font:700 1.5rem/1 Cairo,sans-serif;cursor:pointer');
+    var next=btn('‹','position:absolute;inset-inline-start:10px;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:#ffffff1c;border:1px solid #ffffff33;color:#fff;font:700 1.5rem/1 Cairo,sans-serif;cursor:pointer');
+    wrap.appendChild(cnt);wrap.appendChild(img);wrap.appendChild(msg);wrap.appendChild(close);wrap.appendChild(prev);wrap.appendChild(next);
+    o.appendChild(wrap);
+    close.onclick=function(e){e.stopPropagation();shut()};
+    prev.onclick=function(e){e.stopPropagation();go(-1)};
+    next.onclick=function(e){e.stopPropagation();go(1)};
+    if(CUR.length<2){prev.style.display='none';next.style.display='none'}
+    show();
+  }
+  function show(){
+    var img=document.getElementById('xtIVimg'),msg=document.getElementById('xtIVmsg');
+    if(!img)return;
+    var id=CUR[IDX];
+    var c=CACHE[id];
+    if(c==='locked'){img.style.display='none';msg.textContent=(window.XT_LANG==='en'?'This photo opens on Jan 1':'الصورة بتتفتح أول يناير');return}
+    if(c&&c!=='locked'){img.src=c;img.style.display='';msg.textContent='';preload(IDX);return}
+    img.style.display='none';msg.textContent=(window.XT_LANG==='en'?'Loading…':'جارٍ التحميل…');
+    load(id).then(function(u){
+      if(u&&u!=='locked'){CACHE[id]=u;if(document.getElementById('xtIV')&&CUR[IDX]===id){var im=document.getElementById('xtIVimg'),m=document.getElementById('xtIVmsg');if(im){im.src=u;im.style.display=''}if(m)m.textContent=''}}
+      else if(u==='locked'){CACHE[id]='locked';if(CUR[IDX]===id){var im2=document.getElementById('xtIVimg'),m2=document.getElementById('xtIVmsg');if(im2)im2.style.display='none';if(m2)m2.textContent=(window.XT_LANG==='en'?'This photo opens on Jan 1':'الصورة بتتفتح أول يناير')}}
+      else {var m3=document.getElementById('xtIVmsg');if(m3)m3.textContent=(window.XT_LANG==='en'?'Could not load this photo':'مقدرناش نحمّل الصورة دي')}
+      preload(IDX);
+    });
+  }
+  function go(d){if(BUSY)return;var n=IDX+d;if(n<0||n>=CUR.length)return;IDX=n;var o=document.getElementById('xtIV');if(o){var cnt=o.querySelector('div[style*="border-radius:999px"]');}paint();}
+  function shut(){var o=document.getElementById('xtIV');if(o)o.remove();document.removeEventListener('keydown',keys,true)}
+  function keys(e){if(!document.getElementById('xtIV'))return;if(e.key==='ArrowRight'){e.preventDefault();go(-1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(1)}else if(e.key==='Escape'){e.preventDefault();shut()}}
+  var sx=0,sy=0;
+  document.addEventListener('touchstart',function(e){if(!document.getElementById('xtIV'))return;var t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
+  document.addEventListener('touchend',function(e){if(!document.getElementById('xtIV'))return;var t=e.changedTouches[0];var dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)<44||Math.abs(dx)<Math.abs(dy))return;if(dx<0)go(1);else go(-1)},{passive:true});
+  document.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest?e.target.closest('.imgbtn'):null;if(!b)return;
+    e.preventDefault();e.stopPropagation();
+    var rows=[].slice.call(document.querySelectorAll('.lrow')).filter(function(r){return r.querySelector('.imgbtn')});
+    var list=rows.map(function(r){return parseInt(r.getAttribute('data-g'),10)}).filter(function(x){return x>0});
+    var row=b.closest('.lrow');var id=row?parseInt(row.getAttribute('data-g'),10):0;
+    var i=list.indexOf(id);if(i<0)i=0;
+    window.__xtIV(list,i);
+  },true);
+  window.__xtIV=function(list,i){
+    if(!list||!list.length)return;
+    CUR=list;IDX=Math.max(0,Math.min(list.length-1,i));CACHE={};BUSY=false;
+    paint();document.addEventListener('keydown',keys,true);
+  };
+})();
