@@ -26,7 +26,10 @@
 .pcard .pl{font-size:11.5px;color:#5C6E85;margin-top:2px}
 html[dir="rtl"] .pcard{text-align:right}.hero-portrait{margin:0}
 .hero-portrait img{width:100%;max-width:400px;height:auto;border-radius:26px;border:1px solid rgba(201,169,97,.5);box-shadow:0 22px 54px rgba(0,0,0,.45);display:block;margin:0 auto}
-@media(max-width:760px){.hero-portrait img{max-width:280px}.grid{display:flex;flex-direction:column}.hero-plate{order:-1;margin-bottom:6px}}
+@media(max-width:760px){.hero-portrait img{max-width:280px}
+.hero-portrait.mono{display:flex;align-items:center;justify-content:center;width:100%;max-width:400px;aspect-ratio:1/1;margin:0 auto;border-radius:26px;border:1px solid rgba(201,169,97,.5);background:linear-gradient(160deg,rgba(201,169,97,.16),rgba(201,169,97,.03));box-shadow:0 22px 54px rgba(0,0,0,.45)}
+.hero-portrait.mono span{font:800 clamp(96px,20vw,168px)/1 system-ui,"Segoe UI",Tahoma,sans-serif;color:#c9a961;letter-spacing:-.02em}
+@media(max-width:820px){.hero-portrait.mono{max-width:280px}}.grid{display:flex;flex-direction:column}.hero-plate{order:-1;margin-bottom:6px}}
 
 .total-card{margin:18px 0 4px;padding:20px 24px;background:linear-gradient(155deg,rgba(255,255,255,.10),rgba(255,255,255,.035));border:1px solid rgba(201,169,97,.42);border-radius:20px;box-shadow:0 20px 46px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.07);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;color:#F5F0E4}
 .total-card[hidden]{display:none}
@@ -57,7 +60,7 @@ html[dir="rtl"] .pcard{text-align:right}.hero-portrait{margin:0}
 <main id="main">
 <section class="hero"><div class="wrap">
  <div class="grid">
-  <figure class="hero-portrait"><img src="/img/remoon-esam-800.jpg" alt="Remoon Esam — ريمون عصام" width="800" height="800" loading="eager" decoding="async" fetchpriority="high"></figure><div class="hero-copy">
+  <figure class="hero-portrait mono" aria-hidden="true"><span>R</span></figure><div class="hero-copy">
   <div class="kicker"><span class="eyebrow" data-en="Portfolio · 2026">بورتفوليو · 2026</span><span class="rule" aria-hidden="true"></span></div>
   <h1>Remoon <em>Esam</em></h1>
   <p class="ar">ريمون عصام</p>
