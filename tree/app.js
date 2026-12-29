@@ -30,7 +30,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 const __V=(function(){try{var s=document.querySelector('script[src*="app.js"]');var m=s&&s.src.match(/[?&]v=([A-Za-z0-9]+)/);if(m&&m[1])return m[1]}catch(e){}return "20261211MT"})();
 fetch("/tree/ver.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{t=t.trim();if(t&&t.length<40&&t.indexOf("<")<0&&t!==__V){try{sessionStorage.setItem("vr_new",t)}catch(e){}}}).catch(()=>{})
 ;
-window.__XT_BUILD='20261228ZQ';window.ORN={"amethyst":"/tree/o/amethyst.webp?v=20261226A","angel":"/tree/o/angel.webp?v=20261226A","ball":"/tree/o/ball.webp?v=20261226A","bell":"/tree/o/bell.webp?v=20261226A","candle":"/tree/o/candle.webp?v=20261226A","candy":"/tree/o/candy.webp?v=20261226A","crown2":"/tree/o/crown2.webp?v=20261226A","crystal":"/tree/o/crystal.webp?v=20261226A","emerald":"/tree/o/emerald.webp?v=20261226A","flake":"/tree/o/flake.webp?v=20261226A","gem":"/tree/o/gem.webp?v=20261226A","gift":"/tree/o/gift.webp?v=20261226A","gift2":"/tree/o/gift2.webp?v=20261226A","globe":"/tree/o/globe.webp?v=20261226A","goldball":"/tree/o/goldball.webp?v=20261226A","heart":"/tree/o/heart.webp?v=20261226A","house":"/tree/o/house.webp?v=20261226A","medal":"/tree/o/medal.webp?v=20261226A","medal2":"/tree/o/medal2.webp?v=20261226A","pinkpearl":"/tree/o/pinkpearl.webp?v=20261226A","reindeer":"/tree/o/reindeer.webp?v=20261226A","ruby":"/tree/o/ruby.webp?v=20261226A","santa":"/tree/o/santa.webp?v=20261226A","sapphire":"/tree/o/sapphire.webp?v=20261226A","silverball":"/tree/o/silverball.webp?v=20261226A","star":"/tree/o/star.webp?v=20261226A","star2":"/tree/o/star2.webp?v=20261226A","stocking":"/tree/o/stocking.webp?v=20261226A","tree":"/tree/o/tree.webp?v=20261226A","wreath":"/tree/o/wreath.webp?v=20261226A"};window.ORN=new Proxy(window.ORN,{get:(t,k)=>t[k]||'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'});window.__ornP=null;window.loadOrn=function(){return window.__ornP||(window.__ornP=Promise.resolve())};
+window.__XT_BUILD='20261229ZR';window.ORN={"amethyst":"/tree/o/amethyst.webp?v=20261226A","angel":"/tree/o/angel.webp?v=20261226A","ball":"/tree/o/ball.webp?v=20261226A","bell":"/tree/o/bell.webp?v=20261226A","candle":"/tree/o/candle.webp?v=20261226A","candy":"/tree/o/candy.webp?v=20261226A","crown2":"/tree/o/crown2.webp?v=20261226A","crystal":"/tree/o/crystal.webp?v=20261226A","emerald":"/tree/o/emerald.webp?v=20261226A","flake":"/tree/o/flake.webp?v=20261226A","gem":"/tree/o/gem.webp?v=20261226A","gift":"/tree/o/gift.webp?v=20261226A","gift2":"/tree/o/gift2.webp?v=20261226A","globe":"/tree/o/globe.webp?v=20261226A","goldball":"/tree/o/goldball.webp?v=20261226A","heart":"/tree/o/heart.webp?v=20261226A","house":"/tree/o/house.webp?v=20261226A","medal":"/tree/o/medal.webp?v=20261226A","medal2":"/tree/o/medal2.webp?v=20261226A","pinkpearl":"/tree/o/pinkpearl.webp?v=20261226A","reindeer":"/tree/o/reindeer.webp?v=20261226A","ruby":"/tree/o/ruby.webp?v=20261226A","santa":"/tree/o/santa.webp?v=20261226A","sapphire":"/tree/o/sapphire.webp?v=20261226A","silverball":"/tree/o/silverball.webp?v=20261226A","star":"/tree/o/star.webp?v=20261226A","star2":"/tree/o/star2.webp?v=20261226A","stocking":"/tree/o/stocking.webp?v=20261226A","tree":"/tree/o/tree.webp?v=20261226A","wreath":"/tree/o/wreath.webp?v=20261226A"};window.ORN=new Proxy(window.ORN,{get:(t,k)=>t[k]||'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'});window.__ornP=null;window.loadOrn=function(){return window.__ornP||(window.__ornP=Promise.resolve())};
 ;window.__pt='';(function(){const pm=location.pathname.match(/^\/t\/(?:[A-Za-z0-9-]*-)?([A-Za-z0-9]{8})\/?$/);
 if(pm){window.__pt=pm[1];return}
 if(/!m=/.test(location.hash))return;
@@ -269,6 +269,24 @@ const BASEP=()=>{try{var _s=document.querySelector('script[src*="/app.js"]');var
 let T=null,G=[],GN=0,timer=null,OPEN=new Date(2027,0,1).getTime(),SKEW=0,cdt=null;
 /* ٢٨ ديسمبر (main): عدّاد الهدايا مايحسبش نجمة النظام (is_system) — النجمة بتترسم زي ما هي */
 function gset(a){G=a||[];GN=0;for(var _i=0;_i<G.length;_i++){if(!G[_i].is_system)GN++}return G}
+/* ٢٩ ديسمبر (main): بعد نجاح الإرسال العدّاد والقايمة لازم يتحدثوا فورًا من غير ريفريش — والريد اللي راجع من السيرفر هو المصدر */
+function sendSyncUI(){
+ try{var _n=0;for(var _i=0;_i<G.length;_i++){if(!G[_i].is_system)_n++}GN=_n}catch(e){}
+ try{head()}catch(e){}
+ try{var _c=$('aList');if(_c)_c.textContent='الهدايا ('+(cdEN()?String(GN):cdNum(GN))+')'}catch(e){}
+ try{paintTree()}catch(e){}
+}
+function afterSendSync(){
+ try{sendSyncUI()}catch(e){}
+ var _id=String((T&&T.id)||'');if(!_id)return Promise.resolve();
+ return fetch(APIB+'/api/v/'+encodeURIComponent(_id)+'?z='+tzoff()+'&cb='+Date.now(),{cache:'no-store'})
+  .then(function(r){return r.ok?r.json():null})
+  .then(function(v){
+   if(!v||!v.g)return;
+   gset(v.g);sendSyncUI();
+   try{localStorage.setItem('xt_t_'+_id,JSON.stringify({t:T,g:G,at:Date.now()}))}catch(e){}
+  }).catch(function(){});
+}
 
 const now=()=>Date.now()+SKEW,locked=()=>{try{if(T&&T.msg_open&&myKey(T.id))return false}catch(e){}return now()<OPEN};
 const ARD='0123456789',cdNum=n=>String(n).replace(/\d/g,d=>ARD[d]),arNum=n=>cdEN()?String(n):cdNum(n),cdEN=()=>{try{return (localStorage.getItem('xt_lang')||document.documentElement.lang||'')==='en'}catch(e){return document.documentElement.lang==='en'}};
@@ -895,6 +913,7 @@ function resendJob(job){
  try{if(!job.key)job.key=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('k'+Date.now()+'-'+Math.random().toString(36).slice(2,10));qSave(job)}catch(_){}
  sendJob(job,()=>{}).then(r=>{
   try{qDone(job)}catch(_){}
+  try{afterSendSync(r)}catch(_){}
   try{const pp=G.find(g=>g.pending);if(pp){pp.pending=0;if(r&&r.id)pp.id=r.id;window.__drop=pp;paintTree();setTimeout(()=>{window.__drop=null},1400)}}catch(_){}
   try{thanks()}catch(_){}
  }).catch(()=>{
@@ -916,7 +935,7 @@ let qBusy=false;
 async function qFlush(){if(qBusy)return;const q=qRead();if(!q.length)return;qBusy=true;try{qNotice(q.length)}catch(_){}
  for(const j of q){if(!j.key){qWrite(qRead().filter(x=>x!==j));continue}
   if(Date.now()-(j.at||0)>864e5){qWrite(qRead().filter(x=>x.key!==j.key));continue}
-  try{await sendOnce(j);qDone(j);try{slog(j.tree,j.mode,true,'queue',(j.msg||'').length)}catch(_){}}catch(e){try{slog(j.tree,j.mode,false,'queue:'+((e&&e.message)||''),(j.msg||'').length)}catch(_){}if(e&&e.hard)qWrite(qRead().filter(x=>x.key!==j.key))}}
+  try{await sendOnce(j);qDone(j);try{afterSendSync()}catch(_){}try{slog(j.tree,j.mode,true,'queue',(j.msg||'').length)}catch(_){}}catch(e){try{slog(j.tree,j.mode,false,'queue:'+((e&&e.message)||''),(j.msg||'').length)}catch(_){}if(e&&e.hard)qWrite(qRead().filter(x=>x.key!==j.key))}}
  qBusy=false;try{qNotice(0)}catch(_){};if(!qRead().length){const b=document.getElementById('sendFail');if(b)b.remove()}}
 try{window.addEventListener('online',()=>{qFlush()})}catch(e){}
 try{setTimeout(()=>{qFlush()},4000)}catch(e){}
@@ -989,6 +1008,7 @@ function composer(){try{window.__gStep='write'}catch(e){};mode='t';vblob=null;ib
     qDone(job);
     try{slog(job.tree,job.mode,true,'',(job.msg||'').length)}catch(_){}
     const bd=document.getElementById('sendFail');if(bd)bd.remove();
+    try{afterSendSync(r)}catch(_){}
     try{thanks()}catch(_){}
     try{if(r&&r.id){const sm=JSON.parse(localStorage.getItem('xt_sent')||'[]');sm.push({t:job.tree,i:r.id,n:name});localStorage.setItem('xt_sent',JSON.stringify(sm.slice(-200)));try{localStorage.setItem('xt_vname',name)}catch(e){}}}catch(e){}
     try{const pp=G.find(g=>g.pending);if(pp){pp.pending=0;if(r&&r.id)pp.id=r.id;window.__drop=pp;paintTree();setTimeout(()=>{window.__drop=null},1400)}}catch(e){}
