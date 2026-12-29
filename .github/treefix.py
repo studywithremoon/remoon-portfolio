@@ -461,3 +461,80 @@ try:
     _privacy_pass()
 except Exception as _e:
     print('WARN privacy pass failed: %r' % (_e,))
+
+# --- mirror terms pages (added 2026-12-29) ------------------------------------
+# the tree's terms live on giftree at /terms/ and /en/terms/, but the mirror's
+# footer pointed at the portfolio's /terms/, so a tree visitor read the personal
+# site's terms instead of the tree's. pull the real pages in under /tree/terms/
+# and /tree/en/terms/, and point the mirror footer at them.
+def _protection_layer(t):
+    """Same protection layer _privacy_pass puts on a copied page."""
+    if 'name="copyright"' not in t:
+        m = re.search(r'</head\s*>', t, re.I)
+        if m:
+            t = (t[:m.start()]
+                 + '<meta name="author" content="Remoon Esam">'
+                 + '<meta name="copyright" content="\u00a9 2026 Remoon Esam">'
+                 + t[m.start():])
+    if '/protect.css' not in t:
+        t = t.replace('</head>', '<link rel="stylesheet" href="/protect.css?v=3">\n</head>', 1)
+    if '/protect.js' not in t:
+        t = t.replace('</body>', '<script src="/protect.js?v=1" defer></script>\n</body>', 1)
+    if 'rx-credit' not in t:
+        rtl = ('dir="rtl"' in t[:2000]) or ('lang="ar"' in t[:2000])
+        cr = ('<p class="rx-credit" dir="rtl">\u062a\u0635\u0645\u064a\u0645 \u0648\u062a\u0637\u0648\u064a\u0631: '
+              '<a href="https://remoon.is-a.dev/remoon-esam/" target="_blank" rel="noopener">'
+              '\u0631\u064a\u0645\u0648\u0646 \u0639\u0635\u0627\u0645</a></p>') if rtl else (
+              '<p class="rx-credit" dir="ltr">Designed &amp; built by '
+              '<a href="https://remoon.is-a.dev/remoon-esam/" target="_blank" rel="noopener">Remoon Esam</a></p>')
+        i = t.rfind('</footer>')
+        if i > 0:
+            t = t[:i] + cr + '\n' + t[i:]
+        elif '</body>' in t:
+            i = t.rfind('</body>')
+            t = t[:i] + cr + '\n' + t[i:]
+    return t
+
+
+def _terms_pass():
+    p = pathlib.Path('tree')
+    for src, dst in (('/terms/', p / 'terms' / 'index.html'),
+                     ('/en/terms/', p / 'en' / 'terms' / 'index.html')):
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        h = _get(src).decode('utf-8', 'replace')
+        if ('terms' not in h.lower()) or not ('\u0634\u0631\u0648\u0637' in h or 'Terms' in h):
+            print('WARN terms page looks wrong: ' + src)
+            continue
+        h = h.replace('src="/yr.js"', 'src="/tree/yr.js"')
+        h = h.replace('href="/favicon.png"', 'href="/tree/favicon.png"')
+        h = h.replace('href="/#/delete"', 'href="/tree/#/delete"')
+        h = h.replace('href="/en/#/delete"', 'href="https://giftree.pages.dev/en/#/delete"')
+        h = re.sub(r'(<a\b[^>]*?href=")https://giftree\.pages\.dev/((?:en/)?terms)/"', r'\1/tree/\2/"', h)
+        h = h.replace('href="/en/terms/"', 'href="/tree/en/terms/"')
+        h = h.replace('href="/terms/"', 'href="/tree/terms/"')
+        h = h.replace('href="/en/privacy/"', 'href="/tree/en/privacy/"')
+        h = h.replace('href="/privacy/"', 'href="/tree/privacy/"')
+        for _p in ('faq', 'how', 'ideas', 'link'):
+            h = h.replace('href="/%s/"' % _p, 'href="https://giftree.pages.dev/%s/"' % _p)
+            h = h.replace('href="/en/%s/"' % _p, 'href="https://giftree.pages.dev/en/%s/"' % _p)
+        h = h.replace('href="/en/"', 'href="https://giftree.pages.dev/en/"')
+        h = h.replace('href="/"', 'href="/tree/"')
+        h = _protection_layer(h)
+        _lack = [m for m in ('/protect.js', '/protect.css', 'rx-credit', 'name="copyright"') if m not in h]
+        if _lack:
+            print('REFUSING to write %s - protection layer missing: %s' % (dst, ', '.join(_lack)))
+            continue
+        dst.write_text(h, encoding='utf-8')
+        print('treefix: terms page -> ' + str(dst))
+    i = p / 'index.html'
+    s = i.read_text(encoding='utf-8')
+    s2 = (s.replace('href="/en/terms/"', 'href="/tree/en/terms/"')
+           .replace('href="/terms/"', 'href="/tree/terms/"'))
+    if s2 != s:
+        i.write_text(s2, encoding='utf-8')
+        print('treefix: footer terms -> /tree/terms/')
+
+try:
+    _terms_pass()
+except Exception as _e:
+    print('WARN terms pass failed: %r' % (_e,))
