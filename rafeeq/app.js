@@ -1433,6 +1433,15 @@
 
   async function importFile(file) {
     if (!window.RafeeqImport) { toast('أداة القراءة لسه بتحمّل، جرّب تاني'); return; }
+    /* سقف الحجم: ملف أكبر من ٢٥ ميجا بيعلّق التاب، فبنرفضه قبل ما نلمسه */
+    const MAX_MB = 25;
+    if (file && file.size > MAX_MB * 1024 * 1024) {
+      const mb = (file.size / 1048576).toFixed(1);
+      impState = { error: true, msg: `الملف ${mb} ميجا، وأقصى حجم بنقبله ${MAX_MB} ميجا. صغّر الملف أو قسّمه على أكتر من ملف وجرّب تاني.` };
+      setImp(`<div class="note bad">${esc(impState.msg)}</div>`);
+      toast(`أقصى حجم للملف ${MAX_MB} ميجا`);
+      return;
+    }
     const t0 = Date.now();
     setImp(`<div class="note"><div class="rowline"><span>بنفتح الملف...</span><span class="pct" id="imppct">0%</span></div><div class="prog"><i id="impbar" style="width:0%"></i></div></div>`);
     try {
