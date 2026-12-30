@@ -56,3 +56,6 @@ body:has(.re-install){padding-bottom:96px!important}
    " · " separator between two of them still hits neither link. */
 .plain a{position:relative}
 .plain a::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+/* The hero knot on /remoon-esam/ is decorative (aria-hidden) but its glow ring
+   (inset:-14%) sits on top of the link above it and swallowed clicks. */
+.knot,.knot:before{pointer-events:none}
