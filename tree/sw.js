@@ -19,7 +19,7 @@ self.addEventListener('fetch',e=>{
  //    Never hand a navigation a cached asset.
  if(isHTML){
   e.respondWith(fetch(r).then(res=>{if(res&&res.ok){const cl=res.clone();caches.open(C).then(c=>c.put(r,cl)).catch(()=>{})}return res})
-   .catch(()=>caches.match(r).then(m=>m||caches.match('/tree/')).then(m=>m||caches.match('/offline.html')).then(m=>m||new Response('<h1>offline</h1>',{status:503,headers:{'content-type':'text/html; charset=utf-8'}}))));
+   .catch(()=>caches.match(r).then(m=>m||caches.match('/tree/')).then(m=>m||caches.match('/offline')).then(m=>m||new Response('<h1>offline</h1>',{status:503,headers:{'content-type':'text/html; charset=utf-8'}}))));
   return;
  }
  // 2) SCRIPTS/STYLES/ASSETS: network first, then the EXACT cached copy.
