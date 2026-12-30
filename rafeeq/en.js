@@ -414,3 +414,26 @@ window.RAFEEQ_EN = {
   P['أسئلة مقالية'] = 'Essay questions';
   P['جاوب بنفسك الأول، وبعدين افتح الإجابة النموذجية من مادتك.'] = 'Answer it yourself first, then open the model answer from your material.';
 })();
+
+/* calculator + profile voice/about: added so English mode has no Arabic left */
+(function () {
+  var P = window.RAFEEQ_EN && window.RAFEEQ_EN.phrases;
+  if (!P) return;
+  P["صوت الشرح"] = "Narration voice";
+  P["صوت «اسمع الشرح» في اسأل المادة. بنختار أول صوت عربي راجل على جهازك، وكل حاجة بتتقرا من الجهاز نفسه."] = "The «Listen» voice in Ask the Material. We pick the first male Arabic voice on your device, and everything is read on the device itself.";
+  P["تلقائي (أفضل صوت على الجهاز)"] = "Automatic (best voice on this device)";
+  P["سرعة القراءة"] = "Reading speed";
+  P["مفيش صوت عربي على الجهاز ده. تقدر تضيفه من إعدادات الجهاز: ويندوز: Settings ← Time & language ← Language & region ← أضف العربية ← Speech. أندرويد: Settings ← System ← Languages ← Text-to-speech ← ثبّت صوت عربي. آيفون: Settings ← Accessibility ← Spoken Content ← Voices ← Arabic."] = "There is no Arabic voice on this device. You can add one in your device settings: Windows: Settings → Time & language → Language & region → add Arabic → Speech. Android: Settings → System → Languages → Text-to-speech → install an Arabic voice. iPhone: Settings → Accessibility → Spoken Content → Voices → Arabic.";
+  P["تطبيق مذاكرة مجاني للكل. بيلخص ويعمل كروت وأسئلة وخطة، وكله شغال على جهازك من غير حساب. موادك مش بتتبعت لأي مكان، ما عدا حاجة واحدة: لما تسأل في «اسأل المادة» سؤالك ومقتطفات من مادتك بيتبعتوا للسيرفر عشان يجهّز الجواب، ومش بيتحفظوا ولا بيتسجلوا."] = "A free study app for everyone. It summarizes and makes cards, questions and a plan, all on your device with no account. Your material is never sent anywhere, with one exception: when you ask in «Ask the Material», your question and excerpts of your material are sent to the server to prepare the answer, and they are not stored or logged.";
+  P["التلخيص والأسئلة بتتعمل بطرق تحليل نص على الجهاز، فالنتيجة بتبقى أحسن مع النصوص الواضحة والمرتبة."] = "Summaries and questions are made with on-device text analysis, so results are better with clear, well-ordered text.";
+  P["نسخ"] = "Copy";
+  P["السجل"] = "History";
+  P["آخر العمليات"] = "Recent operations";
+  P["مسح السجل"] = "Clear history";
+  P["لسه مفيش عمليات."] = "No operations yet.";
+})();
+
+/* voice hint variant when Arabic voices exist but none is male */
+(function(){var P=window.RAFEEQ_EN&&window.RAFEEQ_EN.phrases;if(!P)return;
+P['مفيش صوت عربي راجل على الجهاز ده، فبنختار أول صوت عربي متاح. تقدر تختار صوت تاني من القايمة فوق، أو تضيف صوت راجل من إعدادات الجهاز.']='No male Arabic voice on this device, so we use the first Arabic voice available. You can pick another voice above, or add a male voice in your device settings.';
+})();
