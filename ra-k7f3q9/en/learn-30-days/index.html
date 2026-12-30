@@ -43,6 +43,14 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 36px;colo
 footer a{color:var(--mut)}
 @media(max-width:520px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap}}
 @media(max-width:380px){h1{font-size:23px}.lede{font-size:15px}table{font-size:12.5px}th,td{padding:5px 6px}}
+@media(max-width:520px){
+table{display:block;overflow-x:visible;white-space:normal;border:0;margin:14px 0}
+table tr:first-child{display:none}
+table tr{display:block;border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:10px 12px;background:var(--card)}
+table td{display:block;border:0;padding:3px 0;white-space:normal;text-align:start;font-size:14.5px;line-height:1.65}
+table td:first-child{color:var(--acc);font-weight:700;font-size:15px;margin-bottom:2px}
+table td[data-label]:not(:first-child)::before{content:attr(data-label) ": ";color:var(--mut);font-weight:400;font-size:13px}
+}
 </style>
 <link rel="stylesheet" href="/protect.css?v=7">
 <meta property="og:image" content="https://remoon.is-a.dev/ra-k7f3q9/og-cover.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -57,26 +65,26 @@ footer a{color:var(--mut)}
 
 <h2>Before day one: four questions</h2>
 <table><tr><th>Question</th><th>Why it comes first</th></tr>
-<tr><td>What will you do with the skill once you have it?</td><td>"Learn SQL" is vague. "Pull sales data and build the weekly report" is something you can measure.</td></tr>
-<tr><td>What exactly is your level now?</td><td>If you do not know where to start, the first week disappears into jumping between courses</td></tr>
-<tr><td>How many minutes a day do you actually have?</td><td>Twenty minutes daily beats three hours on Friday. A plan that is not realistic stops on day four.</td></tr>
-<tr><td>How will you measure progress?</td><td>Something done, not something felt: an exercise finished, a report produced, a page built</td></tr>
+<tr><td data-label="Question">What will you do with the skill once you have it?</td><td data-label="Why it comes first">"Learn SQL" is vague. "Pull sales data and build the weekly report" is something you can measure.</td></tr>
+<tr><td data-label="Question">What exactly is your level now?</td><td data-label="Why it comes first">If you do not know where to start, the first week disappears into jumping between courses</td></tr>
+<tr><td data-label="Question">How many minutes a day do you actually have?</td><td data-label="Why it comes first">Twenty minutes daily beats three hours on Friday. A plan that is not realistic stops on day four.</td></tr>
+<tr><td data-label="Question">How will you measure progress?</td><td data-label="Why it comes first">Something done, not something felt: an exercise finished, a report produced, a page built</td></tr>
 </table>
 
 <h2>How the thirty days split</h2>
 <table><tr><th>Days</th><th>Focus</th><th>The result you want</th></tr>
-<tr><td>1 to 7</td><td>The basics, plus one small daily exercise</td><td>You can do the basic thing without looking at the explanation</td></tr>
-<tr><td>8 to 21</td><td>A real small project, not an exercise</td><td>Something you can show someone: a report, a page, a file</td></tr>
-<tr><td>22 to 28</td><td>Review the weak parts and redo what you got wrong</td><td>The mistakes that kept repeating are solved</td></tr>
-<tr><td>29 and 30</td><td>Deliver or present the work</td><td>Something that actually got made, not a watch-completion certificate</td></tr>
+<tr><td data-label="Days">1 to 7</td><td data-label="Focus">The basics, plus one small daily exercise</td><td data-label="The result you want">You can do the basic thing without looking at the explanation</td></tr>
+<tr><td data-label="Days">8 to 21</td><td data-label="Focus">A real small project, not an exercise</td><td data-label="The result you want">Something you can show someone: a report, a page, a file</td></tr>
+<tr><td data-label="Days">22 to 28</td><td data-label="Focus">Review the weak parts and redo what you got wrong</td><td data-label="The result you want">The mistakes that kept repeating are solved</td></tr>
+<tr><td data-label="Days">29 and 30</td><td data-label="Focus">Deliver or present the work</td><td data-label="The result you want">Something that actually got made, not a watch-completion certificate</td></tr>
 </table>
 <div class="note"><b>The day-after rule:</b> if you miss a day, do not try to make it up by doubling the next day's work. Carry on from where you stopped. Making it up makes the next day long, and the day after that gets cancelled.</div>
 
 <h2>How to know you are actually progressing</h2>
 <table><tr><th>Check</th><th>How often</th></tr>
-<tr><td>Redo the very first exercise: faster, and without help?</td><td>End of every week</td></tr>
-<tr><td>Can you explain what you learned to a non-specialist in three minutes?</td><td>Days 14 and 28</td></tr>
-<tr><td>Is the small project moving, or standing still?</td><td>Every three days</td></tr>
+<tr><td data-label="Check">Redo the very first exercise: faster, and without help?</td><td data-label="How often">End of every week</td></tr>
+<tr><td data-label="Check">Can you explain what you learned to a non-specialist in three minutes?</td><td data-label="How often">Days 14 and 28</td></tr>
+<tr><td data-label="Check">Is the small project moving, or standing still?</td><td data-label="How often">Every three days</td></tr>
 </table>
 
 <h2>The exercises</h2>
