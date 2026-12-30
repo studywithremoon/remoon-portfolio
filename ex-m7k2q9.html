@@ -458,7 +458,7 @@ function tick(){
   S.remaining=rem; paintTimer(rem);
 }
 setInterval(tick,1000);
-function timeUp(){S.running=false;S.submitted=true;S.remaining=0;save();toast('خلص الوقت — بنعرض لك تسليمك');openSheet(true);}
+function timeUp(){S.running=false;S.submitted=true;S.remaining=0;save();paintTimer(0);toast('خلص الوقت — بنعرض لك تسليمك');openSheet(true);}
 $('pauseBtn').addEventListener('click',()=>{
   if(!S.running)return;
   S.remaining=Math.max(0,S.deadline-Date.now()); S.running=false; save();
