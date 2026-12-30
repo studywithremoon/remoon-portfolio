@@ -43,6 +43,14 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 36px;colo
 footer a{color:var(--mut)}
 @media(max-width:520px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap}}
 @media(max-width:380px){h1{font-size:23px}.lede{font-size:15px}table{font-size:12.5px}th,td{padding:5px 6px}}
+@media(max-width:520px){
+table{display:block;overflow-x:visible;white-space:normal;border:0;margin:14px 0}
+table tr:first-child{display:none}
+table tr{display:block;border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:10px 12px;background:var(--card)}
+table td{display:block;border:0;padding:3px 0;white-space:normal;text-align:start;font-size:14.5px;line-height:1.65}
+table td:first-child{color:var(--acc);font-weight:700;font-size:15px;margin-bottom:2px}
+table td[data-label]:not(:first-child)::before{content:attr(data-label) ": ";color:var(--mut);font-weight:400;font-size:13px}
+}
 </style>
 <link rel="stylesheet" href="/protect.css?v=7">
 <meta property="og:image" content="https://remoon.is-a.dev/ra-k7f3q9/og-cover.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -57,28 +65,28 @@ footer a{color:var(--mut)}
 
 <h2>The fields an invoice cannot do without</h2>
 <table><tr><th>Field</th><th>Why it matters</th></tr>
-<tr><td>Your name, and how to pay</td><td>With no payment method written down, the client has to ask, and the asking takes a week</td></tr>
-<tr><td>Invoice number and date</td><td>So both sides find the same document when a payment is disputed</td></tr>
-<tr><td>What was delivered, in one line</td><td>It ties the money to work the client already approved</td></tr>
-<tr><td>The amount and currency, and what it includes</td><td>It stops "I thought the revisions were included" after the work is finished</td></tr>
-<tr><td>A due date written as a date</td><td>"Payable within 30 days" is a rule; "due 12 January" is a date someone can act on</td></tr>
+<tr><td data-label="Field">Your name, and how to pay</td><td data-label="Why it matters">With no payment method written down, the client has to ask, and the asking takes a week</td></tr>
+<tr><td data-label="Field">Invoice number and date</td><td data-label="Why it matters">So both sides find the same document when a payment is disputed</td></tr>
+<tr><td data-label="Field">What was delivered, in one line</td><td data-label="Why it matters">It ties the money to work the client already approved</td></tr>
+<tr><td data-label="Field">The amount and currency, and what it includes</td><td data-label="Why it matters">It stops "I thought the revisions were included" after the work is finished</td></tr>
+<tr><td data-label="Field">A due date written as a date</td><td data-label="Why it matters">"Payable within 30 days" is a rule; "due 12 January" is a date someone can act on</td></tr>
 </table>
 
 <h2>Payment terms, and who carries the risk</h2>
 <table><tr><th>Term</th><th>What it means for you</th></tr>
-<tr><td>Payment on delivery</td><td>The best option for small work with a new client: you carry almost no risk</td></tr>
-<tr><td>Half up front, half on delivery</td><td>The standard for a project longer than a week; the first half covers your time if the client disappears</td></tr>
-<tr><td>Payment after 14 or 30 days</td><td>Normal with companies, but you are lending them your work for that period, so agree it before you start</td></tr>
+<tr><td data-label="Term">Payment on delivery</td><td data-label="What it means for you">The best option for small work with a new client: you carry almost no risk</td></tr>
+<tr><td data-label="Term">Half up front, half on delivery</td><td data-label="What it means for you">The standard for a project longer than a week; the first half covers your time if the client disappears</td></tr>
+<tr><td data-label="Term">Payment after 14 or 30 days</td><td data-label="What it means for you">Normal with companies, but you are lending them your work for that period, so agree it before you start</td></tr>
 </table>
 <div class="note"><b>A firm rule:</b> do not hand over final files before the money. Send a preview, a watermarked copy or a lower-resolution version, and release the final files when payment lands. That is not suspicion of the client; it is the same rule their own suppliers work by.</div>
 
 <h2>The follow-up sequence</h2>
 <table><tr><th>When</th><th>What you send</th></tr>
-<tr><td>Day zero</td><td>The invoice, with the due date written on it</td></tr>
-<tr><td>Three days before the due date</td><td>One line: "Invoice 14 is due on the 12th. Tell me if you need anything from me so it can be processed."</td></tr>
-<tr><td>Three days after the due date</td><td>A polite reminder with the invoice number and the amount, and a question about the payment date</td></tr>
-<tr><td>Ten days after the due date</td><td>A firmer message: new work is on hold until the invoice is settled, and you need a date</td></tr>
-<tr><td>Twenty-one days after the due date</td><td>A decision point: a payment plan, or stop working with this client</td></tr>
+<tr><td data-label="When">Day zero</td><td data-label="What you send">The invoice, with the due date written on it</td></tr>
+<tr><td data-label="When">Three days before the due date</td><td data-label="What you send">One line: "Invoice 14 is due on the 12th. Tell me if you need anything from me so it can be processed."</td></tr>
+<tr><td data-label="When">Three days after the due date</td><td data-label="What you send">A polite reminder with the invoice number and the amount, and a question about the payment date</td></tr>
+<tr><td data-label="When">Ten days after the due date</td><td data-label="What you send">A firmer message: new work is on hold until the invoice is settled, and you need a date</td></tr>
+<tr><td data-label="When">Twenty-one days after the due date</td><td data-label="What you send">A decision point: a payment plan, or stop working with this client</td></tr>
 </table>
 <p>Every message is one paragraph, and none of them apologise. You are not asking a favour; you are closing a loop you opened.</p>
 
