@@ -44,3 +44,15 @@ footer a,.legal-links a{padding:8px 4px!important;margin-inline:-4px!important}
 body:has(.re-install){padding-bottom:96px!important}
 /* Below 481px pwa.js puts the pill in the page flow, so no extra room is needed. */
 @media(max-width:480px){body:has(.re-install){padding-bottom:0!important}}
+
+/* 44px touch targets for the small top-bar links (WCAG 2.5.5).
+   A transparent pseudo-element grows the hit box only: the text, line box and
+   spacing stay exactly as they are, so nothing moves on screen. Horizontal
+   growth is capped at 6px because .top .r has a 20px gap and .top a sits 12px
+   from it, so two neighbouring hit boxes can never overlap. */
+.top a,.top button{position:relative}
+.top a::after,.top button::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:44px;transform:translateY(-50%)}
+/* Links inside a sentence keep their own width (no horizontal growth) so the
+   " · " separator between two of them still hits neither link. */
+.plain a{position:relative}
+.plain a::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
