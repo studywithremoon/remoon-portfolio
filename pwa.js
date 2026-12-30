@@ -79,6 +79,12 @@
         '.re-install .x::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}' +
         '.re-install .x:hover{opacity:1}' +
         'html.re-pill{padding-bottom:66px}' +
+        /* On phones the floating pill lands on top of real text (it covered the contact
+           row on /about/). Below 481px it sits in the page flow at the end instead, so it
+           can never cover a line; nothing else about it changes. */
+        '@media(max-width:480px){.re-install{position:static;inset:auto;margin:18px auto 6px;' +
+        'box-shadow:none;width:max-content;max-width:calc(100% - 28px);justify-content:center}' +
+        'html.re-pill{padding-bottom:0}}' +
         '@media print{.re-install{display:none!important}}';
       document.head.appendChild(css);
 
@@ -130,7 +136,10 @@
          screen instead of covering the last line of the page. */
       try {
         var foot = document.querySelector('footer, .ft, .footer, #foot');
-        if (foot && 'IntersectionObserver' in window) {
+        /* Phones put the pill in the flow (see the 481px media query above): it can never sit
+           on top of anything there, so it must not be hidden near the footer either. */
+        var floating = !window.matchMedia || window.matchMedia('(min-width:481px)').matches;
+        if (foot && floating && 'IntersectionObserver' in window) {
           var fio = new IntersectionObserver(function (entries) {
             entries.forEach(function (en) {
               if (!btn) return;
