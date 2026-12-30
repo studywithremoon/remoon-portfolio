@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0a1020">
+<title>إدارة الأزمات — امتحان تجريبي</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Segoe UI","Noto Kufi Arabic","Cairo",Tahoma,Arial,sans-serif;
+  background:#070b13;color:#eef2f7;line-height:1.85;
+  min-height:100vh;overflow-x:hidden;
+  padding-bottom:env(safe-area-inset-bottom)
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(58% 42% at 88% -6%, rgba(224,69,94,.32), transparent 62%),
+   radial-gradient(52% 40% at 4% 4%, rgba(45,140,255,.22), transparent 60%),
+   radial-gradient(70% 46% at 50% 108%, rgba(245,196,81,.16), transparent 66%),
+   linear-gradient(180deg,#070b13 0%,#0a1020 45%,#080d18 100%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+  background-image:radial-gradient(rgba(255,255,255,.09) 1px, transparent 1px);
+  background-size:26px 26px;
+  mask-image:radial-gradient(80% 60% at 50% 0%, #000 0%, transparent 78%);
+  -webkit-mask-image:radial-gradient(80% 60% at 50% 0%, #000 0%, transparent 78%);
+}
+.wrap{width:100%;max-width:760px;margin:0 auto;padding:0 14px}
+
+/* ===== top bar ===== */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:rgba(8,12,20,.82);
+  border-bottom:1px solid rgba(255,255,255,.08);
+  padding:10px 0 9px;
+}
+.toprow{display:flex;align-items:center;gap:10px}
+.brand{display:flex;flex-direction:column;gap:1px;min-width:0}
+.brand b{font-size:14px;letter-spacing:.2px;font-weight:700}
+.brand span{font-size:10.5px;color:#8ea0b8;letter-spacing:.3px}
+.timer{
+  margin-inline-start:auto;display:flex;align-items:center;gap:7px;
+  padding:7px 12px;border-radius:14px;
+  background:linear-gradient(135deg,rgba(245,196,81,.16),rgba(224,69,94,.14));
+  border:1px solid rgba(245,196,81,.42);
+  font-variant-numeric:tabular-nums;font-weight:700;font-size:15px;color:#ffd980;
+  box-shadow:0 0 22px rgba(245,196,81,.12)
+}
+.timer.warn{border-color:rgba(224,69,94,.75);color:#ff9aa8;box-shadow:0 0 22px rgba(224,69,94,.25);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.62}}
+.timer small{font-size:9.5px;color:#b9a06a;font-weight:600;letter-spacing:.4px}
+.iconbtn{
+  width:36px;height:36px;flex:0 0 auto;display:grid;place-items:center;
+  border-radius:12px;border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.05);color:#dfe8f3;font-size:14px;cursor:pointer;
+  transition:.18s
+}
+.iconbtn:active{transform:scale(.94);background:rgba(255,255,255,.12)}
+.prog{margin-top:9px;height:6px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.prog i{display:block;height:100%;width:0%;border-radius:99px;
+  background:linear-gradient(90deg,#2d8cff,#39e0b0 45%,#f5c451);
+  box-shadow:0 0 14px rgba(57,224,176,.5);transition:width .45s ease}
+.meta{display:flex;justify-content:space-between;margin-top:6px;font-size:10.5px;color:#93a4bb}
+.meta b{color:#dfe8f3;font-weight:700}
+
+/* ===== start screen ===== */
+.hero{padding:34px 0 8px;text-align:center}
+.ring{
+  width:104px;height:104px;margin:0 auto 18px;border-radius:50%;position:relative;
+  background:conic-gradient(from 210deg,#f5c451,#e0455e 40%,#2d8cff 72%,#f5c451);
+  padding:2px;animation:spin 18s linear infinite
+}
+.ring i{position:absolute;inset:2px;border-radius:50%;background:#080d18;display:grid;place-items:center;
+  font-size:30px;font-style:normal}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{font-size:26px;line-height:1.45;margin:0 0 8px;font-weight:800;letter-spacing:-.2px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#f5c451,#ff8a5c 55%,#e0455e);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#9fb0c6;font-size:13.5px;margin:0 auto;max-width:440px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0 16px}
+.fact{
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);
+  border-radius:16px;padding:12px 8px;text-align:center
+}
+.fact b{display:block;font-size:18px;color:#fff;font-variant-numeric:tabular-nums}
+.fact span{font-size:10.5px;color:#93a4bb}
+.rules{
+  text-align:right;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);
+  border-radius:18px;padding:14px 16px;margin:0 0 18px
+}
+.rules h3{margin:0 0 8px;font-size:13px;color:#f5c451;font-weight:700}
+.rules ul{margin:0;padding-inline-start:16px;color:#b9c6d6;font-size:12.5px}
+.rules li{margin-bottom:5px}
+.cta{
+  display:block;width:100%;border:0;cursor:pointer;
+  padding:16px 20px;border-radius:18px;font-family:inherit;
+  font-size:16px;font-weight:800;color:#0a0f18;letter-spacing:.2px;
+  background:linear-gradient(135deg,#ffd980,#f5c451 40%,#ff9a5c);
+  box-shadow:0 12px 32px rgba(245,196,81,.28),inset 0 1px 0 rgba(255,255,255,.5);
+  transition:.18s
+}
+.cta:active{transform:translateY(2px) scale(.99);box-shadow:0 6px 18px rgba(245,196,81,.24)}
+.cta.ghost{background:rgba(255,255,255,.07);color:#e7eef7;border:1px solid rgba(255,255,255,.16);box-shadow:none;font-weight:700}
+.hint{text-align:center;font-size:11px;color:#7e8fa6;margin:10px 0 0}
+
+/* ===== questions ===== */
+.sec{margin:22px 0 0}
+.sechead{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.sechead .dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#f5c451,#e0455e);
+  box-shadow:0 0 12px rgba(245,196,81,.7)}
+.sechead h2{font-size:15px;margin:0;font-weight:800;letter-spacing:.2px}
+.sechead .mk{margin-inline-start:auto;font-size:11px;color:#0a0f18;font-weight:800;
+  background:linear-gradient(135deg,#ffd980,#f5c451);padding:3px 10px;border-radius:99px}
+.q{
+  background:linear-gradient(180deg,rgba(255,255,255,.062),rgba(255,255,255,.028));
+  border:1px solid rgba(255,255,255,.1);border-radius:20px;
+  padding:15px 15px 13px;margin-bottom:12px;position:relative;overflow:hidden;
+  transition:border-color .25s
+}
+.q::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,#f5c451,#e0455e);opacity:.75}
+.q.done{border-color:rgba(57,224,176,.45)}
+.q.done::before{background:linear-gradient(180deg,#39e0b0,#2d8cff)}
+.qh{display:flex;gap:9px;align-items:flex-start;margin-bottom:10px}
+.qn{flex:0 0 auto;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;
+  font-size:12px;font-weight:800;color:#0a0f18;background:linear-gradient(135deg,#ffd980,#f5c451);
+  font-variant-numeric:tabular-nums}
+.qtx{font-size:14px;font-weight:600;line-height:1.8;flex:1}
+.qm{flex:0 0 auto;font-size:10px;color:#93a4bb;border:1px solid rgba(255,255,255,.14);
+  border-radius:99px;padding:2px 8px;white-space:nowrap}
+textarea{
+  width:100%;min-height:118px;resize:vertical;font-family:inherit;font-size:13.5px;line-height:1.9;
+  color:#eef2f7;background:rgba(4,8,14,.55);border:1px solid rgba(255,255,255,.13);
+  border-radius:14px;padding:12px 13px;outline:none;transition:.2s
+}
+textarea::placeholder{color:#5f7189}
+textarea:focus{border-color:rgba(245,196,81,.6);box-shadow:0 0 0 3px rgba(245,196,81,.12)}
+.qfoot{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.wc{font-size:10.5px;color:#8ea0b8;font-variant-numeric:tabular-nums}
+.wc b{color:#f5c451}
+.mini{
+  margin-inline-start:auto;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);
+  color:#dfe8f3;font-family:inherit;font-size:11.5px;font-weight:700;padding:6px 11px;border-radius:11px;cursor:pointer;
+  transition:.18s
+}
+.mini:active{transform:scale(.96)}
+.mini.on{background:rgba(245,196,81,.16);border-color:rgba(245,196,81,.5);color:#ffd980}
+.model{
+  display:none;margin-top:10px;border-radius:15px;padding:12px 13px;
+  background:linear-gradient(180deg,rgba(45,140,255,.12),rgba(57,224,176,.07));
+  border:1px dashed rgba(57,224,176,.42);font-size:12.8px;color:#d5e2f0
+}
+.model.show{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.model .warn{display:block;font-size:10.5px;color:#ffd980;font-weight:700;margin-bottom:7px;
+  padding-bottom:7px;border-bottom:1px dashed rgba(255,255,255,.14)}
+.model p{margin:0 0 8px}
+.model p:last-child{margin:0}
+.model b{color:#fff}
+
+/* true/false */
+.tfopts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.tfb{
+  font-family:inherit;font-size:14px;font-weight:800;padding:12px;border-radius:14px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#dfe8f3;transition:.18s
+}
+.tfb:active{transform:scale(.97)}
+.tfb.sel-true{background:linear-gradient(135deg,rgba(57,224,176,.28),rgba(45,140,255,.18));border-color:#39e0b0;color:#d6fff2}
+.tfb.sel-false{background:linear-gradient(135deg,rgba(224,69,94,.3),rgba(255,138,92,.18));border-color:#e0455e;color:#ffe0e4}
+.tfres{margin-top:9px;font-size:12.3px;border-radius:13px;padding:9px 11px;display:none}
+.tfres.show{display:block;animation:fade .28s ease}
+.tfres.ok{background:rgba(57,224,176,.13);border:1px solid rgba(57,224,176,.4);color:#c9ffef}
+.tfres.no{background:rgba(224,69,94,.14);border:1px solid rgba(224,69,94,.42);color:#ffd9de}
+.tfres b{display:block;margin-bottom:3px;font-size:12.8px}
+.q.tfcard{padding-bottom:14px}
+
+/* footer + action bar */
+.actions{margin:20px 0 0;display:grid;gap:9px}
+.foot{
+  text-align:center;font-size:10.5px;color:#5f7189;padding:26px 0 30px;letter-spacing:.3px
+}
+.foot b{color:#8ea0b8;font-weight:600}
+
+/* modal */
+.veil{position:fixed;inset:0;z-index:90;background:rgba(4,7,12,.82);backdrop-filter:blur(8px);
+  display:none;align-items:flex-end;justify-content:center;padding:0}
+.veil.show{display:flex;animation:fade .2s ease}
+.sheet{
+  width:100%;max-width:760px;max-height:92vh;overflow:auto;background:#0c1220;
+  border:1px solid rgba(255,255,255,.13);border-radius:24px 24px 0 0;
+  padding:18px 16px calc(20px + env(safe-area-inset-bottom));
+  box-shadow:0 -20px 60px rgba(0,0,0,.6)
+}
+.sheet h2{margin:0 0 4px;font-size:19px}
+.sheet .sum{color:#9fb0c6;font-size:12.5px;margin:0 0 14px}
+.score{
+  display:flex;align-items:center;gap:14px;border-radius:18px;padding:14px;
+  background:linear-gradient(135deg,rgba(245,196,81,.16),rgba(224,69,94,.12));
+  border:1px solid rgba(245,196,81,.4);margin-bottom:14px
+}
+.score .big{font-size:26px;font-weight:800;color:#ffd980;font-variant-numeric:tabular-nums;line-height:1}
+.score div span{display:block;font-size:11px;color:#c2cfdf}
+.list{margin:0 0 14px;padding:0;list-style:none}
+.list li{display:flex;gap:8px;align-items:center;font-size:12.5px;padding:8px 10px;border-radius:11px;
+  background:rgba(255,255,255,.035);margin-bottom:6px;border:1px solid rgba(255,255,255,.07)}
+.list li .st{margin-inline-start:auto;font-size:10.5px;font-weight:700;white-space:nowrap}
+.list li.ok .st{color:#39e0b0}
+.list li.miss .st{color:#ff9aa8}
+.list li.miss{border-color:rgba(224,69,94,.28)}
+.paused{position:fixed;inset:0;z-index:95;background:rgba(4,7,12,.94);display:none;
+  place-items:center;text-align:center;padding:24px}
+.paused.show{display:grid}
+.paused h2{font-size:20px;margin:0 0 6px}
+.paused p{color:#9fb0c6;font-size:13px;margin:0 0 18px}
+.toast{
+  position:fixed;bottom:18px;inset-inline:0;margin:auto;width:max-content;max-width:88%;
+  background:#12213a;border:1px solid rgba(57,224,176,.5);color:#d6fff2;font-size:12.5px;
+  padding:10px 16px;border-radius:99px;z-index:120;opacity:0;transform:translateY(12px);
+  transition:.28s;pointer-events:none;font-weight:600
+}
+.toast.show{opacity:1;transform:none}
+@media (max-width:400px){
+  h1{font-size:23px}
+  .qtx{font-size:13.5px}
+  .facts{gap:6px}
+  .fact b{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="toprow">
+      <div class="brand"><b>إدارة الأزمات</b><span>امتحان تجريبي</span></div>
+      <div class="timer" id="timer" hidden><span id="tval">02:00:00</span></div>
+      <button class="iconbtn" id="pauseBtn" hidden title="وقف مؤقت" aria-label="وقف مؤقت">⏸</button>
+    </div>
+    <div class="prog" id="progWrap" hidden><i id="progBar"></i></div>
+    <div class="meta" id="metaRow" hidden><span>تمت الإجابة على <b id="ansCount">0</b> من <b>17</b></span><span>فاضل <b id="leftCount">17</b></span></div>
+  </div>
+</div>
+<div class="wrap">
+  <section id="startScreen">
+    <div class="hero">
+      <div class="ring"><i>📝</i></div>
+      <h1>امتحان <em>إدارة الأزمات</em></h1>
+      <p class="sub">امتحان تجريبي كامل بنفس توزيع الدرجات، بتصحيح فوري للصح والخطأ وإجابات نموذجية لكل سؤال مقالي.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>60</b><span>درجة</span></div>
+      <div class="fact"><b>2</b><span>ساعة</span></div>
+      <div class="fact"><b>17</b><span>سؤال</span></div>
+    </div>
+    <div class="rules">
+      <h3>قبل ما تبدأ</h3>
+      <ul>
+        <li>المؤقت بيبدأ أول ما تدوس «ابدأ الامتحان»، ولو قفلت الصفحة بيرجع من نفس الوقت.</li>
+        <li>إجاباتك بتتحفظ لوحدها على الجهاز، تقدر تقفل وترجع.</li>
+        <li>الإجابة النموذجية مخفية تحت كل سؤال — افتحها بعد ما تجاوب.</li>
+        <li>في الآخر اضغط «سلّم الامتحان» تشوف اللي جاوبته واللي فاضل وتحمّل إجاباتك.</li>
+      </ul>
+    </div>
+    <button class="cta" id="startBtn">ابدأ الامتحان</button>
+    <p class="hint">الوقت ٢:٠٠ — بالتوفيق</p>
+  </section>
+  <section id="exam" hidden>
+    <div id="qwrap"></div>
+    <div class="actions">
+      <button class="cta" id="submitBtn">سلّم الامتحان</button>
+      <button class="cta ghost" id="resetTop">امتحن تاني من الأول</button>
+    </div>
+  </section>
+  <div class="foot">© 2026 <b>Remoon Esam</b> — جميع الحقوق محفوظة</div>
+</div>
+
+<div class="veil" id="veil"><div class="sheet" id="sheet"></div></div>
+<div class="paused" id="pausedBox">
+  <div>
+    <h2>الامتحان متوقف</h2>
+    <p>المؤقت واقف. رجّع تركيزك وكمّل من نفس المكان.</p>
+    <button class="cta" id="resumeBtn" style="min-width:220px">كمّل الامتحان</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const MODEL_NOTE = 'إجابة نموذجية مقترحة — راجعها على مذكرتك';
+const DATA = [
+ {title:'السؤال الأول', marks:20, items:[
+  {id:'q1a', type:'essay', marks:5, text:'عرّف كلاً من: (الأزمة - الأزمة التنظيمية).',
+   model:`<p><b>الأزمة:</b> حالة أو حدث مفاجئ غير متوقع يحدث خللاً في المقومات الرئيسة للنظام، ويشكل تهديداً صريحاً وواضحاً لبقاء المنظمة أو النظام نفسه، ويحدث في ظل ضغط وقت شديد وعدم تأكد وغموض في الأسباب والنتائج، ويستلزم قرارات سريعة وحاسمة لا تكفي معها الإجراءات الروتينية المعتادة.</p>
+<p>عناصرها الأساسية: المفاجأة (وقوعها دون سابق إنذار) - التهديد الجسيم للأهداف والقيم والبقاء - ضغط الوقت - الغموض وعدم التأكد - الحاجة إلى قرارات غير تقليدية.</p>
+<p><b>الأزمة التنظيمية:</b> حالة أو حدث مفاجئ غير متوقع داخل المنظمة أو في بيئتها الخارجية، يكون له آثار سلبية على أدائها ومواردها وسمعتها وثقة أصحاب المصالح فيها، ويُربك السلوك المعتاد لمنظومة العمل ويُخرجها عن مسارها الطبيعي، ويحتاج تدخلاً سريعاً وقوياً من الإدارة العليا. وقد تكون في الوقت نفسه نقطة تحول، فتفتح أمام المنظمة فرصاً للتغيير والتطوير إذا أُديرت بذكاء.</p>`},
+  {id:'q1b', type:'essay', marks:5, text:'اذكر الأسباب الرئيسية لحدوث الأزمات التنظيمية.',
+   model:`<p><b>أولاً: أسباب داخلية</b></p>
+<p>1. الأخطاء الإدارية والتنظيمية: ضعف الهيكل، تداخل الصلاحيات، غياب المساءلة، القرارات المتسرّعة أو المركزية المفرطة.<br>2. ضعف الاتصال ونظم المعلومات، فيصل القرار ناقصاً أو متأخراً.<br>3. نقص الكفاءات وعدم التدريب وغياب ثقافة الأزمة والإنذار المبكر.<br>4. مشكلات مالية: سيولة، مديونية، سوء تخصيص موارد.<br>5. الصراعات الداخلية بين الإدارات أو الأفراد وتغليب المصالح الشخصية.<br>6. إهمال الصيانة ومعايير السلامة والجودة.<br>7. الفساد وسوء الاستخدام وتضارب المصالح.<br>8. غياب التخطيط الاستراتيجي وعدم تحديث الخطط.</p>
+<p><b>ثانياً: أسباب خارجية</b></p>
+<p>1. تغيرات اقتصادية: تضخم، ارتفاع الفائدة، تقلبات أسعار الصرف، أزمات مالية عالمية.<br>2. تغيرات سياسية وقانونية وتشريعية.<br>3. تطورات تكنولوجية سريعة تجعل المنتج أو الأسلوب قديماً.<br>4. المنافسة الشديدة وظهور بدائل أرخص أو أفضل.<br>5. تغيرات اجتماعية وثقافية في أذواق المستهلكين.<br>6. كوارث طبيعية وأزمات صحية وأوبئة.<br>7. ضغوط جماعات المصالح والإعلام والرأي العام.</p>
+<p>والغالب أن الأزمة لا تنشأ من سبب واحد، بل من تراكم مشكلات صغيرة أُهملت حتى انفجرت.</p>`},
+  {id:'q1c', type:'essay', marks:10, text:'اشرح بالتفصيل مقومات التخطيط في ظل الأزمات.',
+   model:`<p>1. <b>دعم الإدارة العليا والتزامها:</b> التخطيط للأزمات لا ينجح إلا بقرار ومتابعة من القمة، وباعتماد ميزانية وموارد له.</p>
+<p>2. <b>تحديد الأهداف وتوقع السيناريوهات:</b> تصور أسوأ الاحتمالات ووضع سيناريوهات بديلة لكل احتمال، وتحديد نقاط القرار مسبقاً.</p>
+<p>3. <b>فريق إدارة أزمات:</b> فريق صغير مرن بصلاحيات واضحة، ومركز عمليات (غرفة أزمات) مجهّز بمكان بديل، وقائد واحد معروف.</p>
+<p>4. <b>نظم معلومات وإنذار مبكر:</b> قاعدة بيانات ومؤشرات إنذار مبكر ومصادر معلومات موثوقة، لأن القرار في الأزمة قرار في ظل معلومات ناقصة.</p>
+<p>5. <b>حصر الموارد:</b> البشرية والمالية والتقنية، وتحديد احتياطي وبدائل للموردين والأنظمة الحيوية.</p>
+<p>6. <b>خطة استمرارية العمل:</b> كيف تستمر الخدمة الأساسية أثناء الأزمة، وترتيب أولويات الإنفاق والخدمات.</p>
+<p>7. <b>خطة الاتصال وإدارة المعلومات:</b> متحدث رسمي واحد، رسائل جاهزة، شفافية مع العاملين والجمهور والإعلام، وعدم ترك فراغ إعلامي يملأه الشك.</p>
+<p>8. <b>التدريب والمحاكاة:</b> تجارب ميدانية دورية على السيناريوهات، وتحديث الخطة بعد كل تجربة أو أزمة حقيقية.</p>
+<p>9. <b>المرونة واللامركزية:</b> تفويض صلاحيات اتخاذ القرار في المستويات الأدنى وقت الأزمة، حتى لا يتوقف القرار على شخص واحد.</p>
+<p>10. <b>التنسيق الخارجي:</b> علاقات مسبقة مع الجهات الرسمية والدفاع المدني والموردين والشركاء.</p>
+<p>11. <b>التقييم والتغذية الراجعة:</b> مراجعة الأداء بعد الأزمة واستخلاص الدروس وتحويلها إلى تعديلات فعلية في الخطة.</p>`}
+ ]},
+ {title:'السؤال الثاني', marks:15, items:[
+  {id:'q2a', type:'essay', marks:10, text:'وضّح الفرق بين الطرق التقليدية وغير التقليدية للتعامل مع الأزمات.',
+   model:`<p><b>أولاً: الطرق التقليدية</b></p>
+<p>1. <b>التوقيت:</b> رد فعل بعد وقوع الأزمة، لا استعداد قبلها.<br>2. <b>القرار:</b> مركزي تماماً في الإدارة العليا، بطيء، يعتمد على الخبرة الشخصية والحدس.<br>3. <b>الأسلوب:</b> معالجة الأعراض لا الأسباب، حلول جزئية ومسكّنات مؤقتة.<br>4. <b>المعلومات:</b> محدودة، تُجمع ببطء، وكثيراً ما تُكتم وتُحجب عن العاملين والجمهور.<br>5. <b>المشاركة:</b> الإدارة وحدها تتعامل، دون فرق متخصصة أو استعانة بخبراء خارجيين.<br>6. <b>النظرة للأزمة:</b> كارثة يجب احتواؤها بأقل خسائر ممكنة، لا فرصة للتعلّم.<br>7. <b>النتيجة:</b> استجابة متأخرة، خسائر أكبر، وتكرار الأزمة نفسها.</p>
+<p><b>ثانياً: الطرق غير التقليدية (الحديثة)</b></p>
+<p>1. <b>التوقيت:</b> استباقية، تعتمد على الإنذار المبكر وتحليل المخاطر قبل وقوع الأزمة.<br>2. <b>القرار:</b> تفويض ولامركزية ومرونة، مع فرق عمل تتحرك بسرعة في إطار خطة معتمدة.<br>3. <b>الأسلوب:</b> معالجة الأسباب الجذرية، بمنهج علمي ونظم دعم قرار وتفكير استراتيجي.<br>4. <b>المعلومات:</b> نظام معلومات فعّال، وشفافية واتصال مفتوح مع العاملين والجمهور والإعلام.<br>5. <b>المشاركة:</b> مشاركة كل المستويات والاستعانة بخبراء ومتخصصين وجماعات المصالح.<br>6. <b>النظرة للأزمة:</b> نقطة تحول وفرصة للتطوير والتعلّم التنظيمي.<br>7. <b>النتيجة:</b> استجابة أسرع، خسائر أقل، وبناء قدرات تمنع تكرار الأزمة.</p>
+<p><b>خلاصة المقارنة:</b> الفرق الجوهري في التوقيت (بعد الأزمة أم قبلها)، وفي مركزية القرار، وفي التعامل مع السبب أم العَرَض، وفي الانفتاح أو الكتمان.</p>`},
+  {id:'q2b', type:'essay', marks:5, text:'وضّح مفهوم العصف الذهني مع ذكر أهم قواعده.',
+   model:`<p><b>المفهوم:</b> العصف الذهني أسلوب جماعي لتوليد أكبر عدد ممكن من الأفكار والحلول البديلة لمشكلة أو أزمة، يعتمد على إطلاق التفكير بحرية دون نقد أو تقييم في مرحلة التوليد، ثم فرز الأفكار وتقييمها في مرحلة تالية واختيار أنسبها. وهو من أهم أدوات إدارة الأزمات لأنه يفتح بدائل لم تكن مطروحة ويحرّر الفريق من التفكير النمطي تحت ضغط الوقت.</p>
+<p><b>أهم القواعد:</b></p>
+<p>1. تأجيل الحكم: ممنوع نقد أي فكرة أثناء التوليد.<br>2. حرية التفكير: كل الأفكار مسموحة، حتى الجريئة أو الغريبة.<br>3. الكم قبل الكيف: كلما زاد عدد الأفكار زاد احتمال وجود الفكرة الجيدة.<br>4. البناء على أفكار الآخرين وتطويرها.<br>5. عدم الخوف من الخطأ أو السخرية من صاحب الفكرة.<br>6. تسجيل كل الأفكار كتابةً أو تسجيلاً صوتياً دون حذف.<br>7. مجموعة صغيرة متنوعة (٥–١٠ أفراد) من تخصصات مختلفة.<br>8. قائد يدير الجلسة ويحافظ على القواعد، ومقرر يسجّل.<br>9. تحديد وقت للجلسة (١٥–٣٠ دقيقة) ثم مرحلة تقييم منفصلة لفرز الأفكار واختيار القابل للتطبيق.</p>`}
+ ]},
+ {title:'السؤال الثالث', marks:15, items:[
+  {id:'q3a', type:'essay', marks:10, text:'تكلّم بالتفصيل عن الأزمة المالية العالمية (أزمة الرهن العقاري).',
+   model:`<p><b>أولاً: الرهن العقاري:</b> قرض يمنحه البنك للمشتري بضمان العقار نفسه؛ فإذا تعثّر العميل عن السداد يحق للبنك الحجز على الوحدة وبيعها. فالرهن ليس ديناً عادياً، بل دين مربوط بأصل عقاري.</p>
+<p><b>ثانياً: السلسلة التي صنعت الأزمة</b></p>
+<p>1. بعد 2001 خفّض الفيدرالي الفائدة إلى مستويات منخفضة جداً، فصارت السيولة رخيصة والقروض سهلة.<br>2. البنوك توسّعت في الإقراض دون تحقق كافٍ من قدرة العميل على السداد (قروض عالية المخاطر / NINJA: بلا دخل موثّق ولا أصول ولا مقدّم).<br>3. كثير من القروض بفائدة متغيرة: مغرية في أول سنتين ثم ترتفع.<br>4. <b>التوريق:</b> حزمت البنوك هذه القروض في أوراق مالية (MBS وCDO) وبيعتها لبنوك ومستثمرين في العالم، فانتقل الخطر من المُقرض إلى النظام المالي كله.<br>5. طلب متزايد على العقارات رفع أسعارها، فارتفعت معها قيمة الضمانات وشجعت إقراضاً أوسع، فتكوّنت فقاعة.<br>6. بين 2004 و2006 رُفعت الفائدة، فارتفعت أقساط القروض المتغيرة، فتعثّر المقترضون.<br>7. تزايد الحجز على العقارات وبيعها، فانهارت الأسعار، فصارت الضمانات أقل من قيمة القروض.<br>8. فقدت أوراق MBS قيمتها، وتجمّد الائتمان بين البنوك لعدم الثقة، وسقطت مؤسسات كبرى: إنقاذ Bear Stearns، ثم إفلاس Lehman Brothers في سبتمبر 2008، وإنقاذ AIG وFannie Mae وFreddie Mac.<br>9. انتقلت الأزمة إلى الاقتصاد الحقيقي: ركود عالمي، بطالة، انخفاض التجارة، ثم أزمة ديون أوروبية 2010.</p>
+<p><b>ثالثاً: الأسباب الحاكمة:</b> فائدة منخفضة وسيولة زائدة، إقراض بلا ضوابط، توريق ينقل الخطر ويخفيه، تقييمات ائتمانية مضللة، عمولات الوسطاء التي تدفعهم للكم لا للجودة، وضعف الرقابة والشفافية.</p>
+<p><b>رابعاً: الآثار والدروس:</b> خسائر فادحة في الثروات والوظائف، تدخل حكومي ضخم (TARP) وتأميم جزئي، ثم تشديد رقابي (بازل 3، كفاية رأس المال، اختبارات التحمل). والدرس الأهم: الأزمة المالية ليست حدثاً مفاجئاً بلا مقدمات، بل تراكم مخاطر أُهملت حتى انفجرت، والإنذار المبكر والرقابة والشفافية هي خط الدفاع الأول.</p>`},
+  {id:'q3b', type:'essay', marks:5, text:'عرّف كلاً من: (مفهوم الصراع – إدارة الصراعات التنظيمية).',
+   model:`<p><b>مفهوم الصراع:</b> حالة تعارض أو تصادم في المصالح أو الأهداف أو القيم أو الإدراكات بين فردين أو جماعتين أو أكثر داخل المنظمة أو بينها وبين بيئتها، ينشأ عادة من تعارض الحاجات وتحدُّد الموارد والفرص، أو من اختلاف الأهداف والتفسيرات وضعف الاتصال. والصراع ليس شراً مطلقاً: قد يكون <b>بنّاءً</b> يدفع للتغيير ويولّد أفكاراً جديدة، أو <b>هدّاماً</b> يستهلك الطاقة ويُضعف الأداء، وإذا أُهمل تصاعد حتى صار أزمة.</p>
+<p><b>إدارة الصراعات التنظيمية:</b> مجموعة السياسات والأساليب التي تتبعها المنظمة للتعامل مع الصراع وتوجيهه في مسار بنّاء يخدم الأهداف، لا القضاء عليه بالضرورة. وتشمل: تحديد أسباب الصراع وأطرافه، وتحليل القوة والمصالح، وفتح قنوات اتصال وتفاوض، ووضع قواعد واضحة للصلاحيات والمسؤوليات، واستخدام أساليب معروفة: التجنب، التسوية، الإلزام/القوة، التعاون وحل المشكلة، والإدماج والتهدئة. والهدف تحويل الصراع من تهديد إلى طاقة تطوير، ومنع تصاعده إلى أزمة.</p>`}
+ ]},
+ {title:'السؤال الرابع', marks:10, tf:true, note:'ضع علامة صح أمام العبارة الصحيحة وعلامة خطأ أمام العبارة الخاطئة:', items:[
+  {id:'t1', text:'الأزمة هي حدوث خلل مفاجئ يؤثر على المقومات الرقمية للنظم ويشكل تهديدًا صريحًا وواضحًا لبقاء المنظمة أو النظام نفسه.', ans:false, why:'التعريف الصحيح «المقومات الرئيسة» لا «الرقمية». الرقمية كلمة مبدّلة تُفقد التعريف معناه.'},
+  {id:'t2', text:'الأزمة التنظيمية هي عبارة عن حالة أو حدث مفاجئ غير متوقع يكون له آثار سلبية على المنظمة.', ans:true, why:'تعريف صحيح ومطابق: حدث مفاجئ غير متوقع بآثار سلبية على المنظمة.'},
+  {id:'t3', text:'مصطلح الحادث هو مصطلح يعني وجود خلل يؤثر تأثيرًا ماديًا على النظام المتكامل مثل ذلك المصنع كله أو المنظمة أو الصناعة.', ans:false, why:'هذا وصف الكارثة/الأزمة الشاملة. الحادث أمر فجائي ينقضي أثره فور وقوعه ولا يمتد للنظام المتكامل.'},
+  {id:'t4', text:'من أبرز ملامح الأزمة أنها تسبب في بدايتها درجة عالية من التوتر مما يقلل من إمكانية التعامل معها بسرعة.', ans:true, why:'من خصائص الأزمة: التوتر والهلع في بدايتها يضعف سرعة رد الفعل ويقلل جودة القرار.'},
+  {id:'t5', text:'تعبر المشكلة عن وجود خلل رئيسي يؤدي إلى وجود حالة غير مرغوب فيها تحتاج إلى جهد كبير ومنظم للتعامل معها.', ans:true, why:'المشكلة خلل/صعوبة تعوق الأهداف وتنتج حالة غير مرغوب فيها، وتحتاج جهداً منظماً، وقد تتحول إلى أزمة إذا أُهملت.'},
+  {id:'t6', text:'الكارثة هي تغيير مفاجئ يكون له آثار مدمرة، مما ينتج عنه تغيرات ونتائج سلبية تفقد النظام توازنه، والكارثة في مجملها تعد سببًا للأزمة.', ans:true, why:'صحيح: الكارثة تغيير مفاجئ مدمّر، وهي في ذاتها ليست أزمة بالضرورة لكنها سبب من أسبابها.'},
+  {id:'t7', text:'الظهور المفاجئ وغير المتوقع للأزمة يؤدي إلى درجة عالية من الشك في البدائل المطروحة لمواجهة الأحداث المضطربة.', ans:true, why:'المفاجأة تُنتج غموضاً وشكاً في البدائل، فتضعف قدرة القرار على الاختيار السريع.'},
+  {id:'t8', text:'من أهم التصنيفات الشائعة للأزمات الأزمات حسب المستوى.', ans:true, why:'صحيح: تُصنَّف الأزمات حسب المستوى (جزئية/تنظيمية/وطنية/دولية)، وحسب الطبيعة والمصدر والسرعة.'},
+  {id:'t9', text:'إن دعم الإدارة العليا لعوامل التميز التنافسي للمنظمة يعتبر هو الأساس في تنمية القدرات التنافسية.', ans:true, why:'دعم الإدارة العليا شرط أساسي لتنمية القدرات التنافسية وبناء التميز.'},
+  {id:'t10', text:'يجب أن تكون الأهداف الاستراتيجية لمواجهة المنافسين محددة تحديدًا دقيقًا ومعلنة لكافة العاملين بالمنظمة.', ans:true, why:'الأهداف الاستراتيجية تُصاغ محددة وقابلة للقياس ومعلنة للعاملين لضمان الالتزام والتنسيق.'}
+ ]}
+];
+const KEY='cm_exam_v1';
+const DUR=120*60*1000;
+const TOTAL=DATA.reduce((n,s)=>n+s.items.length,0);
+const $=id=>document.getElementById(id);
+function defState(){return{started:false,running:false,deadline:0,remaining:DUR,answers:{},tf:{},submitted:false};}
+let S=defState();
+try{const raw=localStorage.getItem(KEY); if(raw){const p=JSON.parse(raw); S=Object.assign(defState(),p);}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600);}
+
+/* ---------- render ---------- */
+let qNo=0;
+DATA.forEach((sec,si)=>{
+  const wrap=document.createElement('div'); wrap.className='sec';
+  const head=document.createElement('div'); head.className='sechead';
+  head.innerHTML='<span class="dot"></span><h2>'+sec.title+'</h2><span class="mk">'+sec.marks+' درجة</span>';
+  wrap.appendChild(head);
+  if(sec.note){const n=document.createElement('p');n.style.cssText='font-size:12.5px;color:#9fb0c6;margin:-4px 0 12px';n.textContent=sec.note;wrap.appendChild(n);}
+  sec.items.forEach(it=>{
+    qNo++;
+    const card=document.createElement('div');
+    card.className='q'+(sec.tf?' tfcard':'');
+    card.dataset.id=it.id;
+    let inner='<div class="qh"><span class="qn">'+qNo+'</span><div class="qtx">'+it.text+'</div>'+
+      (sec.tf?'':'<span class="qm">'+it.marks+' د</span>')+'</div>';
+    if(sec.tf){
+      inner+='<div class="tfopts">'+
+        '<button class="tfb" data-tf="1" data-q="'+it.id+'">✔ صح</button>'+
+        '<button class="tfb" data-tf="0" data-q="'+it.id+'">✘ خطأ</button></div>'+
+        '<div class="tfres" id="res-'+it.id+'"></div>';
+    }else{
+      inner+='<textarea id="ta-'+it.id+'" placeholder="اكتب إجابتك هنا... إجابتك بتتحفظ لوحدها"></textarea>'+
+        '<div class="qfoot"><span class="wc" id="wc-'+it.id+'">٠ كلمة</span>'+
+        '<button class="mini" data-model="'+it.id+'">الإجابة النموذجية</button></div>'+
+        '<div class="model" id="mo-'+it.id+'"><span class="warn">'+MODEL_NOTE+'</span>'+it.model+'</div>';
+    }
+    card.innerHTML=inner;
+    wrap.appendChild(card);
+  });
+  $('qwrap').appendChild(wrap);
+});
+
+/* ---------- answers ---------- */
+const tfKey={}; DATA.forEach(s=>{if(s.tf)s.items.forEach(i=>tfKey[i.id]=i);});
+function arNum(n){return String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);}
+function wc(t){const v=t.trim(); return v?v.split(/\s+/).length:0;}
+function paintWC(id){const ta=$('ta-'+id); if(!ta)return; const n=wc(ta.value); $('wc-'+id).innerHTML='<b>'+arNum(n)+'</b> كلمة';}
+function isAnswered(id){ if(tfKey[id]) return S.tf[id]!==undefined; const v=S.answers[id]; return !!(v&&v.trim()); }
+function refreshProgress(){
+  let a=0; DATA.forEach(s=>s.items.forEach(i=>{if(isAnswered(i.id))a++;}));
+  $('progBar').style.width=(a/TOTAL*100)+'%';
+  $('ansCount').textContent=arNum(a); $('leftCount').textContent=arNum(TOTAL-a);
+  document.querySelectorAll('.q').forEach(c=>{c.classList.toggle('done',isAnswered(c.dataset.id));});
+}
+$('qwrap').addEventListener('input',e=>{
+  if(e.target.tagName!=='TEXTAREA')return;
+  const id=e.target.id.slice(3);
+  S.answers[id]=e.target.value; save(); paintWC(id); refreshProgress();
+});
+$('qwrap').addEventListener('click',e=>{
+  const b=e.target.closest('[data-tf]');
+  if(b){
+    const id=b.dataset.q; if(S.tf[id]!==undefined)return;
+    const val=b.dataset.tf==='1'; S.tf[id]=val; save();
+    document.querySelectorAll('[data-q="'+id+'"]').forEach(x=>{
+      const isT=x.dataset.tf==='1';
+      x.classList.toggle('sel-true',isT&&val); x.classList.toggle('sel-false',!isT&&!val);
+    });
+    const it=tfKey[id], ok=(val===it.ans), res=$('res-'+id);
+    res.className='tfres show '+(ok?'ok':'no');
+    res.innerHTML='<b>'+(ok?'إجابة صحيحة ✔':'إجابة غير صحيحة ✘')+'</b>'+
+      (ok?'':'الإجابة الصحيحة: <b>'+(it.ans?'صح':'خطأ')+'</b> — ')+it.why;
+    refreshProgress();
+    return;
+  }
+  const m=e.target.closest('[data-model]');
+  if(m){
+    const id=m.dataset.model, box=$('mo-'+id);
+    box.classList.toggle('show'); m.classList.toggle('on',box.classList.contains('show'));
+    m.textContent=box.classList.contains('show')?'إخفاء الإجابة النموذجية':'الإجابة النموذجية';
+  }
+});
+/* restore answers */
+DATA.forEach(s=>s.items.forEach(it=>{
+  if(s.tf){ const v=S.tf[it.id]; if(v!==undefined){document.querySelectorAll('[data-q="'+it.id+'"]').forEach(x=>{const isT=x.dataset.tf==='1';x.classList.toggle('sel-true',isT&&v);x.classList.toggle('sel-false',!isT&&!v);});const res=$('res-'+it.id);const ok=(v===it.ans);res.className='tfres show '+(ok?'ok':'no');res.innerHTML='<b>'+(ok?'إجابة صحيحة ✔':'إجابة غير صحيحة ✘')+'</b>'+(ok?'':'الإجابة الصحيحة: <b>'+(it.ans?'صح':'خطأ')+'</b> — ')+it.why;} }
+  else { const ta=$('ta-'+it.id); if(ta&&S.answers[it.id]){ta.value=S.answers[it.id];} paintWC(it.id); }
+}));
+
+/* ---------- timer ---------- */
+function paintTimer(ms){
+  const t=Math.max(0,ms), h=Math.floor(t/3600000), m=Math.floor(t%3600000/60000), s=Math.floor(t%60000/1000);
+  const p=n=>String(n).padStart(2,'0');
+  $('tval').textContent=p(h)+':'+p(m)+':'+p(s);
+  $('timer').classList.toggle('warn',t<10*60000);
+}
+function tick(){
+  if(!S.started||S.submitted)return;
+  if(!S.running){return;}
+  const rem=S.deadline-Date.now();
+  if(rem<=0){paintTimer(0);timeUp();return;}
+  S.remaining=rem; paintTimer(rem);
+}
+setInterval(tick,1000);
+function timeUp(){S.running=false;S.submitted=true;S.remaining=0;save();toast('خلص الوقت — بنعرض لك تسليمك');openSheet(true);}
+$('pauseBtn').addEventListener('click',()=>{
+  if(!S.running)return;
+  S.remaining=Math.max(0,S.deadline-Date.now()); S.running=false; save();
+  $('pausedBox').classList.add('show');
+});
+$('resumeBtn').addEventListener('click',()=>{
+  $('pausedBox').classList.remove('show');
+  S.deadline=Date.now()+S.remaining; S.running=true; save(); paintTimer(S.remaining);
+});
+$('startBtn').addEventListener('click',()=>{
+  S.started=true; S.running=true; S.deadline=Date.now()+S.remaining; save();
+  $('startScreen').hidden=true; $('exam').hidden=false;
+  $('timer').hidden=false; $('pauseBtn').hidden=false; $('progWrap').hidden=false; $('metaRow').hidden=false;
+  paintTimer(S.remaining); refreshProgress(); window.scrollTo({top:0});
+});
+function showExamUI(){
+  $('startScreen').hidden=true; $('exam').hidden=false;
+  $('timer').hidden=false; $('pauseBtn').hidden=false; $('progWrap').hidden=false; $('metaRow').hidden=false;
+  refreshProgress();
+}
+
+/* ---------- submit sheet ---------- */
+function openSheet(fromTimeUp){
+  let ok=0,answered=0;
+  DATA.forEach(s=>s.items.forEach(i=>{ if(isAnswered(i.id)){answered++; if(s.tf&&S.tf[i.id]===i.ans)ok++;} }));
+  let rows='';
+  let n=0;
+  DATA.forEach(s=>s.items.forEach(i=>{n++;const a=isAnswered(i.id);
+    rows+='<li class="'+(a?'ok':'miss')+'"><span>'+arNum(n)+'. '+i.text.slice(0,54)+(i.text.length>54?'…':'')+'</span><span class="st">'+(a?'تمت ✔':'فاضي')+'</span></li>';
+  }));
+  const rem=Math.max(0,S.remaining);
+  $('sheet').innerHTML=
+   '<h2>'+(fromTimeUp?'خلص الوقت':'تسليم الامتحان')+'</h2>'+
+   '<p class="sum">جاوبت على '+arNum(answered)+' من '+arNum(TOTAL)+' سؤال'+(S.running?' · فاضل من الوقت '+$('tval').textContent:'')+'</p>'+
+   '<div class="score"><div class="big">'+arNum(ok)+'/١٠</div><div><span>درجة تقديرية للسؤال الرابع (صح/خطأ)</span><span>محسوبة على إجاباتك الحالية — راجعها على مذكرتك</span></div></div>'+
+   '<ul class="list">'+rows+'</ul>'+
+   '<div class="actions" style="margin-bottom:10px">'+
+     '<button class="cta" id="dlBtn">حمّل إجاباتي (صورة)</button>'+
+     '<button class="cta ghost" id="againBtn">امتحن تاني</button>'+
+     '<button class="cta ghost" id="closeBtn">رجوع للامتحان</button>'+
+   '</div>'+
+   '<p class="hint">الصورة بتتحفظ في صور الموبايل، فيها كل الأسئلة وإجاباتك.</p>';
+  $('veil').classList.add('show');
+  $('dlBtn').addEventListener('click',downloadPNG);
+  $('againBtn').addEventListener('click',()=>{
+    if(!confirm('هيتمسح كل اللي كتبته ونبدأ من الأول. متأكد؟'))return;
+    try{localStorage.removeItem(KEY);}catch(e){}
+    location.reload();
+  });
+  $('closeBtn').addEventListener('click',()=>$('veil').classList.remove('show'));
+}
+$('submitBtn').addEventListener('click',()=>openSheet(false));
+$('resetTop').addEventListener('click',()=>{ if(confirm('هيتمسح كل اللي كتبته ونبدأ من الأول. متأكد؟')){try{localStorage.removeItem(KEY);}catch(e){} location.reload();} });
+
+/* ---------- PNG ---------- */
+function wrapLines(ctx,text,maxW){
+  const out=[];
+  text.split('\n').forEach(par=>{
+    const words=par.split(/\s+/).filter(Boolean);
+    if(!words.length){out.push('');return;}
+    let line=words[0];
+    for(let i=1;i<words.length;i++){
+      const t=line+' '+words[i];
+      if(ctx.measureText(t).width>maxW){out.push(line);line=words[i];}else line=t;
+    }
+    out.push(line);
+  });
+  return out;
+}
+function downloadPNG(){
+  const W=1000,PAD=56,MAXW=W-PAD*2;
+  const cv=document.createElement('canvas'); const ctx=cv.getContext('2d');
+  const FQ='bold 27px "Segoe UI",Tahoma,Arial';
+  const FA='24px "Segoe UI",Tahoma,Arial';
+  const blocks=[];
+  let n=0;
+  DATA.forEach(s=>s.items.forEach(i=>{
+    n++;
+    const ans=i.type==='tf'?null:null;
+    let a='';
+    if(tfKey[i.id]){ const v=S.tf[i.id]; a=(v===undefined?'لم تُجب':(v?'صح':'خطأ')+(v===i.ans?' ✔ (صحيحة)':' ✘ (الصحيح: '+(i.ans?'صح':'خطأ')+')')); }
+    else { a=(S.answers[i.id]||'').trim()||'لم تُجب'; }
+    blocks.push({q:arNum(n)+'. '+i.text, a:a, tf:!!tfKey[i.id]});
+  }));
+  // measure
+  ctx.font=FQ; let h=190;
+  const measured=blocks.map(b=>{ const ql=wrapLines(ctx,b.q,MAXW); ctx.font=FA; const al=wrapLines(ctx,b.a,MAXW); ctx.font=FQ; return {ql,al}; });
+  measured.forEach(m=>{h+=m.ql.length*38+14+m.al.length*36+26;});
+  h+=90;
+  cv.width=W; cv.height=Math.min(16000,h);
+  const c=cv.getContext('2d');
+  c.fillStyle='#0a1020'; c.fillRect(0,0,W,cv.height);
+  const g=c.createLinearGradient(0,0,W,260); g.addColorStop(0,'#101a30'); g.addColorStop(1,'#1a1024');
+  c.fillStyle=g; c.fillRect(0,0,W,170);
+  c.direction='rtl'; c.textAlign='right'; c.textBaseline='top';
+  c.fillStyle='#ffd980'; c.font='bold 40px "Segoe UI",Tahoma,Arial';
+  c.fillText('إدارة الأزمات — إجاباتي',W-PAD,42);
+  c.fillStyle='#9fb0c6'; c.font='22px "Segoe UI",Tahoma,Arial';
+  c.fillText(new Date().toLocaleString('ar-EG'),W-PAD,100);
+  let y=200;
+  blocks.forEach((b,idx)=>{
+    const m=measured[idx];
+    c.fillStyle='rgba(255,255,255,0.05)'; c.fillRect(PAD-16,y-10,W-PAD*2+32,m.ql.length*38+m.al.length*36+34);
+    c.font=FQ; c.fillStyle='#ffffff';
+    m.ql.forEach(l=>{c.fillText(l,W-PAD,y);y+=38;});
+    y+=8; c.font=FA; c.fillStyle=b.tf?'#9fe8cf':'#cfe0f2';
+    m.al.forEach(l=>{c.fillText(l,W-PAD,y);y+=36;});
+    y+=26;
+  });
+  c.fillStyle='#5f7189'; c.font='20px "Segoe UI",Tahoma,Arial';
+  c.fillText('© 2026 Remoon Esam — جميع الحقوق محفوظة',W-PAD,cv.height-52);
+  const a=document.createElement('a');
+  a.download='اجاباتي-ادارة-الازمات.png';
+  a.href=cv.toDataURL('image/png');
+  document.body.appendChild(a); a.click(); a.remove();
+  toast('تم تحميل الصورة');
+}
+
+/* ---------- boot ---------- */
+if(S.started){
+  showExamUI();
+  if(S.submitted){paintTimer(0);}
+  else if(S.running){const rem=S.deadline-Date.now(); if(rem<=0){timeUp();}else{paintTimer(rem);}}
+  else {paintTimer(S.remaining); $('pausedBox').classList.add('show');}
+}
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden){tick();} });
+</script>
+</body>
+</html> 
