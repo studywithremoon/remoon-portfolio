@@ -43,6 +43,14 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 36px;colo
 footer a{color:var(--mut)}
 @media(max-width:520px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap}}
 @media(max-width:380px){h1{font-size:23px}.lede{font-size:15px}table{font-size:12.5px}th,td{padding:5px 6px}}
+@media(max-width:520px){
+table{display:block;overflow-x:visible;white-space:normal;border:0;margin:14px 0}
+table tr:first-child{display:none}
+table tr{display:block;border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:10px 12px;background:var(--card)}
+table td{display:block;border:0;padding:3px 0;white-space:normal;text-align:start;font-size:14.5px;line-height:1.65}
+table td:first-child{color:var(--acc);font-weight:700;font-size:15px;margin-bottom:2px}
+table td[data-label]:not(:first-child)::before{content:attr(data-label) ": ";color:var(--mut);font-weight:400;font-size:13px}
+}
 </style>
 <link rel="stylesheet" href="/protect.css?v=7">
 <meta property="og:image" content="https://remoon.is-a.dev/ra-k7f3q9/og-cover.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -57,27 +65,27 @@ footer a{color:var(--mut)}
 
 <h2>Four rules that decide the whole email</h2>
 <table><tr><th>Rule</th><th>What it means</th><th>Why</th></tr>
-<tr><td>The subject line says what you need</td><td>Not "question" and not "important". Write: "Need approval on the project A quote before Thursday".</td><td>The reader decides from the subject whether this is theirs to deal with now or later</td></tr>
-<tr><td>The ask sits in the first two lines</td><td>Start with what you want, then explain</td><td>Explanation before the ask leaves the reader hunting for "what does this person want?"</td></tr>
-<tr><td>One email, one subject</td><td>Two different questions means two emails, or two numbered questions in one</td><td>A mixed thread gets put off as a whole</td></tr>
-<tr><td>Read it aloud before you send</td><td>If you run out of breath in the middle of a sentence, cut it</td><td>A long sentence reads as nervous or rushed, not professional</td></tr>
+<tr><td data-label="Rule">The subject line says what you need</td><td data-label="What it means">Not "question" and not "important". Write: "Need approval on the project A quote before Thursday".</td><td data-label="Why">The reader decides from the subject whether this is theirs to deal with now or later</td></tr>
+<tr><td data-label="Rule">The ask sits in the first two lines</td><td data-label="What it means">Start with what you want, then explain</td><td data-label="Why">Explanation before the ask leaves the reader hunting for "what does this person want?"</td></tr>
+<tr><td data-label="Rule">One email, one subject</td><td data-label="What it means">Two different questions means two emails, or two numbered questions in one</td><td data-label="Why">A mixed thread gets put off as a whole</td></tr>
+<tr><td data-label="Rule">Read it aloud before you send</td><td data-label="What it means">If you run out of breath in the middle of a sentence, cut it</td><td data-label="Why">A long sentence reads as nervous or rushed, not professional</td></tr>
 </table>
 
 <h2>Four templates to use as they are</h2>
 <table><tr><th>Case</th><th>Template</th></tr>
-<tr><td>Asking</td><td>"Hi [name], I need [what] before [date]. Details: [two lines]. If you need anything from me to decide, tell me."</td></tr>
-<tr><td>Following up</td><td>"Hi [name], following up on [subject] that I sent on [date]. I need to know [the specific question]. If the timing is bad, tell me when to come back to you."</td></tr>
-<tr><td>Running late</td><td>"Hi [name], [thing] will be two days late: it lands on [new date] instead of [old date]. The reason is [one line]. If that affects something on your side, tell me and I will reorder."</td></tr>
-<tr><td>Declining a request</td><td>"Thanks for the offer. I can't take it on at that timing. If moving it to [date] works, I'm in."</td></tr>
+<tr><td data-label="Case">Asking</td><td data-label="Template">"Hi [name], I need [what] before [date]. Details: [two lines]. If you need anything from me to decide, tell me."</td></tr>
+<tr><td data-label="Case">Following up</td><td data-label="Template">"Hi [name], following up on [subject] that I sent on [date]. I need to know [the specific question]. If the timing is bad, tell me when to come back to you."</td></tr>
+<tr><td data-label="Case">Running late</td><td data-label="Template">"Hi [name], [thing] will be two days late: it lands on [new date] instead of [old date]. The reason is [one line]. If that affects something on your side, tell me and I will reorder."</td></tr>
+<tr><td data-label="Case">Declining a request</td><td data-label="Template">"Thanks for the offer. I can't take it on at that timing. If moving it to [date] works, I'm in."</td></tr>
 </table>
 <div class="note"><b>The delay rule:</b> a delay you announce before its date is not a problem. A delay the client discovers after the date is. Send before the date, not after it.</div>
 
 <h2>Mistakes that keep the email unanswered</h2>
 <table><tr><th>Mistake</th><th>Instead</th></tr>
-<tr><td>"Please reply as soon as possible"</td><td>Name a date: "I need a reply before Thursday"</td></tr>
-<tr><td>A five-paragraph email</td><td>Three is plenty: the ask, the details, the next step</td></tr>
-<tr><td>"As we agreed" with no context</td><td>One line of context: "As we agreed on Tuesday's call: [the thing]"</td></tr>
-<tr><td>Sending at two in the morning</td><td>Write it whenever, send it during working hours, or schedule it</td></tr>
+<tr><td data-label="Mistake">"Please reply as soon as possible"</td><td data-label="Instead">Name a date: "I need a reply before Thursday"</td></tr>
+<tr><td data-label="Mistake">A five-paragraph email</td><td data-label="Instead">Three is plenty: the ask, the details, the next step</td></tr>
+<tr><td data-label="Mistake">"As we agreed" with no context</td><td data-label="Instead">One line of context: "As we agreed on Tuesday's call: [the thing]"</td></tr>
+<tr><td data-label="Mistake">Sending at two in the morning</td><td data-label="Instead">Write it whenever, send it during working hours, or schedule it</td></tr>
 </table>
 
 <h2>The exercises</h2>
