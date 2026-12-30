@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><meta name="author" content="Remoon Esam"><meta name="copyright" content="© 2026 Remoon Esam. All rights reserved.">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
@@ -235,7 +235,6 @@ textarea:focus{border-color:rgba(245,196,81,.6);box-shadow:0 0 0 3px rgba(245,19
   .fact b{font-size:16px}
 }
 </style>
-<link rel="stylesheet" href="/protect.css?v=3">
 </head>
 <body>
 <div class="topbar">
@@ -458,7 +457,7 @@ function tick(){
   S.remaining=rem; paintTimer(rem);
 }
 setInterval(tick,1000);
-function timeUp(){S.running=false;S.submitted=true;S.remaining=0;save();toast('خلص الوقت — بنعرض لك تسليمك');openSheet(true);}
+function timeUp(){S.running=false;S.submitted=true;S.remaining=0;save();paintTimer(0);toast('خلص الوقت — بنعرض لك تسليمك');openSheet(true);}
 $('pauseBtn').addEventListener('click',()=>{
   if(!S.running)return;
   S.remaining=Math.max(0,S.deadline-Date.now()); S.running=false; save();
@@ -586,7 +585,5 @@ if(S.started){
 }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden){tick();} });
 </script>
-<script src="/protect.js?v=1" defer></script>
-<p class="rx-credit" dir="rtl">تصميم وتطوير: <a href="https://remoon.is-a.dev/remoon-esam/" target="_blank" rel="noopener">ريمون عصام</a></p>
 </body>
 </html>
