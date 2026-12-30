@@ -437,3 +437,6 @@ window.RAFEEQ_EN = {
 (function(){var P=window.RAFEEQ_EN&&window.RAFEEQ_EN.phrases;if(!P)return;
 P['مفيش صوت عربي راجل على الجهاز ده، فبنختار أول صوت عربي متاح. تقدر تختار صوت تاني من القايمة فوق، أو تضيف صوت راجل من إعدادات الجهاز.']='No male Arabic voice on this device, so we use the first Arabic voice available. You can pick another voice above, or add a male voice in your device settings.';
 })();
+
+/* short label so the option is not clipped on a phone */
+(function(){var P=window.RAFEEQ_EN&&window.RAFEEQ_EN.phrases;if(!P)return;P['تلقائي (الأفضل)']='Automatic (best)';})();

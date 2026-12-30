@@ -2456,7 +2456,7 @@
     });
   }
   function askVoiceOptions() {
-    return `<option value=""${!askVoicePref() ? ' selected' : ''}>تلقائي (أفضل صوت على الجهاز)</option>` +
+    return `<option value=""${!askVoicePref() ? ' selected' : ''}>تلقائي (الأفضل)</option>` +
       askArVoices().map(v => `<option value="${esc(v.name)}"${askVoicePref() === v.name ? ' selected' : ''}>${esc(v.name)} (${esc(v.lang)})${ASK_MALE.test(v.name) ? ' — راجل' : ''}</option>`).join('');
   }
   function askVoiceHint() {

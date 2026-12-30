@@ -1,5 +1,5 @@
 /* REM-OWN-2026-7Q4N2 · © 2026 Remoon Esam. All rights reserved. · Original work: https://remoon.is-a.dev/ */
-const V="rafeeq-v58",CORE=["./","index.html","app.js?v=60","theme.js","style.css?v=20261230c","config.js","calc.js?v=1","reviews.js?v=20261226a","lang.js?v=26","en.js?v=8","fguard.js?v=1","manifest.webmanifest","icon-192.png","icon-512.png"];
+const V="rafeeq-v58",CORE=["./","index.html","app.js?v=61","theme.js","style.css?v=20261230c","config.js","calc.js?v=1","reviews.js?v=20261226a","lang.js?v=26","en.js?v=9","fguard.js?v=1","manifest.webmanifest","icon-192.png","icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(n=>Promise.all(CORE.map(u=>n.add(u).catch(()=>null)))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(e=>Promise.all(e.filter(e=>e!==V).map(e=>caches.delete(e)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{const t=e.request;if("GET"!==t.method||new URL(t.url).origin!==location.origin||t.headers.has("range"))return;e.respondWith(caches.open(V).then(async n=>{const a=await n.match(t,{ignoreSearch:!0}),i=fetch(t).then(e=>(e&&e.ok&&n.put(t,e.clone()),e)).catch(()=>null);if(a){e.waitUntil(i);return a}const r=await i;if(r)return r;if(t.mode==="navigate"){const h=await n.match("./");if(h)return h}return Response.error()}))});
