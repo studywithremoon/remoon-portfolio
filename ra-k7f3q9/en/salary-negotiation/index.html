@@ -43,6 +43,14 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 36px;colo
 footer a{color:var(--mut)}
 @media(max-width:520px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap}}
 @media(max-width:380px){h1{font-size:23px}.lede{font-size:15px}table{font-size:12.5px}th,td{padding:5px 6px}}
+@media(max-width:520px){
+table{display:block;overflow-x:visible;white-space:normal;border:0;margin:14px 0}
+table tr:first-child{display:none}
+table tr{display:block;border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:10px 12px;background:var(--card)}
+table td{display:block;border:0;padding:3px 0;white-space:normal;text-align:start;font-size:14.5px;line-height:1.65}
+table td:first-child{color:var(--acc);font-weight:700;font-size:15px;margin-bottom:2px}
+table td[data-label]:not(:first-child)::before{content:attr(data-label) ": ";color:var(--mut);font-weight:400;font-size:13px}
+}
 </style>
 <link rel="stylesheet" href="/protect.css?v=7">
 <meta property="og:image" content="https://remoon.is-a.dev/ra-k7f3q9/og-cover.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -57,33 +65,33 @@ footer a{color:var(--mut)}
 
 <h2>Before the conversation: three things ready</h2>
 <table><tr><th>What</th><th>What it means</th><th>Why</th></tr>
-<tr><td>A range you researched yourself</td><td>Three numbers from real job ads in your field and city, not one figure someone told you</td><td>A range protects you from one wrong number and gives you somewhere to stand when they ask</td></tr>
-<tr><td>The number you will not go under</td><td>You write it down for yourself; you never say it out loud</td><td>Without it, any number you accept will sit badly, and that decision follows you for years</td></tr>
-<tr><td>One sentence about the value of your work</td><td>"I reconcile the monthly sales reports and check the team's numbers before they go out"</td><td>Talking about the work is far easier than talking about what you personally need</td></tr>
+<tr><td data-label="What">A range you researched yourself</td><td data-label="What it means">Three numbers from real job ads in your field and city, not one figure someone told you</td><td data-label="Why">A range protects you from one wrong number and gives you somewhere to stand when they ask</td></tr>
+<tr><td data-label="What">The number you will not go under</td><td data-label="What it means">You write it down for yourself; you never say it out loud</td><td data-label="Why">Without it, any number you accept will sit badly, and that decision follows you for years</td></tr>
+<tr><td data-label="What">One sentence about the value of your work</td><td data-label="What it means">"I reconcile the monthly sales reports and check the team's numbers before they go out"</td><td data-label="Why">Talking about the work is far easier than talking about what you personally need</td></tr>
 </table>
 
 <h2>What to say in each moment</h2>
 <table><tr><th>The moment</th><th>The reply</th></tr>
-<tr><td>"What are you expecting?"</td><td>"I'm flexible on the number. What range is set for this role?" If they press, give the range you researched and say it came from current ads for the same role.</td></tr>
-<tr><td>"The budget is limited"</td><td>"I understand. If the number is fixed, could we talk about training, flexible hours, or a salary review in six months?"</td></tr>
-<tr><td>"Do you have another offer?"</td><td>"I'm talking to other places, but this role is the one I want." Never invent numbers; they surface fast.</td></tr>
-<tr><td>"We'll get back to you"</td><td>"Fine. When suits you for me to follow up?" Pick the day yourself instead of waiting.</td></tr>
+<tr><td data-label="The moment">"What are you expecting?"</td><td data-label="The reply">"I'm flexible on the number. What range is set for this role?" If they press, give the range you researched and say it came from current ads for the same role.</td></tr>
+<tr><td data-label="The moment">"The budget is limited"</td><td data-label="The reply">"I understand. If the number is fixed, could we talk about training, flexible hours, or a salary review in six months?"</td></tr>
+<tr><td data-label="The moment">"Do you have another offer?"</td><td data-label="The reply">"I'm talking to other places, but this role is the one I want." Never invent numbers; they surface fast.</td></tr>
+<tr><td data-label="The moment">"We'll get back to you"</td><td data-label="The reply">"Fine. When suits you for me to follow up?" Pick the day yourself instead of waiting.</td></tr>
 </table>
 
 <h2>Mistakes that weaken your position</h2>
 <table><tr><th>Mistake</th><th>Instead</th></tr>
-<tr><td>Naming a number before you know the range</td><td>Ask for the range first. It is a normal question, not a rude one.</td></tr>
-<tr><td>Explaining what you need ("I have expenses")</td><td>Talk about what you do: "This role covers X, and here is what I did before."</td></tr>
-<tr><td>One fixed number, no range</td><td>A range, plus the point that the decision covers the whole package, not the number alone.</td></tr>
-<tr><td>Accepting on the call</td><td>"I'd like to see the offer in writing and come back to you." That is a normal request; it does not mean refusal.</td></tr>
-<tr><td>Negotiating only the salary</td><td>The package: hours, working from home, training, a review date, job title.</td></tr>
+<tr><td data-label="Mistake">Naming a number before you know the range</td><td data-label="Instead">Ask for the range first. It is a normal question, not a rude one.</td></tr>
+<tr><td data-label="Mistake">Explaining what you need ("I have expenses")</td><td data-label="Instead">Talk about what you do: "This role covers X, and here is what I did before."</td></tr>
+<tr><td data-label="Mistake">One fixed number, no range</td><td data-label="Instead">A range, plus the point that the decision covers the whole package, not the number alone.</td></tr>
+<tr><td data-label="Mistake">Accepting on the call</td><td data-label="Instead">"I'd like to see the offer in writing and come back to you." That is a normal request; it does not mean refusal.</td></tr>
+<tr><td data-label="Mistake">Negotiating only the salary</td><td data-label="Instead">The package: hours, working from home, training, a review date, job title.</td></tr>
 </table>
 
 <h2>How to ask for a raise where you work</h2>
 <table><tr><th>Step</th><th>What to do</th></tr>
-<tr><td>1</td><td>Write three results you produced, with the number you actually know: a report that saved time, a problem you stopped, work that landed on you. Things that happened, not estimates.</td></tr>
-<tr><td>2</td><td>Ask for fifteen minutes and state the subject beforehand in one line: "I'd like to go over my work and what's expected of me next year."</td></tr>
-<tr><td>3</td><td>Open with the three results, then ask about a review. Do not open with the word raise.</td></tr>
+<tr><td data-label="Step">1</td><td data-label="What to do">Write three results you produced, with the number you actually know: a report that saved time, a problem you stopped, work that landed on you. Things that happened, not estimates.</td></tr>
+<tr><td data-label="Step">2</td><td data-label="What to do">Ask for fifteen minutes and state the subject beforehand in one line: "I'd like to go over my work and what's expected of me next year."</td></tr>
+<tr><td data-label="Step">3</td><td data-label="What to do">Open with the three results, then ask about a review. Do not open with the word raise.</td></tr>
 </table>
 <div class="note"><b>If the answer is "not now":</b> ask one question: "What needs to be true for us to talk again, and when is the next review?" That turns a no into a plan with a date. Then ask for a short email summing up what was agreed. Spoken agreements get forgotten; the email stays.</div>
 
