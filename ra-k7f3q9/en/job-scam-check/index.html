@@ -43,6 +43,14 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 36px;colo
 footer a{color:var(--mut)}
 @media(max-width:520px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap}}
 @media(max-width:380px){h1{font-size:23px}.lede{font-size:15px}table{font-size:12.5px}th,td{padding:5px 6px}}
+@media(max-width:520px){
+table{display:block;overflow-x:visible;white-space:normal;border:0;margin:14px 0}
+table tr:first-child{display:none}
+table tr{display:block;border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:10px 12px;background:var(--card)}
+table td{display:block;border:0;padding:3px 0;white-space:normal;text-align:start;font-size:14.5px;line-height:1.65}
+table td:first-child{color:var(--acc);font-weight:700;font-size:15px;margin-bottom:2px}
+table td[data-label]:not(:first-child)::before{content:attr(data-label) ": ";color:var(--mut);font-weight:400;font-size:13px}
+}
 </style>
 <link rel="stylesheet" href="/protect.css?v=7">
 <meta property="og:image" content="https://remoon.is-a.dev/ra-k7f3q9/og-cover.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -57,30 +65,30 @@ footer a{color:var(--mut)}
 
 <h2>Warning signs that keep repeating</h2>
 <table><tr><th>The sign</th><th>What it tells you</th><th>What to do</th></tr>
-<tr><td>You pay to work</td><td>"Training fee", "deposit" or "account activation": work pays you, not the other way round</td><td>Stop. No real job takes money from you before the first payment to you</td></tr>
-<tr><td>No company name and no website</td><td>"An international company", contact only on WhatsApp or Telegram</td><td>Ask for the full name and the site, and look the company up outside their own words</td></tr>
-<tr><td>Easy work, big number</td><td>"Earn from your phone in an hour a day", with no clear task description</td><td>Ask for the tasks in writing and how your work will be measured</td></tr>
-<tr><td>They rush you</td><td>"Three places left", "you must answer now"</td><td>Urgency is not proof of an opportunity; a real one can wait for your reply</td></tr>
-<tr><td>They want your ID or card photos</td><td>A photo of your ID before any contract</td><td>Do not send it. That data gets used for things unrelated to the job</td></tr>
-<tr><td>No interview and no questions</td><td>You are accepted immediately, with nothing asked about your work</td><td>Ask for a short call and questions about the job itself</td></tr>
-<tr><td>Payment by gift card or a personal wallet</td><td>No bank transfer in the company's name</td><td>This is the strongest reason to walk away: a company pays from a company account</td></tr>
+<tr><td data-label="The sign">You pay to work</td><td data-label="What it tells you">"Training fee", "deposit" or "account activation": work pays you, not the other way round</td><td data-label="What to do">Stop. No real job takes money from you before the first payment to you</td></tr>
+<tr><td data-label="The sign">No company name and no website</td><td data-label="What it tells you">"An international company", contact only on WhatsApp or Telegram</td><td data-label="What to do">Ask for the full name and the site, and look the company up outside their own words</td></tr>
+<tr><td data-label="The sign">Easy work, big number</td><td data-label="What it tells you">"Earn from your phone in an hour a day", with no clear task description</td><td data-label="What to do">Ask for the tasks in writing and how your work will be measured</td></tr>
+<tr><td data-label="The sign">They rush you</td><td data-label="What it tells you">"Three places left", "you must answer now"</td><td data-label="What to do">Urgency is not proof of an opportunity; a real one can wait for your reply</td></tr>
+<tr><td data-label="The sign">They want your ID or card photos</td><td data-label="What it tells you">A photo of your ID before any contract</td><td data-label="What to do">Do not send it. That data gets used for things unrelated to the job</td></tr>
+<tr><td data-label="The sign">No interview and no questions</td><td data-label="What it tells you">You are accepted immediately, with nothing asked about your work</td><td data-label="What to do">Ask for a short call and questions about the job itself</td></tr>
+<tr><td data-label="The sign">Payment by gift card or a personal wallet</td><td data-label="What it tells you">No bank transfer in the company's name</td><td data-label="What to do">This is the strongest reason to walk away: a company pays from a company account</td></tr>
 </table>
 
 <h2>Five checks in ten minutes</h2>
 <table><tr><th>Step</th><th>How to do it</th></tr>
-<tr><td>1</td><td>Search the company name with the word "scam" or "complaint" and read what people say. If there is no trace of the company at all, that is a question, not an answer.</td></tr>
-<tr><td>2</td><td>Open the company's site and see whether the job is listed there, and look at the domain: a real company has a domain in its own name and email on that same domain.</td></tr>
-<tr><td>3</td><td>Ask the name of the person you are talking to and their job title, and ask for a company email on the company domain, not a free mailbox.</td></tr>
-<tr><td>4</td><td>Ask for the tasks, the duration, the payment method and who is responsible, all in writing. Vague answers are an answer.</td></tr>
-<tr><td>5</td><td>Agree the payment method in writing: a bank transfer in the company's name, or a known payment platform. No gift cards and no personal wallet.</td></tr>
+<tr><td data-label="Step">1</td><td data-label="How to do it">Search the company name with the word "scam" or "complaint" and read what people say. If there is no trace of the company at all, that is a question, not an answer.</td></tr>
+<tr><td data-label="Step">2</td><td data-label="How to do it">Open the company's site and see whether the job is listed there, and look at the domain: a real company has a domain in its own name and email on that same domain.</td></tr>
+<tr><td data-label="Step">3</td><td data-label="How to do it">Ask the name of the person you are talking to and their job title, and ask for a company email on the company domain, not a free mailbox.</td></tr>
+<tr><td data-label="Step">4</td><td data-label="How to do it">Ask for the tasks, the duration, the payment method and who is responsible, all in writing. Vague answers are an answer.</td></tr>
+<tr><td data-label="Step">5</td><td data-label="How to do it">Agree the payment method in writing: a bank transfer in the company's name, or a known payment platform. No gift cards and no personal wallet.</td></tr>
 </table>
 
 <h2>If it has already happened</h2>
 <table><tr><th>Situation</th><th>What to do now</th></tr>
-<tr><td>You sent money</td><td>Call your bank or wallet immediately and ask them to stop or reverse the transfer, then report it to the authorities where you live. A report does not always bring the money back, but it speeds up the process.</td></tr>
-<tr><td>You sent ID or card photos</td><td>Watch the account, and ask the bank for a new card if those details are enough to pay with</td></tr>
-<tr><td>You sent a password</td><td>Change it immediately from another device and turn on two-step verification</td></tr>
-<tr><td>You did the work for free</td><td>Keep the conversations and files as evidence, and stop doing that work</td></tr>
+<tr><td data-label="Situation">You sent money</td><td data-label="What to do now">Call your bank or wallet immediately and ask them to stop or reverse the transfer, then report it to the authorities where you live. A report does not always bring the money back, but it speeds up the process.</td></tr>
+<tr><td data-label="Situation">You sent ID or card photos</td><td data-label="What to do now">Watch the account, and ask the bank for a new card if those details are enough to pay with</td></tr>
+<tr><td data-label="Situation">You sent a password</td><td data-label="What to do now">Change it immediately from another device and turn on two-step verification</td></tr>
+<tr><td data-label="Situation">You did the work for free</td><td data-label="What to do now">Keep the conversations and files as evidence, and stop doing that work</td></tr>
 </table>
 <div class="note"><b>One rule is enough:</b> real work pays you for work you do, and puts its terms in writing. Any offer that asks you to pay, rush, or hand over data before an agreement does not need much thinking.</div>
 
