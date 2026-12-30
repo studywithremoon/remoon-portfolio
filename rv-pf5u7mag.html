@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Remoon Esam">
+<meta name="copyright" content="© 2026 Remoon Esam. All rights reserved.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0a1020">
+<title>إدارة الأزمات — مراجعة نهائية</title>
+<link rel="stylesheet" href="/protect.css?v=3">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+[hidden]{display:none!important}
+body{
+  font-family:"Segoe UI","Noto Kufi Arabic","Cairo",Tahoma,Arial,sans-serif;
+  background:#070b13;color:#eef2f7;line-height:1.85;
+  min-height:100vh;overflow-x:hidden;
+  padding-bottom:env(safe-area-inset-bottom)
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(58% 42% at 88% -6%, rgba(224,69,94,.32), transparent 62%),
+   radial-gradient(52% 40% at 4% 4%, rgba(45,140,255,.22), transparent 60%),
+   radial-gradient(70% 46% at 50% 108%, rgba(245,196,81,.16), transparent 66%),
+   linear-gradient(180deg,#070b13 0%,#0a1020 45%,#080d18 100%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+  background-image:radial-gradient(rgba(255,255,255,.09) 1px, transparent 1px);
+  background-size:26px 26px;
+  mask-image:radial-gradient(80% 60% at 50% 0%, #000 0%, transparent 78%);
+  -webkit-mask-image:radial-gradient(80% 60% at 50% 0%, #000 0%, transparent 78%);
+}
+.wrap{width:100%;max-width:760px;margin:0 auto;padding:0 14px}
+
+/* ===== top bar ===== */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:rgba(8,12,20,.82);
+  border-bottom:1px solid rgba(255,255,255,.08);
+  padding:10px 0 9px;
+}
+.toprow{display:flex;align-items:center;gap:10px}
+.brand{display:flex;flex-direction:column;gap:1px;min-width:0}
+.brand b{font-size:14px;letter-spacing:.2px;font-weight:700}
+.brand span{font-size:10.5px;color:#8ea0b8;letter-spacing:.3px}
+.iconbtn{
+  width:36px;height:36px;flex:0 0 auto;display:grid;place-items:center;
+  border-radius:12px;border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.05);color:#dfe8f3;font-size:14px;cursor:pointer;
+  transition:.18s;margin-inline-start:auto
+}
+.iconbtn:active{transform:scale(.94);background:rgba(255,255,255,.12)}
+.badge{
+  display:flex;align-items:center;gap:6px;
+  padding:6px 11px;border-radius:14px;
+  background:linear-gradient(135deg,rgba(245,196,81,.16),rgba(224,69,94,.14));
+  border:1px solid rgba(245,196,81,.42);
+  font-weight:800;font-size:12px;color:#ffd980;
+  box-shadow:0 0 22px rgba(245,196,81,.12)
+}
+.badge small{font-size:9.5px;color:#b9a06a;font-weight:600;letter-spacing:.4px}
+
+/* ===== hero ===== */
+.hero{padding:30px 0 6px;text-align:center}
+.ring{
+  width:96px;height:96px;margin:0 auto 16px;border-radius:50%;position:relative;
+  background:conic-gradient(from 210deg,#f5c451,#e0455e 40%,#2d8cff 72%,#f5c451);
+  padding:2px;animation:spin 18s linear infinite
+}
+.ring i{position:absolute;inset:2px;border-radius:50%;background:#080d18;display:grid;place-items:center;
+  font-size:28px;font-style:normal}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{font-size:25px;line-height:1.45;margin:0 0 8px;font-weight:800;letter-spacing:-.2px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#f5c451,#ff8a5c 55%,#e0455e);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#9fb0c6;font-size:13px;margin:0 auto;max-width:430px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 14px}
+.fact{
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);
+  border-radius:16px;padding:11px 8px;text-align:center
+}
+.fact b{display:block;font-size:18px;color:#fff;font-variant-numeric:tabular-nums}
+.fact span{font-size:10.5px;color:#93a4bb}
+
+/* ===== controls ===== */
+.ctrl{
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);
+  border-radius:18px;padding:12px;margin:0 0 8px
+}
+.search{
+  width:100%;font-family:inherit;font-size:13.5px;color:#eef2f7;
+  background:rgba(4,8,14,.55);border:1px solid rgba(255,255,255,.13);
+  border-radius:14px;padding:11px 14px;outline:none;transition:.2s
+}
+.search::placeholder{color:#5f7189}
+.search:focus{border-color:rgba(245,196,81,.6);box-shadow:0 0 0 3px rgba(245,196,81,.12)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.btn{
+  font-family:inherit;font-size:12.5px;font-weight:800;padding:11px 8px;border-radius:14px;
+  cursor:pointer;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);
+  color:#dfe8f3;transition:.18s
+}
+.btn:active{transform:scale(.98)}
+.btn.gold{background:linear-gradient(135deg,#ffd980,#f5c451 45%,#ff9a5c);color:#0a0f18;border:0;
+  box-shadow:0 8px 22px rgba(245,196,81,.24)}
+.btn.on{background:rgba(245,196,81,.18);border-color:rgba(245,196,81,.55);color:#ffd980}
+.count{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#93a4bb;margin:10px 2px 0}
+.count b{color:#dfe8f3;font-variant-numeric:tabular-nums}
+.hint{text-align:center;font-size:11px;color:#7e8fa6;margin:8px 0 0}
+
+/* ===== sections + questions ===== */
+.sec{margin:20px 0 0}
+.sechead{display:flex;align-items:center;gap:10px;margin:0 0 11px}
+.sechead .dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#f5c451,#e0455e);
+  box-shadow:0 0 12px rgba(245,196,81,.7);flex:0 0 auto}
+.sechead h2{font-size:14px;margin:0;font-weight:800;letter-spacing:.2px;line-height:1.6}
+.sechead .mk{margin-inline-start:auto;font-size:10.5px;color:#0a0f18;font-weight:800;white-space:nowrap;
+  background:linear-gradient(135deg,#ffd980,#f5c451);padding:3px 9px;border-radius:99px}
+.q{
+  background:linear-gradient(180deg,rgba(255,255,255,.062),rgba(255,255,255,.028));
+  border:1px solid rgba(255,255,255,.1);border-radius:20px;
+  padding:14px 14px 12px;margin-bottom:10px;position:relative;overflow:hidden;
+  transition:border-color .25s
+}
+.q::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,#f5c451,#e0455e);opacity:.75}
+.qh{display:flex;gap:9px;align-items:flex-start;margin-bottom:9px}
+.qn{flex:0 0 auto;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;
+  font-size:12px;font-weight:800;color:#0a0f18;background:linear-gradient(135deg,#ffd980,#f5c451);
+  font-variant-numeric:tabular-nums}
+.qtx{font-size:13.5px;font-weight:700;line-height:1.8;flex:1}
+.ans{
+  font-size:12.8px;color:#d3dfee;
+  background:linear-gradient(180deg,rgba(45,140,255,.10),rgba(57,224,176,.055));
+  border:1px dashed rgba(57,224,176,.38);border-radius:15px;padding:11px 12px
+}
+.ans .lbl{display:inline-block;font-size:9.5px;font-weight:800;color:#39e0b0;letter-spacing:.4px;margin-bottom:4px}
+.ans p{margin:0 0 6px}
+.ans p:last-child{margin:0}
+.ans b{color:#fff;font-weight:700}
+.ans ul{margin:0;padding-inline-start:17px}
+.ans li{margin-bottom:3px}
+.ans li:last-child{margin-bottom:0}
+.reveal{
+  display:none;width:100%;margin-top:2px;font-family:inherit;font-size:12px;font-weight:800;
+  padding:10px;border-radius:13px;cursor:pointer;border:1px dashed rgba(255,255,255,.25);
+  background:rgba(255,255,255,.05);color:#ffd980
+}
+.reveal:active{transform:scale(.99)}
+body.test .ans{display:none}
+body.test .reveal{display:block}
+body.test .q.shown .ans{display:block}
+body.test .q.shown .reveal{display:none}
+.q.hide,.sec.hide{display:none}
+
+/* diagram (decision support systems) */
+.diagram{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 2px;text-align:center}
+.diagram .bx{border:1px solid rgba(245,196,81,.45);background:rgba(245,196,81,.1);border-radius:12px;
+  padding:8px 5px;font-size:11px;font-weight:800;color:#ffd980;line-height:1.5}
+.diagram .bx small{display:block;font-weight:500;font-size:9.5px;color:#c2cfdf;margin-top:3px;line-height:1.5}
+.diagram .top{grid-column:1/-1;border-color:rgba(45,140,255,.5);background:rgba(45,140,255,.13);color:#9fd0ff}
+
+/* comparison table */
+.cmp{width:100%;border-collapse:collapse;font-size:11px;margin-top:9px;table-layout:fixed}
+.cmp th,.cmp td{border:1px solid rgba(255,255,255,.14);padding:6px 7px;vertical-align:top;line-height:1.6}
+.cmp th{background:rgba(245,196,81,.14);color:#ffd980;font-size:11px;font-weight:800}
+.cmp td:first-child{width:24px;text-align:center;color:#93a4bb;font-weight:700}
+.cmp tr:nth-child(even) td{background:rgba(255,255,255,.03)}
+
+.foot{
+  text-align:center;font-size:10.5px;color:#5f7189;padding:26px 0 30px;letter-spacing:.3px
+}
+.foot b{color:#8ea0b8;font-weight:600}
+.printhead{display:none}
+
+@media (max-width:400px){
+  h1{font-size:22px}
+  .qtx{font-size:13px}
+  .ans{font-size:12.3px}
+  .facts{gap:6px}
+  .fact b{font-size:16px}
+  .cmp{font-size:10.4px}
+}
+@media print{
+  body{background:#fff!important;color:#000!important}
+  body::before,body::after{display:none!important}
+  .topbar,.ctrl,.count,.reveal,.rx-credit,.re-install,.hint{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .hero{padding:0 0 6px}
+  .ring{display:none}
+  h1{font-size:19px;color:#000}
+  h1 em{color:#000!important;-webkit-text-fill-color:#000!important;background:none!important}
+  .sub,.facts,.foot{display:none}
+  .printhead{display:block;text-align:center;font-size:10px;color:#555;margin-bottom:10px}
+  .sec{margin-top:14px}
+  .sechead h2{color:#000;font-size:13px}
+  .sechead .mk{background:#eee;color:#000}
+  .q{background:#fff!important;border:1px solid #bbb;border-radius:10px;padding:9px 11px;break-inside:avoid;page-break-inside:avoid}
+  .q::before{display:none}
+  .qn{background:#eee;color:#000}
+  .qtx{color:#000}
+  .ans{display:block!important;background:#fff!important;border:1px solid #ccc;color:#111;break-inside:avoid}
+  .ans .lbl{color:#0a6b52}
+  .ans b{color:#000}
+  body.test .ans{display:block!important}
+  .diagram .bx{background:#f4f4f4;border-color:#999;color:#000}
+  .diagram .bx small{color:#333}
+  .cmp th,.cmp td{border-color:#999;color:#000}
+  .cmp th{background:#eee}
+  @page{margin:12mm}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="toprow">
+      <div class="brand"><b>إدارة الأزمات</b><span>مراجعة نهائية</span></div>
+      <div class="badge"><span id="topCount">22</span><small>سؤال</small></div>
+      <button class="iconbtn" id="printTop" title="اطبع" aria-label="اطبع">🖨</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="ring"><i>📚</i></div>
+    <h1>مراجعة <em>إدارة الأزمات</em></h1>
+    <p class="sub">٢٢ سؤال مرتبين على الفصول، وكل سؤال تحته إجابته المختصرة على طول — من غير حشو.</p>
+  </div>
+
+  <div class="facts">
+    <div class="fact"><b>22</b><span>سؤال</span></div>
+    <div class="fact"><b>6</b><span>فصول</span></div>
+    <div class="fact"><b>12</b><span>صفحة</span></div>
+  </div>
+
+  <div class="ctrl">
+    <input class="search" id="search" type="search" placeholder="دوّر على كلمة… (مثال: العصف الذهني)" autocomplete="off" aria-label="بحث في الأسئلة">
+    <div class="btns">
+      <button class="btn gold" id="testBtn">اختبر نفسك</button>
+      <button class="btn" id="printBtn">اطبع / حمّل PDF</button>
+    </div>
+    <div class="count">
+      <span>ظاهر <b id="shownCount">22</b> من <b>22</b></span>
+      <span id="modeLabel">كل الإجابات ظاهرة</span>
+    </div>
+  </div>
+
+  <div class="printhead">مراجعة نهائية — إدارة الأزمات · ٢٢ سؤال بإجاباتها المختصرة</div>
+
+  <section class="sec">
+    <div class="sechead"><span class="dot"></span><h2>الفصل الأول: المفاهيم والمبادئ الأساسية للأزمات التنظيمية</h2><span class="mk">6 أسئلة</span></div>
+
+    <div class="q">
+      <div class="qh"><span class="qn">1</span><div class="qtx">تكلم باختصار عن نشأة مصطلح الأزمة (الفقرة الأولى).</div></div>
+      <div class="ans"><span class="lbl">الإجابة</span>
+        <p>ظهر مصطلح الأزمات وكيفية إدارتها أولًا في مجال الإدارة العامة، لإبراز دور الدولة في مواجهة الكوارث العامة المفاجئة وظروف الطوارئ مثل الزلازل والفيضانات والأوبئة والحرائق والحروب.</p>
+      </div>
+      <button class="reveal">اعرض الإجابة</button>
+    </div>
+
+    <div class="q">
+      <div class="qh"><span class="qn">2</span><div class="qtx">مفهوم الأزمة (التعريف الأول).</div></div>
+      <div class="ans"><span class="lbl">الإجابة</span>
+        <p>الأزمة هي حدوث خلل مفاجئ يؤثر على المقومات الرئيسية للنظام، ويشكل تهديدًا صريحًا وواضحًا لبقاء المنظمة أو النظام نفسه.</p>
+      </div>
+      <button class="reveal">اعرض الإجابة</button>
+    </div>
+
+    <div class="q">
+      <div class="qh"><span class="qn">3</span><div class="qtx">الفرق بين الأزمة والمصطلحات الأخرى (المشكلة — الكارثة — الحادث).</div></div>
+      <div class="ans"><span class="lbl">الإجابة</span>
+        <p><b>المشكلة:</b> خلل رئيسي تدريجي له شواهد تنذر به ويحتاج جهدًا منظمًا.</p>
+        <p><b>الكارثة:</b> تغيير مفاجئ له آثار مدمرة ونتائج سلبية تفقد النظام توازنه (وقد تكون أسبابها طبيعية)، وكلتاهما سبب للأزمة وليست الأزمة نفسها.</p>
+        <p><b>الحادث:</b> خلل يؤثر تأثيرًا ماديًا على النظام المتكامل (المصنع أو المنظمة أو الصناعة).</p>
+      </div>
+      <button class="reveal">اعرض الإجابة</button>
+    </div>
+
+    <div class="q">
+      <div class="qh"><span class="qn">4</span><div class="qtx">تعريف الأزمة التنظيمية (التعريف الثاني).</div></div>
+      <div class="ans"><span class="lbl">الإجابة</span>
+        <p>الأزمة التنظيمية هي وجود اضطراب في كيان المنظمة يؤدي إلى اختلال مجموعة العلاقات المنظمة، مما يفقد متخذ القرار قدرته على السيطرة عليها أو التعامل معها تعاملًا سليمًا.</p>
+      </div>
+      <button class="reveal">اعرض الإجابة</button>
+    </div>
+
+    <div class="q">
+      <div class="qh"><span class="qn">5</span><div class="qtx">أهم خصائص الأزمة التنظيمية في نقاط محددة (مادية، واجتماعية، ونفسية وإنسانية).</div></div>
+      <div class="ans"><span class="lbl">الإجابة</span>
+        <p><b>مادية (٤):</b> زيادة نسبة الخسائر، انخفاض قيمة الإنتاج، زيادة التكلفة المادية والمعنوية، وعدم القدرة على تحسين الإنتاج في وقت سريع.</p>
+        <p><b>اجتماعية (٤):</b> فقدان روح الفريق، الاهتمام بالمصلحة الشخصية، عدم التعاون أو المشاركة بإيجابية، وفقدان كثير من القيم الاجتماعية.</p>
+        <p><b>نفسية وإنسانية (٨):</b> فقدان الهدوء والقدرة على التعامل مع المفاجآت، الخروج عن المألوف، زيادة التوتر والانفعال، قرارات فورية عشوائية، سريان الخوف، التوجه لترك المنظمة، وطلب الدعم من الآخرين.</p>
+      </div>
+      <button class="reveal">اعرض الإجابة</button>
+    </div>
+
+    <div class="q">
+      <div class="qh"><span class="qn">6</span><div class="qtx">اذكر في نقاط محددة الموقف التنافسي للمنظمة في ظل الأزمات التنظيمية (بدون شرح).</div></div>
+      <div class="ans"><span class="lbl">الإجابة</span>
+        <ul>
+          <li>دعم عوامل التميز التنافسي من جانب الإدارة العليا.</li>
+          <li>تحقيق التوافق بين البناء التنظيمي والتطورات المعاصرة.</li>
+          <li>توفير المدخلات والدعائم اللازمة لبناء القدرات التنافسية.</li>
+          <li>إعداد خطة عمل فعالة لمواجهة المنافسين.</li>
+          <li>اختيار وتطبيق الاستراتيجية التنافسية المناسبة.</li>
+        </ul>
+      </div>
+      <button class="reveal">اعرض الإجابة</button>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sechead"><span class="dot"></span><h2>الفصل الثاني: مقومات إدارة الأزمات</h2><span class="mk">6 أسئلة</span></div>
+
+    <div class="q">
+      <div class="qh"><span class="qn">7</span><div class="qtx">أسباب حدوث الأزمات (أول ١٠ نقاط بدون شرح).</div></div>
+      <div class="ans"><span class="lbl">الإجابة</span>
+        <p>عدم التحديد الدقيق للأهداف، ضعف النظم الرقابية، عدم وجود نظام جيد للمعلومات، انخفاض كفاءة نظم الاختيار والتقييم والترقية، انخفاض كفاءة نظام الاتصالات، انخفاض حجم الموارد، ضعف النظام الإداري، تعارض التنظيم الرسمي، العمل في بيئة متغيرة وغير مستقرة، واتباع المنهج الأوتوقراطي في القيادة.</p>
+      </div>
+      <button class="reveal">اعرض الإجابة</button>
+    </div>
+
+    <div class="q">
+      <div class="qh"><span class="qn">8</span><div class="qtx">اشرح دعائم ومقومات التخطيط في ظل الأزمات.</div></div>
+      <div class="ans"><span class="lbl">الإجابة</span>
+        <p><b>قبل القرار (٧):</b> جهاز معلومات قوي للتنبؤ بالأسباب ودراسة المتغيرات، خطط وسيناريوهات بديلة، أهداف وأولويات واضحة، تدريب المديرين على المفاجآت، فرق لإدارة الأزمات بسلطات قرار، تفويض سلطة بحدود، وخطوط اتصال وتنسيق بين الفرق.</p>
+        <p><b>أثناء القرار (٧):</b> إدارة جيدة لفرق الأزمة، سرعة التحليل ووضع البدائل، متابعة مستمرة أولًا بأول، شرح منهج القرار للعاملين، حلول غير تقليدية وابتكارية، تحديد المسؤوليات بدقة، ونظم كمية ورياضية داعمة.</p>
+        <p><b>بعد القرار (٤):</b> التعلم من القرار واستخراج الدروس، متابعة النجاح وإجراءات تصحيحية، توفير مقومات منع تكرار الأزمة، ومكافأة فريق اتخاذ القرارات.</p>
+      </div>
+      <button class="reveal">اعرض الإجابة</button>
+    </div>
+
+    <div class="q">
+      <div class="qh"><span class="qn">9</span><div class="qtx">اذكر في نقاط محددة الصفات الواجب توافرها في متخذي القرار في ظل الأزمات.</div></div>
+      <div class="ans"><span class="lbl">الإجابة</span>
+        <p>تحمل الضغوط والمخاطر غير التقليدية، الإلمام بجوانب العمل ومتغيرات البيئة الخارجية، تنوع المهارات واستخدام التكنولوجيا، الابتكار والتفكير الخلاق، إدارة فرق العمل والعمل الجماعي، الثقة بالنفس والإيمان بالنجاح، العمل في الظروف الصعبة دون توتر أو قلق، المرونة في اتباع المناهج الإدارية، التعامل مع البيئات المضطربة، وقيادة المنظمة في ظل التحول والتغيير.</p>
+      </div>
+      <button class="reveal">اعرض الإجابة</button>
+    </div>
+
+    <div class="q">
+      <div class="qh"><span class="qn">10</span><div class="qtx">اشرح باختصار نظم دعم القرار موضحًا بالرسم.</div></div>
+      <div class="ans"><span class="lbl">الإجابة</span>
+        <p>نظم تعتمد على الحاسب الآلي والعنصر البشري، وُضعت لدعم متخذي القرارات في مختلف المستويات للقرارات الروتينية وغير الروتينية، ولا تأخذ القرار بدلًا عن المدير بل تساعد في إيجاد الحلول والبدائل.</p>
+        <p><b>مكوناتها:</b> قاعدة البيانات (تخزين وتنظيم وتحديث واسترجاع البيانات)، قاعدة النماذج (الأساليب الرياضية والإحصائية والبيانية لتقييم البدائل)، وقاعدة الحوار (التفاعل بين متخذ القرار والحاسب).</p>
+        <p><b>أنواعها:</b> المحاكاة بنموذج، حل مشكلة محددة بلغات عالية المستوى، وإعداد نماذج مربوطة بقاعدة بيانات.</p>
+        <div class="diagram">
+          <div class="bx top">متخذ القرار <small>مدير + حاسب آلي</small></div>
+          <div class="bx">قاعدة البيانات<small>تخزين واسترجاع</small></div>
+          <div class="bx">قاعدة النماذج<small>تقييم البدائل</small></div>
+          <div class="bx">قاعدة الحوار<small>تفاعل المدير مع الجهاز</small></div>
+        </div>
+      </div>
+      <button class="reveal">اعرض الإجابة</button>
+    </div>
+
+    <div class="q">
+      <div class="qh"><span class="qn">11</span><div class="qtx">مفهوم النظم الخبيرة (Expert Systems).</div></div>
+      <div class="ans"><span class="lbl">الإجابة</span>
+        <p>نظم معتمدة على الحاسب الآلي تُستخدم في نشر موارد المعرفة النادرة للحصول على نتائج أفضل ومتسقة، ويمكن أن تعمل أفضل من أي خبير بشري بمفرده في مجال خبرة محدد، وتساهم في مواجهة المشاكل والقضايا الحرجة بالمنظمة.</p>
+      </div>
+      <button class="reveal">اعرض الإجابة</button>
+    </div>
+
+    <div class="q">
+      <div class="qh"><span class="qn">12</span><div class="qtx">وضح في شكل جدول مقارنة بين النظم التقليدية والنظم الخبيرة عند اتخاذ القرار.</div></div>
+      <div class="ans"><span class="lbl">الإجابة</span>
+        <table class="cmp">
+          <tr><th>م</th><th>النظم التقليدية</th><th>النظم الخبيرة</th></tr>
+          <tr><td>1</td><td>تُدمج المعلومات وتُشغَّل في برنامج تتابعي واحد.</td><td>تفصل قاعدة المعرفة عن آلية التشغيل.</td></tr>
+          <tr><td>2</td><td>لا يخطئ البرنامج وإنما المبرمجون.</td><td>يمكن أن يخطئ البرنامج.</td></tr>
+          <tr><td>3</td><td>التغييرات في البرنامج مرهقة.</td><td>يسهل إدخال تغييرات في القواعد.</td></tr>
+          <tr><td>4</td><td>التنفيذ على أساس خطوة بخطوة.</td><td>التنفيذ باستخدام تجريبيات ومنطق.</td></tr>
+          <tr><td>5</td><td>معالجة فعالة لقواعد البيانات الكبيرة.</td><td>معالجة فعالة لقواعد المعرفة الكبيرة.</td></tr>
+          <tr><td>6</td><td>تمثيل واستخدام للبيانات.</td><td>تمثيل واستخدام للمعرفة.</td></tr>
+          <tr><td>7</td><td>الكفاءة هدف رئيسي.</td><td>الفاعلية هدف رئيسي.</td></tr>
+        </table>
+      </div>
+      <button class="reveal">اعرض الإجابة</button>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sechead"><span class="dot"></span><h2>الفصل الثالث: مدخل لإدارة الأزمات</h2><span class="mk">سؤالان</span></div>
+
+    <div class="q">
+      <div class="qh"><span class="qn">13</span><div class="qtx">مفهوم إدارة الأزمات (التعريف المختار).</div></div>
+      <div class="ans"><span class="lbl">الإجابة</span>
+        <p>إدارة الأزمات هي مجموعة من الإجراءات والبرامج الوقائية التي يتم تنفيذها للقضاء على الأسباب والعوامل التي أدت إلى حدوث الأزمات.</p>
+      </div>
+      <button class="reveal">اعرض الإجابة</button>
+    </div>
+
+    <div class="q">
+      <div class="qh"><span class="qn">14</span><div class="qtx">وضح الفرق بين الطرق التقليدية وغير التقليدية للتعامل مع الأزمات.</div></div>
+      <div class="ans"><span class="lbl">الإجابة</span>
+        <p><b>التقليدية (٤):</b> تجاهل حدوث الأزمة فيؤدي لتفاقمها، التأجيل والتسويف في معالجتها، العنف في القضاء عليها، والتهاون في تقدير حجمها.</p>
+        <p><b>غير التقليدية (٦):</b> تكاتف الجهود، التأمين الوقائي قبل ظهورها، التعاون والمشاركة الفعالة، احتواؤها في بدايتها، بلورتها وإبرازها حتى يمكن مواجهتها، وتفتيتها ومواجهة كل حدث بمفرده.</p>
+      </div>
+      <button class="reveal">اعرض الإجابة</button>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sechead"><span class="dot"></span><h2>الفصل الرابع: مهارات متخذي قرارات الأزمات</h2><span class="mk">سؤالان</span></div>
+
+    <div class="q">
+      <div class="qh"><span class="qn">15</span><div class="qtx">مفهوم العصف الذهني وقواعده (أول ٤ قواعد).</div></div>
+      <div class="ans"><span class="lbl">الإجابة</span>
+        <p>من أهم أساليب حل المشكلات، يقوم على التفكير في المشكلة وجوانبها بطريقة غير تقليدية لتوليد أفكار جديدة، فرديًا أو جماعيًا، تناقَش وتُمحَّص وصولًا لحل مناسب.</p>
+        <p><b>قواعده:</b> لا تعارض الحلول الواضحة، اعتبر كل الأفكار المطروحة جيدة، تأكد أن كل فكرة كاملة لا كلمة واحدة، ولا تخشَ التكرار في عرض الأفكار.</p>
+      </div>
+      <button class="reveal">اعرض الإجابة</button>
+    </div>
+
+    <div class="q">
+      <div class="qh"><span class="qn">16</span><div class="qtx">اشرح باختصار أسلوب قبعات التفكير (كل قبعة في سطر).</div></div>
+      <div class="ans"><span class="lbl">الإجابة</span>
+        <p>أسلوب تفكير جماعي بست قبعات، كل قبعة لون وخطوة، والمجموعة تعمل بقبعة واحدة في كل مرة:</p>
+        <ul>
+          <li><b>البيضاء:</b> حقائق وحياد دون جدل.</li>
+          <li><b>الحمراء:</b> مشاعر وحدس وبداهة.</li>
+          <li><b>السوداء:</b> نقد ومنطق سلبي وحكم شخصي.</li>
+          <li><b>الصفراء:</b> تفاؤل ومزايا وجدوى.</li>
+          <li><b>الخضراء:</b> إبداع وطرح أفكار وبدائل.</li>
+          <li><b>الزرقاء:</b> رقابة وتفكير كلي وقرار.</li>
+        </ul>
+      </div>
+      <button class="reveal">اعرض الإجابة</button>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sechead"><span class="dot"></span><h2>الفصل الخامس: نماذج إدارة الأزمات (سبتمبر ٢٠٠٨ + كورونا)</h2><span class="mk">سؤال</span></div>
+
+    <div class="q">
+      <div class="qh"><span class="qn">17</span><div class="qtx">لكل من أزمة سبتمبر ٢٠٠٨ وأزمة كورونا: متى بدأت؟ متى انفجرت؟ أسبابها؟ لماذا سُميت؟ وكيفية الخروج منها؟</div></div>
+      <div class="ans"><span class="lbl">الإجابة</span>
+        <p><b>أولًا: أزمة سبتمبر ٢٠٠٨ (الأزمة المالية العالمية)</b></p>
+        <p><b>بدأت:</b> تكوّنت جذورها بين ٢٠٠١ و٢٠٠٦ بتوسع البنوك الأمريكية في الإقراض العقاري عالي المخاطر مع خفض الفائدة إلى ١٪ عام ٢٠٠٣، وظهرت على السطح عام ٢٠٠٧ بفشل ملايين المقترضين في سداد قروض الرهن العقاري.</p>
+        <p><b>انفجرت:</b> سبتمبر ٢٠٠٨ بوضع «فريدي ماك» و«فاني ماي» تحت الوصاية (٧ سبتمبر)، ثم إفلاس بنك ليمان براذرز (١٥ سبتمبر ٢٠٠٨) وتأميم «AIG» وانهيار البورصات العالمية.</p>
+        <p><b>أسبابها المباشرة:</b> الأموال الرخيصة والرهون الأقل جودة (Subprime)، توريق الديون العقارية والمشتقات المالية، نقص الرقابة على البنوك الاستثمارية ووكالات التصنيف، ترابط الاقتصاديات العالمية، وأزمة الثقة.</p>
+        <p><b>أسبابها غير المباشرة:</b> النفقات العسكرية الأمريكية الضخمة وتمويلها بالاقتراض، عجز الميزانية وتصاعد الدين، والاستهلاك الكثيف بالاستيراد.</p>
+        <p><b>لماذا سُميت:</b> «الرهن العقاري» لأنها نشأت من تعثر قروض الرهن الأقل جودة، و«سبتمبر ٢٠٠٨» لتاريخ انفجارها العالمي، و«المالية العالمية» لامتدادها من أمريكا لأوروبا وآسيا والعالم.</p>
+        <p><b>الخروج منها:</b> خطة الإنقاذ الأمريكية (٧٠٠ مليار دولار) بشراء الديون الهالكة ورفع ضمان الودائع وإعفاءات ضريبية وتشديد الرقابة، ومجموعة الدول السبع G7 لمنع إفلاس المصارف الكبرى، وأوروبا وروسيا بالتأميم الجزئي وضمان الودائع وضخ السيولة، ودول الخليج بضخ سيولة عاجلة وشراء حصص حكومية.</p>
+        <p><b>ثانيًا: أزمة كورونا (كوفيد-19)</b></p>
+        <p><b>بدأت:</b> ديسمبر ٢٠١٩ بظهور أولى حالات الالتهاب الرئوي بفيروس كورونا المستجد في مدينة ووهان، وأُبلغت منظمة الصحة العالمية في ٣١ ديسمبر ٢٠١٩.</p>
+        <p><b>انفجرت:</b> عالميًا في مارس ٢٠٢٠ بعد إعلان منظمة الصحة العالمية تحولها إلى جائحة (١١ مارس ٢٠٢٠)، فأدى ذلك لإغلاق عام وتوقف الطيران وشلل الاقتصاد.</p>
+        <p><b>أسبابها:</b> فيروس جديد شديد العدوى (SARS-CoV-2) ينتقل بالرذاذ والمخالطة بلا مناعة مسبقة أو لقاح، وكثافة السفر والعولمة، وتأخر الإنذار المبكر، وضعف جاهزية بعض الأنظمة الصحية، والاعتماد على سلاسل الإمداد.</p>
+        <p><b>لماذا سُميت:</b> «كورونا» من اللاتينية بمعنى «التاج» لشكل الفيروس تحت المجهر، و«كوفيد-19» اختصار (كورونا + فيروس + مرض + عام ٢٠١٩).</p>
+        <p><b>الخروج منها:</b> إجراءات وقائية وصحية (تباعد وكمامات وعزل وفحوصات)، ولقاحات وتطعيم جماعي، وحزم تحفيز اقتصادي، وتحول رقمي وفتح تدريجي حتى إعلان انتهاء الطوارئ الصحية في مايو ٢٠٢٣.</p>
+      </div>
+      <button class="reveal">اعرض الإجابة</button>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sechead"><span class="dot"></span><h2>الفصل السادس: إدارة التوترات والصراعات التنظيمية</h2><span class="mk">5 أسئلة</span></div>
+
+    <div class="q">
+      <div class="qh"><span class="qn">18</span><div class="qtx">عرّف الصراع (التعريف الثالث).</div></div>
+      <div class="ans"><span class="lbl">الإجابة</span>
+        <p>الصراع هو النزاع النفسي الذي يعاني منه الفرد نتيجة لتصارع وتعارض المطالب الخارجية والمطالب الداخلية بالنسبة للفرد.</p>
+      </div>
+      <button class="reveal">اعرض الإجابة</button>
+    </div>
+
+    <div class="q">
+      <div class="qh"><span class="qn">19</span><div class="qtx">اشرح الاتجاهات الفكرية نحو الصراع مع التحليل الخاص بك.</div></div>
+      <div class="ans"><span class="lbl">الإجابة</span>
+        <p><b>ثلاث مراحل:</b> الفكر الإداري التقليدي يرى كل الصراعات ضارة تُقمع بأي وسيلة حتى القوة؛ والفكر السلوكي (تجارب الهاوثورن) يراه طبيعيًا لا يمكن تجنبه فيُقبل بحدود لا تعوق الأداء؛ والمدخل التفاعلي (الإدارة بالنظم) يحرص على مستوى متوازن فيُنشّط الصراع إذا انخفض ويخفضه إذا زاد.</p>
+        <p><b>ثلاث وجهات نظر:</b> سلبية (الصراع مهلك يواجهه المدير بالقوة فيولّد عدوانًا)، وإيجابية (ضروري للاستمرارية يستثير الدوافع والتحدي والابتكار)، ومتوازنة وهي الأفضل (يميز المدير بين الضار فيحجمه والإيجابي فينميه).</p>
+        <p><b>التحليل:</b> غياب الصراع تمامًا يسبب الجمود والركود، وتضخمه يدمر العمل، وبقاؤه عند مستوى معتدل يحفز التنافس البناء والإبداع دون إرهاق للأفراد والمنظمة.</p>
+      </div>
+      <button class="reveal">اعرض الإجابة</button>
+    </div>
+
+    <div class="q">
+      <div class="qh"><span class="qn">20</span><div class="qtx">أنواع الصراعات التنظيمية (كل نوع في سطر).</div></div>
+      <div class="ans"><span class="lbl">الإجابة</span>
+        <p><b>حسب نوع الاختيار:</b> إقدام (فرصتان موجبتان ويختار واحدة فيضحّي بالأخرى)، إحجام (فرصتان غير مرغوب فيهما ويضطر لاختيار واحدة)، إقدام وإحجام (هدف له أثر إيجابي وسلبي معًا)، ومتعدد الجوانب (موقف واحد فيه جوانب إقبال وإحجام).</p>
+        <p><b>حسب الباحث — داخلية:</b> تداخل العلاقات الشخصية، الصراعات الشخصية داخل الفرد، تداخل الجماعات التنظيمية، بين إدارة المنظمة والأفراد، وبين قيادات الإدارة العليا.</p>
+        <p><b>خارجية:</b> بين المنظمة والقوى البيئية (المستهلكين، المنافسين، المساهمين والمقرضين، القوانين الحكومية).</p>
+      </div>
+      <button class="reveal">اعرض الإجابة</button>
+    </div>
+
+    <div class="q">
+      <div class="qh"><span class="qn">21</span><div class="qtx">عرّف صراع الدور (Role Conflict).</div></div>
+      <div class="ans"><span class="lbl">الإجابة</span>
+        <p>يظهر عندما يكون الفرد واقعًا تحت تأثير شديد ناتج عن تضارب وتداخل التوقعات الوظيفية، بحيث يضطر أن يستجيب لاثنين أو أكثر من الضغوط الحادة والمتعارضة. وتعتمد شدته على نوع الضغوط، والقوة المستخدمة من مرسل الدور (المدير)، ومدى رغبة المرؤوس في مقابلة تلك التوقعات.</p>
+      </div>
+      <button class="reveal">اعرض الإجابة</button>
+    </div>
+
+    <div class="q">
+      <div class="qh"><span class="qn">22</span><div class="qtx">تكلم عن الإطار المقترح لإدارة الصراعات التنظيمية (كل نقطة في سطر).</div></div>
+      <div class="ans"><span class="lbl">الإجابة</span>
+        <p><b>المفاهيم الإدارية المتقدمة:</b> الإدارة بالأهداف والمحاسبة على النتائج، الإدارة بالنظم، الإدارة بالاستثناء، الإدارة الموقفية، والالتزام بالقواعد والمبادئ التنظيمية.</p>
+        <p><b>المحاور الخمسة:</b> تطبيق المفاهيم لتخفيض الصراعات السلبية، وضع السياسات والاستراتيجيات التنظيمية، توقع حجم ونوع وتوقيت الصراعات المستقبلية، تهيئة الإدارة باستمرار للصراعات غير المتوقعة من الظروف الخارجية، وتخطيط الصراعات وتحديد الأسلوب الأنسب لكل صراع.</p>
+      </div>
+      <button class="reveal">اعرض الإجابة</button>
+    </div>
+  </section>
+
+  <div class="foot">© 2026 <b>Remoon Esam</b> — جميع الحقوق محفوظة</div>
+</div>
+
+<p class="rx-credit" dir="rtl">تصميم وتطوير: <a href="https://remoon.is-a.dev/remoon-esam/" target="_blank" rel="noopener">ريمون عصام</a></p>
+
+<script>
+(function(){
+  var body=document.body, search=document.getElementById('search'),
+      testBtn=document.getElementById('testBtn'), printBtn=document.getElementById('printBtn'),
+      printTop=document.getElementById('printTop'), shown=document.getElementById('shownCount'),
+      modeLabel=document.getElementById('modeLabel'), topCount=document.getElementById('topCount');
+  var qs=[].slice.call(document.querySelectorAll('.q'));
+  var secs=[].slice.call(document.querySelectorAll('.sec'));
+  var total=qs.length;
+  topCount.textContent=total;
+
+  function norm(s){
+    return (s||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+      .replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+      .replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);})
+      .toLowerCase().trim();
+  }
+
+  function applyFilter(){
+    var term=norm(search.value), n=0;
+    qs.forEach(function(q){
+      var hit=!term||norm(q.textContent).indexOf(term)>-1;
+      q.classList.toggle('hide',!hit);
+      if(hit)n++;
+    });
+    secs.forEach(function(s){
+      var any=s.querySelectorAll('.q:not(.hide)').length>0;
+      s.classList.toggle('hide',!any);
+    });
+    shown.textContent=n;
+  }
+
+  search.addEventListener('input',applyFilter);
+
+  function setTest(on){
+    body.classList.toggle('test',on);
+    testBtn.classList.toggle('on',on);
+    testBtn.textContent=on?'اظهر كل الإجابات':'اختبر نفسك';
+    modeLabel.textContent=on?'وضع الاختبار: الإجابات مخفية':'كل الإجابات ظاهرة';
+    if(!on){
+      qs.forEach(function(q){q.classList.remove('shown');});
+    }
+  }
+
+  testBtn.addEventListener('click',function(){
+    setTest(!body.classList.contains('test'));
+  });
+
+  qs.forEach(function(q){
+    var b=q.querySelector('.reveal');
+    if(!b)return;
+    b.addEventListener('click',function(){
+      q.classList.add('shown');
+      var a=q.querySelector('.ans');
+      if(a&&a.scrollIntoView){a.scrollIntoView({behavior:'smooth',block:'center'});}
+    });
+  });
+
+  function doPrint(){
+    if(body.classList.contains('test')) setTest(false);
+    window.print();
+  }
+  printBtn.addEventListener('click',doPrint);
+  printTop.addEventListener('click',doPrint);
+
+  applyFilter();
+})();
+</script>
+<script src="/pwa.js?v=6"></script>
+<script src="/protect.js?v=1" defer></script>
+</body>
+</html>
