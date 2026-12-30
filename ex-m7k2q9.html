@@ -138,7 +138,7 @@ h1 em{font-style:normal;background:linear-gradient(90deg,#f5c451,#ff8a5c 55%,#e0
 .qm{flex:0 0 auto;font-size:10px;color:#93a4bb;border:1px solid rgba(255,255,255,.14);
   border-radius:99px;padding:2px 8px;white-space:nowrap}
 textarea{
-  width:100%;min-height:118px;resize:vertical;font-family:inherit;font-size:13.5px;line-height:1.9;
+  width:100%;min-height:140px;resize:vertical;font-family:inherit;font-size:13.5px;line-height:1.9;
   color:#eef2f7;background:rgba(4,8,14,.55);border:1px solid rgba(255,255,255,.13);
   border-radius:14px;padding:12px 13px;outline:none;transition:.2s
 }
@@ -492,7 +492,7 @@ function openSheet(fromTimeUp){
   $('sheet').innerHTML=
    '<h2>'+(fromTimeUp?'خلص الوقت':'تسليم الامتحان')+'</h2>'+
    '<p class="sum">جاوبت على '+arNum(answered)+' من '+arNum(TOTAL)+' سؤال'+(S.running?' · فاضل من الوقت '+$('tval').textContent:'')+'</p>'+
-   '<div class="score"><div class="big">'+arNum(ok)+'/١٠</div><div><span>درجة تقديرية للسؤال الرابع (صح/خطأ)</span><span>محسوبة على إجاباتك الحالية — راجعها على مذكرتك</span></div></div>'+
+   '<div class="score"><div class="big">'+arNum(ok)+'<span style="font-size:13px;color:#c2cfdf;font-weight:600"> من ١٠</span></div><div><span>درجة تقديرية للسؤال الرابع (صح/خطأ)</span><span>محسوبة على إجاباتك الحالية — راجعها على مذكرتك</span></div></div>'+
    '<ul class="list">'+rows+'</ul>'+
    '<div class="actions" style="margin-bottom:10px">'+
      '<button class="cta" id="dlBtn">حمّل إجاباتي (صورة)</button>'+
