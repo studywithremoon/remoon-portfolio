@@ -43,6 +43,14 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 36px;colo
 footer a{color:var(--mut)}
 @media(max-width:520px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap}}
 @media(max-width:380px){h1{font-size:23px}.lede{font-size:15px}table{font-size:12.5px}th,td{padding:5px 6px}}
+@media(max-width:520px){
+table{display:block;overflow-x:visible;white-space:normal;border:0;margin:14px 0}
+table tr:first-child{display:none}
+table tr{display:block;border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:10px 12px;background:var(--card)}
+table td{display:block;border:0;padding:3px 0;white-space:normal;text-align:start;font-size:14.5px;line-height:1.65}
+table td:first-child{color:var(--acc);font-weight:700;font-size:15px;margin-bottom:2px}
+table td[data-label]:not(:first-child)::before{content:attr(data-label) ": ";color:var(--mut);font-weight:400;font-size:13px}
+}
 </style>
 <link rel="stylesheet" href="/protect.css?v=7">
 <meta property="og:image" content="https://remoon.is-a.dev/ra-k7f3q9/og-cover.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -57,28 +65,28 @@ footer a{color:var(--mut)}
 
 <h2>Why rereading feels like knowing</h2>
 <table><tr><th>What you do</th><th>What happens in your head</th><th>The result</th></tr>
-<tr><td>Read the same page again</td><td>You recognise the shape of the words, you do not retrieve the meaning</td><td>A feeling of understanding, and nothing to retrieve in the exam</td></tr>
-<tr><td>Highlight with a marker</td><td>You pick out someone else's words instead of writing your own</td><td>The fact stays attached to the page, not to you</td></tr>
-<tr><td>Study with no questions</td><td>There is no moment where you discover you have forgotten something</td><td>The first time the gap shows is in the exam</td></tr>
-<tr><td>A long night before the exam</td><td>Sleep is what consolidates memory, and the late night removes it</td><td>You read more and remember less</td></tr>
+<tr><td data-label="What you do">Read the same page again</td><td data-label="What happens in your head">You recognise the shape of the words, you do not retrieve the meaning</td><td data-label="The result">A feeling of understanding, and nothing to retrieve in the exam</td></tr>
+<tr><td data-label="What you do">Highlight with a marker</td><td data-label="What happens in your head">You pick out someone else's words instead of writing your own</td><td data-label="The result">The fact stays attached to the page, not to you</td></tr>
+<tr><td data-label="What you do">Study with no questions</td><td data-label="What happens in your head">There is no moment where you discover you have forgotten something</td><td data-label="The result">The first time the gap shows is in the exam</td></tr>
+<tr><td data-label="What you do">A long night before the exam</td><td data-label="What happens in your head">Sleep is what consolidates memory, and the late night removes it</td><td data-label="The result">You read more and remember less</td></tr>
 </table>
 
 <h2>Five methods, and what each one tests</h2>
 <table><tr><th>Method</th><th>How to do it</th><th>What it tests</th></tr>
-<tr><td>1. Recall from memory</td><td>Close the page, write down everything you remember in 60 seconds, then open it and compare</td><td>The gap between what you wrote and the page is exactly what still needs work</td></tr>
-<tr><td>2. Spaced review</td><td>The same material after a day, after three days, after a week, not three times in one night</td><td>It brings the material back when you half-forgot it, and that is what fixes it</td></tr>
-<tr><td>3. Questions from the text</td><td>Turn every heading into a question, then answer without looking</td><td>Whether you understand the relation or only memorised the line</td></tr>
-<tr><td>4. Mix the topics</td><td>Three different topics in one session instead of one topic for two hours</td><td>Your ability to pick the right method for the right problem</td></tr>
-<tr><td>5. Explain it to someone</td><td>Explain it in three minutes to a non-specialist, or record yourself</td><td>The first place the gap shows, and it shows in about thirty seconds</td></tr>
+<tr><td data-label="Method">1. Recall from memory</td><td data-label="How to do it">Close the page, write down everything you remember in 60 seconds, then open it and compare</td><td data-label="What it tests">The gap between what you wrote and the page is exactly what still needs work</td></tr>
+<tr><td data-label="Method">2. Spaced review</td><td data-label="How to do it">The same material after a day, after three days, after a week, not three times in one night</td><td data-label="What it tests">It brings the material back when you half-forgot it, and that is what fixes it</td></tr>
+<tr><td data-label="Method">3. Questions from the text</td><td data-label="How to do it">Turn every heading into a question, then answer without looking</td><td data-label="What it tests">Whether you understand the relation or only memorised the line</td></tr>
+<tr><td data-label="Method">4. Mix the topics</td><td data-label="How to do it">Three different topics in one session instead of one topic for two hours</td><td data-label="What it tests">Your ability to pick the right method for the right problem</td></tr>
+<tr><td data-label="Method">5. Explain it to someone</td><td data-label="How to do it">Explain it in three minutes to a non-specialist, or record yourself</td><td data-label="What it tests">The first place the gap shows, and it shows in about thirty seconds</td></tr>
 </table>
 
 <h2>A 45-minute session</h2>
 <table><tr><th>Minute</th><th>What you do</th></tr>
-<tr><td>0 to 5</td><td>Answer the questions from last session without opening the text</td></tr>
-<tr><td>5 to 20</td><td>Read a small part, then close the page and write what you understood in two lines</td></tr>
-<tr><td>20 to 30</td><td>Answer five questions you wrote yourself from the text</td></tr>
-<tr><td>30 to 40</td><td>Review only what you got wrong, not everything from the start</td></tr>
-<tr><td>40 to 45</td><td>Decide what you will review tomorrow, and write it in one place</td></tr>
+<tr><td data-label="Minute">0 to 5</td><td data-label="What you do">Answer the questions from last session without opening the text</td></tr>
+<tr><td data-label="Minute">5 to 20</td><td data-label="What you do">Read a small part, then close the page and write what you understood in two lines</td></tr>
+<tr><td data-label="Minute">20 to 30</td><td data-label="What you do">Answer five questions you wrote yourself from the text</td></tr>
+<tr><td data-label="Minute">30 to 40</td><td data-label="What you do">Review only what you got wrong, not everything from the start</td></tr>
+<tr><td data-label="Minute">40 to 45</td><td data-label="What you do">Decide what you will review tomorrow, and write it in one place</td></tr>
 </table>
 <div class="note"><b>Sleep is part of studying:</b> seven to eight hours, and reviewing before bed is not magic, but the sleep after it is what consolidates. A late night before the exam removes the part you stayed up for.</div>
 
