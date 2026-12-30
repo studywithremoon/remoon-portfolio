@@ -1437,9 +1437,9 @@
     const MAX_MB = 25;
     if (file && file.size > MAX_MB * 1024 * 1024) {
       const mb = (file.size / 1048576).toFixed(1);
-      impState = { error: true, msg: `الملف ${mb} ميجا، وأقصى حجم بنقبله ${MAX_MB} ميجا. صغّر الملف أو قسّمه على أكتر من ملف وجرّب تاني.` };
+      impState = { error: true, msg: L.pick(`الملف ${mb} ميجا، وأقصى حجم بنقبله ${MAX_MB} ميجا. صغّر الملف أو قسّمه على أكتر من ملف وجرّب تاني.`, `This file is ${mb} MB. The limit is ${MAX_MB} MB — compress it or split it into smaller files and try again.`) };
       setImp(`<div class="note bad">${esc(impState.msg)}</div>`);
-      toast(`أقصى حجم للملف ${MAX_MB} ميجا`);
+      toast(L.pick(`أقصى حجم للملف ${MAX_MB} ميجا`, `File limit is ${MAX_MB} MB`));
       return;
     }
     const t0 = Date.now();
