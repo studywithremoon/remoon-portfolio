@@ -71,7 +71,7 @@ let T = L[lang];
 const state = { cat: 'patty', sel: { ...CLASSIC } };
 
 const $ = (id) => document.getElementById(id);
-const el = { tabs: $('tabs'), grid: $('grid'), total: $('total'), cur: $('cur'), count: $('count'),
+const el = { tabs: $('tabs'), grid: $('grid'), total: $('total'), cur: $('cur'), count: $('count'), brk: $('break'),
   order: $('order'), ctaLabel: $('ctaLabel'), tLabel: $('tLabel'), brand: $('brandName'),
   hint: $('hint'), toast: $('toast'), langBtn: $('langBtn'), demo: $('demoNote'), footWa: $('footWa') };
 
@@ -644,6 +644,7 @@ function updateUi() {
   el.total.textContent = tot;
   el.cur.textContent = T.cur;
   el.count.textContent = n === 1 ? T.itemOne : T.items(n);
+  if (el.brk) el.brk.textContent = Object.entries(state.sel).map(([id, c]) => `${BY_ID[id][lang]} ${BY_ID[id].price * c}`).join(' · ');
   el.tLabel.textContent = T.total;
   el.ctaLabel.textContent = T.cta;
 

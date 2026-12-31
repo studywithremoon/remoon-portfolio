@@ -74,6 +74,8 @@
   .tab{flex:0 0 auto;appearance:none;border:1px solid var(--line);background:var(--card);color:var(--muted);
     font:inherit;font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;
     transition:color .18s,background .18s,border-color .18s}
+  @media (max-width:430px){.tabs{gap:6px}.tab{font-size:12px;padding:7px 10px}}
+  .tabs{-webkit-mask-image:linear-gradient(to right,#000 92%,transparent 100%);mask-image:linear-gradient(to right,#000 92%,transparent 100%)}
   .tab[aria-selected="true"]{color:#1a0d05;border-color:transparent;
     background:linear-gradient(135deg,var(--gold),var(--orange));box-shadow:0 6px 18px rgba(255,122,26,.28)}
 
@@ -102,6 +104,8 @@
   .total{display:flex;align-items:baseline;gap:4px;font-weight:800;font-size:20px;color:var(--gold);line-height:1.1;white-space:nowrap}
   .total small{font-size:12px;font-weight:700;color:var(--muted)}
   .count{font-size:10.5px;color:var(--muted);opacity:.9}
+  .break{font-size:10.5px;color:var(--muted);opacity:.9;line-height:1.35;margin:2px 0 1px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:start}
   .cta{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
     color:#04150a;font-size:14.5px;font-weight:800;padding:13px 12px;border-radius:15px;
     background:linear-gradient(135deg,#3ee27a,#1FBF57 55%,#0f9a44);
@@ -154,6 +158,7 @@
         <span id="ctaLabel">اطلب على واتساب</span>
       </a>
     </div>
+    <div class="break" id="break"></div>
     <div class="foot">
       <span><span id="demoNote">نموذج تجريبي — عايز موقع زيّه؟</span> <a href="https://wa.me/201223352462" target="_blank" rel="noopener" id="footWa">واتساب</a></span>
       <span class="copy">© 2026 Remoon Esam. All rights reserved.</span>
