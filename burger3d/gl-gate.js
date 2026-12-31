@@ -90,6 +90,13 @@
     document.body.appendChild(build());
   }
 
+  /* the renderer can fail even when the probe passes (blocked GPU, lost context):
+     app.js calls this and the card appears at once instead of a blank page */
+  window.__glFallback = show;
+  window.addEventListener('error', function (e) {
+    if (!shown && e && /webgl|three|context/i.test(String((e.message || '') + ' ' + (e.filename || '')))) show();
+  }, true);
+
   function loadApp() {
     var s = document.createElement('script');
     s.type = 'module';
@@ -100,7 +107,7 @@
     setTimeout(function () {
       var grid = document.getElementById('grid');
       if (!grid || !grid.children.length) show();
-    }, 12000);
+    }, 3500);
   }
 
   function start() {

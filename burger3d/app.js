@@ -83,7 +83,14 @@ function itemCount() { return Object.values(state.sel).reduce((s, n) => s + n, 0
 /* ------------------------------------------------------------------ */
 
 const canvas = $('gl');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+} catch (e) {
+  /* no usable WebGL: show the same fallback card the gate shows, and stop here */
+  if (window.__glFallback) window.__glFallback();
+  throw e;
+}
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;

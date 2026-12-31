@@ -3,7 +3,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'sha256-FIzVtvuW+9NiI7/qOLzaZyTuVCgpl0PqeCwvYYBjEn0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://remoon-hits-api.khedma-app.workers.dev; form-action 'self'; frame-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'sha256-o1yYwPiPVq4Zasn0mPtI3jiuwG00ldy/2yOrHXst5dc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://remoon-hits-api.khedma-app.workers.dev; form-action 'self'; frame-src 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a0b0f">
@@ -35,9 +35,21 @@ h1{margin:0 0 6px;font-size:clamp(21px,6vw,26px);font-weight:800}
 .meta{font-size:12px;color:var(--dim);text-align:center;margin:14px 0 6px}
 footer{text-align:center;font-size:12px;color:var(--dim);line-height:1.9}
 </style>
-<style>.skip{position:fixed;inset-inline-start:12px;top:12px;transform:translateY(-300%);background:#111;color:#fff;padding:.6rem 1rem;z-index:9999;border-radius:0 0 10px 10px;font-weight:700;text-decoration:none}.skip:focus{transform:none;outline:3px solid #ffd400;outline-offset:2px}</style></head>
+<style>.gate{background:#12151d;border:1px solid rgba(216,184,102,.28);border-radius:16px;padding:18px;margin:0 0 14px}
+.gate p{margin:0 0 12px;color:var(--dim);font-size:13.5px;line-height:1.8}
+.gate form{display:flex;gap:8px}
+.gate input{flex:1;min-width:0;background:#0c0f16;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:11px 12px;font:inherit}
+.gate button{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#231a06;border:0;border-radius:12px;padding:11px 18px;font:inherit;font-weight:800;cursor:pointer}
+.gate .er{margin-top:10px;color:var(--bad);font-size:12.5px;min-height:1em}
+.skip{position:fixed;inset-inline-start:12px;top:12px;transform:translateY(-300%);background:#111;color:#fff;padding:.6rem 1rem;z-index:9999;border-radius:0 0 10px 10px;font-weight:700;text-decoration:none}.skip:focus{transform:none;outline:3px solid #ffd400;outline-offset:2px}</style></head>
 <body><a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <div class="wrap" id="main" role="main">
+<div class="gate" id="gate" hidden>
+  <p>محتاج مفتاح الدخول علشان تشوف الأرقام. الصق المفتاح هنا مرة واحدة وهيتحفظ في المتصفح ده بس.</p>
+  <form id="gf"><input id="gk" type="password" autocomplete="off" placeholder="مفتاح الدخول" aria-label="مفتاح الدخول"><button type="submit">فتح</button></form>
+  <div class="er" id="ge" role="status"></div>
+</div>
+<div id="content" hidden>
   <h1>لوحة الأرقام</h1>
   <p class="sub">الأرقام الحقيقية للموقع. الزائر بيشوف الرقم المسجّل الكلي، وإنت بتشوف اللي اتعدّ بعد ما العدّاد بقى يتخطى الأتمتة.</p>
 
@@ -68,14 +80,45 @@ footer{text-align:center;font-size:12px;color:var(--dim);line-height:1.9}
     <div>© 2026 Remoon Esam. All rights reserved.</div>
   </footer>
 </div>
+</div>
 <script>
 (function () {
   function n(x) { return (x === null || x === undefined || isNaN(x)) ? '—' : Number(x).toLocaleString('en-US'); }
   function set(id, v) { var e = document.getElementById(id); if (e) e.textContent = n(v); }
-  function load() {
-    fetch('summary.json?x=' + Date.now(), { cache: 'no-store' })
+  /* ---- key gate: nothing is fetched and nothing is decrypted before the key ---- */
+  var KEY = '';
+  try { var h = (location.hash || '').slice(1); if (h) { localStorage.setItem('s7k', h); history.replaceState(null, '', location.pathname); } KEY = localStorage.getItem('s7k') || ''; } catch (e) {}
+  function gate(on, msg) {
+    var g = document.getElementById('gate'), c = document.getElementById('content'), er = document.getElementById('ge');
+    if (g) g.hidden = !on;
+    if (c) c.hidden = on;
+    if (er) er.textContent = msg || '';
+  }
+  function b64(s) { var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+  function open_(key) {
+    if (!key) { gate(true); return Promise.reject(new Error('nokey')); }
+    return fetch('summary.json?x=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.json(); })
+      .then(function (env) {
+        if (!env || !env.ct) return env;                    /* already plain (old copy) */
+        return crypto.subtle.importKey('raw', new TextEncoder().encode(key), 'PBKDF2', false, ['deriveKey'])
+          .then(function (base) {
+            return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(env.salt), iterations: 120000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+          })
+          .then(function (k) {
+            var ct = b64(env.ct), tg = env.tag ? b64(env.tag) : new Uint8Array(0), buf = new Uint8Array(ct.length + tg.length);
+            buf.set(ct, 0); buf.set(tg, ct.length);
+            return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(env.iv), tagLength: 128 }, k, buf)
+              .then(function (buf) { return JSON.parse(new TextDecoder().decode(buf)); })
+              .catch(function (e) { try { localStorage.removeItem('s7k'); } catch (x) {} KEY = ''; gate(true, 'المفتاح غلط. جرّب تاني.'); throw new Error('badkey'); });
+          });
+      });
+  }
+  function load() {
+    open_(KEY)
       .then(function (d) {
+        gate(false);
+        try { if (KEY) localStorage.setItem('s7k', KEY); } catch (e) {}
         set('today', d.today); set('yest', d.yesterday);
         set('d7', d.human_days7); set('d30', d.human_days30);
         set('settled', d.human_since_settled); set('rafeeq', d.rafeeq_since_2026_12_15);
@@ -86,15 +129,26 @@ footer{text-align:center;font-size:12px;color:var(--dim);line-height:1.9}
         var m = document.getElementById('meta');
         if (m) m.textContent = 'آخر تحديث: ' + (d.generated_at || '—') + ' · قراءة بس من قاعدة العدّاد';
       })
-      .catch(function () {
+      .catch(function (e) {
+        if (e && (e.message === 'badkey' || e.message === 'nokey')) return;
         var m = document.getElementById('meta');
         if (m) m.textContent = 'مش قادر أقرا الملف دلوقتي — جرّب تحديث الصفحة.';
       });
+    if (!KEY) return;
     fetch('https://remoon-hits-api.khedma-app.workers.dev/stats?s=remoon.is-a.dev', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (d) { if (d && d.total) set('public', d.total); if (d) { set('vtd', d.visitors_today); set('vtt', d.visitors); } })
       .catch(function () {});
   }
+  document.getElementById('gf').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var v = document.getElementById('gk').value.trim();
+    if (!v) return;
+    document.getElementById('gk').value = '';
+    KEY = v;
+    load();
+  });
+  if (!KEY) gate(true); else gate(false);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
 })();
 </script>

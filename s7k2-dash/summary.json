@@ -1,18 +1,1 @@
-{
- "generated_at": "2026-12-29T17:52:57Z",
- "site": "remoon.is-a.dev",
- "today": 54,
- "yesterday": 162,
- "days7": 1987,
- "days30": 91752,
- "human_since_settled": 4592,
- "human_days7": 1987,
- "human_days30": 4592,
- "settled_from": "2026-12-17",
- "counted_since_2026_12_15": 20834,
- "all_time_rows": 91752,
- "rafeeq_since_2026_12_15": 171,
- "visitors_total": 273,
- "visitors_today": 4,
- "note": "counted = after counter.js started skipping automation (2026-12-15); rows before that are kept untouched"
-}
+{"v":1,"kdf":"pbkdf2-sha256-120000","salt":"8S2FUrUwLu4oDiNiNK7RYw==","iv":"F9xBS6AaMykWzjeg","ct":"pd0P82D1hF3z4KKEg0H9Ioclu3A7yBwNHQZPv0MIgDnLqTNqOHfSeql55AydEiZOyow6YejylMFxco+H3GlRMULCumKoUNtu2ReSWqLjbL6CdQzOblz1OjRHruwgyB3UqnFLID2nxX82NtWVbUzvfnAB0Ms4IdFviRvRypqwGL+8J2KI9r5IPf94DPVp9N7FImvNoqVqdhSFMjZk67ZM1ar8e2pQu7t0ka3kdi+ZJnd8LLUNe7jLfA8fXmg1bsQEyNqFJ7Sdnx0RvSR/UL7niS9BevJCHRrkFQAMjB9hQsPn6KBllnPAYYceDPRxc8VxBBjf/Ceab1z7h8lyCxnwzmRXw1Zj9zyBzRvjLXiEn2lTiKgSOE175jHbDT1NZoqnt0QeB3NR/4KpsizgtUwcXNRXd6bjDbTMe4jGe1DNhxC9Rc14t6A6ismo46Ao68WOYQbZoquwnUHwDqjYr4lxpy9NsnuEYKCk7Q3EkrK8J9KnYPRf9yWNP2ZRdT8yArIYphMF4GqraaW4ySRijTXdomNRbTmXo3sebntUZBelqmZrKMg32PzWRBwPgTNjwiMg/VtfFt/fUni96j6mSnUFehA4kcoY1ljmHtczEFW3WeRtmHc0ckQBPSl9P5WA99whswUQQ3JEI6BcBhDHbPwyG5LVDVoG2w==","tag":"d2werQD3wzQdaA2XbAdfHw=="}
