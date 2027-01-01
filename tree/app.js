@@ -30,7 +30,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 const __V=(function(){try{var s=document.querySelector('script[src*="app.js"]');var m=s&&s.src.match(/[?&]v=([A-Za-z0-9]+)/);if(m&&m[1])return m[1]}catch(e){}return "20261211MT"})();
 fetch("/tree/ver.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{t=t.trim();if(t&&t.length<40&&t.indexOf("<")<0&&t!==__V){try{sessionStorage.setItem("vr_new",t)}catch(e){}}}).catch(()=>{})
 ;
-window.__XT_BUILD='20270101ZZM';window.ORN={"amethyst":"/tree/o/amethyst.webp?v=20261226A","angel":"/tree/o/angel.webp?v=20261226A","ball":"/tree/o/ball.webp?v=20261226A","bell":"/tree/o/bell.webp?v=20261226A","candle":"/tree/o/candle.webp?v=20261226A","candy":"/tree/o/candy.webp?v=20261226A","crown2":"/tree/o/crown2.webp?v=20261226A","crystal":"/tree/o/crystal.webp?v=20261226A","emerald":"/tree/o/emerald.webp?v=20261226A","flake":"/tree/o/flake.webp?v=20261226A","gem":"/tree/o/gem.webp?v=20261226A","gift":"/tree/o/gift.webp?v=20261226A","gift2":"/tree/o/gift2.webp?v=20261226A","globe":"/tree/o/globe.webp?v=20261226A","goldball":"/tree/o/goldball.webp?v=20261226A","heart":"/tree/o/heart.webp?v=20261226A","house":"/tree/o/house.webp?v=20261226A","medal":"/tree/o/medal.webp?v=20261226A","medal2":"/tree/o/medal2.webp?v=20261226A","pinkpearl":"/tree/o/pinkpearl.webp?v=20261226A","reindeer":"/tree/o/reindeer.webp?v=20261226A","ruby":"/tree/o/ruby.webp?v=20261226A","santa":"/tree/o/santa.webp?v=20261226A","sapphire":"/tree/o/sapphire.webp?v=20261226A","silverball":"/tree/o/silverball.webp?v=20261226A","star":"/tree/o/star.webp?v=20261226A","star2":"/tree/o/star2.webp?v=20261226A","stocking":"/tree/o/stocking.webp?v=20261226A","tree":"/tree/o/tree.webp?v=20261226A","wreath":"/tree/o/wreath.webp?v=20261226A"};window.ORN=new Proxy(window.ORN,{get:(t,k)=>t[k]||'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'});window.__ornP=null;window.loadOrn=function(){return window.__ornP||(window.__ornP=Promise.resolve())};
+window.__XT_BUILD='20270101ZZP';window.ORN={"amethyst":"/tree/o/amethyst.webp?v=20261226A","angel":"/tree/o/angel.webp?v=20261226A","ball":"/tree/o/ball.webp?v=20261226A","bell":"/tree/o/bell.webp?v=20261226A","candle":"/tree/o/candle.webp?v=20261226A","candy":"/tree/o/candy.webp?v=20261226A","crown2":"/tree/o/crown2.webp?v=20261226A","crystal":"/tree/o/crystal.webp?v=20261226A","emerald":"/tree/o/emerald.webp?v=20261226A","flake":"/tree/o/flake.webp?v=20261226A","gem":"/tree/o/gem.webp?v=20261226A","gift":"/tree/o/gift.webp?v=20261226A","gift2":"/tree/o/gift2.webp?v=20261226A","globe":"/tree/o/globe.webp?v=20261226A","goldball":"/tree/o/goldball.webp?v=20261226A","heart":"/tree/o/heart.webp?v=20261226A","house":"/tree/o/house.webp?v=20261226A","medal":"/tree/o/medal.webp?v=20261226A","medal2":"/tree/o/medal2.webp?v=20261226A","pinkpearl":"/tree/o/pinkpearl.webp?v=20261226A","reindeer":"/tree/o/reindeer.webp?v=20261226A","ruby":"/tree/o/ruby.webp?v=20261226A","santa":"/tree/o/santa.webp?v=20261226A","sapphire":"/tree/o/sapphire.webp?v=20261226A","silverball":"/tree/o/silverball.webp?v=20261226A","star":"/tree/o/star.webp?v=20261226A","star2":"/tree/o/star2.webp?v=20261226A","stocking":"/tree/o/stocking.webp?v=20261226A","tree":"/tree/o/tree.webp?v=20261226A","wreath":"/tree/o/wreath.webp?v=20261226A"};window.ORN=new Proxy(window.ORN,{get:(t,k)=>t[k]||'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'});window.__ornP=null;window.loadOrn=function(){return window.__ornP||(window.__ornP=Promise.resolve())};
 ;window.__pt='';(function(){const pm=location.pathname.match(/^\/t\/(?:[A-Za-z0-9-]*-)?([A-Za-z0-9]{8})\/?$/);
 if(pm){window.__pt=pm[1];return}
 if(/!m=/.test(location.hash))return;
@@ -524,7 +524,7 @@ function deleteSheet(){
   const k=myKey(T.id);if(!k){alert('تعذّر التحقق من ملكية الشجرة على هذا الجهاز');return}
   b.disabled=true;b.textContent='لحظات...';
   try{const r=await own('xt_own_tree_hide',{p_tree:T.id,p_key:k,p_hide:true});
-   if(r==='ok'){try{ev('hide_tree',T.id)}catch(e){};const m=mine().map(x=>x.id===T.id?{id:x.id,key:x.key,hidden:true,title:x.title||''}:x);try{localStorage.setItem('xt_mine',JSON.stringify(m))}catch(e){}
+   if(r==='ok'){bust(T.id,k);try{ev('hide_tree',T.id)}catch(e){};const m=mine().map(x=>x.id===T.id?{id:x.id,key:x.key,hidden:true,title:x.title||''}:x);try{localStorage.setItem('xt_mine',JSON.stringify(m))}catch(e){}
     openSheet('تم إخفاء الشجرة','','<p style="margin:0;line-height:1.95">شجرتك اتخفت. اللينك مش شغال دلوقتي، وكل الهدايا محفوظة. ترجّعها من «شجراتك المخفية» في الصفحة الرئيسية.</p>','<button class="pill" id="hdOk">تمام</button>');
     $('hdOk').onclick=()=>{closeSheet();location.hash='#/';route()}}
    else if(r==='already'){b.disabled=false;b.textContent='اخفي شجرتي';alert('الشجرة مخفية بالفعل')}
@@ -540,7 +540,7 @@ function hiddenSheet(){const hs=mine().filter(x=>x.hidden);
   if(!k){alert('مفتاح الشجرة مش موجود على الجهاز ده');return}
   b.disabled=true;b.textContent='لحظات...';
   try{const r=await own('xt_own_tree_hide',{p_tree:id,p_key:k,p_hide:false});
-   if(r==='ok'){const m=mine().map(x=>x.id===id?{id:x.id,key:x.key,hidden:false,title:x.title||''}:x);try{localStorage.setItem('xt_mine',JSON.stringify(m))}catch(e){};closeSheet();location.hash='#/t/'+id;route()}
+   if(r==='ok'){bust(id,k);const m=mine().map(x=>x.id===id?{id:x.id,key:x.key,hidden:false,title:x.title||''}:x);try{localStorage.setItem('xt_mine',JSON.stringify(m))}catch(e){};closeSheet();location.hash='#/t/'+id;route()}
    else{b.disabled=false;b.textContent='رجّعها';alert(r==='denied'?'غير مسموح':'تعذّر الاسترجاع، جرّب تاني')}}
   catch(e){b.disabled=false;b.textContent='رجّعها';alert(errMsg(e))}}});
 }
@@ -1218,6 +1218,8 @@ route(1);if(OWN_TOK())ownSync().then(function(){try{route(1)}catch(e){}});syncAu
 
 function waNorm(p){var d=String(p||'').replace(/[^0-9]/g,'');if(!d)return '';if(d.slice(0,2)==='00')d=d.slice(2);if(d[0]==='0'&&d.length===11)d='20'+d.slice(1);else if(d[0]==='1'&&d.length===10)d='20'+d;else if(d.slice(0,2)==='20'&&d.length===12&&d[2]==='1')d='20'+d.slice(2);else if(d.slice(0,2)==='20'&&d.length===13&&d[2]==='0')d='20'+d.slice(3);else if(d.slice(0,2)==='20'&&d.length===11&&d[2]==='0')d='20'+d.slice(2).replace(/^0+/,'');if(d.length<8||d.length>15||!/^[1-9][0-9]+$/.test(d))return '';return d}
 function fmtDate(x){try{const d=new Date(x),L=isEN()?'en-GB':'ar-EG-u-nu-latn';return d.toLocaleDateString(L,{day:'numeric',month:'short'})+' '+d.toLocaleTimeString(L,{hour:'2-digit',minute:'2-digit'})}catch(e){return ''}}
+/* ١ يناير (main): بعد أي تغيير في ظهور الشجرة أو الهدايا، نطلب من السيرفر ينضّف كاش الصفحة فورًا. */
+function bust(t,k){try{fetch('/api/bust',{method:'POST',cache:'no-store',headers:{'content-type':'application/json'},body:JSON.stringify({t:t,k:k})}).catch(function(){})}catch(e){}}
 async function inboxSheet(){try{markSeen(T.id)}catch(e){}
   const k=myKey(T.id);if(!k){alert('تعذّر التحقق من ملكية الشجرة على هذا الجهاز');return}
   try{sendBar(isEN()?'Loading messages…':'جارٍ تحميل الرسايل…')}catch(e){}
@@ -1225,9 +1227,14 @@ async function inboxSheet(){try{markSeen(T.id)}catch(e){}
   try{rows=await sb('rpc/xt_own_gifts',{method:'POST',body:JSON.stringify({p_tree:T.id,p_key:k,p_tz:tzoff()})})}catch(e){}
   try{const _sb=document.getElementById('sendFail');if(_sb)_sb.remove()}catch(e){}
   if(!Array.isArray(rows)){alert(isEN()?"Couldn't load messages, try again":'تعذّر تحميل الرسايل، جرّب تاني');return}
+  let imgIds=new Set();
+  try{const ids=await sb('rpc/xt_gift_image_ids',{method:'POST',body:JSON.stringify({p_tree:T.id,p_key:k})});if(Array.isArray(ids))ids.forEach(x=>imgIds.add(Number(x)))}catch(e){}
   const body=rows.length?rows.map((g,ix)=>{
     const dt=fmtDate(g.created_at);const ph=(g.phone||'').trim();
-    const msgTxt=g.message?esc(g.message):'<span style="opacity:.6">'+(isEN()?'The message text appears after you open the messages from the tree page':'نص الرسالة يظهر بعد ما تفتح الرسائل من صفحة الشجرة')+'</span>';
+    let msgTxt;
+    if(g.message){msgTxt=esc(g.message)}
+    else{const kinds=[];if(g.has_voice)kinds.push(isEN()?'Voice message':'رسالة صوتية');if(imgIds&&imgIds.has(Number(g.id)))kinds.push(isEN()?'Photo':'صورة');
+      msgTxt=kinds.length?('<span style="opacity:.75">'+kinds.join(' · ')+'</span>'):'<span style="opacity:.55">'+(isEN()?'No text':'من غير نص')+'</span>'}
     return '<div class="paper ibc" style="--i:'+Math.min(ix,12)+';margin-top:8px;padding:12px 14px"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+esc(g.name||(isEN()?'No name':'بدون اسم'))+'</b><span style="opacity:.7;font-size:.78rem">'+dt+'</span></div><p style="margin:6px 0 0;line-height:1.85;white-space:pre-wrap">'+msgTxt+'</p><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px">'+(ph?(waNorm(ph)?'<a href="https://wa.me/'+waNorm(ph)+'" target="_blank" rel="noopener" dir="ltr" style="font-size:.86rem">+'+waNorm(ph)+'</a>':'<span dir="ltr" style="font-size:.86rem">'+esc(ph)+'</span> <span style="font-size:.75rem;opacity:.7">'+(isEN()?'Invalid number':'رقم غير صالح')+'</span>'):'<span style="font-size:.8rem;opacity:.6;white-space:nowrap">'+(isEN()?'No number':'مفيش رقم')+'</span>')+(g.hidden?'<button class="pill ghost" data-rg="'+esc(String(g.id))+'" style="padding:7px 12px;font-size:.82rem;flex:0 0 auto;white-space:nowrap;width:auto">'+(isEN()?'Restore':'رجّعها')+'</button>':'<button class="pill ghost" data-dg="'+esc(String(g.id))+'" style="padding:7px 12px;font-size:.82rem;flex:0 0 auto;white-space:nowrap;width:auto">'+(isEN()?'Delete':'حذف')+'</button>')+'</div></div>'}).join(''):'<div class="paper"><p style="margin:0">'+(isEN()?'No messages on the tree yet.':'مفيش رسايل على الشجرة لحد الآن.')+'</p></div>';
   openSheet('صندوق الرسايل',(isEN()?"All your tree's gifts, and the numbers they left":'كل هدايا شجرتك، وأرقام اللي كتبوها'),'<div style="max-height:58vh;overflow:auto;padding-bottom:6px">'+body+'</div>','<button class="pill ghost" id="ibClose">رجوع</button>');
   $('ibClose').onclick=closeSheet;
@@ -1235,14 +1242,14 @@ async function inboxSheet(){try{markSeen(T.id)}catch(e){}
     if(b.dataset.k!=='1'){b.dataset.k='1';b.textContent='متأكد؟';setTimeout(()=>{if(b.dataset.k==='1'){b.dataset.k='';b.textContent='حذف'}},4000);return}
     const id=Number(b.dataset.dg);b.disabled=true;b.textContent='…';
     own('xt_own_gift_del',{p_tree:T.id,p_key:k,p_gift:id}).then(r=>{
-      if(r==='ok'){const i=G.findIndex(x=>x.id===id);if(i>=0)G.splice(i,1);try{paintTree()}catch(e){}b.textContent='اتحذفت';setTimeout(()=>{try{closeSheet()}catch(e){}inboxSheet()},600)}
+      if(r==='ok'){bust(T.id,k);const i=G.findIndex(x=>x.id===id);if(i>=0)G.splice(i,1);try{paintTree()}catch(e){}b.textContent='اتحذفت';setTimeout(()=>{try{closeSheet()}catch(e){}inboxSheet()},600)}
       else{b.disabled=false;b.textContent='حذف';alert(r==='denied'?'غير مسموح':'تعذّر الحذف، جرّب تاني')}
     }).catch(()=>{b.disabled=false;b.textContent='حذف';alert('تعذّر الحذف، جرّب تاني')});
   }});
  document.querySelectorAll('[data-rg]').forEach(b=>{b.onclick=async()=>{
    const id=Number(b.getAttribute('data-rg'));b.disabled=true;b.textContent='…';
    try{const r=await own('xt_own_gift_restore',{p_tree:T.id,p_key:k,p_gift:id});
-    if(r==='ok'){b.textContent='رجعت';setTimeout(()=>{try{closeSheet()}catch(e){}inboxSheet()},600)}
+    if(r==='ok'){bust(T.id,k);b.textContent='رجعت';setTimeout(()=>{try{closeSheet()}catch(e){}inboxSheet()},600)}
     else{b.disabled=false;b.textContent='رجّعها';alert(r==='denied'?'غير مسموح':'تعذّر الاسترجاع، جرّب تاني')}}
    catch(e){b.disabled=false;b.textContent='رجّعها';alert(errMsg(e))}}});
 }
