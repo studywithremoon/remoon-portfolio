@@ -267,15 +267,57 @@ if m and 'remoon\\.is-a\\.dev' not in m.group(1):
     print('host guard patched (regex form)')
 # --- patches for the copy that runs on remoon.is-a.dev/tree/ ---
 ajs = (OUT / 'app.js').read_text(encoding='utf-8')
-_pv = ajs
+
+def _cut_statement(src, key):
+    """Replace the JS statement that starts at `key` with a resolved stub, by walking
+    the source instead of matching a regex.
+
+    2026-01-01: this used to be `re.sub(r"const PV=myKey\\(id\\)\\?[^;]*?/api/v/[^;]*;", ...)`,
+    which stops at the FIRST semicolon. When a build put a try{...} inside that
+    expression, the regex cut in the middle of it and left `try{` without a catch —
+    a SyntaxError that stopped the whole app on the mirror (the buttons did nothing).
+    Walking the text with a depth counter and quote tracking stops at the real end of
+    the statement, whatever the build ships.
+    """
+    i = src.find(key)
+    if i < 0:
+        return src, 'not found'
+    j = i + len(key)
+    depth = 0
+    quote = None
+    k = j
+    n = len(src)
+    while k < n:
+        ch = src[k]
+        if quote:
+            if ch == '\\':
+                k += 2
+                continue
+            if ch == quote:
+                quote = None
+        elif ch in ('\'', '"', '`'):
+            quote = ch
+        elif ch in ('(', '[', '{'):
+            depth += 1
+        elif ch in (')', ']', '}'):
+            depth -= 1
+            if depth < 0:
+                break
+        elif ch == ';' and depth == 0:
+            break
+        k += 1
+    if k >= n:
+        return src, 'unterminated'
+    # PV is read further down (pG=PV.then(...), await PV), so keep a resolved stub
+    return src[:i] + 'const PV=Promise.resolve(null);' + src[k + 1:], 'ok'
+
 if '/api/v/' in ajs:
-    _pv = re.sub(r"const PV=myKey\(id\)\?[^;]*?/api/v/[^;]*;",
-                 "const PV=Promise.resolve(null);", ajs, count=1)
-if _pv != ajs:
-    ajs = _pv
-    print('api/v cache call skipped (the endpoint answers 404 on this host)')
-elif '/api/v/' in ajs:
-    print('WARN api/v call found but the pattern did not match: ' + re.search(r".{0,40}/api/v/.{0,60}", ajs).group(0))
+    _pv, _st = _cut_statement(ajs, 'const PV=')
+    if _st == 'ok' and _pv != ajs:
+        ajs = _pv
+        print('api/v cache call skipped (the endpoint answers 404 on this host)')
+    else:
+        print('WARN api/v call found but the statement could not be cut safely: ' + _st)
 else:
     print('api/v: no such call in this build')
 (OUT / 'app.js').write_text(ajs, encoding='utf-8')
@@ -538,3 +580,31 @@ try:
     _terms_pass()
 except Exception as _e:
     print('WARN terms pass failed: %r' % (_e,))
+
+# --- final gate: a broken script must never reach the mirror -------------------
+# The commit step in tree-sync.yml runs straight after this script, so any syntax
+# error introduced by a rewrite above would be published as-is. That happened on
+# 2026-01-01: the /api/v/ neutraliser cut a try{...} in half, /tree/ served an
+# app.js that did not parse, and every button on the page stopped working. Node is
+# on the runner, so check every mirrored script before the commit gets a chance.
+import shutil as _shutil
+_node = _shutil.which('node')
+if _node:
+    _broken = []
+    for _f in ('app.js', 'i18n.js', 'config.js', 'sb.js', 'vc.js', 'vercheck.js'):
+        _pf = OUT / _f
+        if not _pf.exists():
+            continue
+        _r = _sp.run([_node, '--check', str(_pf)], capture_output=True, text=True)
+        if _r.returncode != 0:
+            _broken.append(_f)
+            _tail = (_r.stderr or '').strip().splitlines()
+            print('  %s: %s' % (_f, _tail[-1] if _tail else 'syntax error'))
+    if _broken:
+        print('MIRROR_JS_BROKEN ' + ', '.join(_broken))
+        print('::error::mirror rewrite produced a script that does not parse; restoring the committed tree/ and refusing this round')
+        _sp.run(['git', 'checkout', '--', 'tree'], check=False)
+        sys.exit(1)
+    print('syntax gate: every mirrored script parses')
+else:
+    print('WARN node not found on this machine; the mirror syntax gate did not run')
