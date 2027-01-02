@@ -325,7 +325,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 const __V=(function(){try{var s=document.querySelector('script[src*="app.js"]');var m=s&&s.src.match(/[?&]v=([A-Za-z0-9]+)/);if(m&&m[1])return m[1]}catch(e){}return "20261211MT"})();
 fetch("/tree/ver.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{t=t.trim();if(t&&t.length<40&&t.indexOf("<")<0&&t!==__V){try{sessionStorage.setItem("vr_new",t)}catch(e){}}}).catch(()=>{})
 ;
-window.__XT_BUILD='20270102AAR';window.ORN={"amethyst":"/tree/o/amethyst.webp?v=20261226A","angel":"/tree/o/angel.webp?v=20261226A","ball":"/tree/o/ball.webp?v=20261226A","bell":"/tree/o/bell.webp?v=20261226A","candle":"/tree/o/candle.webp?v=20261226A","candy":"/tree/o/candy.webp?v=20261226A","crown2":"/tree/o/crown2.webp?v=20261226A","crystal":"/tree/o/crystal.webp?v=20261226A","emerald":"/tree/o/emerald.webp?v=20261226A","flake":"/tree/o/flake.webp?v=20261226A","gem":"/tree/o/gem.webp?v=20261226A","gift":"/tree/o/gift.webp?v=20261226A","gift2":"/tree/o/gift2.webp?v=20261226A","globe":"/tree/o/globe.webp?v=20261226A","goldball":"/tree/o/goldball.webp?v=20261226A","heart":"/tree/o/heart.webp?v=20261226A","house":"/tree/o/house.webp?v=20261226A","medal":"/tree/o/medal.webp?v=20261226A","medal2":"/tree/o/medal2.webp?v=20261226A","pinkpearl":"/tree/o/pinkpearl.webp?v=20261226A","reindeer":"/tree/o/reindeer.webp?v=20261226A","ruby":"/tree/o/ruby.webp?v=20261226A","santa":"/tree/o/santa.webp?v=20261226A","sapphire":"/tree/o/sapphire.webp?v=20261226A","silverball":"/tree/o/silverball.webp?v=20261226A","star":"/tree/o/star.webp?v=20261226A","star2":"/tree/o/star2.webp?v=20261226A","stocking":"/tree/o/stocking.webp?v=20261226A","tree":"/tree/o/tree.webp?v=20261226A","wreath":"/tree/o/wreath.webp?v=20261226A"};window.ORN=new Proxy(window.ORN,{get:(t,k)=>t[k]||'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'});window.__ornP=null;window.loadOrn=function(){return window.__ornP||(window.__ornP=Promise.resolve())};
+window.__XT_BUILD='20270102AAT';window.ORN={"amethyst":"/tree/o/amethyst.webp?v=20261226A","angel":"/tree/o/angel.webp?v=20261226A","ball":"/tree/o/ball.webp?v=20261226A","bell":"/tree/o/bell.webp?v=20261226A","candle":"/tree/o/candle.webp?v=20261226A","candy":"/tree/o/candy.webp?v=20261226A","crown2":"/tree/o/crown2.webp?v=20261226A","crystal":"/tree/o/crystal.webp?v=20261226A","emerald":"/tree/o/emerald.webp?v=20261226A","flake":"/tree/o/flake.webp?v=20261226A","gem":"/tree/o/gem.webp?v=20261226A","gift":"/tree/o/gift.webp?v=20261226A","gift2":"/tree/o/gift2.webp?v=20261226A","globe":"/tree/o/globe.webp?v=20261226A","goldball":"/tree/o/goldball.webp?v=20261226A","heart":"/tree/o/heart.webp?v=20261226A","house":"/tree/o/house.webp?v=20261226A","medal":"/tree/o/medal.webp?v=20261226A","medal2":"/tree/o/medal2.webp?v=20261226A","pinkpearl":"/tree/o/pinkpearl.webp?v=20261226A","reindeer":"/tree/o/reindeer.webp?v=20261226A","ruby":"/tree/o/ruby.webp?v=20261226A","santa":"/tree/o/santa.webp?v=20261226A","sapphire":"/tree/o/sapphire.webp?v=20261226A","silverball":"/tree/o/silverball.webp?v=20261226A","star":"/tree/o/star.webp?v=20261226A","star2":"/tree/o/star2.webp?v=20261226A","stocking":"/tree/o/stocking.webp?v=20261226A","tree":"/tree/o/tree.webp?v=20261226A","wreath":"/tree/o/wreath.webp?v=20261226A"};window.ORN=new Proxy(window.ORN,{get:(t,k)=>t[k]||'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'});window.__ornP=null;window.loadOrn=function(){return window.__ornP||(window.__ornP=Promise.resolve())};
 ;window.__pt='';(function(){const pm=location.pathname.match(/^\/t\/(?:[A-Za-z0-9-]*-)?([A-Za-z0-9]{8})\/?$/);
 if(pm){window.__pt=pm[1];return}
 if(/!m=/.test(location.hash))return;
@@ -1920,69 +1920,56 @@ function fmtN(n){try{return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')}catch
  }catch(e){}
 })();
 
-/* ١ يناير ٢٠٢٧: لينك استرجاع لمرة واحدة (٢٤ ساعة) — يفتح الشجرة كصاحبها ويسمح بتحديد كلمة سر.
-   الرمز بيتحرق من السيرفر أول ما يتفتح (xt_rc_redeem)، ومابيشتغلش تاني. */
+/* ١ يناير ٢٠٢٧: لينك استرجاع لمرة واحدة (٢٤ ساعة) — يفتح الشجرة كصاحبها.
+   ٢ يناير ٢٠٢٧ (ريمون): من غير أي شاشة في النص — الرمز بيتحرق ويدخل الشجرة على طول
+   وصندوق الرسايل بيفتح لوحده، وبعدها شريط صغير اختياري لتحديد رقم وكلمة سر. */
 (function(){
   var m=location.hash.match(/!rc=([A-Za-z0-9]{8,64})/);
   if(!m)return;
   var tk=m[1],busy=false;
   function clean(){try{history.replaceState(null,'',location.pathname+location.search+location.hash.replace(/!rc=[A-Za-z0-9]+/,''))}catch(e){}}
-  function msg(t){var e=document.getElementById('rcxErr');if(e)e.textContent=t||''}
-  function enter(tree,key,sess){
+  function dead(txt,retry){
+    var btn=retry?'<button class="pill" id="rcxClose">جرّب تاني</button>':'<button class="pill" id="rcxClose">تمام</button>';
+    openSheet('اللينك مش شغال','', '<p style="margin:0;line-height:1.95">'+txt+'</p>',btn);
+    var b=document.getElementById('rcxClose');
+    if(b)b.onclick=function(){ if(retry){try{location.reload();return}catch(e){}} clean();try{closeSheet()}catch(e){}};
+  }
+  function enter(tree,key,sess,quiet){
     try{var cur=JSON.parse(localStorage.getItem('xt_mine')||'[]');if(!cur.some(function(x){return x.id===tree}))cur.push({id:tree,key:key});localStorage.setItem('xt_mine',JSON.stringify(cur))}catch(e){}
     if(sess){try{localStorage.setItem('xt_own_tok',sess)}catch(e){}}
     clean();try{closeSheet()}catch(e){}
     navTree(tree);
-    if(!sess){var _t=0,_iv=setInterval(function(){_t++;try{if(T&&T.id===tree){clearInterval(_iv);sb('rpc/xt_phone_state',{method:'POST',body:JSON.stringify({p_tree:tree,p_key:key})}).then(function(r){if(r&&r.ok&&!r.linked){try{linkPhoneSheet(true)}catch(e){}}}).catch(function(){})}else if(_t>30){clearInterval(_iv)}}catch(e){clearInterval(_iv)}},400)}
+    if(!sess&&!quiet){var _t=0,_iv=setInterval(function(){_t++;try{if(T&&T.id===tree){clearInterval(_iv);sb('rpc/xt_phone_state',{method:'POST',body:JSON.stringify({p_tree:tree,p_key:key})}).then(function(r){if(r&&r.ok&&!r.linked){try{linkPhoneSheet(true)}catch(e){}}}).catch(function(){})}else if(_t>30){clearInterval(_iv)}}catch(e){clearInterval(_iv)}},400)}
   }
-  function dead(txt){
-    openSheet('اللينك مش شغال','', '<p style="margin:0;line-height:1.95">'+txt+'</p>','<button class="pill" id="rcxClose">تمام</button>');
-    var b=document.getElementById('rcxClose');if(b)b.onclick=function(){clean();try{closeSheet()}catch(e){}};
+  function whenTree(tree,fn){var n=0,iv=setInterval(function(){n++;try{if(T&&T.id===tree){clearInterval(iv);fn()}else if(n>45){clearInterval(iv)}}catch(e){clearInterval(iv)}},350)}
+  function openInbox(tree){whenTree(tree,function(){setTimeout(function(){try{inboxSheet()}catch(e){}},700)})}
+  function bar(tree,key){
+    if(document.getElementById('rcBar'))return;
+    sb('rpc/xt_phone_state',{method:'POST',body:JSON.stringify({p_tree:tree,p_key:key})}).then(function(r){
+      if(r&&r.ok&&r.linked)return;
+      if(document.getElementById('rcBar'))return;
+      var d=document.createElement('div');
+      d.id='rcBar';d.setAttribute('dir','rtl');
+      d.style.cssText='position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:#0f2a1f;border:1px solid #e9cf9340;color:#f4e7c8;box-shadow:0 10px 24px #00000070;font-size:.84rem;line-height:1.6';
+      d.innerHTML='<span style="flex:1">'+(isEN()?'Want to come back later? Set a number and password':'عايز ترجع تاني؟ حدد رقم وكلمة سر')+'</span><button type="button" class="pill" id="rcBarGo" style="width:auto;flex:0 0 auto;padding:6px 12px;font-size:.8rem">'+(isEN()?'Set':'حدد')+'</button><button type="button" id="rcBarX" aria-label="close" style="background:none;border:0;color:#f4e7c8;opacity:.75;font-size:1.15rem;padding:0 2px;flex:0 0 auto">×</button>';
+      document.body.appendChild(d);
+      try{document.body.style.paddingBottom='78px'}catch(e){}
+      function kill(){try{d.remove()}catch(e){}try{document.body.style.paddingBottom=''}catch(e){}}
+      var x=document.getElementById('rcBarX');if(x)x.onclick=kill;
+      var g=document.getElementById('rcBarGo');if(g)g.onclick=function(){kill();try{linkPhoneSheet(false)}catch(e){}};
+    }).catch(function(){});
   }
-  function panel(j){
-    var body='<div class="paper" style="margin-top:6px;padding-top:16px">'
-      +'<p style="margin:0 0 12px;line-height:1.95;font-size:.9rem">حدد كلمة سر عشان تدخل شجرتك من أي جهاز في أي وقت. مش عايز؟ اضغط «دخول من غير كلمة سر».</p>'
-      +'<div class="frow"><label>رقم التليفون</label></div><input class="fld" id="rcxPh" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx" aria-label="رقم التليفون">'
-      +'<div class="frow"><label>كلمة السر 8 حروف أو أكتر</label></div><input class="fld" id="rcxPw" type="password" dir="ltr" autocomplete="new-password" placeholder="" aria-label="كلمة السر الجديدة">'
-      +'<div class="ok" id="rcxErr" style="color:#ffb3b3"></div></div>';
-    openSheet('شجرتك رجعت','كود '+j.tree+' — '+(j.title||''),body,
-      '<button class="pill" id="rcxGo">ادخل شجرتي</button><button class="pill ghost" id="rcxSkip">دخول من غير كلمة سر</button>');
-    document.getElementById('rcxGo').onclick=function(){
-      if(busy)return;
-      var ph=(document.getElementById('rcxPh').value||'').trim(),pw=(document.getElementById('rcxPw').value||'');
-      if(!ph||pw.length<8){msg('اكتب رقمك وكلمة سر 8 حروف أو أكتر');return}
-      busy=true;msg('');
-      sb('rpc/xt_rc_redeem',{method:'POST',body:JSON.stringify({p_token:tk,p_phone:ph,p_pass:pw})}).then(function(r){
-        busy=false;
-        if(r&&r.ok){enter(r.tree,r.key,r.sess);return}
-        var e=(r&&r.err)||'bad';
-        if(e==='used'){dead('اللينك ده اتستخدم قبل كده. لو محتاج تدخل تاني، اطلب لينك جديد.');return}
-        if(e==='expired'){dead('اللينك ده انتهت صلاحيته (٢٤ ساعة). اطلب لينك جديد.');return}
-        if(e==='bad'){msg('الرقم ده عنده حساب بكلمة سر تانية — سيب كلمة السر فاضية واستخدم «دخول من غير كلمة سر»، أو اكتب كلمة السر القديمة.');return}
-        msg('مش عارفين نكمل — جرّب تاني');
-      }).catch(function(){busy=false;msg('مشكلة في الاتصال — جرّب تاني')});
-    };
-    document.getElementById('rcxSkip').onclick=function(){
-      if(busy)return;busy=true;msg('');
-      sb('rpc/xt_rc_redeem',{method:'POST',body:JSON.stringify({p_token:tk,p_phone:'',p_pass:''})}).then(function(r){
-        busy=false;
-        if(r&&r.ok){enter(r.tree,r.key,null);return}
-        var e=(r&&r.err)||'bad';
-        if(e==='used'){dead('اللينك ده اتستخدم قبل كده. لو محتاج تدخل تاني، اطلب لينك جديد.');return}
-        if(e==='expired'){dead('اللينك ده انتهت صلاحيته (٢٤ ساعة). اطلب لينك جديد.');return}
-        msg('اللينك ده مش صالح — اطلب لينك جديد');
-      }).catch(function(){busy=false;msg('مشكلة في الاتصال — جرّب تاني')});
-    };
-  }
-  function boot(){
-    if(!window.SB){setTimeout(boot,150);return}
-    sb('rpc/xt_rc_peek',{method:'POST',body:JSON.stringify({p_token:tk})}).then(function(j){
-      if(j&&j.ok){panel(j);return}
-      var e=(j&&j.err)||'bad';
+  function auto(){
+    if(busy)return;busy=true;
+    sb('rpc/xt_rc_redeem',{method:'POST',body:JSON.stringify({p_token:tk,p_phone:'',p_pass:''})}).then(function(r){
+      busy=false;
+      if(r&&r.ok){var t=r.tree,k=r.key;enter(t,k,r.sess||null,true);openInbox(t);bar(t,k);return}
+      var e=(r&&r.err)||'bad';
       if(e==='used'){dead('اللينك ده اتستخدم قبل كده. لو محتاج تدخل تاني، اطلب لينك جديد.');return}
       if(e==='expired'){dead('اللينك ده انتهت صلاحيته (٢٤ ساعة). اطلب لينك جديد.');return}
       dead('اللينك ده مش صالح.');
-    }).catch(function(){});
+    }).catch(function(){busy=false;dead('مشكلة في الاتصال — اضغط «جرّب تاني».',true)});
   }
+  function boot(){if(!window.SB){setTimeout(boot,150);return}auto()}
   if(document.readyState==='complete')boot();else window.addEventListener('load',boot);
 })();
