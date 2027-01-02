@@ -325,7 +325,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 const __V=(function(){try{var s=document.querySelector('script[src*="app.js"]');var m=s&&s.src.match(/[?&]v=([A-Za-z0-9]+)/);if(m&&m[1])return m[1]}catch(e){}return "20261211MT"})();
 fetch("/tree/ver.txt?"+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{t=t.trim();if(t&&t.length<40&&t.indexOf("<")<0&&t!==__V){try{sessionStorage.setItem("vr_new",t)}catch(e){}}}).catch(()=>{})
 ;
-window.__XT_BUILD='20270102AAZ';window.ORN={"amethyst":"/tree/o/amethyst.webp?v=20261226A","angel":"/tree/o/angel.webp?v=20261226A","ball":"/tree/o/ball.webp?v=20261226A","bell":"/tree/o/bell.webp?v=20261226A","candle":"/tree/o/candle.webp?v=20261226A","candy":"/tree/o/candy.webp?v=20261226A","crown2":"/tree/o/crown2.webp?v=20261226A","crystal":"/tree/o/crystal.webp?v=20261226A","emerald":"/tree/o/emerald.webp?v=20261226A","flake":"/tree/o/flake.webp?v=20261226A","gem":"/tree/o/gem.webp?v=20261226A","gift":"/tree/o/gift.webp?v=20261226A","gift2":"/tree/o/gift2.webp?v=20261226A","globe":"/tree/o/globe.webp?v=20261226A","goldball":"/tree/o/goldball.webp?v=20261226A","heart":"/tree/o/heart.webp?v=20261226A","house":"/tree/o/house.webp?v=20261226A","medal":"/tree/o/medal.webp?v=20261226A","medal2":"/tree/o/medal2.webp?v=20261226A","pinkpearl":"/tree/o/pinkpearl.webp?v=20261226A","reindeer":"/tree/o/reindeer.webp?v=20261226A","ruby":"/tree/o/ruby.webp?v=20261226A","santa":"/tree/o/santa.webp?v=20261226A","sapphire":"/tree/o/sapphire.webp?v=20261226A","silverball":"/tree/o/silverball.webp?v=20261226A","star":"/tree/o/star.webp?v=20261226A","star2":"/tree/o/star2.webp?v=20261226A","stocking":"/tree/o/stocking.webp?v=20261226A","tree":"/tree/o/tree.webp?v=20261226A","wreath":"/tree/o/wreath.webp?v=20261226A"};window.ORN=new Proxy(window.ORN,{get:(t,k)=>t[k]||'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'});window.__ornP=null;window.loadOrn=function(){return window.__ornP||(window.__ornP=Promise.resolve())};
+window.__XT_BUILD='20270102ABA';window.ORN={"amethyst":"/tree/o/amethyst.webp?v=20261226A","angel":"/tree/o/angel.webp?v=20261226A","ball":"/tree/o/ball.webp?v=20261226A","bell":"/tree/o/bell.webp?v=20261226A","candle":"/tree/o/candle.webp?v=20261226A","candy":"/tree/o/candy.webp?v=20261226A","crown2":"/tree/o/crown2.webp?v=20261226A","crystal":"/tree/o/crystal.webp?v=20261226A","emerald":"/tree/o/emerald.webp?v=20261226A","flake":"/tree/o/flake.webp?v=20261226A","gem":"/tree/o/gem.webp?v=20261226A","gift":"/tree/o/gift.webp?v=20261226A","gift2":"/tree/o/gift2.webp?v=20261226A","globe":"/tree/o/globe.webp?v=20261226A","goldball":"/tree/o/goldball.webp?v=20261226A","heart":"/tree/o/heart.webp?v=20261226A","house":"/tree/o/house.webp?v=20261226A","medal":"/tree/o/medal.webp?v=20261226A","medal2":"/tree/o/medal2.webp?v=20261226A","pinkpearl":"/tree/o/pinkpearl.webp?v=20261226A","reindeer":"/tree/o/reindeer.webp?v=20261226A","ruby":"/tree/o/ruby.webp?v=20261226A","santa":"/tree/o/santa.webp?v=20261226A","sapphire":"/tree/o/sapphire.webp?v=20261226A","silverball":"/tree/o/silverball.webp?v=20261226A","star":"/tree/o/star.webp?v=20261226A","star2":"/tree/o/star2.webp?v=20261226A","stocking":"/tree/o/stocking.webp?v=20261226A","tree":"/tree/o/tree.webp?v=20261226A","wreath":"/tree/o/wreath.webp?v=20261226A"};window.ORN=new Proxy(window.ORN,{get:(t,k)=>t[k]||'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'});window.__ornP=null;window.loadOrn=function(){return window.__ornP||(window.__ornP=Promise.resolve())};
 ;window.__pt='';(function(){const pm=location.pathname.match(/^\/t\/(?:[A-Za-z0-9-]*-)?([A-Za-z0-9]{8})\/?$/);
 if(pm){window.__pt=pm[1];return}
 if(/!m=/.test(location.hash))return;
@@ -548,7 +548,7 @@ async function rpcA(fn,body){const t=await authTok();if(!t)throw new Error('noau
 async function googleIn(){let v=pkceNew();try{sessionStorage.setItem('xt_pkce',v)}catch(e){}
  try{const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));location.href=SBc.url+'/auth/v1/authorize?provider=google&flow_type=pkce&code_challenge_method=s256&code_challenge='+encodeURIComponent(b64u(d))+'&redirect_to='+encodeURIComponent(location.origin+'/')}
  catch(e){location.href=SBc.url+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+'/')}}
-function signOut(){AU.set(null);location.hash='#/';location.reload()}
+function signOut(){hardLogout(null,function(){AU.set(null);try{location.hash='#/'}catch(e){};try{location.reload()}catch(e){}},false)}
 async function syncAuth(){if(window.__pkceP){const p=window.__pkceP;window.__pkceP=null;try{await p}catch(e){}}if(!AU.get())return;let __lt='';try{__lt=sessionStorage.getItem('xt_linktree')||''}catch(e){}if(__lt){try{sessionStorage.removeItem('xt_linktree')}catch(e){}const __k=myKey(__lt);let __st='err';if(__k){try{__st=await rpcA('xt_claim2',{p_id:__lt,p_key:__k})}catch(e){__st='err'}}window.__justAuth=0;location.hash='#/t/'+__lt;route();setTimeout(()=>claimResultSheet(__st),600);return}try{let r=await rpcA('xt_my_tree');if(!r||!r.length){const c=(T&&myKey(T.id))?{id:T.id,key:myKey(T.id)}:mine()[0];if(c){const ok=await rpcA('xt_claim',{p_id:c.id,p_key:c.key});if(ok)r=[{id:c.id,edit_key:c.key}]}}
  if(r&&r.length){let m=mine();r.forEach(x=>{m=m.filter(y=>y.id!=x.id);m.unshift({id:x.id,key:x.edit_key})});localStorage.setItem('xt_mine',JSON.stringify(m));const h=location.hash;if(!/^#\/(t|g)\//.test(h)||window.__justAuth){window.__justAuth=0;location.hash='#/t/'+r[0].id;route()}else if(T&&T.id==r[0].id&&!$('cta').querySelector('#aShare')){load(T.id,true)}}
  else if(window.__justAuth){window.__justAuth=0;formSheet(false)}}catch(e){}}
@@ -719,10 +719,10 @@ try{document.addEventListener('pagehide',function(){try{clearInterval(window.__l
    ويلغي جلسة الحساب على السيرفر، ويرجّع واجهة الزائر فورًا. مفيش أي حذف بيانات. */
 /* ١ يناير (main/ريمون): زرار واحد «تسجيل الخروج» بيطلّع من الحساب خالص —
    جلسة السيرفر + xt_own_tok + كل الشجر من xt_mine + أي كاش محلي، ويرجّع واجهة الزائر. */
-function wipeLocalOwner(){
+function wipeLocalOwner(wipeAll){
   try{localStorage.removeItem('xt_own_tok')}catch(e){}
   try{localStorage.removeItem('xt_auth')}catch(e){}
-  try{localStorage.removeItem('xt_mine')}catch(e){}
+  if(wipeAll){try{localStorage.removeItem('xt_mine')}catch(e){}}
   try{localStorage.removeItem('xt_linktree')}catch(e){}
   try{
     var ks=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^xt_(vs_|seen_|push_|nophone_|ngd_|own_)/.test(k))ks.push(k)}
@@ -734,22 +734,23 @@ function wipeLocalOwner(){
   try{window.__hasPhone=null}catch(e){}
   try{AU.set(null)}catch(e){}
 }
-function hardLogout(code,cb){
+function hardLogout(code,cb,wipeAll){
   var tk='';try{tk=OWN_TOK()}catch(e){}
-  var fin=function(){wipeLocalOwner();try{ev('logout',code)}catch(e){};if(cb)cb();};
+  var fin=function(){wipeLocalOwner(!!wipeAll);try{ev('logout',code)}catch(e){};if(cb)cb();};
   if(tk){sb('rpc/xt_own_logout',{method:'POST',body:JSON.stringify({p_token:tk})}).then(fin).catch(fin)}
   else fin();
 }
 function logoutTree(){
   if(!T||!T.id)return;
-  var id=T.id;
-  openSheet('تسجيل الخروج','هتخرج من الحساب والشجر على الجهاز ده','<p style="margin:0;line-height:1.95">هتخرج من الحساب، والشجر كلها هتتشال من الجهاز. الشجرة والهدايا والرسايل مش هتتأثر — ترجع تدخلها بالرقم وكلمة السر.</p>','<button class="pill" id="loGo">أيوه، اخرج</button><button class="pill ghost" id="loNo">رجوع</button>');
+  var id=T.id, en=isEN();
+  openSheet(en?'Sign out':'تسجيل الخروج',en?'Your trees stay saved unless you remove them':'شجرك بتفضل محفوظة إلا لو مسحتها',
+   '<p style="margin:0;line-height:1.95">'+(en?'You are signed out of the account. The trees saved on this device stay, so you can open any of them again with one tap. Nothing on the trees themselves changes - gifts and messages stay as they are.':'هتخرج من الحساب. الشجر المحفوظة على الجهاز بتفضل زي ما هي، وتقدر تفتح أي واحدة فيهم تاني بضغطة. الشجرة نفسها والهدايا والرسايل مش هتتأثر.')+'</p>',
+   '<button class="pill" id="loKeep">'+(en?'Sign out and keep my trees':'اخرج وسيب شجري على الجهاز')+'</button><button class="pill ghost" id="loWipe" style="margin-top:8px">'+(en?'Sign out and remove everything from this device':'اخرج وامسح كل حاجة من الجهاز')+'</button><button class="pill ghost" id="loNo" style="margin-top:8px">'+(en?'Back':'رجوع')+'</button>');
   var no=document.getElementById('loNo');if(no)no.onclick=closeSheet;
-  var go=document.getElementById('loGo');if(!go)return;
-  go.onclick=function(){
-    go.disabled=true;go.textContent='بيخرج…';
-    hardLogout(id,function(){try{location.replace('/t/'+id)}catch(e){location.href='/t/'+id}});
-  };
+  var keep=document.getElementById('loKeep');
+  if(keep)keep.onclick=function(){keep.disabled=true;keep.textContent=en?'Signing out...':'بيخرج...';hardLogout(id,function(){try{load(id,true)}catch(e){try{location.replace('/t/'+id)}catch(_){}}},false)};
+  var wipe=document.getElementById('loWipe');
+  if(wipe)wipe.onclick=function(){wipe.disabled=true;wipe.textContent=en?'Removing...':'بيمسح...';hardLogout(id,function(){try{location.replace('/t/'+id)}catch(e){location.href='/t/'+id}},true)};
 }
 function switchAccount(){
   openSheet('دخول بحسابك','الجهاز عليه حساب داخل دلوقتي','<p style="margin:0;line-height:1.95">عشان تدخل بحساب تاني لازم تخرج من الحساب الحالي الأول. الشجر مش هتتأثر — هتلاقيها لما تدخل بنفس الحساب.</p>','<button class="pill" id="swGo">اخرج وادخل بحساب تاني</button><button class="pill ghost" id="swNo">رجوع</button>');
@@ -762,6 +763,7 @@ function ownMenu(){
   var box=document.getElementById('ownMenu');if(!box||!T)return;
   var h='';
   h+='<button class="pill ghost" id="aOwnLink" style="padding:10px;margin-top:8px;font-size:.85rem">لينك الدخول الخاص</button>';
+  try{if(mine().length>1)h+='<button class="pill ghost" id="aMine2" style="padding:10px;margin-top:8px;font-size:.85rem">شجراتي ('+mine().length+')</button>'}catch(e){}
   try{if(('Notification' in window)&&('PushManager' in window)&&Notification.permission!=='granted'&&localStorage.getItem('xt_push_'+T.id)!=='1')h+='<button class="pill ghost" id="aPush" style="padding:10px;margin-top:8px;font-size:.85rem">'+((window.XT_LANG==='en')?'Turn on notifications':'فعّل الإشعارات')+'</button>'}catch(e){}
   if(window.__hasPhone!==true)h+='<button class="pill ghost" id="aAddPhone" style="padding:10px;margin-top:8px;font-size:.85rem">ربط رقم وكلمة سر</button>';
   h+='<button class="pill ghost" id="aLogin" style="padding:10px;margin-top:8px;font-size:.85rem">دخول بحسابك</button>';
@@ -769,6 +771,7 @@ function ownMenu(){
   box.innerHTML=h;
   var e;
   e=document.getElementById('aOwnLink');if(e)e.onclick=ownerLinkSheet;
+  e=document.getElementById('aMine2');if(e)e.onclick=openMineSheet;
   e=document.getElementById('aPush');if(e)e.onclick=function(){pushEnable(this)};
   e=document.getElementById('aAddPhone');if(e)e.onclick=function(){try{ev('add_phone',T.id)}catch(e){};linkPhoneSheet()};
   e=document.getElementById('aLogin');if(e)e.onclick=function(){if(OWN_TOK())switchAccount();else openLogin()};
@@ -800,6 +803,7 @@ function claimResultSheet(st){
   $('crOk').onclick=closeSheet;
 }
 async function acctState(){const b=$('aAcct');if(!b||!T)return;const k=myKey(T.id);if(!k){b.style.display='none';return}b.style.display='';let st=null;try{st=await sb('rpc/xt_owner_state',{method:'POST',body:JSON.stringify({p_tree:T.id,p_key:k})})}catch(e){}
+  if(st&&st.ok===false){try{if(!window.__kDrop){window.__kDrop=1;const _m=mine().filter(x=>x.id!==T.id);localStorage.setItem('xt_mine',JSON.stringify(_m));setTimeout(function(){try{load(T.id,true)}catch(e){}},0)}}catch(e){}return}
   window.__acct=st||null;b.textContent=(st&&st.linked)?('مرتبطة بحساب: '+st.email):'اربط الشجرة بحساب جوجل';
   let ns=null;try{ns=await sb('rpc/xt_notify_opt_state',{method:'POST',body:JSON.stringify({p_tree:T.id,p_key:k})})}catch(e){}
   window.__dig=ns||null}
@@ -843,16 +847,31 @@ function qrSheet(){const u=url(T.id);
  if(window.qrcode)return go();
  const sc=document.createElement('script');sc.src='/qr.js?v=20261226A';sc.onload=go;sc.onerror=()=>{const b=document.getElementById('qrBox');if(b)b.textContent='مقدرناش نحمّل الكود';};document.head.appendChild(sc)}
 /* ٢٦ ديسمبر: شيت اختيار طريقة الدخول لشجرة موجودة */
-function openMineSheet(){
+async function openMineSheet(){
   const en=isEN();
-  const body='<div style="display:grid;gap:10px">'
-   +'<button class="pill" id="mCode">'+(en?'Open with a tree code':'افتح بكود الشجرة')+'</button>'
+  let list=mine();
+  try{await ownSync();list=mine()}catch(e){}
+  const rows=list.map(function(x){
+    var ttl=String(x.title||'').trim()||x.id;
+    return '<div class="paper" style="margin-top:10px;padding:14px"><div style="font-weight:700;margin-bottom:4px">'+esc(ttl)+'</div><div style="letter-spacing:.08em;font-size:.9rem;opacity:.8;margin-bottom:10px" dir="ltr">'+esc(x.id)+'</div><button class="pill" data-my="'+esc(x.id)+'" style="width:100%">'+(en?'Open':'افتح')+'</button><div style="margin-top:8px"><button class="pill ghost" data-mx="'+esc(x.id)+'" style="width:100%;padding:9px;font-size:.82rem">'+(en?'Sign out of this tree on this device':'اخرج من الشجرة دي على الجهاز ده')+'</button></div></div>'}).join('');
+  const body='<div style="display:grid;gap:2px">'+(rows||'<p style="margin:0;line-height:1.95">'+(en?'No trees saved on this device yet.':'مفيش شجر محفوظة على الجهاز ده لسه.')+'</p>')+'</div>'
+   +'<div style="display:grid;gap:10px;margin-top:16px">'
+   +'<button class="pill ghost" id="mCode">'+(en?'Open with a tree code':'افتح بكود الشجرة')+'</button>'
    +'<button class="pill ghost" id="mGoo">'+(en?'Sign in with Google':'سجّل الدخول بحساب جوجل')+'</button>'
    +'</div>';
-  openSheet(en?'Your tree':'شجرتك', en?'Pick how to open it':'اختار طريقة الفتح', body);
+  openSheet(en?'Your trees':'شجراتك',en?'Switch between them':'تنقّل بينهم',body);
   const c=$('mCode'),g=$('mGoo');
   if(c)c.onclick=()=>{closeSheet();treeLoginSheet()};
   if(g)g.onclick=()=>{closeSheet();googleIn()};
+  document.querySelectorAll('[data-my]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-my');try{ev('open_mine_tree',id)}catch(e){};closeSheet();navTree(id)}});
+  document.querySelectorAll('[data-mx]').forEach(function(b){b.onclick=function(){
+    var id=b.getAttribute('data-mx');
+    var m=mine().filter(function(x){return x.id!==id});
+    try{localStorage.setItem('xt_mine',JSON.stringify(m))}catch(e){}
+    try{ev('tree_signout',id)}catch(e){}
+    closeSheet();
+    if(T&&T.id===id){try{load(id,true)}catch(e){try{location.reload()}catch(_){}}}else{setTimeout(openMineSheet,120)}
+  }});
 }
 function ctaVisitor(){/* 1 Jan (main): صاحب شجرة عنده شجرة محفوظة على الجهاز وبيفتح شجرة حد تاني — لازم يوصل لشجرته بدوسة واحدة. */
 try{var _mv=mine();if(_mv&&_mv.length&&!myKey(T.id)){var _mb2=document.createElement('button');_mb2.className='pill';_mb2.id='aMine';_mb2.style.cssText='margin-top:8px;padding:11px';_mb2.textContent=(cdEN()?'Your tree: ':'شجرتك: ')+((_mv[0].title||'').trim()||_mv[0].id);_mb2.onclick=function(){try{ev('open_mine_visitor',_mv[0].id)}catch(e){};navTree(_mv[0].id)};setTimeout(function(){try{var _cta=$('cta');if(_cta&&!document.getElementById('aMine'))_cta.appendChild(_mb2)}catch(e){}},0)}}catch(e){}
@@ -876,7 +895,7 @@ function notFound(){$('tSmall').textContent='';$('tBig').textContent=isEN()?'Thi
 const errMsg=e=>{const m=String(e&&e.message||e);const net=(m.includes('timeout')||m.includes('AbortError')||m.includes('Failed to fetch')||m.includes('NetworkError'));if(net)return 'الشبكة بطيئة، حاول مرة أخرى';if(m.includes('xt_busy'))return isEN()?"We can't take it right now — try again in a little while":'مش قادرين دلوقتي — جرّب تاني بعد شوية';if(m.includes('xt_full'))return 'بلغت الشجرة الحد الأقصى من الهدايا';if(m.includes('xt_bad_image'))return 'الملف ده مش صورة مناسبة، اختر صورة أخرى';if(m.includes('xt_img_full'))return 'بلغت الشجرة الحد الأقصى من الصور';if(m.includes('xt_long'))return isEN()?'That recording is too long — try a shorter one':'التسجيل طويل — سجّل مقطع أقصر';if(m.includes('too_big')||m.includes('xt_big'))return mode==='i'?(isEN()?'That image is too large — pick another one':'الصورة كبيرة، اختر صورة أخرى'):(isEN()?'That recording is too long — record a shorter one':'التسجيل طويل — سجّل مقطع أقصر');if(m.includes('bad_media')||m.includes('xt_bad_voice'))return isEN()?'That audio file is not usable — record again':'الملف الصوتي مش صالح — جرّب تسجيل تاني';if(m.includes('bad_message'))return isEN()?'Your message is longer than the limit':'الرسالة أطول من الحد المسموح';if(m.includes('bad_ornament'))return isEN()?'That ornament is not available — pick another one':'الزينة دي مش متاحة — اختر زينة تانية';if(m.includes('banned'))return 'مش مسموح بالإرسال من الجهاز ده دلوقتي، جرّب بعد يوم من شبكة تانية';if(m.includes('xt_bad_orn'))return 'الزينة دي محتاجة تفعيل قبل الإرسال';if(m.includes('xt_bad_msg'))return 'الرسالة أطول من الحد المسموح';if(m.includes('xt_bad_name'))return 'اكتب اسمك';if(m.includes('xt_bad_other'))return 'الاسم أو اسم الشجرة طويل — قصّره شوية وجرّب تاني';if(m.includes('xt_unknown'))return 'تعذّر الإرسال — اتأكد من النت وجرّب تاني';if(m.includes('xt_bad_empty'))return 'اكتب رسالة أو سجّل رسالة صوتية';if(m.includes('xt_bad_key')||m.includes('xt_bad_tree'))return 'مقدرناش نرسل الهدية، اللينك مش صالح وحاول مرة أخرى';if(m.includes('bad_words'))return 'فيه كلام غير مناسب في النص، عدّله وحاول تاني';if(m.includes('xt_busy'))return isEN()?'We can\'t take it right now — try again in a little while':'مش قادرين دلوقتي — جرّب تاني بعد شوية';if(m.includes('xt_rate'))return isEN()?'Too many gifts — try again in a minute':'بعتت كتير — استنى لحظة';if(m.includes('timeout'))return 'النت بطيء — جرّب تاني بعد لحظة';return 'تعذّر الإرسال — اتأكد من النت وجرّب تاني'};
 function ctaHome(){try{document.body.classList.remove('own');document.body.classList.add('home')}catch(e){}try{var _tb=$('tBig');if(_tb&&!_tb.textContent.trim())_tb.textContent=(isEN()?'Wishing Tree':'شجرة الأمنيات')}catch(e){}try{var _sb=$('tSub');if(_sb&&!_sb.textContent.trim())_sb.textContent=(isEN()?'Everyone who loves you hangs an ornament and leaves a message on one tree':'كل اللي بيحبوك يعلّقوا زينة ويكتبوا رسالة على شجرة واحدة')}catch(e){}const a=AU.get(),own=!!OWN_TOK();$('cta').innerHTML=(a?'<button class="pill" id="aMake">اعمل شجرتك</button><div class="two"><button class="pill ghost" id="aOut">خروج ('+esc(a.em||'حسابك')+')</button></div>':(own?'<button class="pill" id="aEnter">ادخل شجرتك</button><button class="pill ghost" id="aMake" style="margin-top:10px">اعمل شجرتك</button><button class="pill ghost" id="aLog" style="margin-top:10px">دخول برقم تاني</button>':'<button class="pill ghost" id="aLog">افتح شجرتك</button>'+helpLine('')));try{var _hc=document.getElementById('heroCta');if(_hc){if(!a&&!own){_hc.style.display='block';var _en=isEN();_hc.innerHTML='<button class="pill" id="aMakeH">'+(_en?'Make your tree':'اعمل شجرتك')+'</button>';document.getElementById('aMakeH').onclick=function(){try{ev('hero_create','')}catch(e){};formSheet(false)};}else{_hc.style.display='none';_hc.innerHTML=''}}}catch(e){}if($('aMake'))$('aMake').onclick=()=>formSheet(false);if($('aLog'))$('aLog').onclick=function(){try{var _m=mine();if(_m&&_m.length&&!AU.get()){try{ev('open_mine',_m[0].id)}catch(e){};navTree(_m[0].id);return}}catch(e){}openLogin()};
  /* ٢٦ ديسمبر: زائر جديد بيشوف زرار واحد أساسي + مدخل واحد ثانوي «عندك شجرة؟» بدل ٣ أزرار متساوية */
- try{var _mb=$('aLog');if(_mb&&!mine().length){_mb.textContent=isEN()?'Already have a tree? Open it':'عندك شجرة؟ افتحها';_mb.onclick=function(){try{ev('open_mine_choose','')}catch(e){};openMineSheet()}}}catch(e){}try{var _hm=mine().filter(x=>x.hidden);if(_hm.length){$('cta').insertAdjacentHTML('beforeend','<button class="pill ghost" id="aHidden" style="margin-top:10px">شجراتك المخفية ('+(cdEN()?String(_hm.length):cdNum(_hm.length))+')</button>');$('aHidden').onclick=hiddenSheet}}catch(e){}if($('aG'))$('aG').onclick=googleIn;if($('aOut'))$('aOut').onclick=signOut;if($('aEnter'))$('aEnter').onclick=async()=>{const b=$('aEnter');b.disabled=true;try{const me=await ownSync();const t=(me&&me.trees&&me.trees[0])||null;if(t){if(T&&T.id===t.id){try{load(t.id,true)}catch(e){try{location.reload()}catch(_){}}}else{navTree(t.id)}}else{openLogin()}}catch(e){openLogin()}finally{b.disabled=false}};}
+ try{var _mb=$('aLog');if(_mb){var _mn=mine().length;_mb.textContent=_mn?(isEN()?('Your trees ('+_mn+')'):('شجراتي ('+_mn+')')):(isEN()?'Already have a tree? Open it':'عندك شجرة؟ افتحها');_mb.onclick=function(){try{ev('open_mine_choose','')}catch(e){};openMineSheet()}}}catch(e){}try{var _hm=mine().filter(x=>x.hidden);if(_hm.length){$('cta').insertAdjacentHTML('beforeend','<button class="pill ghost" id="aHidden" style="margin-top:10px">شجراتك المخفية ('+(cdEN()?String(_hm.length):cdNum(_hm.length))+')</button>');$('aHidden').onclick=hiddenSheet}}catch(e){}if($('aG'))$('aG').onclick=googleIn;if($('aOut'))$('aOut').onclick=signOut;if($('aEnter'))$('aEnter').onclick=async()=>{const b=$('aEnter');b.disabled=true;try{const me=await ownSync();const t=(me&&me.trees&&me.trees[0])||null;if(t){if(T&&T.id===t.id){try{load(t.id,true)}catch(e){try{location.reload()}catch(_){}}}else{navTree(t.id)}}else{openLogin()}}catch(e){openLogin()}finally{b.disabled=false}};}
 function privacySheet(){openSheet('الخصوصية','باختصار ودون إطالة','<div class="paper" style="margin-top:6px;padding-top:16px"><p style="margin:0 0 12px;line-height:1.95"><b>ما الذي نحفظه؟</b> اسم الشجرة، والاسم الذي تكتبه، والإيموجي، والهدايا التي يتركها أصدقاؤك (اسم المُهدي + ونص الرسالة أو تسجيل صوتي).</p><p style="margin:0 0 12px;line-height:1.95"><b>لمن تظهر الرسائل؟</b> جميع الهدايا مقفولة حتى 1 يناير 2027 الساعة 12 ليلًا بتوقيت جهازك، وهذا القفل على الخادم وليس في المتصفح. بعد ذلك <b>صاحب الشجرة وحده</b> هو من يرى نص الرسائل والتسجيلات الصوتية، بالرمز الذي معه. لا يرى الزوار أي رسالة، ولا تظهر أي رسالة في أي صفحة عامة.</p><p style="margin:0 0 12px;line-height:1.95"><b>لا حسابات ولا إعلانات:</b> يترك أصدقاؤك الهدايا دون تسجيل، ولا توجد إعلانات ولا نبيع البيانات لأي طرف ثالث.</p><p style="margin:0 0 12px;line-height:1.95"><b>مسح المحتوى:</b> يمكنك طلب مسح شجرتك أو أي هدية في أي وقت، والخطوات في <a href="#/delete" class="inl">صفحة المسح</a>.</p><p style="margin:0;line-height:1.95">الاستخدام والمحتوى المسموح به في <a href="#/terms" class="inl">شروط الاستخدام</a>.</p></div>','<button class="pill" id="pvClose">حسنًا</button>');$('pvClose').onclick=closeSheet}function termsSheet(){openSheet('شروط الاستخدام','الموقع مجاني والشروط بسيطة','<div class="paper" style="margin-top:6px;padding-top:16px"><p style="margin:0 0 12px;line-height:1.95"><b>مجاني:</b> إنشاء الشجرة وترك الهدايا والزينة المجانية دون أي رسوم أو اشتراك. وتتوفر زينة برو اختيارية، ويُكتب سعرها بجانبها قبل أن تطلبها.</p><p style="margin:0 0 12px;line-height:1.95"><b>محتواك مسؤوليتك:</b> أي اسم أو رسالة أو تسجيل صوتي تكتبه هو مسؤوليتك، ويجب أن يكون من حقك نشره. لا تكتب أمورًا سرية أو بيانات شخص آخر.</p><p style="margin:0 0 12px;line-height:1.95"><b>محظور:</b> الشتم والتنمر والتهديد والمحتوى المسيء أو المخالف للقانون وانتحال شخصية أحد. نزيل أي محتوى من هذا النوع عند الإبلاغ عنه.</p><p style="margin:0 0 12px;line-height:1.95"><b>من يرى الرسائل:</b> الهدايا مقفولة حتى 1 يناير 2027 الساعة 12 ليلًا بتوقيت جهازك. بعد ذلك صاحب الشجرة وحده يرى نص الرسائل والأسماء والصور والتسجيلات الصوتية، بالرمز الذي معه. الزائر يرى الزينة فقط، ولا يرى أي رسالة ولا اسم مُهدٍ — ولا تظهر أي رسالة في أي صفحة عامة.</p><p style="margin:0 0 12px;line-height:1.95"><b>المسح:</b> يمكنك طلب مسح شجرتك أو أي هدية في أي وقت من <a href="#/delete" class="inl">صفحة المسح</a>.</p><p style="margin:0 0 12px;line-height:1.95"><b>الحقوق:</b> حقوق التصميم والزينة والكود محفوظة لـ Remoon Esam، ولا يجوز نسخها أو إعادة نشرها دون إذن.</p><p style="margin:0;line-height:1.95"><b>الاسترجاع:</b> إذا لم تصل الزينة أو حدث خطأ في التحويل، نردّ المبلغ كاملًا خلال 48 ساعة.</p><p style="margin:0;line-height:1.95"><b>يُقدَّم الموقع كما هو:</b> نحاول أن يعمل دون توقف، وإذا حدث توقف فنصلحه في أسرع وقت. قد تتغير هذه الشروط، واستمرارك في الاستخدام يعني موافقتك. تفاصيل البيانات في <a href="#/privacy" class="inl">الخصوصية</a>.</p></div>','<button class="pill" id="pvClose">حسنًا</button>');$('pvClose').onclick=closeSheet}
 function deleteSheet(){
  const id=(T&&T.id)||'';
